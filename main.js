@@ -102,7 +102,8 @@ setInterval(function () {
         var now = new Date();
         var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         var shown = window.DailyVerse.state.date;
-        if (shown && shown.toDateString() !== today.toDateString() && window.DailyVerse.state.mode === 'daily') {
+        if (shown && !window.DailyVerse.state.pinned && window.DailyVerse.state.mode === 'daily'
+            && shown.toDateString() !== today.toDateString()) {
             window.DailyVerse.state.date = today;
             window.DailyVerse.render();
         }

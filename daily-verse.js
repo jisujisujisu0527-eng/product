@@ -41,7 +41,7 @@
         return raw < 0 ? raw + length : raw;
     }
 
-    var state = { date: startOfToday(), mode: 'daily', mood: null, moodVerse: null, verse: null };
+    var state = { date: startOfToday(), mode: 'daily', mood: null, moodVerse: null, verse: null, pinned: false };
     var cardCache = { key: '', blob: null, canvas: null };
     var toastTimer = null;
 
@@ -442,6 +442,7 @@
         state.mode = 'daily';
         state.mood = null;
         state.moodVerse = null;
+        state.pinned = false;
         render();
         try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
     }
@@ -451,6 +452,7 @@
     function init() {
         var requested = parseRequestedDate();
         state.date = requested || startOfToday();
+        state.pinned = !!requested;
         render();
 
         var saveBtn = $('saveCardBtn');
