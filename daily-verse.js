@@ -19,7 +19,6 @@
     var $ = function (id) { return document.getElementById(id); };
     var pad = function (n) { return String(n).padStart(2, '0'); };
     var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
-    var dayOfYear = function (d) { return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); };
     var startOfToday = function () { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
     var sameDay = function (a, b) { return iso(a) === iso(b); };
 
@@ -35,9 +34,16 @@
     function verseList() { return Array.isArray(window.DAILY_VERSES) ? window.DAILY_VERSES : []; }
     function missionList() { return Array.isArray(window.VERSE_MISSIONS) ? window.VERSE_MISSIONS : []; }
 
+    // Continuous day count since a fixed epoch, so the rotation runs on without a
+    // reset at new year (a day-of-year basis repeats verses across the turn of the year).
+    function dayNumber(date) {
+        var utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+        return Math.round((utc - Date.UTC(2020, 0, 1)) / 86400000);
+    }
+
     function pick(date, length, step) {
         if (!length) return 0;
-        var raw = ((dayOfYear(date) - 1) * step + date.getFullYear() * 13) % length;
+        var raw = (dayNumber(date) * step) % length;
         return raw < 0 ? raw + length : raw;
     }
 
@@ -226,7 +232,7 @@
 
         ctx.fillStyle = 'rgba(201,169,110,0.95)';
         ctx.font = '600 25px ' + SANS;
-        setSpacing(ctx, 5);
+        setSpacing(ctx, lang === 'ko' ? 1.5 : 5);
         ctx.fillText(formatDate(date, lang).toUpperCase(), CARD_W / 2, 200);
         setSpacing(ctx, 0);
 
