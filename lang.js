@@ -35,7 +35,7 @@ const translations = {
     prayerPeopleUnit: "명", prayerTimesUnit: "회",
     prayBtn: "지금 기도 올리기 & 참여하기", prayBtnDone: "참여 완료 (내일 다시 참여 가능)",
     spiritualRestTitle: "오늘의 영적 안식", moodPrompt: "오늘의 감정을 골라 보세요.",
-    dailyVerseTitle: "📖 오늘의 말씀", dailyPrayerTitle: "🙏 오늘의 기도", dailyMissionTitle: "📢 오늘의 전도",
+    dailyVerseTitle: "📖 오늘의 말씀", dailyPrayerTitle: "🙏 오늘의 기도", dailyMissionTitle: "📢 오늘의 작은 실천",
     saveCardBtn: "📸 카드 저장", streakPrefix: "🔥 ", streakSuffix: "일째 동행 중",
     streakStart: "🔥 동행을 시작하세요",
 
