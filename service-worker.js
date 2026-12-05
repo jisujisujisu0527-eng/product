@@ -1,11 +1,13 @@
-// service-worker.js - Final Robust Version
-const CACHE_NAME = 'daily-bible-cache-v2.3'; // Version incremented for cache bust
+// service-worker.js — offline shell for dailybible.uk
+const CACHE_NAME = 'daily-bible-cache-v3.0';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
   '/style.css',
   '/main.js',
-  '/translations.js',
+  '/lang.js',
+  '/verses.js',
+  '/daily-verse.js',
   '/firebase-config.js',
   '/firebase-firestore-service.js',
   '/app-features.js',
@@ -28,34 +30,34 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cache => {
-          if (cache !== CACHE_NAME) {
-            return caches.delete(cache);
-          }
+          if (cache !== CACHE_NAME) return caches.delete(cache);
         })
       );
     }).then(() => self.clients.claim())
   );
 });
 
-// Fetch Event (Stale-while-revalidate strategy)
+// Fetch Event: leave API calls and other origins to the network,
+// serve the static shell stale-while-revalidate.
 self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
+
   event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        const fetchPromise = fetch(event.request).then(networkResponse => {
-          // If network call is successful, update the cache
-          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then(cache => {
-              cache.put(event.request, responseToCache);
-            });
-          }
-          return networkResponse;
-        }).catch(() => {
-          // Network failed, just return the cached response
-        });
-        
-        return response || fetchPromise;
-      })
+    caches.match(request).then(response => {
+      const fetchPromise = fetch(request).then(networkResponse => {
+        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+          const responseToCache = networkResponse.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, responseToCache));
+        }
+        return networkResponse;
+      }).catch(() => response);
+
+      return response || fetchPromise;
+    })
   );
 });

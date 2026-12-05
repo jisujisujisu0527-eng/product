@@ -17,7 +17,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="navBlog">블로그 상세 | Daily Bible Verse</title>
+    <title>Blog Post | British Daily Bible</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -90,7 +90,6 @@
         </div>
     </footer>
 
-    <script src="translations.js"></script>
     <script src="blog-data.js"></script>
     <script type="module" src="firebase-firestore-service.js"></script>
     <script type="module" src="main.js" defer></script>
@@ -101,7 +100,7 @@
             const postId = parseInt(urlParams.get('id'));
             const post = blogPosts.find(p => p.id === postId);
             const container = document.getElementById('post-content-area');
-            const currentLang = localStorage.getItem('userLang') || 'ko';
+            const currentLang = localStorage.getItem('userLang') || 'en';
             
             if (post) {
                 const data = post[currentLang] || post['en'];

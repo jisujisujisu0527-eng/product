@@ -17,7 +17,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>창세기 애니메이션 아카이브 | British Daily Bible</title>
+    <title>Genesis Animation Archive | British Daily Bible</title>
     <meta name="description" content="창세기 1장부터 50장까지, 성경 이야기를 애니메이션 영상으로 만나보세요.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://dailybible.uk/genesis">
@@ -85,7 +85,6 @@
     </footer>
 
     <!-- Logic Scripts -->
-    <script src="translations.js"></script>
     <script src="genesis-data.js"></script>
     <script type="module" src="firebase-config.js" defer></script>
     <script type="module" src="firebase-firestore-service.js" defer></script>
@@ -96,7 +95,7 @@
     <script>
         function renderGenesisList() {
             const container = document.getElementById('genesis-list');
-            const currentLang = localStorage.getItem('userLang') || 'ko';
+            const currentLang = localStorage.getItem('userLang') || 'en';
             if (!container || typeof genesisChapters === 'undefined') return;
 
             const sorted = [...genesisChapters].sort((a, b) => a.chapter - b.chapter);

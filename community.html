@@ -133,7 +133,6 @@
     </footer>
 
     <!-- Logic Scripts -->
-    <script src="translations.js"></script>
     <script type="module" src="firebase-config.js" defer></script>
     <script type="module" src="main.js" defer></script>
     <script src="lang.js"></script>
@@ -152,7 +151,7 @@
                     if (commentsList) {
                         commentsList.innerHTML = '';
                         if (data.length === 0) {
-                            const lang = localStorage.getItem('userLang') || 'ko';
+                            const lang = localStorage.getItem('userLang') || 'en';
                             const emptyMsg = lang === 'en' ? "Be the first to share your grace!" : "첫 번째 은혜의 나눔을 적어주세요!";
                             commentsList.innerHTML = `<p style="text-align:center; color:#888;" data-i18n="cmtEmpty">${emptyMsg}</p>`;
                             return;
@@ -182,7 +181,7 @@
                     const text = textInput.value.trim();
                     const nickname = nameInput.value.trim();
                     if (!text) {
-                        const lang = localStorage.getItem('userLang') || 'ko';
+                        const lang = localStorage.getItem('userLang') || 'en';
                         alert(lang === 'en' ? "Please enter your message!" : "댓글 내용을 입력해주세요!");
                         return;
                     }
@@ -198,11 +197,11 @@
                         textInput.value = '';
                         await loadComments(); 
                     } catch (error) {
-                        const lang = localStorage.getItem('userLang') || 'ko';
+                        const lang = localStorage.getItem('userLang') || 'en';
                         alert(lang === 'en' ? "Failed to post. Please try again." : "전송에 실패했습니다. 잠시 후 다시 시도해주세요.");
                     } finally {
                         submitBtn.disabled = false;
-                        const lang = localStorage.getItem('userLang') || 'ko';
+                        const lang = localStorage.getItem('userLang') || 'en';
                         submitBtn.innerText = lang === 'en' ? "Post" : "등록"; 
                     }
                 });
