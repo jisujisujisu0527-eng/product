@@ -258,8 +258,9 @@
         }
 
         ctx.fillStyle = '#C9A96E';
-        ctx.font = 'italic 600 34px ' + SERIF;
-        ctx.fillText(lang === 'ko' ? (verse.refKo || verse.ref) : verse.ref, CARD_W / 2, 968);
+        ctx.font = (lang === 'ko' ? '600 34px ' : 'italic 600 34px ') + SERIF;
+        var refY = Math.max(900, y + 70);
+        ctx.fillText(lang === 'ko' ? (verse.refKo || verse.ref) : verse.ref, CARD_W / 2, refY);
 
         var reflection = lang === 'ko' ? (verse.reflectionKo || verse.reflection) : verse.reflection;
         if (reflection) {
@@ -270,7 +271,7 @@
                 lines = lines.slice(0, 2);
                 lines[1] = lines[1].replace(/[,;:\u2014-]$/, '') + '\u2026';
             }
-            var ry = 1024;
+            var ry = refY + 58;
             for (var k = 0; k < lines.length; k++) {
                 ctx.fillText(lines[k], CARD_W / 2, ry);
                 ry += 40;
