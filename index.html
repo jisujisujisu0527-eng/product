@@ -69,7 +69,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0">
+    <link rel="stylesheet" href="style.css?v=3.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -144,12 +144,12 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="firebase-firestore-service.js?v=3.0" type="module" defer></script>
-    <script src="verses.js?v=3.0" defer></script>
-    <script src="daily-verse.js?v=3.0" defer></script>
-    <script src="main.js?v=3.0" type="module" defer></script>
+    <script src="firebase-firestore-service.js?v=3.1" type="module" defer></script>
+    <script src="verses.js?v=3.1" defer></script>
+    <script src="daily-verse.js?v=3.1" defer></script>
+    <script src="main.js?v=3.1" type="module" defer></script>
     <script src="app-features.js?v=2.3" type="module" defer></script>
-    <script src="lang.js?v=3.0"></script>
+    <script src="lang.js?v=3.1"></script>
 
     <style>
         #main-loader {
@@ -279,7 +279,6 @@
 
                 <!-- Share -->
                 <div class="a2a_kit a2a_kit_size_32 a2a_default_style share-row" aria-label="Share this page">
-                    <a class="a2a_dd" href="https://www.addtoany.com/share"></a>
                     <a class="a2a_button_facebook"></a>
                     <a class="a2a_button_x"></a>
                     <a class="a2a_button_whatsapp"></a>
@@ -314,7 +313,7 @@
                         <input type="text" id="verseInput" data-i18n-placeholder="aiPlaceholder" placeholder="e.g., John 3:16">
                         <button id="getInsightBtn" data-i18n="aiBtn" class="primary-btn" type="button">Get Insight</button>
                     </div>
-                    <div id="resultBox" aria-live="polite">Insight will appear here. / 해설 결과가 여기에 표시됩니다.</div>
+                    <div id="resultBox" data-i18n="resultPlaceholder" aria-live="polite">Insight will appear here.</div>
                 </section>
             </div>
         </main>

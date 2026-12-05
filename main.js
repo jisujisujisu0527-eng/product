@@ -28,17 +28,46 @@ function streakText(count) {
     return prefix + count + suffix;
 }
 
+// Consecutive days this browser has visited, so the badge still means something
+// when Firebase is unavailable.
+function localStreak() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var day = 86400000;
+    var last = 0;
+    var count = 0;
+    try {
+        last = parseInt(localStorage.getItem('bdbLastVisit') || '0', 10) || 0;
+        count = parseInt(localStorage.getItem('bdbStreak') || '0', 10) || 0;
+    } catch (e) {}
+
+    if (!last) count = 1;
+    else if (last === today) count = count || 1;
+    else if (today - last === day) count = count + 1;
+    else if (today - last > day) count = 1;
+
+    try {
+        localStorage.setItem('bdbLastVisit', String(today));
+        localStorage.setItem('bdbStreak', String(count));
+    } catch (e) {}
+    return count;
+}
+
+function paintStreak(count) {
+    var badge = document.getElementById('streakBadge');
+    if (!badge || !(count > 0)) return;
+    badge.textContent = streakText(count);
+    badge.dataset.count = String(count);
+}
+
 function showStreak(attempt) {
     attempt = attempt || 0;
-    var badge = document.getElementById('streakBadge');
-    if (badge && typeof window.updateStreak === 'function') {
+    if (typeof window.updateStreak === 'function') {
         Promise.resolve(window.updateStreak())
             .then(function (count) {
-                if (badge && typeof count === 'number' && count > 0) {
-                    badge.textContent = streakText(count);
-                    badge.dataset.count = String(count);
-                    badge.dataset.live = '1';
-                }
+                var badgeEl = document.getElementById('streakBadge');
+                var local = badgeEl && badgeEl.dataset ? parseInt(badgeEl.dataset.count || '0', 10) || 0 : 0;
+                paintStreak(Math.max(typeof count === 'number' ? count : 0, local));
             })
             .catch(function () {});
         return;
@@ -64,6 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     showStreak(0);
+    paintStreak(localStreak());
 });
 
 // Keep the verse of the day current if the page stays open past midnight.

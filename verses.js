@@ -242,7 +242,7 @@ window.DAILY_VERSES = [
   {
     "ref": "Psalm 91:1-2",
     "refKo": "시편 91:1-2",
-    "text": "He who dwells in the secret place of the Most High will rest in the shadow of the Almighty. I will say of the LORD, “He is my refuge and my fortress; my God, in whom I trust.",
+    "text": "He who dwells in the secret place of the Most High will rest in the shadow of the Almighty. I will say of the LORD, “He is my refuge and my fortress; my God, in whom I trust.”",
     "reflection": "The secret place is not a location; it is the habit of turning to him.",
     "reflectionKo": "비밀한 곳은 장소가 아니라 하나님께 방향을 돌리는 습관이에요.",
     "prayer": "God, be my refuge and my fortress this week. Amen.",

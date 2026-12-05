@@ -41,6 +41,7 @@ const translations = {
 
     // 3) AI commentary & Paul AI
     aiTitle: "AI 성경 해설", aiPlaceholder: "예: 요한복음 3:16", aiBtn: "해설 보기",
+    resultPlaceholder: "해설 결과가 여기에 표시됩니다.",
 
     // 4) Community
     commTitle: "신앙 공동체",
@@ -114,6 +115,7 @@ const translations = {
 
     // 3) AI commentary & Paul AI
     aiTitle: "AI Bible Verse Commentary", aiPlaceholder: "e.g., John 3:16", aiBtn: "Get Insight",
+    resultPlaceholder: "Insight will appear here.",
 
     // 4) Community
     commTitle: "Community of Faith",
