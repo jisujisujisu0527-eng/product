@@ -12,6 +12,23 @@
 
     var LETTERS = ['A', 'B', 'C', 'D'];
 
+    // Book names used in the data, so a Korean reader sees 마태복음 3:13 instead of Matthew 3:13.
+    var BOOK_KO = {
+        'Genesis': '창세기', 'Exodus': '출애굽기', 'Numbers': '민수기', 'Judges': '사사기',
+        '1 Samuel': '사무엘상', '2 Samuel': '사무엘하', '1 Kings': '열왕기상', '2 Kings': '열왕기하',
+        'Proverbs': '잠언', 'Daniel': '다니엘', 'Jonah': '요나', 'Esther': '에스더',
+        'Matthew': '마태복음', 'Mark': '마가복음', 'Luke': '누가복음', 'John': '요한복음', 'Acts': '사도행전'
+    };
+
+    function refText(ref) {
+        if (lang() !== 'ko' || !ref) return ref;
+        var names = Object.keys(BOOK_KO).sort(function (a, b) { return b.length - a.length; });
+        for (var i = 0; i < names.length; i += 1) {
+            if (ref.indexOf(names[i]) === 0) return BOOK_KO[names[i]] + ref.slice(names[i].length);
+        }
+        return ref;
+    }
+
     function lang() {
         try { return localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) { return 'en'; }
     }
@@ -197,7 +214,7 @@
         }
         feedback.appendChild(el('p', null, text.explain));
 
-        var ref = el('span', 'quiz-ref', q.ref);
+        var ref = el('span', 'quiz-ref', refText(q.ref));
         feedback.appendChild(ref);
 
         var next = byId('quiz-next');
