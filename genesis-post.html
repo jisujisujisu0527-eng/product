@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Genesis Animation | British Daily Bible</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="style.css?v=3.2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         .blog-detail-container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
@@ -48,6 +48,8 @@
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
                     <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                     <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
+                    <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
+                    <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                 </ul>
                 <div class="lang-switcher">
                     <select class="lang-selector" id="lang-select" style="padding: 5px 10px; border-radius: 15px; background: white; border: 1px solid #ddd; color: #333; font-family: inherit;">
@@ -86,7 +88,7 @@
     <script src="genesis-data.js"></script>
     <script type="module" src="firebase-firestore-service.js"></script>
     <script type="module" src="main.js?v=3.2" defer></script>
-    <script src="lang.js?v=3.4"></script>
+    <script src="lang.js?v=3.5"></script>
     <script>
         function loadGenesisPost() {
             const urlParams = new URLSearchParams(window.location.search);

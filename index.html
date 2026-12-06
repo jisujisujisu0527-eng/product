@@ -69,7 +69,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="style.css?v=3.2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -149,7 +149,7 @@
     <script src="daily-verse.js?v=3.3" defer></script>
     <script src="main.js?v=3.2" type="module" defer></script>
     <script src="app-features.js?v=2.3" type="module" defer></script>
-    <script src="lang.js?v=3.4"></script>
+    <script src="lang.js?v=3.5"></script>
 
     <style>
         #main-loader {
@@ -176,6 +176,8 @@
                     <div class="nav-logo"><a href="/" data-i18n="site_logo">British Daily Bible</a></div>
                     <ul class="nav-links">
                         <li><a href="/" class="active" data-i18n="navHome">Home</a></li>
+                        <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
+                        <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                         <li><a href="/disciple-test" data-i18n="navDisciples">AI Test</a></li>
                         <li><a href="/faith-checkup" data-i18n="navCheck">Check</a></li>
                         <li><a href="/community" data-i18n="navCommunity">Community</a></li>
@@ -267,13 +269,32 @@
                 </section>
 
                 <!-- Mood -->
-                <section class="mood-section" aria-labelledby="mood-title">
-                    <h2 id="mood-title" class="classic-serif" data-i18n="spiritualRestTitle">Today's Spiritual Rest</h2>
+                <section class="mood-section" aria-labelledby="mood-title">                    <h2 id="mood-title" class="classic-serif" data-i18n="spiritualRestTitle">Today's Spiritual Rest</h2>
                     <p data-i18n="moodPrompt">Please select your mood.</p>
                     <div class="mood-container">
                         <button class="mood-btn" type="button" data-mood="anxious" aria-label="Verse for Anxious mood">😰 Anxious</button>
                         <button class="mood-btn" type="button" data-mood="grateful" aria-label="Verse for Grateful mood">🙏 Grateful</button>
                         <button class="mood-btn" type="button" data-mood="joyful" aria-label="Verse for Joyful mood">✨ Joyful</button>
+                    </div>
+                </section>
+
+                <!-- Explore Scripture (step 2) -->
+                <section class="explore-section" aria-labelledby="explore-title">
+                    <h2 id="explore-title" class="classic-serif" data-i18n="homeExploreTitle">📚 Explore Scripture</h2>
+                    <p data-i18n="homeExploreSub">Two new ways to grow — a quiz for children and new believers, and a card for every person you meet in the Bible.</p>
+                    <div class="explore-grid">
+                        <a class="explore-card" href="/bible-quiz">
+                            <span class="explore-emoji" aria-hidden="true">🧩</span>
+                            <h3 data-i18n="homeQuizCardTitle">Bible Quiz</h3>
+                            <p data-i18n="homeQuizCardDesc">One question a day, with the answer explained from the Bible.</p>
+                            <span class="explore-cta" data-i18n="homeQuizCardBtn">Play today's quiz</span>
+                        </a>
+                        <a class="explore-card" href="/bible-people">
+                            <span class="explore-emoji" aria-hidden="true">📖</span>
+                            <h3 data-i18n="homePeopleCardTitle">Bible People</h3>
+                            <p data-i18n="homePeopleCardDesc">Meet Noah, Moses, Esther and more — story, key verse and traits on one card.</p>
+                            <span class="explore-cta" data-i18n="homePeopleCardBtn">Meet the people</span>
+                        </a>
                     </div>
                 </section>
 
