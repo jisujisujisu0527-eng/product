@@ -299,11 +299,7 @@
 
     function matches(person, query) {
         if (!query) return true;
-        var hay = [
-            person.name.en, person.name.ko,
-            person.tagline.en, person.tagline.ko,
-            person.era.en, person.era.ko
-        ].concat(person.traits.en || [], person.traits.ko || []).join(' ').toLowerCase();
+        var hay = [person.name.en, person.name.ko, person.era.en, person.era.ko].join(' ').toLowerCase();
         return hay.indexOf(query.toLowerCase()) !== -1;
     }
 
