@@ -55,7 +55,7 @@
        ===================================================================== */
 
     var quizData = window.BIBLE_QUIZ || { categories: [], questions: [] };
-    var quizState = { mode: 'daily', category: null, list: [], index: 0, chosen: null };
+    var quizState = { mode: 'daily', category: null, list: [], index: 0, chosen: null, dailyOffset: 0 };
 
     function questionLang(q) {
         return q[lang()] || q.en;
@@ -132,12 +132,13 @@
         });
     }
 
-    function startDaily() {
+    function startDaily(offset) {
         var questions = quizData.questions || [];
         if (!questions.length) return;
         quizState.mode = 'daily';
         quizState.category = null;
-        quizState.list = [questions[pick(questions.length, QUIZ_STEP)]];
+        quizState.dailyOffset = offset || 0;
+        quizState.list = [questions[(pick(questions.length, QUIZ_STEP) + quizState.dailyOffset) % questions.length]];
         quizState.index = 0;
         quizState.chosen = null;
         renderQuizCats();
@@ -201,7 +202,7 @@
 
         var next = byId('quiz-next');
         if (next) {
-            var last = quizState.index >= quizState.list.length - 1;
+            var last = quizState.mode === 'category' && quizState.index >= quizState.list.length - 1;
             next.hidden = false;
             next.textContent = last ? t('quizBackToday', "Back to today's question") : t('quizNext', 'Next question');
         }
@@ -258,13 +259,17 @@
     }
 
     function goNext() {
-        if (quizState.index >= quizState.list.length - 1) {
-            startDaily();
+        if (quizState.index < quizState.list.length - 1) {
+            quizState.index += 1;
+            quizState.chosen = null;
+            renderQuestion();
             return;
         }
-        quizState.index += 1;
-        quizState.chosen = null;
-        renderQuestion();
+        if (quizState.mode === 'daily') {
+            startDaily((quizState.dailyOffset || 0) + 1);
+            return;
+        }
+        startDaily();
     }
 
     function initQuiz() {
@@ -350,6 +355,7 @@
 
         var person = people[pick(people.length, PEOPLE_STEP)];
         box.hidden = false;
+        box.setAttribute('aria-label', t('peopleToday', 'Person of the day'));
         box.innerHTML = '';
         box.appendChild(el('span', 'person-emoji', person.emoji));
 
@@ -409,12 +415,6 @@
         var quizLink = el('a', 'primary-btn', t('peopleTryQuiz', 'Try the Bible quiz'));
         quizLink.href = '/bible-quiz';
         links.appendChild(quizLink);
-
-        if (person.testament === 'nt') {
-            var peopleLink = el('a', 'btn-outline', lang() === 'ko' ? '다른 인물 보기' : 'More people');
-            peopleLink.href = '/bible-people';
-            links.appendChild(peopleLink);
-        }
         inner.appendChild(links);
     }
 

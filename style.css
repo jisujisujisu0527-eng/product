@@ -94,6 +94,7 @@ footer { background: white; padding: 60px 0 calc(60px + var(--safe-area-inset-bo
 .footer-links a:hover { color: var(--accent-color) !important; }
 
 /* Utilities */
+[hidden] { display: none !important; }
 .text-center { text-align: center; }
 .mt-40 { margin-top: 40px; }
 .mb-40 { margin-bottom: 40px; }

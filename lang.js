@@ -83,7 +83,7 @@ const translations = {
     quizTodayLabel: "오늘의 퀴즈",
     quizCatToday: "오늘",
     quizPickSet: "문제 세트 골라 풀기",
-    quizQuestionOf: "{n} / {total}번째 문제",
+    quizQuestionOf: "{n} / {total} 문제",
     quizCorrect: "정답이에요!",
     quizWrong: "아쉬워요, 정답을 볼까요?",
     quizAnswerNote: "정답은",
