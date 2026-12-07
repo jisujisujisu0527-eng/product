@@ -2,8 +2,7 @@ const blogPosts = [
     { 
         id: 1, 
         date: "2026-02-18",
-        videoId: "CoJki7bCgYU",
-        hasVideo: true,
+        hasVideo: false,
         author: "British Daily Bible Editorial Team",
         citation: "Digital spirituality is not about replacing tradition, but extending the reach of grace. (Source: Modern Theology Review, 2025)",
         ko: {
