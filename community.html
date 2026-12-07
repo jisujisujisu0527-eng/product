@@ -456,6 +456,7 @@
             if (listEl) loadWall();
 
             document.addEventListener('bdb:langchange', function () {
+                if (statusEl) statusEl.textContent = '';
                 if (lastRequests) render(lastRequests);
                 else loadWall();
             });
