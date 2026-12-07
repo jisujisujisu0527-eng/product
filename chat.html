@@ -26,7 +26,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://dailybible.uk/chat">
 
-    <link rel="stylesheet" href="style.css?v=4.4">
+    <link rel="stylesheet" href="style.css?v=4.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -73,7 +73,19 @@
                 <button id="chat-send" class="primary-btn" aria-label="Send Message" style="padding: 10px 25px;"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
             </div>
         </div>
-        <p style="max-width: 800px; margin: 0 auto 40px; color: #8d8d8d; font-size: 0.9rem; text-align: center;" data-i18n="chatDisclaimer">Paul AI is a companion for reflecting on Scripture. It does not replace the care of a pastor or a church community.</p>
+
+        <!-- Suggested questions for a first visit (step 3) -->
+        <div id="chat-chips-wrap" class="chat-chips-wrap" style="max-width: 800px; margin: 0 auto;">
+            <p id="chat-chips-label" class="chat-chips-label" data-i18n="chatChipsLabel">Try one of these to begin</p>
+            <div class="chat-chips" role="group" aria-labelledby="chat-chips-label">
+                <button type="button" class="chip" data-i18n="chip1">My heart feels so weary today</button>
+                <button type="button" class="chip" data-i18n="chip2">Verses to read when I feel anxious</button>
+                <button type="button" class="chip" data-i18n="chip3">How do I start praying?</button>
+                <button type="button" class="chip" data-i18n="chip4">Why does God allow struggles?</button>
+            </div>
+        </div>
+
+        <p style="max-width: 800px; margin: 24px auto 40px; color: #8d8d8d; font-size: 0.9rem; text-align: center;" data-i18n="chatDisclaimer">Paul AI is a companion for reflecting on Scripture. It does not replace the care of a pastor or a church community.</p>
 
         <!-- AI Bible Explanation Tool Section -->
         <section class="card" style="max-width: 800px; margin: 0 auto 40px; padding: 30px; background: #fdf5e6; border: 1px solid #e0d7c6;">
@@ -103,7 +115,7 @@
         </div>
     </footer>
 
-    <script src="lang.js?v=4.4"></script>
+    <script src="lang.js?v=4.5"></script>
 
     <script src="a11y.js?v=1.4" defer></script>
     <script>
@@ -116,8 +128,13 @@
             const chatBox = document.getElementById('chat-box');
             const input = document.getElementById('chat-input');
             const sendBtn = document.getElementById('chat-send');
+            const chipsWrap = document.getElementById('chat-chips-wrap');
             const history = [];          // { role: 'user' | 'assistant', content: string }
             let busy = false;
+
+            function hideChips() {
+                if (chipsWrap) chipsWrap.hidden = true;
+            }
 
             function bubble(role, text) {
                 const wrap = document.createElement('div');
@@ -143,6 +160,7 @@
                 busy = true;
                 input.value = '';
                 sendBtn.disabled = true;
+                hideChips();
                 bubble('user', text);
                 history.push({ role: 'user', content: text });
 
@@ -185,6 +203,17 @@
                     }
                 });
             }
+
+            // Suggested questions: one tap asks the question in the reader's language.
+            Array.prototype.forEach.call(document.querySelectorAll('.chat-chips .chip'), function (chip) {
+                chip.addEventListener('click', function () {
+                    if (busy) return;
+                    const key = chip.getAttribute('data-i18n');
+                    const question = key ? t(key, chip.textContent.trim()) : chip.textContent.trim();
+                    input.value = question;
+                    send();
+                });
+            });
 
             /* ---------- Verse commentary ---------- */
 

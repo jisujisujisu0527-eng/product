@@ -55,6 +55,17 @@ const translations = {
     prayAlready: "오늘은 이미 기도 체인에 참여하셨습니다. 내일 다시 참여해주세요! 🙏",
     prayDone: "오늘의 기도 체인에 함께하셨습니다! 🙏",
 
+    // 2-2) 오늘의 찬양 (오리지널 워십 CCM)
+    worshipTitle: "🎵 오늘의 찬양",
+    worshipSub: "저작권 걱정 없는 오리지널 워십 CCM, 매일 한 곡",
+    worshipSongMeta: "오리지널 워십 CCM · 저작권 없음 · 1분 32초",
+    worshipShowLyrics: "가사 보기", worshipHideLyrics: "가사 접기",
+    worshipDownload: "MP3 내려받기",
+    worshipLyricsLabel: "가사", worshipLyricsKoLabel: "한국어 가사 (의역)",
+    worshipNoAudio: "이 브라우저에서는 오디오를 재생할 수 없습니다. 아래 가사를 읽어 보세요.",
+    worshipVerseRef: "로마서 5:20 (개역개정)",
+    worshipLyricsKo: "[1절]<br>어둠 속에 넘어지는 날에도<br>힘은 다하고 마음은 무거워도<br>외면하지 않으시고 내 이름 부르시네<br>내 부끄러움 한가운데 그 자비가 찾아오네<br><br>[후렴]<br>죄가 넘친 그 자리에 은혜가 더 넘치네<br>나를 더 높이 들어 올리는 그 사랑<br>넘어져도 꼭 붙드시는 주의 손<br>주의 은혜가 내 밤을 아침 빛으로 바꾸네",
+
     // 3) AI commentary
     aiTitle: "AI 성경 해설", aiPlaceholder: "예: 요한복음 3:16", aiBtn: "해설 보기",
     resultPlaceholder: "해설 결과가 여기에 표시됩니다.",
@@ -68,6 +79,11 @@ const translations = {
     chatThinking: "바울 AI가 답을 준비하고 있습니다…",
     chatError: "답변을 받지 못했습니다. 잠시 후 다시 시도해 주세요.",
     chatDisclaimer: "바울 AI는 성경 말씀을 곁에서 묵상하도록 돕는 동반자입니다. 목회자나 공동체의 돌봄을 대신하지 않습니다.",
+    chatChipsLabel: "이런 질문으로 시작해 보세요",
+    chip1: "오늘 마음이 너무 지쳐요",
+    chip2: "불안할 때 읽을 말씀",
+    chip3: "기도는 어떻게 시작하나요?",
+    chip4: "하나님은 왜 고난을 허락하시나요?",
 
     // 5) Community
     commTitle: "신앙 공동체",
@@ -89,6 +105,24 @@ const translations = {
     commFormMessagePh: "어떻게 도와드리거나 함께 기도하면 좋을까요?",
     btnSubmit: "커뮤니티 팀에 보내기",
     commFooterRights: "© 2026 영국 데일리 바이블. 그리스도 안에서 함께합니다.",
+
+    // 5-1) 중보기도 나눔 (기도 벽)
+    pwTitle: "🙏 중보기도 나눔",
+    pwSub: "짧은 기도 제목을 남겨 주세요. 누군가 함께 기도해 주면 마음이 조금 놓입니다.",
+    pwNamePh: "닉네임 (선택 · 비우면 익명)",
+    pwTextPh: "예: 아픈 가족을 위해 기도해 주세요.",
+    pwSubmit: "기도 제목 올리기",
+    pwLoading: "기도 제목을 불러오는 중입니다... ⏳",
+    pwEmpty: "아직 올라온 기도 제목이 없습니다. 첫 번째로 나눠 보세요.",
+    pwErrorLoad: "기도 제목을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    pwErrorPost: "기도 제목을 올리지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    pwNeedText: "기도 제목을 입력해 주세요.",
+    pwPrayBtn: "🙏 함께 기도해요",
+    pwPrayed: "🙏 함께 기도했어요",
+    pwPrayCountLabel: "명이 함께 기도",
+    pwAnon: "익명의 성도",
+    pwThanks: "함께 기도했습니다. 주님께서 이 마음을 붙드시기를 바랍니다.",
+    pwPosted: "기도 제목을 올렸습니다. 함께 기도할게요.",
 
     // 6) Blog
     blogTitle: "영적 블로그",
@@ -301,6 +335,17 @@ const translations = {
     prayAlready: "You have already joined the prayer chain today. Please join again tomorrow! 🙏",
     prayDone: "You have joined today's prayer chain! 🙏",
 
+    // 2-2) Today's Worship (original worship CCM)
+    worshipTitle: "🎵 Today's Worship",
+    worshipSub: "A new original worship CCM song, free of copyright, every day",
+    worshipSongMeta: "Original Worship CCM · No Copyright · 1:32",
+    worshipShowLyrics: "Show lyrics", worshipHideLyrics: "Hide lyrics",
+    worshipDownload: "Download MP3",
+    worshipLyricsLabel: "Lyrics", worshipLyricsKoLabel: "Korean lyrics (free rendering)",
+    worshipNoAudio: "This browser cannot play the audio. Please read the lyrics below.",
+    worshipVerseRef: "Romans 5:20 (WEB)",
+    worshipLyricsKo: "[1절]<br>어둠 속에 넘어지는 날에도<br>힘은 다하고 마음은 무거워도<br>외면하지 않으시고 내 이름 부르시네<br>내 부끄러움 한가운데 그 자비가 찾아오네<br><br>[후렴]<br>죄가 넘친 그 자리에 은혜가 더 넘치네<br>나를 더 높이 들어 올리는 그 사랑<br>넘어져도 꼭 붙드시는 주의 손<br>주의 은혜가 내 밤을 아침 빛으로 바꾸네",
+
     // 3) AI commentary
     aiTitle: "AI Bible Verse Commentary", aiPlaceholder: "e.g., John 3:16", aiBtn: "Get Insight",
     resultPlaceholder: "Insight will appear here.",
@@ -314,6 +359,11 @@ const translations = {
     chatThinking: "Paul AI is writing a reply…",
     chatError: "No reply came back. Please try again in a moment.",
     chatDisclaimer: "Paul AI is a companion for reflecting on Scripture. It does not replace the care of a pastor or a church community.",
+    chatChipsLabel: "Try one of these to begin",
+    chip1: "My heart feels so weary today",
+    chip2: "Verses to read when I feel anxious",
+    chip3: "How do I start praying?",
+    chip4: "Why does God allow struggles?",
 
     // 5) Community
     commTitle: "Community of Faith",
@@ -335,6 +385,24 @@ const translations = {
     commFormMessagePh: "How can we help or pray for you?",
     btnSubmit: "Send to Community Team",
     commFooterRights: "© 2026 British Daily Bible. Better together in Christ.",
+
+    // 5-1) Prayer wall (intercession)
+    pwTitle: "🙏 Prayer Wall",
+    pwSub: "Leave a short prayer request. It is easier to carry when someone prays with you.",
+    pwNamePh: "Nickname (optional · leave empty to stay anonymous)",
+    pwTextPh: "e.g. Please pray for a family member who is ill.",
+    pwSubmit: "Post prayer request",
+    pwLoading: "Loading prayer requests... ⏳",
+    pwEmpty: "No prayer requests yet. Be the first to share one.",
+    pwErrorLoad: "Prayer requests could not be loaded. Please try again in a moment.",
+    pwErrorPost: "Your prayer request could not be posted. Please try again in a moment.",
+    pwNeedText: "Please write a short prayer request.",
+    pwPrayBtn: "🙏 Pray Together",
+    pwPrayed: "🙏 Prayed together",
+    pwPrayCountLabel: "people prayed with this",
+    pwAnon: "Anonymous",
+    pwThanks: "Thank you for praying. May the Lord hold this heart.",
+    pwPosted: "Your prayer request is posted. We will pray with you.",
 
     // 6) Blog
     blogTitle: "Spiritual Blog",

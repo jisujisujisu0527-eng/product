@@ -28,7 +28,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://dailybible.uk/community">
 
-    <link rel="stylesheet" href="style.css?v=4.4">
+    <link rel="stylesheet" href="style.css?v=4.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -62,6 +62,26 @@
             <h1 class="classic-serif" style="font-size: 3rem;" data-i18n="commTitle">Community of Faith</h1>
             <p style="color: #666; max-width: 700px; margin: 20px auto;" data-i18n="commSub">We believe in the power of unity and shared prayer. Join us to share, pray, and grow spiritually together.</p>
         </div>
+
+        <!-- Prayer Wall (step 3) -->
+        <section class="card prayer-wall" id="prayer-wall" aria-labelledby="pw-title">
+            <h2 id="pw-title" class="classic-serif" data-i18n="pwTitle">🙏 Prayer Wall</h2>
+            <p class="prayer-wall-sub" data-i18n="pwSub">Leave a short prayer request. It is easier to carry when someone prays with you.</p>
+
+            <div class="prayer-form">
+                <textarea id="pwText" rows="2" maxlength="240" data-i18n-placeholder="pwTextPh" placeholder="e.g. Please pray for a family member who is ill."></textarea>
+                <div class="pw-row">
+                    <input type="text" id="pwName" maxlength="24" autocomplete="nickname" data-i18n-placeholder="pwNamePh" placeholder="Nickname (optional · leave empty to stay anonymous)">
+                    <button type="button" id="pwSubmit" class="pw-submit" data-i18n="pwSubmit">Post prayer request</button>
+                </div>
+            </div>
+
+            <p id="pwStatus" class="prayer-note" role="status" aria-live="polite"></p>
+
+            <div id="prayerList" class="prayer-list">
+                <p class="prayer-note" data-i18n="pwLoading">Loading prayer requests... ⏳</p>
+            </div>
+        </section>
 
         <div class="grid-2" style="margin-bottom: 60px;">
             <div class="card">
@@ -141,7 +161,7 @@
     </footer>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=4.4"></script>
+    <script src="lang.js?v=4.5"></script>
     <script src="a11y.js?v=1.4" defer></script>
     <script>
         // Anonymous guestbook: read and post through /api/comments.
@@ -252,6 +272,193 @@
             });
 
             document.addEventListener('bdb:langchange', loadComments);
+        })();
+    </script>
+
+    <script>
+        // Prayer Wall (step 3): short anonymous prayer requests + "Pray Together" counts.
+        // Every visitor's words reach the page only as a text node.
+        (function () {
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+            const listEl = document.getElementById('prayerList');
+            const nameEl = document.getElementById('pwName');
+            const textEl = document.getElementById('pwText');
+            const submitEl = document.getElementById('pwSubmit');
+            const statusEl = document.getElementById('pwStatus');
+            const PRAYED_KEY = 'bdbPrayedRequests';
+
+            let lastRequests = null;
+
+            function prayedIds() {
+                try {
+                    const raw = JSON.parse(localStorage.getItem(PRAYED_KEY) || '[]');
+                    return Array.isArray(raw) ? raw : [];
+                } catch (e) { return []; }
+            }
+
+            function markPrayed(id) {
+                const ids = prayedIds();
+                if (ids.indexOf(id) !== -1) return;
+                ids.push(id);
+                try { localStorage.setItem(PRAYED_KEY, JSON.stringify(ids.slice(-200))); } catch (e) {}
+            }
+
+            function displayName(item) {
+                const name = String((item && item.nickname) || '').trim();
+                if (!name || name === '익명의 성도') return t('pwAnon', 'Anonymous');
+                return name;
+            }
+
+            function note(message) {
+                const p = document.createElement('p');
+                p.className = 'prayer-note';
+                p.textContent = message;
+                return p;
+            }
+
+            async function prayFor(id, btn) {
+                btn.disabled = true;
+                try {
+                    const res = await fetch('/api/prayer', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: id })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.ok) throw new Error((data && data.error) || 'pray_failed');
+
+                    markPrayed(id);
+                    const label = btn.querySelector('.pw-label');
+                    const count = btn.querySelector('.pw-count');
+                    const total = parseInt(data.prayers, 10) || 0;
+                    if (label) label.textContent = t('pwPrayed', '🙏 Prayed together');
+                    if (count) {
+                        count.textContent = String(total);
+                        count.setAttribute('aria-label', total + ' ' + t('pwPrayCountLabel', 'people prayed with this'));
+                    }
+                    if (statusEl) statusEl.textContent = t('pwThanks', 'Thank you for praying. May the Lord hold this heart.');
+                } catch (error) {
+                    btn.disabled = false;
+                    if (statusEl) statusEl.textContent = t('pwErrorLoad', 'Prayer requests could not be loaded. Please try again in a moment.');
+                }
+            }
+
+            function render(requests) {
+                lastRequests = Array.isArray(requests) ? requests : [];
+                if (!listEl) return;
+                listEl.textContent = '';
+
+                if (!lastRequests.length) {
+                    listEl.appendChild(note(t('pwEmpty', 'No prayer requests yet. Be the first to share one.')));
+                    return;
+                }
+
+                const done = prayedIds();
+
+                lastRequests.forEach(function (item) {
+                    const card = document.createElement('div');
+                    card.className = 'prayer-item';
+
+                    const head = document.createElement('div');
+                    head.className = 'prayer-item-head';
+                    const who = document.createElement('strong');
+                    who.textContent = '👤 ' + displayName(item);
+                    const when = document.createElement('span');
+                    when.textContent = item.date || '';
+                    head.appendChild(who);
+                    head.appendChild(when);
+
+                    const body = document.createElement('p');
+                    body.textContent = item.text || '';
+
+                    const total = parseInt(item.prayers, 10) || 0;
+                    const already = done.indexOf(item.id) !== -1;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'prayer-pray-btn';
+                    btn.disabled = already;
+                    btn.setAttribute('aria-pressed', already ? 'true' : 'false');
+
+                    const label = document.createElement('span');
+                    label.className = 'pw-label';
+                    label.textContent = already
+                        ? t('pwPrayed', '🙏 Prayed together')
+                        : t('pwPrayBtn', '🙏 Pray Together');
+
+                    const count = document.createElement('span');
+                    count.className = 'pw-count';
+                    count.textContent = String(total);
+                    count.setAttribute('aria-label', total + ' ' + t('pwPrayCountLabel', 'people prayed with this'));
+
+                    btn.appendChild(label);
+                    btn.appendChild(count);
+                    btn.addEventListener('click', function () { prayFor(item.id, btn); });
+
+                    card.appendChild(head);
+                    card.appendChild(body);
+                    card.appendChild(btn);
+                    listEl.appendChild(card);
+                });
+            }
+
+            async function loadWall() {
+                if (!listEl) return;
+                if (!lastRequests) {
+                    listEl.textContent = '';
+                    listEl.appendChild(note(t('pwLoading', 'Loading prayer requests... ⏳')));
+                }
+                try {
+                    const res = await fetch('/api/prayer', { cache: 'no-store' });
+                    const data = await res.json();
+                    render(Array.isArray(data && data.requests) ? data.requests : []);
+                } catch (error) {
+                    if (!lastRequests) {
+                        listEl.textContent = '';
+                        listEl.appendChild(note(t('pwErrorLoad', 'Prayer requests could not be loaded. Please try again in a moment.')));
+                    }
+                }
+            }
+
+            if (submitEl && textEl) {
+                submitEl.addEventListener('click', async function () {
+                    const text = textEl.value.trim();
+                    if (!text) {
+                        textEl.focus();
+                        if (statusEl) statusEl.textContent = t('pwNeedText', 'Please write a short prayer request.');
+                        return;
+                    }
+
+                    submitEl.disabled = true;
+                    submitEl.textContent = '⏳';
+                    if (statusEl) statusEl.textContent = '';
+
+                    try {
+                        const res = await fetch('/api/prayer', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ nickname: nameEl ? nameEl.value.trim() : '', text: text })
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data.ok) throw new Error((data && data.error) || 'post_failed');
+
+                        textEl.value = '';
+                        render(Array.isArray(data.requests) ? data.requests : []);
+                        if (statusEl) statusEl.textContent = t('pwPosted', 'Your prayer request is posted. We will pray with you.');
+                    } catch (error) {
+                        if (statusEl) statusEl.textContent = t('pwErrorPost', 'Your prayer request could not be posted. Please try again in a moment.');
+                    } finally {
+                        submitEl.disabled = false;
+                        submitEl.textContent = t('pwSubmit', 'Post prayer request');
+                    }
+                });
+            }
+
+            if (listEl) loadWall();
+
+            document.addEventListener('bdb:langchange', function () {
+                if (lastRequests) render(lastRequests);
+                else loadWall();
+            });
         })();
     </script>
 </body>

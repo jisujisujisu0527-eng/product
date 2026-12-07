@@ -69,7 +69,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4.4">
+    <link rel="stylesheet" href="style.css?v=4.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -149,7 +149,7 @@
     <script src="daily-verse.js?v=3.4" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=4.4"></script>
+    <script src="lang.js?v=4.5"></script>
     <script src="a11y.js?v=1.4" defer></script>
 
     <style>
@@ -236,6 +236,48 @@
                     </p>
 
                     <p class="verse-source" data-i18n="verseSourceDaily">Scripture: World English Bible, British Edition (public domain)</p>
+                </section>
+
+                <!-- Today's Worship (step 3) -->
+                <section class="worship-card card" aria-labelledby="worship-title">
+                    <div class="worship-head">
+                        <h2 id="worship-title" class="classic-serif" data-i18n="worshipTitle">🎵 Today's Worship</h2>
+                        <p class="worship-sub" data-i18n="worshipSub">A new original worship CCM song, free of copyright, every day</p>
+                    </div>
+
+                    <div class="worship-song">
+                        <span class="worship-note" aria-hidden="true">🎶</span>
+                        <div class="worship-meta">
+                            <h3 class="worship-song-title">Grace Abounds (Romans 5:20)</h3>
+                            <p class="worship-song-note" data-i18n="worshipSongMeta">Original Worship CCM · No Copyright · 1:32</p>
+                        </div>
+                    </div>
+
+                    <audio id="worshipAudio" class="worship-audio" controls preload="metadata" src="audio/grace-abounds-romans520.mp3" aria-label="Grace Abounds (Romans 5:20) — original worship CCM">
+                        <p data-i18n="worshipNoAudio">This browser cannot play the audio. Please read the lyrics below.</p>
+                    </audio>
+
+                    <div class="worship-actions">
+                        <button id="worshipLyricsBtn" class="btn-outline worship-lyrics-btn" type="button" aria-expanded="false" aria-controls="worshipLyrics" data-i18n="worshipShowLyrics">Show lyrics</button>
+                        <a class="worship-download" href="audio/grace-abounds-romans520.mp3" download="Grace Abounds (Romans 5-20).mp3" data-i18n="worshipDownload">Download MP3</a>
+                    </div>
+
+                    <div id="worshipLyrics" class="worship-lyrics" hidden>
+                        <div class="worship-lyrics-en" lang="en">
+                            <p class="worship-lyrics-part">Verse</p>
+                            <p>On the days I stumble in the dark<br>When my strength is gone and heavy is my heart<br>You never turn away, You call my name<br>Your mercy meets me right inside my shame</p>
+                            <p class="worship-lyrics-part">Chorus</p>
+                            <p>Where sin abounded, Your grace abounds much more<br>A love that lifts me higher than before<br>Even when I fall, You hold me tight<br>Lord, Your grace turns my night to morning light</p>
+                        </div>
+                        <div class="worship-lyrics-ko">
+                            <p class="worship-lyrics-part" data-i18n="worshipLyricsKoLabel">한국어 가사 (의역)</p>
+                            <p data-i18n="worshipLyricsKo">[1절]<br>어둠 속에 넘어지는 날에도<br>힘은 다하고 마음은 무거워도<br>외면하지 않으시고 내 이름 부르시네<br>내 부끄러움 한가운데 그 자비가 찾아오네<br><br>[후렴]<br>죄가 넘친 그 자리에 은혜가 더 넘치네<br>나를 더 높이 들어 올리는 그 사랑<br>넘어져도 꼭 붙드시는 주의 손<br>주의 은혜가 내 밤을 아침 빛으로 바꾸네</p>
+                        </div>
+                        <blockquote class="worship-verseref">
+                            <p>&ldquo;The law came in besides, that the trespass might abound; but where sin abounded, grace abounded more exceedingly.&rdquo;</p>
+                            <cite data-i18n="worshipVerseRef">Romans 5:20 (WEB)</cite>
+                        </blockquote>
+                    </div>
                 </section>
 
                 <!-- Global Prayer Chain -->
@@ -446,6 +488,35 @@
             // Language switch should refresh the guestbook too (anonymous name, errors).
             document.addEventListener('bdb:langchange', loadComments);
         });
+    </script>
+
+    <script>
+        // Today's Worship — the lyrics fold under the player, in the reader's language.
+        (function () {
+            const btn = document.getElementById('worshipLyricsBtn');
+            const box = document.getElementById('worshipLyrics');
+            if (!btn || !box) return;
+
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+            let open = false;
+
+            function paint() {
+                box.hidden = !open;
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                btn.textContent = open
+                    ? t('worshipHideLyrics', 'Hide lyrics')
+                    : t('worshipShowLyrics', 'Show lyrics');
+            }
+
+            btn.addEventListener('click', function () {
+                open = !open;
+                paint();
+                if (open) box.scrollIntoView({ block: 'nearest' });
+            });
+
+            document.addEventListener('bdb:langchange', paint);
+            paint();
+        })();
     </script>
 
     <script>
