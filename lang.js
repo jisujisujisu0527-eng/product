@@ -94,7 +94,7 @@ const translations = {
     quizStats: "{answered}문제 풀었어요 · {correct}개 정답",
     quizReset: "점수 초기화",
     quizTotal: "{n}문제",
-    quizMoreNote: "일곱 세트에 문제가 여섯 개씩 들어 있어요. 세상의 시작, 모세와 출애굽, 왕들과 선지자, 예수님의 생애, 기적, 비유, 그리고 성경 속 동물과 자연입니다.",
+    quizMoreNote: "일곱 세트에 문제가 여섯에서 여덟 개씩 들어 있어요. 세상의 시작, 모세와 출애굽, 왕들과 선지자, 예수님의 생애, 기적, 비유, 그리고 성경 속 동물과 자연입니다.",
     quizSource: "성경 구절은 World English Bible 영국판(퍼블릭 도메인)을 따릅니다.",
     quizTryQuiz: "성경 퀴즈 풀기",
 
@@ -216,7 +216,7 @@ const translations = {
     quizStats: "{answered} answered · {correct} correct",
     quizReset: "Reset my score",
     quizTotal: "{n} questions",
-    quizMoreNote: "Seven sets with six questions each: the beginning of the world, Moses and the exodus, kings and prophets, the life of Jesus, his miracles, his parables, and the animals and plants of the Bible.",
+    quizMoreNote: "Seven sets with six to eight questions each: the beginning of the world, Moses and the exodus, kings and prophets, the life of Jesus, his miracles, his parables, and the animals and plants of the Bible.",
     quizSource: "Scripture references follow the World English Bible, British Edition (public domain).",
     quizTryQuiz: "Play the Bible quiz",
 
