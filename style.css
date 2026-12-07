@@ -746,10 +746,3 @@ html.large-text .lang-switcher .lang-selector { font-size: 1rem; padding: 10px 1
     .a11y-toggle { padding: 8px 14px; }
     .a11y-toggle .a11y-label { display: none; }
 }
-
-/* With the larger type the menu already fills the bar, so the toggle shows
-   just its Aa+ / 가+ mark until there is room for the words again. */
-@media (max-width: 1500px) {
-    html.large-text .a11y-toggle { padding: 8px 14px; }
-    html.large-text .a11y-toggle .a11y-label { display: none; }
-}
