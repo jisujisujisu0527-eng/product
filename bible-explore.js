@@ -311,6 +311,9 @@
             var last = quizState.mode === 'category' && quizState.index >= quizState.list.length - 1;
             next.hidden = false;
             next.textContent = last ? t('quizBackToday', "Back to today's question") : t('quizNext', 'Next question');
+            // The next button already offers the way back on the last question of a set.
+            var backToday = byId('quiz-back-today');
+            if (backToday && last) backToday.hidden = true;
         }
     }
 

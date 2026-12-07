@@ -155,7 +155,7 @@ const translations = {
     disciplePreparing: "준비 중…",
     discipleShareText: "나는 {name}이에요. 당신과 닮은 제자는 누구일까요? 30초 테스트: {url}",
     discipleCardLabel: "나와 닮은 성경 인물",
-    discipleCardCta: "30초 테스트 · dailybible.uk/disciple-test",
+    discipleCardCta: "나와 닮은 성경 인물은? 30초 테스트",
 
     peopleTitle: "성경 인물 도감",
     peopleSub: "성경 속 인물들을 한 장씩 만나 보세요. 이야기와 핵심 구절, 그리고 우리에게 주는 교훈이 담겨 있어요.",
@@ -391,7 +391,7 @@ const translations = {
     disciplePreparing: "Preparing…",
     discipleShareText: "I'm {name} — which disciple are you? Take the 30-second test: {url}",
     discipleCardLabel: "WHICH DISCIPLE ARE YOU?",
-    discipleCardCta: "30-second test \u00b7 dailybible.uk/disciple-test",
+    discipleCardCta: "Which disciple are you? Take the 30-second test.",
 
     peopleTitle: "Bible People",
     peopleSub: "Meet the men and women of Scripture, one card at a time — their story, their key verse and what they teach us.",

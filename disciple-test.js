@@ -747,6 +747,7 @@
 
         ctx.font = '104px ' + EMOJI;
         ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#F3E6CE';
         ctx.fillText(person.emoji, CARD_W / 2, 352);
         ctx.textBaseline = 'alphabetic';
 
@@ -790,10 +791,11 @@
         var verse = person.verse[l] || person.verse.en;
         var fit = fitQuote(ctx, verse, 840, 176, [31, 28, 26, 24]);
         ctx.font = '600 ' + fit.size + 'px ' + SERIF;
-        var vy = 906;
+        var lineH = fit.size * 1.4;
+        var vy = 906 + Math.max(0, (176 - fit.lines.length * lineH) / 2);
         fit.lines.forEach(function (line) {
             ctx.fillText(line, CARD_W / 2, vy);
-            vy += fit.size * 1.4;
+            vy += lineH;
         });
 
         ctx.fillStyle = 'rgba(201,169,110,0.95)';
@@ -940,15 +942,21 @@
         });
         var title = name + ' · British Daily Bible';
 
-        var shareText = function () {
-            if (navigator.share) {
-                return navigator.share({ title: title, text: text }).catch(function (err) {
-                    if (!err || err.name !== 'AbortError') console.warn('Share failed:', err);
-                });
-            }
+        var copyFallback = function () {
             return copyText(text).then(function (ok) {
                 toast(ok ? t('discipleCopied', 'Copied!') : t('toastError', 'Something went wrong. Please try again.'));
             });
+        };
+
+        var shareText = function () {
+            if (navigator.share) {
+                return navigator.share({ title: title, text: text }).catch(function (err) {
+                    if (err && err.name === 'AbortError') return;
+                    console.warn('Share failed, copying instead:', err);
+                    return copyFallback();
+                });
+            }
+            return copyFallback();
         };
 
         return ensureCard(person, l).then(function (made) {
