@@ -28,7 +28,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://dailybible.uk/community">
 
-    <link rel="stylesheet" href="style.css?v=3.9">
+    <link rel="stylesheet" href="style.css?v=4.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -47,6 +47,7 @@
                     <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                 </ul>
                 <div class="lang-switcher">
+                    <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
                     <select class="lang-selector" aria-label="Select Language" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
                         <option value="en">EN</option>
                         <option value="ko">KO</option>
@@ -140,7 +141,8 @@
     </footer>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=4.2"></script>
+    <script src="lang.js?v=4.3"></script>
+    <script src="a11y.js?v=1.0" defer></script>
     <script>
         // Anonymous guestbook: read and post through /api/comments.
         (function () {

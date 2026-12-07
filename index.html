@@ -69,7 +69,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.9">
+    <link rel="stylesheet" href="style.css?v=4.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -149,7 +149,8 @@
     <script src="daily-verse.js?v=3.3" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=4.2"></script>
+    <script src="lang.js?v=4.3"></script>
+    <script src="a11y.js?v=1.0" defer></script>
 
     <style>
         #main-loader {
@@ -184,6 +185,7 @@
                         <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                     </ul>
                     <div class="lang-switcher">
+                        <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
                         <select class="lang-selector" id="lang-select" aria-label="Select Language">
                             <option value="en">EN</option><option value="ko">KO</option>
                         </select>
@@ -222,6 +224,9 @@
                         </button>
                         <button id="copyLinkBtn" class="btn-outline" type="button">
                             <i class="fas fa-link" aria-hidden="true"></i> <span data-i18n="verseCopy">Copy Link</span>
+                        </button>
+                        <button id="listenVerseBtn" class="btn-outline listen-btn" type="button" aria-pressed="false">
+                            <span class="listen-icon" aria-hidden="true">🔊</span> <span class="listen-label" data-i18n="verseListen">Listen</span>
                         </button>
                     </div>
 

@@ -20,7 +20,7 @@
     <title>About Us - British Daily Bible</title>
     <meta name="description" content="Discover the mission and vision of British Daily Bible. We aim to connect the global Christian community through daily scripture and prayer.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=3.9">
+    <link rel="stylesheet" href="style.css?v=4.0">
     <style>
         .about-section { line-height: 1.8; color: #444; }
         .about-section h2 { color: #B08968; margin-top: 40px; }
@@ -42,6 +42,7 @@
                     <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                 </ul>
                 <div class="lang-switcher">
+                    <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
                     <select class="lang-selector" aria-label="Select Language" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
                         <option value="en">EN</option>
                         <option value="ko">KO</option>
@@ -95,6 +96,7 @@
             </nav>
         </div>
     </footer>
-    <script src="lang.js?v=4.2"></script>
+    <script src="lang.js?v=4.3"></script>
+    <script src="a11y.js?v=1.0" defer></script>
 </body>
 </html>

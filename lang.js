@@ -22,6 +22,15 @@ const translations = {
     verseMoodGrateful: "감사의 마음으로 읽는 말씀",
     verseMoodJoyful: "기쁨으로 읽는 말씀",
 
+    // 2-1) 큰 글씨 · 말씀 듣기 (어르신 접근성)
+    navLargeText: "큰 글씨",
+    aLargeOn: "큰 글씨 모드 끄기", aLargeOff: "큰 글씨 모드 켜기",
+    verseListen: "말씀 듣기", verseStop: "멈춤",
+    verseListenUnavailable: "이 브라우저에서는 음성 듣기를 지원하지 않아요.",
+    speakVerseIntro: "오늘의 말씀입니다.",
+    speakReflectionIntro: "오늘의 묵상입니다.",
+    speakPrayerIntro: "오늘의 기도입니다.",
+
     moodAnxious: "😰 불안해요",
     moodGrateful: "🙏 감사해요",
     moodJoyful: "✨ 기뻐요",
@@ -257,6 +266,15 @@ const translations = {
     verseMoodAnxious: "A verse for an anxious heart",
     verseMoodGrateful: "A verse to read with thanks",
     verseMoodJoyful: "A verse to rejoice in",
+
+    // 2-1) Large text · Listen (senior accessibility)
+    navLargeText: "Large Text",
+    aLargeOn: "Turn off large text", aLargeOff: "Turn on large text",
+    verseListen: "Listen", verseStop: "Stop",
+    verseListenUnavailable: "This browser cannot read text aloud.",
+    speakVerseIntro: "Today's verse.",
+    speakReflectionIntro: "Reflection.",
+    speakPrayerIntro: "Today's prayer.",
 
     moodAnxious: "😰 Anxious",
     moodGrateful: "🙏 Grateful",

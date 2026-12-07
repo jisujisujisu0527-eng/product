@@ -19,7 +19,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog Post | British Daily Bible</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=3.9">
+    <link rel="stylesheet" href="style.css?v=4.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         .blog-detail-container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
@@ -58,6 +58,7 @@
                     <li><a href="/blog" class="active" data-i18n="navBlog">Blog</a></li>
                 </ul>
                 <div class="lang-switcher">
+                    <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
                     <select class="lang-selector" aria-label="Select Language" style="padding: 5px 10px; border-radius: 15px; background: white; border: 1px solid #ddd; color: #333; font-family: inherit;">
                         <option value="en">EN</option>
                         <option value="ko">KO</option>
@@ -96,7 +97,8 @@
     </footer>
 
     <script src="blog-data.js?v=4"></script>
-    <script src="lang.js?v=4.2"></script>
+    <script src="lang.js?v=4.3"></script>
+    <script src="a11y.js?v=1.0" defer></script>
     <script>
         (function () {
             const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
