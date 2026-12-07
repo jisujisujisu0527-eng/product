@@ -706,6 +706,7 @@ body.dark-mode .quiz-share-score { background: #1E1E1E; border-color: #3A3A3A; }
 body.dark-mode .a11y-toggle { background: #1E1E1E; border-color: #4A4A4A; color: #EDE7DA; }
 body.dark-mode .a11y-toggle[aria-pressed="true"] { background: var(--accent-color); border-color: var(--accent-color); color: #1A1A1A; }
 
+.listen-btn .listen-icon { display: inline-block; width: 1.5em; text-align: center; line-height: 1; }
 .listen-btn.is-speaking { border-color: #2F6F4F; color: #2F6F4F; background: #F1F8F3; }
 body.dark-mode .listen-btn.is-speaking { background: #1B2A20; border-color: #4E8A68; color: #CFE8D6; }
 
