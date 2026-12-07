@@ -39,19 +39,20 @@ h1, h2, h3, .classic-serif { font-family: 'EB Garamond', serif; font-weight: 500
 /* Navbar Optimization */
 .navbar {
     display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; row-gap: 12px;
     padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.05);
 }
 .nav-logo a { font-family: 'EB Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
 
 /* Brand mascot — the little lamp that helps you find the verse */
-.nav-brand { display: inline-flex; align-items: center; gap: 10px; }
+.nav-brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .nav-mascot {
     width: 30px; height: 30px; border-radius: 50%; display: block; flex: 0 0 auto;
     object-fit: cover; background: #FDF3DF; border: 1px solid rgba(176, 137, 104, 0.35);
 }
-html.large-text .nav-mascot { width: 32px; height: 32px; }
+html.large-text .nav-mascot { width: 30px; height: 30px; }
 body.dark-mode .nav-mascot { border-color: rgba(212, 175, 55, 0.45); }
-.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; list-style: none; }
 .nav-links a { 
     text-decoration: none; color: var(--text-main); font-size: 0.95rem; font-weight: 500; 
     transition: var(--transition); padding: 8px 0; display: inline-block;
@@ -863,7 +864,7 @@ html.large-text .person-today-body,
 html.large-text #person-dialog-body { line-height: 1.85; }
 html.large-text .card { padding: 34px; }
 html.large-text .nav-links a { padding: 10px 0; font-size: 0.9rem; }
-html.large-text .nav-links { gap: 16px; }
+html.large-text .nav-links { gap: 8px; }
 html.large-text .nav-logo a { font-size: 1.4rem; }
 html.large-text .btn-outline,
 html.large-text .primary-btn { font-size: 1.04rem; }
