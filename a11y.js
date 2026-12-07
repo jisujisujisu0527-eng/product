@@ -31,8 +31,9 @@
         btn.setAttribute('aria-pressed', largeOn ? 'true' : 'false');
         btn.setAttribute('aria-label', t(largeOn ? 'aLargeOn' : 'aLargeOff',
             largeOn ? 'Turn off large text' : 'Turn on large text'));
-        btn.setAttribute('title', t(largeOn ? 'aLargeOn' : 'aLargeOff',
-            largeOn ? 'Turn off large text' : 'Turn on large text'));
+        btn.setAttribute('title', btn.getAttribute('aria-label'));
+        var aa = btn.querySelector('.a11y-aa');
+        if (aa) aa.textContent = currentLang() === 'ko' ? '가+' : 'Aa+';
         var label = btn.querySelector('.a11y-label');
         if (label) label.setAttribute('data-i18n', 'navLargeText');
     }

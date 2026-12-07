@@ -737,3 +737,10 @@ html.large-text .lang-switcher .lang-selector { font-size: 1rem; padding: 10px 1
     html.large-text { font-size: 19px; }
     html.large-text .card { padding: 24px 20px; }
 }
+
+/* Between the stacked mobile nav and a roomy desktop bar the labels would crowd
+   the menu, so the toggle keeps only its Aa+ / 가+ mark there. */
+@media (min-width: 851px) and (max-width: 1140px) {
+    .a11y-toggle { padding: 8px 14px; }
+    .a11y-toggle .a11y-label { display: none; }
+}
