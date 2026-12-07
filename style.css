@@ -42,12 +42,41 @@ h1, h2, h3, .classic-serif { font-family: 'EB Garamond', serif; font-weight: 500
     padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.05);
 }
 .nav-logo a { font-family: 'EB Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+
+/* Brand mascot — the little lamp that helps you find the verse */
+.nav-brand { display: inline-flex; align-items: center; gap: 10px; }
+.nav-mascot {
+    width: 30px; height: 30px; border-radius: 50%; display: block; flex: 0 0 auto;
+    object-fit: cover; background: #FDF3DF; border: 1px solid rgba(176, 137, 104, 0.35);
+}
+html.large-text .nav-mascot { width: 32px; height: 32px; }
+body.dark-mode .nav-mascot { border-color: rgba(212, 175, 55, 0.45); }
 .nav-links { display: flex; gap: 24px; list-style: none; }
 .nav-links a { 
     text-decoration: none; color: var(--text-main); font-size: 0.95rem; font-weight: 500; 
     transition: var(--transition); padding: 8px 0; display: inline-block;
 }
 .nav-links a:hover, .nav-links a.active { color: var(--accent-color); }
+
+/* Paul AI — small guide avatar above the conversation */
+.chat-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 2px 14px; margin-bottom: 14px; border-bottom: 1px solid #efe7da;
+}
+.chat-head-avatar {
+    width: 46px; height: 46px; border-radius: 50%; flex: 0 0 auto;
+    object-fit: cover; background: #FDF3DF; border: 1px solid rgba(176, 137, 104, 0.35);
+}
+.chat-head-name {
+    font-family: 'EB Garamond', serif; font-size: 1.15rem; font-weight: 700;
+    color: var(--primary-color); line-height: 1.2;
+}
+.chat-head-role { font-size: 0.84rem; color: var(--text-muted); line-height: 1.35; }
+html.large-text .chat-head-name { font-size: 1.3rem; }
+html.large-text .chat-head-role { font-size: 0.95rem; }
+@media (max-width: 480px) {
+    .chat-head-avatar { width: 42px; height: 42px; }
+}
 
 /* Card & Content */
 .card {
