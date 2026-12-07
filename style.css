@@ -690,7 +690,7 @@ body.dark-mode .quiz-share-score { background: #1E1E1E; border-color: #3A3A3A; }
 
 .a11y-toggle {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 48px; min-width: 48px; padding: 8px 18px; border-radius: 24px;
+    flex: 0 0 auto; min-height: 48px; min-width: 48px; padding: 8px 18px; border-radius: 24px;
     border: 1.5px solid rgba(52, 73, 94, 0.28); background: #FFFFFF;
     color: var(--primary-color); font-family: inherit; font-size: 1rem; font-weight: 700;
     cursor: pointer; transition: var(--transition); white-space: nowrap;
@@ -728,7 +728,9 @@ html.large-text .person-card .person-tagline,
 html.large-text .person-today-body,
 html.large-text #person-dialog-body { line-height: 1.85; }
 html.large-text .card { padding: 34px; }
-html.large-text .nav-links a { padding: 10px 0; }
+html.large-text .nav-links a { padding: 10px 0; font-size: 0.9rem; }
+html.large-text .nav-links { gap: 16px; }
+html.large-text .nav-logo a { font-size: 1.4rem; }
 html.large-text .btn-outline,
 html.large-text .primary-btn { font-size: 1.04rem; }
 html.large-text .lang-switcher .lang-selector { font-size: 1rem; padding: 10px 14px; }
@@ -743,4 +745,11 @@ html.large-text .lang-switcher .lang-selector { font-size: 1rem; padding: 10px 1
 @media (min-width: 851px) and (max-width: 1140px) {
     .a11y-toggle { padding: 8px 14px; }
     .a11y-toggle .a11y-label { display: none; }
+}
+
+/* With the larger type the menu already fills the bar, so the toggle shows
+   just its Aa+ / 가+ mark until there is room for the words again. */
+@media (max-width: 1500px) {
+    html.large-text .a11y-toggle { padding: 8px 14px; }
+    html.large-text .a11y-toggle .a11y-label { display: none; }
 }
