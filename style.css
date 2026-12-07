@@ -90,8 +90,19 @@ h1, h2, h3, .classic-serif { font-family: 'EB Garamond', serif; font-weight: 500
 
 /* Footer Optimization */
 footer { background: white; padding: 60px 0 calc(60px + var(--safe-area-inset-bottom)); }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 18px; }
+.footer-links a { color: var(--text-main); text-decoration: none; font-size: 0.92rem; font-weight: 600; }
 .footer-links a { transition: color 0.2s; }
 .footer-links a:hover { color: var(--accent-color) !important; }
+
+/* Plain form fields on the community, chat and contact cards */
+.input-box {
+    width: 100%; box-sizing: border-box;
+    padding: 12px 14px; border: 1px solid #E0D7C6; border-radius: 10px;
+    background: #FFF; color: var(--text-main); font-family: inherit; font-size: 1rem; line-height: 1.5;
+}
+.input-box:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(176, 137, 104, 0.15); }
+textarea.input-box { resize: vertical; }
 
 /* Bible channels (Fast Feet News + Blingpang shorts) — shown in every footer */
 .footer-net {
