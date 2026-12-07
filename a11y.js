@@ -132,10 +132,18 @@
         return pieces.length ? pieces : [text];
     }
 
-    function pickVoice(lang) {
+    // Korean page, English Scripture: each piece is read with a voice for the
+    // language it is actually written in.
+    function langForText(text, fallback) {
+        if (/[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]/.test(text)) return 'ko-KR';
+        if (/[A-Za-z]/.test(text)) return 'en-GB';
+        return fallback === 'ko' ? 'ko-KR' : 'en-GB';
+    }
+
+    function pickVoice(code) {
         if (!synth || typeof synth.getVoices !== 'function') return null;
         var voices = synth.getVoices() || [];
-        var wanted = lang === 'ko' ? ['ko'] : ['en-gb', 'en-us', 'en'];
+        var wanted = code.indexOf('ko') === 0 ? ['ko'] : ['en-gb', 'en-us', 'en'];
         for (var i = 0; i < wanted.length; i++) {
             for (var j = 0; j < voices.length; j++) {
                 var v = voices[j];
@@ -172,7 +180,6 @@
         renderListenButton();
 
         var pieces = chunk(text);
-        var voice = pickVoice(lang);
         var index = 0;
 
         function finish() {
@@ -181,27 +188,62 @@
             renderListenButton();
         }
 
+        function fail() {
+            if (mySession !== session) return;
+            speaking = false;
+            try { synth.cancel(); } catch (e) {}
+            renderListenButton();
+            toast(t('verseListenUnavailable', 'This browser does not support listening.'));
+        }
+
         function speakNext() {
             if (mySession !== session) return;
             if (index >= pieces.length) { finish(); return; }
 
-            var utterance = new window.SpeechSynthesisUtterance(pieces[index++]);
-            utterance.lang = lang === 'ko' ? 'ko-KR' : 'en-GB';
+            var piece = pieces[index++];
+            var code = langForText(piece, lang);
+            var voice = pickVoice(code);
+            var started = false;
+
+            var utterance = new window.SpeechSynthesisUtterance(piece);
+            utterance.lang = code;
             utterance.rate = 0.9;   // calm, unhurried pace for older listeners
             utterance.pitch = 1;
             if (voice) utterance.voice = voice;
-            utterance.onend = speakNext;
-            utterance.onerror = function (event) {
-                if (event && (event.error === 'interrupted' || event.error === 'canceled')) return;
+
+            // A browser can have the API but no voice to speak with: then no
+            // start or end event ever arrives, so the button must not stay stuck.
+            var startGuard = setTimeout(function () {
+                if (mySession === session && !started) fail();
+            }, 4000);
+
+            var lingerGuard = setTimeout(function () {
+                if (mySession !== session) return;
+                try { synth.cancel(); } catch (e) {}
                 finish();
-                toast(t('verseListenUnavailable', 'This browser does not support listening.'));
+            }, 20000 + piece.length * 260);
+
+            function clearGuards() {
+                clearTimeout(startGuard);
+                clearTimeout(lingerGuard);
+            }
+
+            utterance.onstart = function () { started = true; clearTimeout(startGuard); };
+            utterance.onend = function () { clearGuards(); speakNext(); };
+            utterance.onerror = function (event) {
+                clearGuards();
+                if (event && (event.error === 'interrupted' || event.error === 'canceled')) return;
+                if (!started) { fail(); return; }
+                finish();
             };
-            try { synth.speak(utterance); } catch (e) { finish(); }
+
+            try { synth.speak(utterance); } catch (e) { clearGuards(); fail(); }
         }
 
         // Clear anything already queued before starting this passage.
         try { synth.cancel(); } catch (e) {}
-        speakNext();
+        // Chrome needs a beat after cancel() before it accepts a new utterance.
+        setTimeout(speakNext, 60);
     }
 
     function toggleSpeaking() {
