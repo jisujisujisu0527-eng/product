@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <!-- DNS & Font Optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Today's Verse — Daily Bible Verse &amp; Share Card | British Daily Bible</title>
     <meta name="description" content="A new Bible verse every day, with a short reflection, a one-line prayer and a verse card you can save and share. Read today's verse at British Daily Bible.">
-    <meta name="keywords" content="Daily Bible, Bible Verse, Verse of the Day, Daily Verse, Prayer, Christian Community, Spiritual Growth, Meditation, AI Bible Assistant">
+    <meta name="keywords" content="daily Bible verse, verse of the day UK, British English Bible, World English Bible British Edition, short daily reflection, prayer, Christian encouragement UK, Bible quiz, Paul AI">
     <meta name="author" content="British Daily Bible Team">
     <link rel="canonical" href="https://dailybible.uk">
 
@@ -81,10 +81,11 @@
       "name": "British Daily Bible",
       "alternateName": "BDB",
       "url": "https://dailybible.uk",
-      "description": "A comprehensive spiritual platform providing daily bible verses, global prayer networking, and AI-driven faith checkups.",
+      "description": "A daily Bible verse in British English (World English Bible, British Edition), with a short reflection, a prayer, a verse card to save and share, and Paul AI for Bible questions.",
+      "inLanguage": "en-GB",
       "about": {
         "@type": "Thing",
-        "name": "Christianity, Bible Study, Global Prayer"
+        "name": "Christianity, Bible study, prayer"
       },
       "potentialAction": {
         "@type": "SearchAction",
@@ -123,14 +124,14 @@
         "name": "How can I join the global prayer network?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can join our global prayer chain by clicking the 'Join Prayer' button on our homepage. It connects you with thousands of believers worldwide in real-time."
+          "text": "You can join the prayer chain with the 'Offer Prayer &amp; Join' button on the homepage, which counts you among those praying today."
         }
       }, {
         "@type": "Question",
         "name": "Does British Daily Bible provide AI-driven spiritual tools?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, we offer Paul AI, an intelligent spiritual companion designed to provide bible-based reflections and encouragement for your daily faith journey."
+          "text": "Yes. Paul AI is a conversational companion that answers from Scripture in British English, with a short reflection and one small next step."
         }
       }]
     }
@@ -146,11 +147,11 @@
 
     <!-- Logic Scripts -->
     <script src="firebase-firestore-service.js?v=3.1" type="module" defer></script>
-    <script src="verses.js?v=3.3" defer></script>
-    <script src="daily-verse.js?v=3.4" defer></script>
+    <script src="verses.js?v=4.4" defer></script>
+    <script src="daily-verse.js?v=3.5" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=4.6"></script>
+    <script src="lang.js?v=4.8"></script>
     <script src="a11y.js?v=1.4" defer></script>
 
     <style>
@@ -384,11 +385,11 @@
 
         <footer role="contentinfo">
             <div class="container">
-                <p data-i18n="footer_rights">© 2026 British Daily Bible. Shared Faith for a Better World.</p>
+                <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
                 <nav class="footer-links" aria-label="Footer">
                     <a href="/about" data-i18n="footerAbout">About Us</a>
                     <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
-                    <a href="/terms" data-i18n="footerTerms">Terms of Service</a>
+                    <a href="/terms" data-i18n="footerTerms">Terms &amp; Conditions</a>
                     <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
                 </nav>
                 <nav class="footer-net" aria-label="Bible channels">
@@ -540,7 +541,7 @@
                 const resultBox = document.getElementById('resultBox');
 
                 if (!verse) {
-                    resultBox.innerText = t('aiNeedVerse', 'Please enter a bible verse.');
+                    resultBox.innerText = t('aiNeedVerse', 'Please enter a Bible verse.');
                     return;
                 }
 

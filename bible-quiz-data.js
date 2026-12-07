@@ -185,7 +185,7 @@ window.BIBLE_QUIZ = {
       en: {
         q: 'Who defeated the giant Goliath with a sling and a stone?',
         options: ['David', 'Saul', 'Jonathan', 'Samson'],
-        explain: 'David ran quickly toward the army line, put his hand in his bag, took out a stone, and slung it — and the giant fell (1 Samuel 17:49).'
+        explain: 'David ran quickly towards the army line, put his hand in his bag, took out a stone, and slung it — and the giant fell (1 Samuel 17:49).'
       },
       ko: {
         q: '거인 골리앗을 물매와 돌로 이긴 사람은 누구일까요?',
@@ -408,7 +408,7 @@ window.BIBLE_QUIZ = {
     {
       id: 'miracle-peter', cat: 'miracles', ref: 'Matthew 14:29–31', answer: 0,
       en: {
-        q: 'What happened when Peter walked on the water toward Jesus?',
+        q: 'What happened when Peter walked on the water towards Jesus?',
         options: ['He walked, then began to sink and Jesus caught him', 'He sank at once', 'He swam ahead of the boat', 'He turned back to the boat'],
         explain: 'Peter walked on the water, but when he saw the wind he was afraid and began to sink. Jesus stretched out his hand and caught him (Matthew 14:29–31).'
       },

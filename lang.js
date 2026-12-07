@@ -79,6 +79,7 @@ const translations = {
     chatThinking: "바울 AI가 답을 준비하고 있습니다…",
     chatError: "답변을 받지 못했습니다. 잠시 후 다시 시도해 주세요.",
     chatDisclaimer: "바울 AI는 성경 말씀을 곁에서 묵상하도록 돕는 동반자입니다. 목회자나 공동체의 돌봄을 대신하지 않습니다.",
+    chatCrisisNote: "오늘 마음이 혼자 감당하기 너무 무겁다면, 곁에 있는 사람에게 먼저 말해 주세요. 영국에서는 사마리아인(Samaritans) 116 123으로 하루 언제든 무료로 통화할 수 있고, 급한 의료 상담은 NHS 111로 할 수 있어요. 한국에서는 자살예방상담 109입니다.",
     chatChipsLabel: "이런 질문으로 시작해 보세요",
     chatHeadRole: "성경 이야기를 함께 찾아보는 작은 안내 친구",
     chip1: "오늘 마음이 너무 지쳐요",
@@ -258,6 +259,8 @@ const translations = {
     privacyP5: "일부 광고 사업자는 쿠키와 웹 비콘을 사용할 수 있습니다. 광고 파트너로는 Google(AdSense)이 있으며, 각 사업자는 자체 개인정보 처리방침을 가지고 있습니다.",
     privacyH5: "5. 동의",
     privacyP6: "이 웹사이트를 이용함으로써 방문자는 이 개인정보 처리방침에 동의하는 것으로 봅니다.",
+    privacyH6: "6. 영국 방문자의 권리",
+    privacyP7: "영국에 계신 방문자는 UK GDPR과 2018년 데이터 보호법에 따른 권리를 가집니다. 우리가 보관한 개인정보가 무엇인지 묻고, 정정하거나 삭제해 달라고 요청하고, 특정 이용에 반대할 수 있습니다. 요청은 support@dailybible.uk로 보내 주세요. 영국 정보위원회(Information Commissioner's Office, ico.org.uk)에 민원을 넣을 권리도 있습니다.",
     privacyReturn: "홈으로 돌아가기",
     privacyFooterRights: "© 2026 영국 데일리 바이블. 신뢰를 먼저 생각합니다.",
 
@@ -324,7 +327,7 @@ const translations = {
     toastError: "Something went wrong. Please try again.",
 
     mainTitle: "Spiritual Companion Paul AI",
-    mainSubtitle: "Seek wisdom and comfort through bible-based conversations. Paul AI helps you reflect on scripture and find encouragement in every situation.",
+    mainSubtitle: "Seek wisdom and comfort through Bible-based conversation. Paul AI helps you reflect on Scripture and find encouragement in whatever today holds.",
     prayerChainTitle: "🙏 United Prayer Chain",
     prayerToday: "Praying Together Today", prayerTotal: "Total Prayers Offered",
     prayerPeopleUnit: "people", prayerTimesUnit: "times",
@@ -338,8 +341,8 @@ const translations = {
 
     // 2-2) Today's Worship (original worship CCM)
     worshipTitle: "🎵 Today's Worship",
-    worshipSub: "A new original worship CCM song, free of copyright, every day",
-    worshipSongMeta: "Original Worship CCM · No Copyright · 1:32",
+    worshipSub: "An original worship song, free of copyright, for every day",
+    worshipSongMeta: "Original worship · free of copyright · 1:32",
     worshipShowLyrics: "Show lyrics", worshipHideLyrics: "Hide lyrics",
     worshipDownload: "Download MP3",
     worshipLyricsLabel: "Lyrics", worshipLyricsKoLabel: "Korean lyrics (free rendering)",
@@ -351,42 +354,43 @@ const translations = {
     aiTitle: "AI Bible Verse Commentary", aiPlaceholder: "e.g., John 3:16", aiBtn: "Get Insight",
     resultPlaceholder: "Insight will appear here.",
     aiThinking: "Paul AI is reflecting on the verse... ⏳",
-    aiNeedVerse: "Please enter a bible verse.",
+    aiNeedVerse: "Please enter a Bible verse.",
     aiError: "The commentary could not be loaded. Please try again in a moment.",
 
     // 4) Paul AI chat
-    chatGreeting: "Greetings! I am Paul AI. How can I support your faith journey today? Do you have a specific verse or concern you'd like to discuss?",
+    chatGreeting: "Peace be with you. I am Paul AI, a companion for your walk of faith. Is there a verse on your mind, or something that has been weighing on you today?",
     chatPlaceholder: "Ask Paul AI...",
     chatThinking: "Paul AI is writing a reply…",
     chatError: "No reply came back. Please try again in a moment.",
     chatDisclaimer: "Paul AI is a companion for reflecting on Scripture. It does not replace the care of a pastor or a church community.",
-    chatChipsLabel: "Try one of these to begin",
-    chatHeadRole: "A small guide for your Bible questions",
-    chip1: "My heart feels so weary today",
-    chip2: "Verses to read when I feel anxious",
-    chip3: "How do I start praying?",
-    chip4: "Why does God allow struggles?",
+    chatCrisisNote: "If today feels too heavy to carry alone, please tell someone nearby. In the UK you can call Samaritans free, day or night, on 116 123, or call NHS 111 for urgent medical advice. In Korea, the suicide prevention line is 109.",
+    chatChipsLabel: "You might start with one of these",
+    chatHeadRole: "A quiet guide for your Bible questions",
+    chip1: "Feeling overwhelmed on a grey, rainy day",
+    chip2: "Bible verse for loneliness",
+    chip3: "How do I start praying simply?",
+    chip4: "Why does God allow suffering?",
 
     // 5) Community
     commTitle: "Community of Faith",
-    commSub: "We believe in the power of unity and shared prayer. Join us to share, pray, and grow spiritually together.",
-    commVision: "Our Vision", commVisionDesc: "We aim to bridge the gap between technology and faith, providing a space where believers worldwide can fellowship through scripture.",
-    commGlobal: "Global Partnership", commGlobalDesc: "We collaborate with churches and ministries globally to build a prayer-connected network of faith.",
+    commSub: "We believe in the quiet power of shared prayer. Join us to share, to pray, and to grow together.",
+    commVision: "Our Vision", commVisionDesc: "We hope to close the distance between technology and faith, and to offer a place where believers anywhere can read Scripture together.",
+    commGlobal: "Global Partnership", commGlobalDesc: "We work alongside churches and ministries around the world to build a network held together by prayer.",
     contactTitle: "Get in Touch",
-    commIntro: "Your voice matters. Please use the form below to reach out about partnerships, prayer requests, or personal testimonies.",
+    commIntro: "Your voice matters. Please use the form below to write to us about partnerships, prayer requests, or your own story.",
     commFormCategory: "Category",
-    commCatPartnership: "Partnership Inquiry",
+    commCatPartnership: "Partnership Enquiry",
     commCatIntercession: "Prayer Request",
     commCatTestimony: "Share Testimony",
-    commCatOther: "Other Inquiry",
-    commFormName: "Name / Organization",
+    commCatOther: "Other Enquiry",
+    commFormName: "Name / Organisation",
     commFormNamePh: "Your name",
     commFormEmail: "Email Address",
     commFormEmailPh: "example@email.com",
     commFormMessage: "Message",
     commFormMessagePh: "How can we help or pray for you?",
     btnSubmit: "Send to Community Team",
-    commFooterRights: "© 2026 British Daily Bible. Better together in Christ.",
+    commFooterRights: "© 2026 British Daily Bible. Better together, quietly, in Christ.",
 
     // 5-1) Prayer wall (intercession)
     pwTitle: "🙏 Prayer Wall",
@@ -419,17 +423,17 @@ const translations = {
     cmtTitle: "💬 Fellowship (Anonymous Guestbook)",
     cmtBtn: "Post",
     cmtLoading: "Loading comments... ⏳",
-    cmtEmpty: "Be the first to share your grace!",
-    cmtNamePh: "Name (Optional)",
+    cmtEmpty: "Be the first to leave a word of encouragement.",
+    cmtNamePh: "Name (optional)",
     cmtTextPh: "Leave a warm message here.",
     cmtAnon: "Anonymous",
-    cmtNeedText: "Please enter your message!",
+    cmtNeedText: "Please write a message.",
     cmtErrorLoad: "Comments could not be loaded.",
     cmtErrorPost: "Failed to post. Please try again.",
 
     // 8) Footer
-    footer_rights: "© 2026 British Daily Bible. Shared Faith for a Better World.",
-    footerAbout: "About Us", footerPrivacy: "Privacy Policy", footerTerms: "Terms of Service", footerContact: "Contact Us",
+    footer_rights: "© 2026 British Daily Bible. Quiet faith for ordinary days.",
+    footerAbout: "About Us", footerPrivacy: "Privacy Policy", footerTerms: "Terms & Conditions", footerContact: "Contact Us",
     footerNetLabel: "Our Bible channels", footerNetBlog: "Bible Reflections", footerNetShorts: "30s Bible Shorts",
 
     // 9) Bible quiz & Bible people
@@ -439,7 +443,7 @@ const translations = {
     quizCatToday: "Today",
     quizPickSet: "Pick a question set",
     quizQuestionOf: "Question {n} of {total}",
-    quizCorrect: "That's right!",
+    quizCorrect: "That's right.",
     quizWrong: "Not quite — here's the answer.",
     quizAnswerNote: "The answer is",
     quizNext: "Next question",
@@ -455,9 +459,9 @@ const translations = {
 
     // 9-b) Quiz score sharing
     quizShareScore: "Share Score",
-    quizShareText: "I scored {correct}/{answered} on British Daily Bible Quiz! Can you beat me? {url}",
-    quizShareCopied: "Copied!",
-    quizSetSummary: "You finished this set: {correct} of {total} correct!",
+    quizShareText: "I scored {correct}/{answered} on the British Daily Bible quiz. Can you beat that? {url}",
+    quizShareCopied: "Copied.",
+    quizSetSummary: "You finished this set: {correct} of {total} correct.",
 
     // 10) Disciple test
     discipleEyebrow: "A 30-second Bible test",
@@ -477,7 +481,7 @@ const translations = {
     discipleTryQuiz: "Try Bible Quiz",
     discipleExplore: "Explore Bible People",
     discipleSaved: "Result card saved as an image.",
-    discipleCopied: "Copied!",
+    discipleCopied: "Copied.",
     disciplePreparing: "Preparing…",
     discipleShareText: "I'm {name} — which disciple are you? Take the 30-second test: {url}",
     discipleCardLabel: "WHICH DISCIPLE ARE YOU?",
@@ -512,7 +516,7 @@ const translations = {
     // 10) About
     aboutTitle: "About British Daily Bible",
     aboutMission: "\"To illuminate every day with the light of God's Word and connect believers across the globe through the power of shared prayer.\"",
-    aboutP1: "British Daily Bible started with a simple mission: to make spiritual growth accessible and community-driven in the digital age. We believe that a few minutes of daily reflection on scripture can transform a life.",
+    aboutP1: "British Daily Bible began with a simple hope: that a few quiet minutes with Scripture each day should be within everyone's reach. We believe that is enough to change a life.",
     aboutVisionTitle: "Our Vision",
     aboutVisionP: "We envision a world where every Christian, wherever they are, can feel the strength of a global church. Through our Daily Verse, United Prayer Chain and AI tools, we share resources that deepen the journey of faith.",
     aboutOfferTitle: "What we offer",
@@ -521,13 +525,13 @@ const translations = {
     aboutOffer3: "AI Bible tools: Paul AI helps you understand the Word more deeply.",
     aboutOffer4: "Explore Scripture: a quiz and a people card collection for children and new believers.",
     aboutContactTitle: "Contact Us",
-    aboutContactP: "For inquiries, support, or to share your testimony, write to us any time at <a href=\"mailto:support@dailybible.uk\">support@dailybible.uk</a>.",
+    aboutContactP: "For enquiries, support, or to share your testimony, write to us any time at <a href=\"mailto:support@dailybible.uk\">support@dailybible.uk</a>.",
     aboutCta: "Start your journey today",
     aboutFooterRights: "© 2026 British Daily Bible. Walking in faith, together.",
 
     // 11) Privacy
     privacyTitle: "Privacy Policy",
-    privacyUpdated: "Last updated: 21 February 2026",
+    privacyUpdated: "Last updated: 7 December 2026",
     privacyP1: "At British Daily Bible (accessible from dailybible.uk), one of our main priorities is the privacy of our visitors. This Privacy Policy explains what information British Daily Bible collects and records, and how we use it.",
     privacyH1: "1. Log Files",
     privacyP2: "British Daily Bible follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected includes internet protocol (IP) addresses, browser type, internet service provider, date and time stamp, referring and exit pages, and possibly the number of clicks.",
@@ -539,11 +543,13 @@ const translations = {
     privacyP5: "Some advertisers on our site may use cookies and web beacons. Our advertising partner is Google (AdSense), and each partner has its own privacy policy for its use of user data.",
     privacyH5: "5. Consent",
     privacyP6: "By using our website, you consent to our Privacy Policy and agree to its terms.",
+    privacyH6: "6. Your rights in the UK",
+    privacyP7: "If you are in the United Kingdom, you have rights under the UK GDPR and the Data Protection Act 2018, including the right to ask what personal data we hold about you, to have it corrected or erased, and to object to certain uses. To make a request, write to support@dailybible.uk. You also have the right to complain to the Information Commissioner's Office (ico.org.uk).",
     privacyReturn: "Return to Home",
     privacyFooterRights: "© 2026 British Daily Bible. Your trust is our priority.",
 
     // 12) Terms
-    termsTitle: "Terms of Service",
+    termsTitle: "Terms & Conditions",
     termsP1: "By accessing this website, we assume you accept these terms and conditions. Do not continue to use British Daily Bible if you do not agree to all of the terms stated on this page.",
     termsH1: "1. Intellectual Property Rights",
     termsP2: "Other than the content you own, under these Terms British Daily Bible and/or its licensors own all the intellectual property rights and materials contained in this website.",
@@ -570,7 +576,8 @@ const translations = {
 function applyLanguage(lang) {
   if (!translations[lang]) lang = 'en';
   try { localStorage.setItem('userLang', lang); } catch (e) {}
-  document.documentElement.lang = lang;
+  // en-GB so browsers, spell-check and screen readers treat the English pages as British.
+  document.documentElement.lang = lang === 'ko' ? 'ko' : 'en-GB';
 
   // 1. 일반 텍스트 변경 (data-i18n 태그 찾아서 적용)
   document.querySelectorAll('[data-i18n]').forEach(el => {

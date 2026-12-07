@@ -122,7 +122,7 @@ window.getExplanation = function () {
     };
     var verse = input.value.trim();
     if (!verse) {
-        box.innerText = t('aiNeedVerse', 'Please enter a bible verse.');
+        box.innerText = t('aiNeedVerse', 'Please enter a Bible verse.');
         return;
     }
     var lang = window.bdbLang ? window.bdbLang() : 'en';

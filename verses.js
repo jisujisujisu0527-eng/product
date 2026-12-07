@@ -842,6 +842,10 @@ window.VERSE_MISSIONS = [
     "ko": "오늘 쉽게 가질 수 있는 것을 하나 나누어 보세요."
   },
   {
+    "en": "Walk somewhere you would normally drive, and pray as you go.",
+    "ko": "보통은 차로 가는 길을 오늘은 걸어 보세요. 걷는 동안 기도하면서요."
+  },
+  {
     "en": "Ask one honest question and listen without interrupting.",
     "ko": "정직한 질문을 하나 던지고, 끊지 않고 들어 주세요."
   },
@@ -862,8 +866,12 @@ window.VERSE_MISSIONS = [
     "ko": "자꾸 미뤄 둔 작은 선한 일을 오늘 해 보세요."
   },
   {
-    "en": "Text a friend you have not spoken to in a while.",
+    "en": "Send a message to a friend you have not spoken to in a while.",
     "ko": "오랜만인 친구에게 안부를 전해 보세요."
+  },
+  {
+    "en": "Put the kettle on for someone, and stay for the cup of tea.",
+    "ko": "누군가를 위해 차를 한 잔 끓이고, 그 차를 마시는 시간까지 함께 있어 보세요."
   },
   {
     "en": "Serve one person today without telling anyone.",

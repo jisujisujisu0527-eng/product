@@ -37,7 +37,7 @@ if (document.readyState === 'complete') {
 }
 
 /**
- * 2. Specialized Faith Checkup Services
+ * 2. Specialised Faith Checkup services
  */
 export async function getRecentFaithCheckups() {
     if (!db) return [];

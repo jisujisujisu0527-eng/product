@@ -141,7 +141,7 @@ window.BIBLE_PEOPLE = {
       },
       story: {
         en: [
-          'David was the youngest son, left to look after sheep while his brothers went to war. When the giant Goliath mocked Israel’s God, David took five smooth stones and a sling and ran toward him — not because he was strong, but because the battle belongs to the LORD.',
+          'David was the youngest son, left to look after sheep while his brothers went to war. When the giant Goliath mocked Israel’s God, David took five smooth stones and a sling and ran towards him — not because he was strong, but because the battle belongs to the LORD.',
           'David became a great king, a poet and a musician, but he also failed badly and knew what it was to say sorry to God. The psalms he wrote show us that we can bring God our fear, our anger, our thanks and our songs.'
         ],
         ko: [
@@ -287,7 +287,7 @@ window.BIBLE_PEOPLE = {
       story: {
         en: [
           'Daniel was taken from Jerusalem to Babylon as a young man. He chose not to eat the king’s food, and God gave him wisdom and understanding far beyond the other young men. He served several kings honestly and never stopped praying to his God.',
-          'When a new law made praying to anyone but the king a crime, Daniel opened his window toward Jerusalem and prayed three times a day as always. He was thrown into the lions’ den — and God sent his angel to shut the lions’ mouths.'
+          'When a new law made praying to anyone but the king a crime, Daniel opened his window towards Jerusalem and prayed three times a day as always. He was thrown into the lions’ den — and God sent his angel to shut the lions’ mouths.'
         ],
         ko: [
           '다니엘은 젊은 나이에 예루살렘에서 바벨론으로 끌려갔어요. 그는 왕이 주는 음식을 먹지 않기로 마음을 정했고, 하나님은 다른 젊은이들보다 훨씬 뛰어난 지혜와 총명을 주셨어요. 그는 여러 왕을 정직하게 섬기면서도 하나님께 기도하기를 멈추지 않았습니다.',
