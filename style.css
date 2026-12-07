@@ -135,7 +135,7 @@ footer { background: white; padding: 60px 0 calc(60px + var(--safe-area-inset-bo
 .input-box:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(176, 137, 104, 0.15); }
 textarea.input-box { resize: vertical; }
 
-/* Bible channels (Fast Feet News + Blingpang shorts) — shown in every footer */
+/* Bible channels (데일리바이블UK blog + 30s Bible shorts) — shown in every footer */
 .footer-net {
     display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center;
     gap: 8px 18px; margin-top: 18px; font-size: 0.92rem; line-height: 1.6;
