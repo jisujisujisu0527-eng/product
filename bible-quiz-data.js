@@ -338,6 +338,32 @@ window.BIBLE_QUIZ = {
         explain: '예수님은 제자들에게 나귀 새끼를 가져오게 하시고 그 위에 타고 예루살렘에 들어가셨어요. 무리가 “다윗의 자손에게 호산나!”라고 외쳤지요(마태복음 21:1–9).'
       }
     },
+    {
+      id: 'jesus-peter-denial', cat: 'jesus', ref: 'Luke 22:54–62', answer: 0,
+      en: {
+        q: 'How many times did Peter say he did not know Jesus before the rooster crowed?',
+        options: ['Three times', 'Once', 'Twice', 'Seven times'],
+        explain: 'A servant girl and then others asked him, and three times Peter denied that he knew Jesus. Then the Lord turned and looked at Peter, and he went out and wept bitterly (Luke 22:54–62).'
+      },
+      ko: {
+        q: '베드로는 닭이 울기 전에 예수님을 모른다고 몇 번이나 말했을까요?',
+        options: ['세 번', '한 번', '두 번', '일곱 번'],
+        explain: '여종과 또 다른 사람들이 물을 때마다 베드로는 세 번 예수님을 모른다고 했어요. 그때 주님이 돌이켜 베드로를 보셨고, 그는 밖에 나가 심히 통곡했습니다(누가복음 22:54–62).'
+      }
+    },
+    {
+      id: 'jesus-peter-restore', cat: 'jesus', ref: 'John 21:15–17', answer: 0,
+      en: {
+        q: 'By the Sea of Tiberias, what did the risen Jesus ask Peter three times?',
+        options: ['“Do you love me?”', '“Why did you deny me?”', '“Will you follow me?”', '“Are you afraid?”'],
+        explain: 'Three times Peter had denied him, and three times Jesus asked, ‘Do you love me?’ Then he restored him: ‘Feed my sheep.’ Where sin abounded, grace abounded more exceedingly (John 21:15–17; Romans 5:20).'
+      },
+      ko: {
+        q: '디베랴 바닷가에서 부활하신 예수님이 베드로에게 세 번 물으신 것은 무엇일까요?',
+        options: ['“네가 나를 사랑하느냐”', '“왜 나를 부인했느냐”', '“나를 따라오겠느냐”', '“네가 두렵느냐”'],
+        explain: '베드로가 세 번 부인했던 그 자리에서 예수님은 세 번 “네가 나를 사랑하느냐” 물으시고 “내 양을 먹이라” 하시며 다시 세워 주셨어요. 죄가 더한 곳에 은혜가 더욱 넘쳤습니다(요한복음 21:15–17, 로마서 5:20).'
+      }
+    },
 
     /* ---------- Miracles ---------- */
     {

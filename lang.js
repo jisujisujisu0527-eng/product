@@ -76,6 +76,7 @@ const translations = {
     // 9) Footer
     footer_rights: "© 2026 영국 데일리 바이블. Shared Faith for a Better World.",
     footerAbout: "사이트 소개", footerPrivacy: "개인정보 처리방침", footerTerms: "이용 약관", footerContact: "문의하기",
+    footerNetLabel: "함께하는 성경 채널", footerNetBlog: "성경 묵상 블로그", footerNetShorts: "성경 30초 쇼츠",
 
     // 10) Bible quiz & Bible people (step 2)
     quizTitle: "성경 퀴즈",
@@ -197,6 +198,7 @@ const translations = {
     // 9) Footer
     footer_rights: "© 2026 British Daily Bible. Shared Faith for a Better World.",
     footerAbout: "About Us", footerPrivacy: "Privacy Policy", footerTerms: "Terms of Service", footerContact: "Contact Us",
+    footerNetLabel: "Our Bible channels", footerNetBlog: "Bible Reflections", footerNetShorts: "30s Bible Shorts",
 
     // 10) Bible quiz & Bible people (step 2)
     quizTitle: "Bible Quiz",

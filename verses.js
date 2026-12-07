@@ -607,6 +607,19 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 5:20",
+    "refKo": "로마서 5:20",
+    "text": "The law came in besides, that the trespass might abound; but where sin abounded, grace abounded more exceedingly.",
+    "reflection": "The darker the day, the brighter grace shines — you are not turned away.",
+    "reflectionKo": "날이 어두울수록 은혜는 더 밝게 비쳐요. 오늘 무너졌어도 주님은 당신을 밀어내지 않으세요.",
+    "prayer": "Lord, where I have failed, let your grace be greater still, and lift me up to walk again. Amen.",
+    "prayerKo": "주님, 제가 실패한 그 자리에서 은혜가 더욱 넘치게 하시고, 다시 일어나 걷게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Matthew 5:16",
     "refKo": "마태복음 5:16",
     "text": "Even so, let your light shine before men, that they may see your good works and glorify your Father who is in heaven.",

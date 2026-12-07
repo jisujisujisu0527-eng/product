@@ -359,6 +359,35 @@ window.BIBLE_PEOPLE = {
         ko: '가라 이 사람은 내 이름을 이방인과 임금들과 이스라엘 자손들에게 전하기 위하여 택한 나의 그릇이라'
       },
       firstRead: { en: 'Acts 9; Philippians 4', ko: '사도행전 9장, 빌립보서 4장' }
+    },
+    {
+      id: 'peter',
+      emoji: '🔑',
+      testament: 'nt',
+      era: { en: 'The twelve disciples', ko: '열두 제자' },
+      name: { en: 'Peter', ko: '베드로' },
+      tagline: { en: 'The disciple who fell, and was lifted up again', ko: '넘어진 뒤에 다시 일으켜진 제자' },
+      traits: {
+        en: ['Restored', 'Bold', 'Shepherd-hearted'],
+        ko: ['회복', '담대함', '목자의 마음']
+      },
+      story: {
+        en: [
+          'Peter was a fisherman on the Sea of Galilee when Jesus called him: ‘Come after me, and I will make you fishers for men.’ He was the first to confess, ‘You are the Christ, the Son of the living God,’ and he stepped out of the boat and walked on the water towards Jesus — until the wind frightened him and he began to sink.',
+          'On the night Jesus was arrested, Peter followed at a distance and three times said he did not know him. Then the rooster crowed, and he went out and wept bitterly. Yet the risen Lord did not cast him off. By the Sea of Tiberias Jesus asked him three times, ‘Do you love me?’ and gave his work back to him: ‘Feed my sheep.’ Where sin abounded, grace abounded more exceedingly — and on the day of Pentecost Peter preached, and the church was born.'
+        ],
+        ko: [
+          '베드로는 갈릴리 바다에서 고기잡이를 하던 사람이었어요. 예수님이 그를 부르시며 “나를 따라오라 내가 너희로 사람을 낚는 어부가 되게 하리라” 하셨지요. 그는 “주는 그리스도시요 살아 계신 하나님의 아들이시니이다”라고 가장 먼저 고백했고, 배에서 내려 물 위로 예수님께 걸어갔어요. 바람이 두려워지기 전까지는요.',
+          '예수님이 잡히신 그 밤, 베드로는 멀찍이 따라가며 세 번이나 주님을 모른다고 했어요. 그때 닭이 울었고 그는 밖에 나가 심히 통곡했습니다. 그러나 부활하신 주님은 그를 버리지 않으셨어요. 디베랴 바닷가에서 세 번 “네가 나를 사랑하느냐” 물으시고 다시 사명을 맡기셨지요. “내 양을 먹이라.” 죄가 더한 곳에 은혜가 더욱 넘쳤고, 베드로는 오순절에 복음을 전해 초대 교회의 기둥이 되었어요.'
+        ]
+      },
+      keyVerse: {
+        ref: 'Romans 5:20',
+        refKo: '로마서 5:20',
+        en: 'The law came in besides, that the trespass might abound; but where sin abounded, grace abounded more exceedingly.',
+        ko: '율법이 들어온 것은 범죄를 더하게 하려 함이라 그러나 죄가 더한 곳에 은혜가 더욱 넘쳤나니'
+      },
+      firstRead: { en: 'Luke 22; John 21; Acts 2', ko: '누가복음 22장, 요한복음 21장, 사도행전 2장' }
     }
   ]
 };
