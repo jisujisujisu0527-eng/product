@@ -137,7 +137,7 @@ const translations = {
     discipleEyebrow: "30초 성경 인물 테스트",
     discipleTitle: "나와 닮은 성경 인물은?",
     discipleSub: "부담 없는 여섯 가지 질문에 답하면, 당신의 마음과 닮은 제자를 만날 수 있어요. 30초면 충분합니다.",
-    discipleQuestionOf: "{n} / {total}번째 질문",
+    discipleQuestionOf: "{total}문제 중 {n}번째 질문",
     discipleProgressLabel: "테스트 진행률",
     discipleBack: "이전 질문",
     discipleResultLabel: "나와 닮은 제자",

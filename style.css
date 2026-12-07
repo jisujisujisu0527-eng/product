@@ -561,7 +561,11 @@ body.dark-mode .explore-card h3 { color: #EDE7DA; }
 .disciple-question {
     font-family: 'EB Garamond', serif; font-size: clamp(1.35rem, 3vw, 1.8rem);
     line-height: 1.4; color: var(--primary-color); margin-bottom: 24px; outline: none;
+    /* Korean reads by word, not by syllable */
+    word-break: keep-all; overflow-wrap: anywhere;
 }
+.disciple-hero p, .disciple-desc, .disciple-result-tagline, .disciple-verse p,
+.disciple-option .option-text { word-break: keep-all; overflow-wrap: anywhere; }
 .disciple-options { display: grid; gap: 12px; }
 .disciple-option {
     display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 18px;
