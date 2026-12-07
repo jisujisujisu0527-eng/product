@@ -1,52 +1,47 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
+const json = (body, status = 200) => new Response(JSON.stringify(body), {
+  status,
+  headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" }
+});
+
 export async function onRequestPost(context) {
+  let payload;
   try {
-    const { verse, lang = "en" } = await context.request.json();
+    payload = await context.request.json();
+  } catch (e) {
+    return json({ error: "invalid_json" }, 400);
+  }
 
-    if (!verse) {
-      return new Response(JSON.stringify({ error: "성경 구절을 입력해주세요." }), { 
-        status: 400, 
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } 
-      });
-    }
+  const verse = payload && typeof payload.verse === "string" ? payload.verse.trim().slice(0, 200) : "";
+  const lang = payload && payload.lang === "ko" ? "ko" : "en";
 
-    // 🚨 [체크 포인트 1] API 키가 서버에 잘 들어왔는지 확인
-    const apiKey = context.env.GOOGLE_GENERATIVE_AI_API_KEY;
-    if (!apiKey) {
-      return new Response(JSON.stringify({ 
-        error: "🚨 에러: Cloudflare 환경 변수에 API 키가 없습니다! 설정을 다시 확인해주세요. (Production 환경 변수 확인 필수)" 
-      }), { 
-        status: 500, 
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } 
-      });
-    }
+  if (!verse) return json({ error: "verse_required" }, 400);
 
+  const apiKey = context.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  if (!apiKey) {
+    console.error("explain: GOOGLE_GENERATIVE_AI_API_KEY is not set");
+    return json({ error: "no_key" }, 500);
+  }
+
+  try {
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+    const model = genAI.getGenerativeModel({
+      model: "gemini-2.5-flash",
+      generationConfig: { temperature: 0.7, maxOutputTokens: 500 }
+    });
 
-    const prompt = lang === "ko" 
+    const prompt = lang === "ko"
       ? `당신은 깊이 있는 신학과 교회사 지식을 갖춘 친절한 성경 해설가 'Paul AI'입니다. 다음 구절의 역사적 배경과 핵심 의미를 3~4문장으로 알기 쉽게 한국어로 설명해주세요: "${verse}"`
       : `You are 'Paul AI', a friendly Bible commentator with deep knowledge of theology and church history. Please explain the historical background and core meaning of the following verse in 3-4 sentences in English: "${verse}"`;
 
     const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    const text = (result.response.text() || "").trim();
+    if (!text) return json({ error: "empty_reply" }, 502);
 
-    return new Response(JSON.stringify({ explanation: text }), {
-      headers: { 
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*" 
-      },
-    });
-    
+    return json({ explanation: text });
   } catch (error) {
-    // 🚨 [체크 포인트 2] 서버 내부에서 터진 진짜 에러 메시지를 화면에 보냄
-    return new Response(JSON.stringify({ 
-      error: `🚨 서버 에러 상세 원인: ${error.message}` 
-    }), { 
-      status: 500, 
-      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } 
-    });
+    console.error("explain failed:", error && error.message ? error.message : error);
+    return json({ error: "upstream" }, 502);
   }
 }

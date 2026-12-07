@@ -147,9 +147,9 @@
     <script src="firebase-firestore-service.js?v=3.1" type="module" defer></script>
     <script src="verses.js?v=3.2" defer></script>
     <script src="daily-verse.js?v=3.3" defer></script>
-    <script src="main.js?v=3.2" type="module" defer></script>
-    <script src="app-features.js?v=2.3" type="module" defer></script>
-    <script src="lang.js?v=3.8"></script>
+    <script src="main.js?v=3.3" type="module" defer></script>
+    <script src="app-features.js?v=2.4" type="module" defer></script>
+    <script src="lang.js?v=4.0"></script>
 
     <style>
         #main-loader {
@@ -178,8 +178,6 @@
                         <li><a href="/" class="active" data-i18n="navHome">Home</a></li>
                         <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
                         <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
-                        <li><a href="/disciple-test" data-i18n="navDisciples">AI Test</a></li>
-                        <li><a href="/faith-checkup" data-i18n="navCheck">Check</a></li>
                         <li><a href="/community" data-i18n="navCommunity">Community</a></li>
                         <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                         <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
@@ -272,9 +270,9 @@
                 <section class="mood-section" aria-labelledby="mood-title">                    <h2 id="mood-title" class="classic-serif" data-i18n="spiritualRestTitle">Today's Spiritual Rest</h2>
                     <p data-i18n="moodPrompt">Please select your mood.</p>
                     <div class="mood-container">
-                        <button class="mood-btn" type="button" data-mood="anxious" aria-label="Verse for Anxious mood">😰 Anxious</button>
-                        <button class="mood-btn" type="button" data-mood="grateful" aria-label="Verse for Grateful mood">🙏 Grateful</button>
-                        <button class="mood-btn" type="button" data-mood="joyful" aria-label="Verse for Joyful mood">✨ Joyful</button>
+                        <button class="mood-btn" type="button" data-mood="anxious" data-i18n="moodAnxious">😰 Anxious</button>
+                        <button class="mood-btn" type="button" data-mood="grateful" data-i18n="moodGrateful">🙏 Grateful</button>
+                        <button class="mood-btn" type="button" data-mood="joyful" data-i18n="moodJoyful">✨ Joyful</button>
                     </div>
                 </section>
 
@@ -325,12 +323,8 @@
 
                 <!-- AI Bible Commentary -->
                 <section class="card ai-section-card" aria-labelledby="ai-title">
-                    <h2 id="ai-title" class="classic-serif" data-i18n="aiTitle"><i class="fas fa-magic" aria-hidden="true"></i> AI Bible Verse Commentary</h2>
+                    <h2 id="ai-title" class="classic-serif" data-i18n="aiTitle">AI Bible Verse Commentary</h2>
                     <div class="ai-controls">
-                        <select class="lang-selector" id="langSelect" aria-label="Commentary language">
-                            <option value="en">English</option>
-                            <option value="ko">한국어</option>
-                        </select>
                         <input type="text" id="verseInput" data-i18n-placeholder="aiPlaceholder" placeholder="e.g., John 3:16">
                         <button id="getInsightBtn" data-i18n="aiBtn" class="primary-btn" type="button">Get Insight</button>
                     </div>
@@ -367,7 +361,8 @@
             const textInput = document.getElementById('cmtText');
             const commentsList = document.getElementById('commentsList');
 
-            const langOf = () => (localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en');
+            const langOf = () => (window.bdbLang ? window.bdbLang() : 'en');
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
 
             function escapeHtml(value) {
                 return String(value == null ? '' : value)
@@ -383,7 +378,7 @@
                     commentsList.innerHTML = '';
 
                     if (!Array.isArray(data) || data.length === 0) {
-                        const emptyMsg = langOf() === 'en' ? 'Be the first to share your grace!' : '첫 번째 은혜의 나눔을 적어주세요!';
+                        const emptyMsg = t('cmtEmpty', 'Be the first to share your grace!');
                         commentsList.innerHTML = `<p class="empty-note" data-i18n="cmtEmpty">${emptyMsg}</p>`;
                         return;
                     }
@@ -401,7 +396,7 @@
                         commentsList.appendChild(div);
                     });
                 } catch (error) {
-                    commentsList.innerHTML = `<p class="empty-note">${langOf() === 'en' ? 'Comments could not be loaded.' : '댓글을 불러오지 못했습니다.'}</p>`;
+                    commentsList.innerHTML = `<p class="empty-note">${t('cmtErrorLoad', 'Comments could not be loaded.')}</p>`;
                 }
             }
 
@@ -413,7 +408,7 @@
                     const nickname = nameInput.value.trim();
 
                     if (!text) {
-                        alert(langOf() === 'en' ? 'Please enter your message!' : '댓글 내용을 입력해주세요!');
+                        alert(t('cmtNeedText', 'Please enter your message!'));
                         return;
                     }
 
@@ -433,13 +428,17 @@
                         textInput.value = '';
                         await loadComments();
                     } catch (error) {
-                        alert(langOf() === 'en' ? 'Failed to post. Please try again.' : '전송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+                        alert(t('cmtErrorPost', 'Failed to post. Please try again.'));
                     } finally {
                         submitBtn.disabled = false;
-                        submitBtn.innerText = langOf() === 'en' ? 'Post' : '등록';
+                        submitBtn.innerText = originalText;
+                        if (window.applyLanguage) window.applyLanguage(langOf());
                     }
                 });
             }
+
+            // Language switch should refresh the guestbook too (anonymous name, errors).
+            document.addEventListener('bdb:langchange', loadComments);
         });
     </script>
 
@@ -455,19 +454,19 @@
         // AI Bible Commentary Logic
         const insightBtn = document.getElementById('getInsightBtn');
         if (insightBtn) {
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+
             insightBtn.addEventListener('click', async () => {
                 const verse = document.getElementById('verseInput').value.trim();
-                const lang = document.getElementById('langSelect').value;
+                const lang = window.bdbLang ? window.bdbLang() : 'en';
                 const resultBox = document.getElementById('resultBox');
 
                 if (!verse) {
-                    resultBox.innerText = lang === 'ko' ? '성경 구절을 입력해주세요.' : 'Please enter a bible verse.';
+                    resultBox.innerText = t('aiNeedVerse', 'Please enter a bible verse.');
                     return;
                 }
 
-                resultBox.innerText = lang === 'ko'
-                    ? 'Paul AI가 구절을 묵상하며 분석 중입니다... ⏳'
-                    : 'Paul AI is reflecting on the verse... ⏳';
+                resultBox.innerText = t('aiThinking', 'Paul AI is reflecting on the verse... ⏳');
 
                 try {
                     const response = await fetch('/api/explain', {
@@ -481,13 +480,12 @@
                     if (data.explanation) {
                         resultBox.innerText = data.explanation;
                     } else {
-                        resultBox.innerText = 'Error: ' + (data.error || 'Unknown issue');
+                        resultBox.innerText = t('aiError', 'The commentary could not be loaded. Please try again in a moment.');
+                        console.warn('Explain API:', data.error);
                     }
                 } catch (error) {
                     console.error('Fetch Error:', error);
-                    resultBox.innerText = lang === 'ko'
-                        ? 'Paul AI와 연결하는 중 오류가 발생했습니다. 나중에 다시 시도해주세요.'
-                        : 'An error occurred while connecting to Paul AI. Please try again later.';
+                    resultBox.innerText = t('aiError', 'The commentary could not be loaded. Please try again in a moment.');
                 }
             });
         }
@@ -497,6 +495,7 @@
             const prayBtn = document.getElementById('prayBtn');
             const dailyText = document.getElementById('dailyCountText');
             const yearlyText = document.getElementById('yearlyCountText');
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
 
             const getTodayStr = () => {
                 const now = new Date();
@@ -520,10 +519,7 @@
                     const lastClicked = localStorage.getItem('lastPrayerDate');
 
                     if (lastClicked === today) {
-                        const msg = (localStorage.getItem('userLang') || 'en') === 'ko'
-                            ? '오늘은 이미 기도 체인에 참여하셨습니다. 내일 다시 참여해주세요! 🙏'
-                            : 'You have already joined the prayer chain today. Please join again tomorrow! 🙏';
-                        alert(msg);
+                        alert(t('prayAlready', 'You have already joined the prayer chain today. Please join again tomorrow! 🙏'));
                         return;
                     }
 
@@ -539,19 +535,13 @@
                         if (yearlyText && typeof data.yearly === 'number') yearlyText.innerText = data.yearly.toLocaleString();
 
                         localStorage.setItem('lastPrayerDate', today);
-
-                        const successMsg = (localStorage.getItem('userLang') || 'en') === 'ko'
-                            ? '오늘의 기도 체인에 함께하셨습니다! 🙏'
-                            : "You have joined today's prayer chain! 🙏";
-                        alert(successMsg);
+                        alert(t('prayDone', "You have joined today's prayer chain! 🙏"));
                     } catch (error) {
-                        alert((localStorage.getItem('userLang') || 'en') === 'ko'
-                            ? '오류가 발생했습니다. 잠시 후 다시 시도해주세요.'
-                            : 'Something went wrong. Please try again in a moment.');
+                        alert(t('toastError', 'Something went wrong. Please try again.'));
                     } finally {
                         prayBtn.disabled = false;
                         prayBtn.innerHTML = originalText;
-                        if (window.applyLanguage) window.applyLanguage(localStorage.getItem('userLang') || 'en');
+                        if (window.applyLanguage) window.applyLanguage(window.bdbLang ? window.bdbLang() : 'en');
                     }
                 });
             }

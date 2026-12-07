@@ -16,9 +16,13 @@ export async function onRequestPost(context) {
   try {
     const db = context.env.PRAYER_DB;
     const { nickname, text } = await context.request.json();
+    const body = typeof text === "string" ? text.trim().slice(0, 600) : "";
 
-    if (!text) {
-      return new Response(JSON.stringify({ error: "내용이 없습니다." }), { status: 400 });
+    if (!body) {
+      return new Response(JSON.stringify({ error: "text_required" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" }
+      });
     }
 
     // 한국 시간(KST) 구하기
@@ -30,8 +34,8 @@ export async function onRequestPost(context) {
     // 새 댓글 객체 생성
     const newComment = {
       id: Date.now().toString(),
-      nickname: nickname || "익명의 성도", // 닉네임을 안 쓰면 자동 부여
-      text: text,
+      nickname: String(nickname || "").trim().slice(0, 40), // empty means anonymous; the page fills in its own word
+      text: body,
       date: dateStr
     };
 
@@ -51,6 +55,10 @@ export async function onRequestPost(context) {
       headers: { "Content-Type": "application/json" }
     });
   } catch (error) {
-    return new Response(JSON.stringify({ error: "댓글 저장 실패" }), { status: 500 });
+    console.error("comments post failed:", error && error.message ? error.message : error);
+    return new Response(JSON.stringify({ error: "save_failed" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" }
+    });
   }
 }

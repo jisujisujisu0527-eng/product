@@ -64,7 +64,10 @@ export async function updateDailyStreak(userId) {
         }
 
         if (streakEl) {
-            streakEl.innerText = `🔥 ${finalStreak}일 연속 동행`;
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+            const prefix = t('streakPrefix', '🔥 Day ');
+            const suffix = t('streakSuffix', ' of walking together');
+            streakEl.innerText = `${prefix}${finalStreak}${suffix}`;
             const container = document.getElementById('streak-container');
             if (container) container.style.display = 'inline-flex';
         }
@@ -72,8 +75,9 @@ export async function updateDailyStreak(userId) {
 
     } catch (error) {
         console.warn("Streak Logic Error (Safe Fail):", error.message);
-        if (streakEl && streakEl.innerText.includes("로딩")) {
-            streakEl.innerText = "🔥 동행을 시작하세요";
+        if (streakEl) {
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+            streakEl.innerText = t('streakStart', '🔥 Start walking with us');
         }
     }
 }

@@ -11,7 +11,7 @@
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            t=l.createElement(r);t.async=1;t.src="https://clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "vksmkum9bc");
     </script>
@@ -45,18 +45,16 @@
                 <div class="nav-logo"><a href="/" data-i18n="site_logo">British Daily Bible</a></div>
                 <ul class="nav-links">
                     <li><a href="/" data-i18n="navHome">Home</a></li>
-                    <li><a href="/disciple-test" data-i18n="navDisciples">AI Test</a></li>
-                    <li><a href="/faith-checkup" data-i18n="navCheck">Check</a></li>
+                    <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
+                    <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
                     <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                     <li><a href="/blog" class="active" data-i18n="navBlog">Blog</a></li>
-                    <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
-                    <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                 </ul>
                 <div class="lang-switcher">
                     <select class="lang-selector" aria-label="Select Language" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
-                        <option value="ko">KO</option>
                         <option value="en">EN</option>
+                        <option value="ko">KO</option>
                     </select>
                 </div>
             </nav>
@@ -66,31 +64,26 @@
     <main id="main-content" class="container" style="padding: 60px 20px;">
         <article>
             <h1 class="classic-serif" style="font-size: 3rem; text-align: center; margin-bottom: 20px;" data-i18n="blogTitle">Spiritual Blog</h1>
-            <p style="text-align: center; color: #666; max-width: 600px; margin: 0 auto 40px;" data-i18n="blogSub">Deepen your faith with our curated reflections, bible study guides, and community testimonies.</p>
-            <div id="blog-list" class="grid-2">
-                <!-- Static Content for SEO & Crawlers (Will be supplemented by blog-data.js) -->
+            <p style="text-align: center; color: #666; max-width: 600px; margin: 0 auto 40px;" data-i18n="blogSub">Deepen your faith with our curated reflections, Bible study guides, and community testimonies.</p>
+            <div id="blog-list" class="grid-2"></div>
+            <noscript>
                 <article class="card">
                     <h3>AI and Spirituality: Can a Machine Pray?</h3>
-                    <p>Exploring the questions that AI advancement poses to the unique human realms of prayer...</p>
-                    <a href="#" style="color: #B08968; font-weight: bold;">Read More →</a>
+                    <p>Exploring the questions that AI advancement poses to the unique human realms of prayer.</p>
+                    <a href="/blog-post?id=1" style="color: #B08968; font-weight: bold;">Read More →</a>
                 </article>
-                <article class="card">
-                    <h3>A Guide to Bible Study Using ChatGPT</h3>
-                    <p>Understanding scripture through AI tools provides a multi-dimensional perspective on ancient texts...</p>
-                    <a href="#" style="color: #B08968; font-weight: bold;">Read More →</a>
-                </article>
-                <p style="text-align: center; grid-column: 1 / -1;">Loading latest insights...</p>
-            </div>
+            </noscript>
         </article>
     </main>
 
     <footer role="contentinfo" style="padding: 60px 0; text-align: center; border-top: 1px solid #eee;">
         <div class="container">
-            <p data-i18n="footer_rights">© 2026 British Daily Bible. Insights for your spiritual walk.</p>
-            <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px;">
-                <a href="/about">About Us</a>
-                <a href="/privacy">Privacy Policy</a>
-                <a href="mailto:support@dailybible.uk">Contact</a>
+            <p data-i18n="blogFooterRights">© 2026 British Daily Bible. Insights for your spiritual walk.</p>
+            <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="/about" data-i18n="footerAbout">About Us</a>
+                <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+                <a href="/terms" data-i18n="footerTerms">Terms of Service</a>
+                <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
             </nav>
             <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
                 <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
@@ -100,12 +93,73 @@
         </div>
     </footer>
 
-    <!-- Logic Scripts (Optimized) -->
-    <script src="blog-data.js"></script>
-    <script type="module" src="firebase-config.js" defer></script>
-    <script type="module" src="firebase-firestore-service.js" defer></script>
-    <script type="module" src="app-features.js" defer></script>
-    <script type="module" src="main.js?v=3.2" defer></script>
-    <script src="lang.js?v=3.8"></script>
+    <script src="blog-data.js?v=3"></script>
+    <script src="lang.js?v=4.0"></script>
+    <script>
+        (function () {
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+            const lang = () => (window.bdbLang ? window.bdbLang() : 'en');
+
+            function formatDate(value) {
+                const parts = String(value || '').split('-').map(Number);
+                if (parts.length !== 3 || !parts[0]) return value || '';
+                const d = new Date(parts[0], parts[1] - 1, parts[2]);
+                try {
+                    return lang() === 'ko'
+                        ? d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })
+                        : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+                } catch (e) {
+                    return value;
+                }
+            }
+
+            function renderList() {
+                const list = document.getElementById('blog-list');
+                if (!list || typeof blogPosts === 'undefined') return;
+                list.innerHTML = '';
+
+                if (!blogPosts.length) {
+                    const empty = document.createElement('p');
+                    empty.style.cssText = 'text-align: center; grid-column: 1 / -1; color: #888;';
+                    empty.textContent = t('blogEmpty', 'No posts yet.');
+                    list.appendChild(empty);
+                    return;
+                }
+
+                blogPosts
+                    .slice()
+                    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+                    .forEach(function (post) {
+                        const data = post[lang()] || post.en || {};
+                        const card = document.createElement('article');
+                        card.className = 'card';
+
+                        const when = document.createElement('span');
+                        when.style.cssText = 'display: block; color: #B08968; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;';
+                        when.textContent = formatDate(post.date);
+
+                        const title = document.createElement('h3');
+                        title.textContent = data.title || '';
+
+                        const excerpt = document.createElement('p');
+                        excerpt.textContent = data.excerpt || '';
+
+                        const link = document.createElement('a');
+                        link.href = '/blog-post?id=' + encodeURIComponent(post.id);
+                        link.style.cssText = 'color: #B08968; font-weight: bold;';
+                        link.textContent = t('blogReadMore', 'Read more →');
+
+                        card.appendChild(when);
+                        card.appendChild(title);
+                        card.appendChild(excerpt);
+                        card.appendChild(link);
+                        list.appendChild(card);
+                    });
+            }
+
+            document.addEventListener('DOMContentLoaded', renderList);
+            document.addEventListener('bdb:langchange', renderList);
+        })();
+    </script>
 </body>
 </html>

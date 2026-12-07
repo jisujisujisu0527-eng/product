@@ -4,8 +4,7 @@
 const translations = {
   ko: {
     // 1) Navigation
-    navHome: "홈", navDisciples: "AI 제자상", navCheck: "신앙 점검",
-    navCommunity: "커뮤니티", navPaulAI: "바울 AI", navBlog: "블로그",
+    navHome: "홈", navCommunity: "커뮤니티", navPaulAI: "바울 AI", navBlog: "블로그",
     navQuiz: "성경 퀴즈", navPeople: "인물 도감",
     site_logo: "영국 데일리 바이블",
 
@@ -23,6 +22,10 @@ const translations = {
     verseMoodGrateful: "감사의 마음으로 읽는 말씀",
     verseMoodJoyful: "기쁨으로 읽는 말씀",
 
+    moodAnxious: "😰 불안해요",
+    moodGrateful: "🙏 감사해요",
+    moodJoyful: "✨ 기뻐요",
+
     toastSaved: "말씀 카드를 이미지로 저장했습니다.",
     toastCopied: "링크를 복사했습니다.",
     toastLinkCopiedShare: "링크를 복사했습니다. 이미지는 '카드 저장'으로 받을 수 있어요.",
@@ -39,46 +42,71 @@ const translations = {
     dailyVerseTitle: "📖 오늘의 말씀", dailyPrayerTitle: "🙏 오늘의 기도", dailyMissionTitle: "📢 오늘의 작은 실천",
     saveCardBtn: "📸 카드 저장", streakPrefix: "🔥 ", streakSuffix: "일째 동행 중",
     streakStart: "🔥 동행을 시작하세요",
+    prayAlready: "오늘은 이미 기도 체인에 참여하셨습니다. 내일 다시 참여해주세요! 🙏",
+    prayDone: "오늘의 기도 체인에 함께하셨습니다! 🙏",
 
-    // 3) AI commentary & Paul AI
+    // 3) AI commentary
     aiTitle: "AI 성경 해설", aiPlaceholder: "예: 요한복음 3:16", aiBtn: "해설 보기",
     resultPlaceholder: "해설 결과가 여기에 표시됩니다.",
+    aiThinking: "Paul AI가 구절을 묵상하며 분석 중입니다... ⏳",
+    aiNeedVerse: "성경 구절을 입력해주세요.",
+    aiError: "해설을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
 
-    // 4) Community
+    // 4) Paul AI chat
+    chatGreeting: "평안하세요! 저는 바울 AI입니다. 오늘 믿음의 길에 어떤 도움이 필요하신가요? 나누고 싶은 구절이나 마음에 걸리는 일이 있으면 말씀해 주세요.",
+    chatPlaceholder: "바울 AI에게 물어보세요...",
+    chatThinking: "바울 AI가 답을 준비하고 있습니다…",
+    chatError: "답변을 받지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    chatDisclaimer: "바울 AI는 성경 말씀을 곁에서 묵상하도록 돕는 동반자입니다. 목회자나 공동체의 돌봄을 대신하지 않습니다.",
+
+    // 5) Community
     commTitle: "신앙 공동체",
     commSub: "우리는 하나 됨과 기도의 능력을 믿습니다. 함께 나누고 기도하며 영적 성장을 이뤄가세요.",
     commVision: "우리의 비전", commVisionDesc: "기술과 신앙의 간극을 메우고, 전 세계 믿음의 동역자들이 성경을 통해 교제할 수 있는 공간을 제공합니다.",
     commGlobal: "글로벌 파트너십", commGlobalDesc: "전 세계의 교회, 사역자들과 협력하여 기도로 연결된 신앙 네트워크를 구축합니다.",
-    contactTitle: "문의 및 동역하기", btnSubmit: "제출하기",
+    contactTitle: "문의 및 동역하기",
+    commIntro: "여러분의 목소리를 기다립니다. 파트너십, 기도 요청, 간증 나눔은 아래 양식으로 보내주세요.",
+    commFormCategory: "분류",
+    commCatPartnership: "파트너십 문의",
+    commCatIntercession: "기도 요청",
+    commCatTestimony: "간증 나누기",
+    commCatOther: "기타 문의",
+    commFormName: "이름 / 단체",
+    commFormNamePh: "이름을 적어 주세요",
+    commFormEmail: "이메일 주소",
+    commFormEmailPh: "example@email.com",
+    commFormMessage: "남길 말씀",
+    commFormMessagePh: "어떻게 도와드리거나 함께 기도하면 좋을까요?",
+    btnSubmit: "커뮤니티 팀에 보내기",
+    commFooterRights: "© 2026 영국 데일리 바이블. 그리스도 안에서 함께합니다.",
 
-    // 5) Blog
+    // 6) Blog
     blogTitle: "영적 블로그",
     blogSub: "말씀 묵상, 성경 공부 가이드, 커뮤니티 소식으로 신앙의 깊이를 더하세요.",
+    blogReadMore: "더 읽기 →",
+    blogBack: "블로그 목록으로",
+    blogNotFound: "글을 찾을 수 없습니다.",
+    blogEmpty: "아직 올라온 글이 없습니다.",
+    blogFooterRights: "© 2026 영국 데일리 바이블. 신앙의 걸음에 도움이 되는 이야기.",
 
-    // 6) Faith check
-    checkTitle: "주간 신앙 자가진단",
-    checkSub: "매주 자신의 신앙 상태를 점검하고 하나님과의 관계를 돌아보세요.",
-    checkBtn: "신앙 점검 시작하기",
-
-    // 7) Discipleship
-    discipleTitle: "AI 제자상 분석기",
-    discipleSub: "신앙 속 어떤 제자의 형상을 닮았는지 분석합니다.",
-    uploadBtn: "클릭하여 얼굴 사진 업로드",
-
-    // 8) Guestbook
+    // 7) Guestbook
     cmtTitle: "💬 은혜 나누기 (익명 방명록)",
     cmtBtn: "등록",
     cmtLoading: "댓글을 불러오는 중입니다... ⏳",
     cmtEmpty: "첫 번째 은혜의 나눔을 적어주세요!",
     cmtNamePh: "닉네임 (선택)",
     cmtTextPh: "따뜻한 나눔을 남겨주세요.",
+    cmtAnon: "익명의 성도",
+    cmtNeedText: "나눌 내용을 입력해주세요!",
+    cmtErrorLoad: "댓글을 불러오지 못했습니다.",
+    cmtErrorPost: "전송에 실패했습니다. 잠시 후 다시 시도해주세요.",
 
-    // 9) Footer
-    footer_rights: "© 2026 영국 데일리 바이블. Shared Faith for a Better World.",
+    // 8) Footer
+    footer_rights: "© 2026 영국 데일리 바이블. 더 나은 세상을 위한 함께하는 믿음.",
     footerAbout: "사이트 소개", footerPrivacy: "개인정보 처리방침", footerTerms: "이용 약관", footerContact: "문의하기",
     footerNetLabel: "함께하는 성경 채널", footerNetBlog: "성경 묵상 블로그", footerNetShorts: "성경 30초 쇼츠",
 
-    // 10) Bible quiz & Bible people (step 2)
+    // 9) Bible quiz & Bible people
     quizTitle: "성경 퀴즈",
     quizSub: "초등부와 새신자를 위한 짧은 성경 퀴즈입니다. 정답은 성경 말씀으로 풀어 드려요.",
     quizTodayLabel: "오늘의 퀴즈",
@@ -97,6 +125,7 @@ const translations = {
     quizMoreNote: "일곱 세트에 문제가 여섯에서 여덟 개씩 들어 있어요. 세상의 시작, 모세와 출애굽, 왕들과 선지자, 예수님의 생애, 기적, 비유, 그리고 성경 속 동물과 자연입니다.",
     quizSource: "성경 구절은 World English Bible 영국판(퍼블릭 도메인)을 따릅니다.",
     quizTryQuiz: "성경 퀴즈 풀기",
+    quizLoading: "문제를 불러오는 중…",
 
     peopleTitle: "성경 인물 도감",
     peopleSub: "성경 속 인물들을 한 장씩 만나 보세요. 이야기와 핵심 구절, 그리고 우리에게 주는 교훈이 담겨 있어요.",
@@ -122,12 +151,66 @@ const translations = {
     homeQuizCardBtn: "오늘의 퀴즈 풀기",
     homePeopleCardTitle: "성경 인물 도감",
     homePeopleCardDesc: "노아, 모세, 에스더… 이야기와 핵심 구절, 특징을 카드로 만나요.",
-    homePeopleCardBtn: "인물 만나 보기"
+    homePeopleCardBtn: "인물 만나 보기",
+
+    // 10) About
+    aboutTitle: "영국 데일리 바이블 소개",
+    aboutMission: "“매일 하나님의 말씀의 빛으로 하루를 밝히고, 함께하는 기도의 힘으로 세계의 믿는 이들을 잇습니다.”",
+    aboutP1: "영국 데일리 바이블은 “영적 성장을 누구나 곁에 두고, 함께 자라게 하자”는 작은 소망에서 시작했습니다. 하루 몇 분의 묵상이 한 사람의 삶을 바꿀 수 있다고 믿습니다.",
+    aboutVisionTitle: "우리의 비전",
+    aboutVisionP: "어디에 있든 모든 그리스도인이 세계 교회의 든든함을 느끼는 세상을 꿈꿉니다. 오늘의 말씀, 함께하는 기도 체인, 그리고 AI 도구로 신앙의 여정을 더 깊게 하는 자료를 나눕니다.",
+    aboutOfferTitle: "이런 것들을 나눕니다",
+    aboutOffer1: "오늘의 말씀: 두 언어로 준비된 구절과 묵상으로 은혜롭게 하루를 시작합니다.",
+    aboutOffer2: "함께하는 기도 네트워크: 짐을 나누고 서로를 위해 기도하는 자리입니다.",
+    aboutOffer3: "AI 성경 도구: 바울 AI와 함께 말씀을 더 깊이 이해하도록 돕습니다.",
+    aboutOffer4: "성경 탐험: 초등부와 새신자를 위한 퀴즈와 인물 도감을 제공합니다.",
+    aboutContactTitle: "문의하기",
+    aboutContactP: "문의, 도움 요청, 간증 나눔은 언제든 <a href=\"mailto:support@dailybible.uk\">support@dailybible.uk</a>로 보내주세요.",
+    aboutCta: "오늘부터 시작하기",
+    aboutFooterRights: "© 2026 영국 데일리 바이블. 함께 걷는 믿음.",
+
+    // 11) Privacy
+    privacyTitle: "개인정보 처리방침",
+    privacyUpdated: "최종 수정: 2026년 2월 21일",
+    privacyP1: "영국 데일리 바이블(dailybible.uk)은 방문자의 개인정보를 무엇보다 중요하게 생각합니다. 이 문서는 영국 데일리 바이블이 어떤 정보를 수집하고 기록하며, 그것을 어떻게 사용하는지 설명합니다.",
+    privacyH1: "1. 로그 파일",
+    privacyP2: "영국 데일리 바이블은 로그 파일을 사용하는 일반적인 방식을 따릅니다. 로그 파일은 방문자가 사이트를 찾았을 때 기록되며, IP 주소, 브라우저 종류, 인터넷 서비스 제공자, 방문 시각, 들어온 페이지와 나간 페이지, 클릭 수 등이 포함될 수 있습니다.",
+    privacyH2: "2. 쿠키와 웹 비콘",
+    privacyP3: "다른 웹사이트와 마찬가지로 영국 데일리 바이블은 쿠키를 사용합니다. 쿠키는 방문자의 설정과 방문한 페이지 정보를 저장하는 데 쓰이고, 브라우저 종류 등에 맞추어 화면을 더 편하게 보여주는 데 사용됩니다.",
+    privacyH3: "3. Google DoubleClick DART 쿠키",
+    privacyP4: "Google은 이 사이트의 제3자 광고 사업자 중 하나이며, DART 쿠키를 사용해 방문자가 방문한 페이지를 바탕으로 광고를 보여줍니다.",
+    privacyH4: "4. 광고 파트너",
+    privacyP5: "일부 광고 사업자는 쿠키와 웹 비콘을 사용할 수 있습니다. 광고 파트너로는 Google(AdSense)이 있으며, 각 사업자는 자체 개인정보 처리방침을 가지고 있습니다.",
+    privacyH5: "5. 동의",
+    privacyP6: "이 웹사이트를 이용함으로써 방문자는 이 개인정보 처리방침에 동의하는 것으로 봅니다.",
+    privacyReturn: "홈으로 돌아가기",
+    privacyFooterRights: "© 2026 영국 데일리 바이블. 신뢰를 먼저 생각합니다.",
+
+    // 12) Terms
+    termsTitle: "이용 약관",
+    termsP1: "이 웹사이트에 접속하는 것은 아래 약관에 동의하는 것으로 봅니다. 모든 약관에 동의하지 않으시면 영국 데일리 바이블을 계속 이용하지 마세요.",
+    termsH1: "1. 지적 재산권",
+    termsP2: "직접 소유한 콘텐츠를 제외하고, 이 약관에 따라 이 웹사이트에 담긴 모든 지적 재산권과 자료는 영국 데일리 바이블과 그 라이선스 제공자에게 있습니다.",
+    termsH2: "2. 이용 제한",
+    termsP3: "다음 행위는 허용되지 않습니다.",
+    termsR1: "출처를 밝히지 않고 사이트의 자료를 다른 매체에 게재하는 것",
+    termsR2: "사이트의 자료를 판매하거나 재허락, 상업적으로 이용하는 것",
+    termsR3: "사이트의 자료를 공개적으로 공연하거나 전시하는 것",
+    termsH3: "3. 이용자가 올린 콘텐츠",
+    termsP4: "이 약관에서 “이용자 콘텐츠”란 이용자가 이 웹사이트에 올린 음성, 영상, 글, 이미지 등 모든 자료를 뜻합니다. 이용자가 콘텐츠를 올리면 영국 데일리 바이블에 이를 사용할 수 있는 비독점적 권한을 주는 것으로 봅니다.",
+    termsH4: "4. 보증의 한계",
+    termsP5: "이 웹사이트는 있는 그대로 제공되며, 영국 데일리 바이블은 웹사이트와 그 자료에 대해 어떤 종류의 보증도 하지 않습니다.",
+    termsAccept: "동의하고 홈으로 돌아가기",
+    termsFooterRights: "© 2026 영국 데일리 바이블. 모두의 안전한 이용을 위해.",
+
+    // 13) 404
+    nfP1: "죄송합니다. 요청하신 페이지를 찾을 수 없습니다.",
+    nfP2: "주소가 정확한지 확인해 주세요.",
+    nfHome: "홈으로 돌아가기"
   },
   en: {
     // 1) Navigation
-    navHome: "Home", navDisciples: "AI Test", navCheck: "Check",
-    navCommunity: "Community", navPaulAI: "Paul AI", navBlog: "Blog",
+    navHome: "Home", navCommunity: "Community", navPaulAI: "Paul AI", navBlog: "Blog",
     navQuiz: "Quiz", navPeople: "People",
     site_logo: "British Daily Bible",
 
@@ -145,6 +228,10 @@ const translations = {
     verseMoodGrateful: "A verse to read with thanks",
     verseMoodJoyful: "A verse to rejoice in",
 
+    moodAnxious: "😰 Anxious",
+    moodGrateful: "🙏 Grateful",
+    moodJoyful: "✨ Joyful",
+
     toastSaved: "Verse card saved as an image.",
     toastCopied: "Link copied.",
     toastLinkCopiedShare: "Link copied. Use Save Card to keep the picture.",
@@ -161,46 +248,71 @@ const translations = {
     dailyVerseTitle: "📖 Today's Verse", dailyPrayerTitle: "🙏 Today's Prayer", dailyMissionTitle: "📢 Today's Mission",
     saveCardBtn: "📸 SAVE CARD", streakPrefix: "🔥 Day ", streakSuffix: " of walking together",
     streakStart: "🔥 Start walking with us",
+    prayAlready: "You have already joined the prayer chain today. Please join again tomorrow! 🙏",
+    prayDone: "You have joined today's prayer chain! 🙏",
 
-    // 3) AI commentary & Paul AI
+    // 3) AI commentary
     aiTitle: "AI Bible Verse Commentary", aiPlaceholder: "e.g., John 3:16", aiBtn: "Get Insight",
     resultPlaceholder: "Insight will appear here.",
+    aiThinking: "Paul AI is reflecting on the verse... ⏳",
+    aiNeedVerse: "Please enter a bible verse.",
+    aiError: "The commentary could not be loaded. Please try again in a moment.",
 
-    // 4) Community
+    // 4) Paul AI chat
+    chatGreeting: "Greetings! I am Paul AI. How can I support your faith journey today? Do you have a specific verse or concern you'd like to discuss?",
+    chatPlaceholder: "Ask Paul AI...",
+    chatThinking: "Paul AI is writing a reply…",
+    chatError: "No reply came back. Please try again in a moment.",
+    chatDisclaimer: "Paul AI is a companion for reflecting on Scripture. It does not replace the care of a pastor or a church community.",
+
+    // 5) Community
     commTitle: "Community of Faith",
     commSub: "We believe in the power of unity and shared prayer. Join us to share, pray, and grow spiritually together.",
     commVision: "Our Vision", commVisionDesc: "We aim to bridge the gap between technology and faith, providing a space where believers worldwide can fellowship through scripture.",
     commGlobal: "Global Partnership", commGlobalDesc: "We collaborate with churches and ministries globally to build a prayer-connected network of faith.",
-    contactTitle: "Get in Touch", btnSubmit: "Send Message",
+    contactTitle: "Get in Touch",
+    commIntro: "Your voice matters. Please use the form below to reach out about partnerships, prayer requests, or personal testimonies.",
+    commFormCategory: "Category",
+    commCatPartnership: "Partnership Inquiry",
+    commCatIntercession: "Prayer Request",
+    commCatTestimony: "Share Testimony",
+    commCatOther: "Other Inquiry",
+    commFormName: "Name / Organization",
+    commFormNamePh: "Your name",
+    commFormEmail: "Email Address",
+    commFormEmailPh: "example@email.com",
+    commFormMessage: "Message",
+    commFormMessagePh: "How can we help or pray for you?",
+    btnSubmit: "Send to Community Team",
+    commFooterRights: "© 2026 British Daily Bible. Better together in Christ.",
 
-    // 5) Blog
+    // 6) Blog
     blogTitle: "Spiritual Blog",
     blogSub: "Deepen your faith with our curated reflections, Bible study guides, and community testimonies.",
+    blogReadMore: "Read more →",
+    blogBack: "Back to all posts",
+    blogNotFound: "Post not found.",
+    blogEmpty: "No posts yet.",
+    blogFooterRights: "© 2026 British Daily Bible. Insights for your spiritual walk.",
 
-    // 6) Faith check
-    checkTitle: "Weekly Faith Self-Check",
-    checkSub: "Examine your spiritual state weekly and reflect on your relationship with God.",
-    checkBtn: "Start Faith Check",
-
-    // 7) Discipleship
-    discipleTitle: "AI Discipleship Analyzer",
-    discipleSub: "Analyze which biblical disciple's image reflects your faith journey.",
-    uploadBtn: "Click to upload face photo",
-
-    // 8) Guestbook
+    // 7) Guestbook
     cmtTitle: "💬 Fellowship (Anonymous Guestbook)",
     cmtBtn: "Post",
     cmtLoading: "Loading comments... ⏳",
     cmtEmpty: "Be the first to share your grace!",
     cmtNamePh: "Name (Optional)",
     cmtTextPh: "Leave a warm message here.",
+    cmtAnon: "Anonymous",
+    cmtNeedText: "Please enter your message!",
+    cmtErrorLoad: "Comments could not be loaded.",
+    cmtErrorPost: "Failed to post. Please try again.",
 
-    // 9) Footer
+    // 8) Footer
     footer_rights: "© 2026 British Daily Bible. Shared Faith for a Better World.",
     footerAbout: "About Us", footerPrivacy: "Privacy Policy", footerTerms: "Terms of Service", footerContact: "Contact Us",
     footerNetLabel: "Our Bible channels", footerNetBlog: "Bible Reflections", footerNetShorts: "30s Bible Shorts",
 
-    // 10) Bible quiz & Bible people (step 2)
+    // 9) Bible quiz & Bible people
     quizTitle: "Bible Quiz",
     quizSub: "Short questions for children and new believers — and every answer explained from Scripture.",
     quizTodayLabel: "Today's question",
@@ -219,6 +331,7 @@ const translations = {
     quizMoreNote: "Seven sets with six to eight questions each: the beginning of the world, Moses and the exodus, kings and prophets, the life of Jesus, his miracles, his parables, and the animals and plants of the Bible.",
     quizSource: "Scripture references follow the World English Bible, British Edition (public domain).",
     quizTryQuiz: "Play the Bible quiz",
+    quizLoading: "Loading the question…",
 
     peopleTitle: "Bible People",
     peopleSub: "Meet the men and women of Scripture, one card at a time — their story, their key verse and what they teach us.",
@@ -244,7 +357,62 @@ const translations = {
     homeQuizCardBtn: "Play today's quiz",
     homePeopleCardTitle: "Bible People",
     homePeopleCardDesc: "Meet Noah, Moses, Esther and more — story, key verse and traits on one card.",
-    homePeopleCardBtn: "Meet the people"
+    homePeopleCardBtn: "Meet the people",
+
+    // 10) About
+    aboutTitle: "About British Daily Bible",
+    aboutMission: "\"To illuminate every day with the light of God's Word and connect believers across the globe through the power of shared prayer.\"",
+    aboutP1: "British Daily Bible started with a simple mission: to make spiritual growth accessible and community-driven in the digital age. We believe that a few minutes of daily reflection on scripture can transform a life.",
+    aboutVisionTitle: "Our Vision",
+    aboutVisionP: "We envision a world where every Christian, wherever they are, can feel the strength of a global church. Through our Daily Verse, United Prayer Chain and AI tools, we share resources that deepen the journey of faith.",
+    aboutOfferTitle: "What we offer",
+    aboutOffer1: "Daily Scripture: a verse and a reflection in two languages, to start the day with grace.",
+    aboutOffer2: "United Prayer Network: a place to share burdens and lift one another up in prayer.",
+    aboutOffer3: "AI Bible tools: Paul AI helps you understand the Word more deeply.",
+    aboutOffer4: "Explore Scripture: a quiz and a people card collection for children and new believers.",
+    aboutContactTitle: "Contact Us",
+    aboutContactP: "For inquiries, support, or to share your testimony, write to us any time at <a href=\"mailto:support@dailybible.uk\">support@dailybible.uk</a>.",
+    aboutCta: "Start your journey today",
+    aboutFooterRights: "© 2026 British Daily Bible. Walking in faith, together.",
+
+    // 11) Privacy
+    privacyTitle: "Privacy Policy",
+    privacyUpdated: "Last updated: 21 February 2026",
+    privacyP1: "At British Daily Bible (accessible from dailybible.uk), one of our main priorities is the privacy of our visitors. This Privacy Policy explains what information British Daily Bible collects and records, and how we use it.",
+    privacyH1: "1. Log Files",
+    privacyP2: "British Daily Bible follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected includes internet protocol (IP) addresses, browser type, internet service provider, date and time stamp, referring and exit pages, and possibly the number of clicks.",
+    privacyH2: "2. Cookies and Web Beacons",
+    privacyP3: "Like any other website, British Daily Bible uses cookies. These cookies store information including visitors' preferences and the pages the visitor accessed, and are used to optimise the experience by tailoring our content to the visitor's browser type and other information.",
+    privacyH3: "3. Google DoubleClick DART Cookie",
+    privacyP4: "Google is one of the third-party vendors on our site. It also uses cookies, known as DART cookies, to serve ads to our visitors based on their visit to this site and other sites on the internet.",
+    privacyH4: "4. Our Advertising Partners",
+    privacyP5: "Some advertisers on our site may use cookies and web beacons. Our advertising partner is Google (AdSense), and each partner has its own privacy policy for its use of user data.",
+    privacyH5: "5. Consent",
+    privacyP6: "By using our website, you consent to our Privacy Policy and agree to its terms.",
+    privacyReturn: "Return to Home",
+    privacyFooterRights: "© 2026 British Daily Bible. Your trust is our priority.",
+
+    // 12) Terms
+    termsTitle: "Terms of Service",
+    termsP1: "By accessing this website, we assume you accept these terms and conditions. Do not continue to use British Daily Bible if you do not agree to all of the terms stated on this page.",
+    termsH1: "1. Intellectual Property Rights",
+    termsP2: "Other than the content you own, under these Terms British Daily Bible and/or its licensors own all the intellectual property rights and materials contained in this website.",
+    termsH2: "2. Restrictions",
+    termsP3: "You are specifically restricted from all of the following:",
+    termsR1: "Publishing any website material in any other media without credit.",
+    termsR2: "Selling, sublicensing and/or otherwise commercialising any website material.",
+    termsR3: "Publicly performing and/or showing any website material.",
+    termsH3: "3. Your Content",
+    termsP4: "In these Terms, \"Your Content\" means any audio, video, text, image or other material you choose to display on this website. By displaying Your Content, you grant British Daily Bible a non-exclusive licence to use it.",
+    termsH4: "4. No Warranties",
+    termsP5: "This website is provided \"as is\", with all faults, and British Daily Bible makes no representations or warranties of any kind relating to this website or the materials on it.",
+    termsAccept: "Accept and Return Home",
+    termsFooterRights: "© 2026 British Daily Bible. Safe and fair for everyone.",
+
+    // 13) 404
+    nfP1: "Sorry, the page you asked for could not be found.",
+    nfP2: "Please check that the address is correct.",
+    nfHome: "Back to the home page"
   }
 };
 
@@ -302,9 +470,16 @@ function applyLanguage(lang) {
   } catch (e) {}
 }
 
-// 다른 스크립트(daily-verse.js)도 같은 문구를 쓸 수 있게 열어 둡니다.
+// 다른 스크립트(daily-verse.js, 각 페이지)도 같은 문구를 쓸 수 있게 열어 둡니다.
 window.BDB_I18N = translations;
 window.applyLanguage = applyLanguage;
+window.bdbLang = function () {
+  try { return localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) { return 'en'; }
+};
+window.bdbT = function (key, fallback) {
+  const dict = translations[window.bdbLang()];
+  return (dict && dict[key]) || fallback || key;
+};
 
 // --- [3. 초기화] : 영어가 기본, 한국어는 방문자가 고를 때만 ---
 document.addEventListener('DOMContentLoaded', () => {

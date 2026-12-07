@@ -10,7 +10,7 @@
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            t=l.createElement(r);t.async=1;t.src="https://clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "vksmkum9bc");
     </script>
@@ -39,18 +39,16 @@
                 <div class="nav-logo"><a href="/" data-i18n="site_logo">British Daily Bible</a></div>
                 <ul class="nav-links">
                     <li><a href="/" data-i18n="navHome">Home</a></li>
-                    <li><a href="/disciple-test" data-i18n="navDisciples">AI Test</a></li>
-                    <li><a href="/faith-checkup" data-i18n="navCheck">Check</a></li>
+                    <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
+                    <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                     <li><a href="/community" class="active" data-i18n="navCommunity">Community</a></li>
                     <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                     <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
-                    <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
-                    <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                 </ul>
                 <div class="lang-switcher">
                     <select class="lang-selector" aria-label="Select Language" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
-                        <option value="ko">KO</option>
                         <option value="en">EN</option>
+                        <option value="ko">KO</option>
                     </select>
                 </div>
             </nav>
@@ -76,28 +74,28 @@
 
         <div class="card" style="max-width: 700px; margin: 0 auto;">
             <h2 style="text-align: center; margin-bottom: 25px;" data-i18n="contactTitle">Get in Touch</h2>
-            <p style="text-align: center; margin-bottom: 30px; color: #7F8C8D;">Your voice matters. Please use the form below to reach out to our team regarding partnerships, prayer requests, or personal testimonies.</p>
+            <p style="text-align: center; margin-bottom: 30px; color: #7F8C8D;" data-i18n="commIntro">Your voice matters. Please use the form below to reach out about partnerships, prayer requests, or personal testimonies.</p>
             <form action="https://formspree.io/f/mnjbvgdq" method="POST">
                 <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; color: #34495E; font-weight: 600;">Category</label>
+                    <label style="display: block; margin-bottom: 5px; color: #34495E; font-weight: 600;" data-i18n="commFormCategory">Category</label>
                     <select name="category" class="input-box" required style="width: 100%; border: 1px solid #E0D7C6; padding: 12px; border-radius: 8px; background: #fff;">
-                        <option value="Partnership">Partnership Inquiry</option>
-                        <option value="Intercession">Prayer Request</option>
-                        <option value="Testimony">Share Testimony</option>
-                        <option value="Other">Other Inquiry</option>
+                        <option value="Partnership" data-i18n="commCatPartnership">Partnership Inquiry</option>
+                        <option value="Intercession" data-i18n="commCatIntercession">Prayer Request</option>
+                        <option value="Testimony" data-i18n="commCatTestimony">Share Testimony</option>
+                        <option value="Other" data-i18n="commCatOther">Other Inquiry</option>
                     </select>
                 </div>
                 <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; color: #34495E; font-weight: 600;">Name / Organization</label>
-                    <input type="text" name="name" class="input-box" required placeholder="Your Name">
+                    <label style="display: block; margin-bottom: 5px; color: #34495E; font-weight: 600;" data-i18n="commFormName">Name / Organization</label>
+                    <input type="text" name="name" class="input-box" required data-i18n-placeholder="commFormNamePh" placeholder="Your name">
                 </div>
                 <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; color: #34495E; font-weight: 600;">Email Address</label>
-                    <input type="email" name="_replyto" class="input-box" required placeholder="example@email.com">
+                    <label style="display: block; margin-bottom: 5px; color: #34495E; font-weight: 600;" data-i18n="commFormEmail">Email Address</label>
+                    <input type="email" name="_replyto" class="input-box" required data-i18n-placeholder="commFormEmailPh" placeholder="example@email.com">
                 </div>
                 <div style="margin-bottom: 20px;">
-                    <label style="display: block; margin-bottom: 5px; color: #34495E; font-weight: 600;">Message</label>
-                    <textarea name="message" class="input-box" required placeholder="How can we help or pray for you?" style="height: 150px;"></textarea>
+                    <label style="display: block; margin-bottom: 5px; color: #34495E; font-weight: 600;" data-i18n="commFormMessage">Message</label>
+                    <textarea name="message" class="input-box" required data-i18n-placeholder="commFormMessagePh" placeholder="How can we help or pray for you?" style="height: 150px;"></textarea>
                 </div>
                 <button type="submit" class="primary-btn" style="width: 100%;" data-i18n="btnSubmit">Send to Community Team</button>
             </form>
@@ -108,16 +106,16 @@
     <section class="container" style="padding: 0 20px 60px;">
         <div class="card" style="max-width: 700px; margin: 0 auto; padding: 40px 20px;">
             <div class="comments-wrapper">
-                <h3 data-i18n="cmtTitle" style="color: #333; margin-bottom: 20px;">💬 은혜 나누기 (익명 방명록)</h3>
-                
+                <h3 data-i18n="cmtTitle" style="color: #333; margin-bottom: 20px;">💬 Fellowship (Anonymous Guestbook)</h3>
+
                 <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-                    <input type="text" id="cmtName" data-i18n-placeholder="cmtNamePh" placeholder="닉네임 (선택)" style="flex: 1; min-width: 150px; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
-                    <input type="text" id="cmtText" data-i18n-placeholder="cmtTextPh" placeholder="따뜻한 나눔을 남겨주세요." style="flex: 3; min-width: 200px; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
-                    <button id="submitCmtBtn" data-i18n="cmtBtn" style="flex: 1; min-width: 80px; background: #ea580c; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; padding: 12px;">등록</button>
+                    <input type="text" id="cmtName" data-i18n-placeholder="cmtNamePh" placeholder="Name (Optional)" style="flex: 1; min-width: 150px; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    <input type="text" id="cmtText" data-i18n-placeholder="cmtTextPh" placeholder="Leave a warm message here." style="flex: 3; min-width: 200px; padding: 12px; border: 1px solid #ccc; border-radius: 8px;">
+                    <button id="submitCmtBtn" data-i18n="cmtBtn" style="flex: 1; min-width: 80px; background: #ea580c; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; padding: 12px;">Post</button>
                 </div>
 
                 <div id="commentsList" style="background: #fafafa; padding: 20px; border-radius: 10px; max-height: 500px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;">
-                    <p style="text-align: center; color: #888;" id="cmtLoadingText" data-i18n="cmtLoading">댓글을 불러오는 중입니다... ⏳</p>
+                    <p style="text-align: center; color: #888;" id="cmtLoadingText" data-i18n="cmtLoading">Loading comments... ⏳</p>
                 </div>
             </div>
         </div>
@@ -125,11 +123,12 @@
 
     <footer role="contentinfo" style="padding: 60px 0; text-align: center; border-top: 1px solid #eee;">
         <div class="container">
-            <p>© 2026 British Daily Bible. Better together in Christ.</p>
-            <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px;">
-                <a href="/about">About Us</a>
-                <a href="/privacy">Privacy Policy</a>
-                <a href="/terms">Terms</a>
+            <p data-i18n="commFooterRights">© 2026 British Daily Bible. Better together in Christ.</p>
+            <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="/about" data-i18n="footerAbout">About Us</a>
+                <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+                <a href="/terms" data-i18n="footerTerms">Terms of Service</a>
+                <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
             </nav>
             <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
                 <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
@@ -140,80 +139,117 @@
     </footer>
 
     <!-- Logic Scripts -->
-    <script type="module" src="firebase-config.js" defer></script>
-    <script type="module" src="main.js?v=3.2" defer></script>
-    <script src="lang.js?v=3.8"></script>
-
+    <script src="lang.js?v=4.0"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const submitBtn = document.getElementById('submitCmtBtn');
-            const nameInput = document.getElementById('cmtName');
-            const textInput = document.getElementById('cmtText');
-            const commentsList = document.getElementById('commentsList');
+        // Anonymous guestbook: read and post through /api/comments.
+        (function () {
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+
+            function escapeHtml(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            }
+
+            function displayName(nickname) {
+                const name = String(nickname || '').trim();
+                if (!name || name === '익명의 성도') return t('cmtAnon', 'Anonymous');
+                return name;
+            }
+
+            function renderComments(data) {
+                const list = document.getElementById('commentsList');
+                if (!list) return;
+                list.innerHTML = '';
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    const empty = document.createElement('p');
+                    empty.style.cssText = 'text-align:center; color:#888;';
+                    empty.setAttribute('data-i18n', 'cmtEmpty');
+                    empty.textContent = t('cmtEmpty', 'Be the first to share your grace!');
+                    list.appendChild(empty);
+                    return;
+                }
+
+                data.forEach(function (cmt) {
+                    const item = document.createElement('div');
+                    item.style.cssText = 'background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);';
+
+                    const head = document.createElement('div');
+                    head.style.cssText = 'display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #eee; padding-bottom: 5px; flex-wrap: wrap;';
+
+                    const name = document.createElement('strong');
+                    name.style.color = '#333';
+                    name.textContent = '👤 ' + displayName(cmt.nickname);
+
+                    const when = document.createElement('span');
+                    when.style.cssText = 'font-size: 0.85em; color: #999;';
+                    when.textContent = cmt.date || '';
+
+                    const body = document.createElement('p');
+                    body.style.cssText = 'margin: 0; color: #555; line-height: 1.5; word-break: break-word;';
+                    body.textContent = cmt.text || '';
+
+                    head.appendChild(name);
+                    head.appendChild(when);
+                    item.appendChild(head);
+                    item.appendChild(body);
+                    list.appendChild(item);
+                });
+            }
 
             async function loadComments() {
+                const list = document.getElementById('commentsList');
+                if (!list) return;
                 try {
                     const res = await fetch('/api/comments');
-                    const data = await res.json();
-                    if (commentsList) {
-                        commentsList.innerHTML = '';
-                        if (data.length === 0) {
-                            const lang = localStorage.getItem('userLang') || 'en';
-                            const emptyMsg = lang === 'en' ? "Be the first to share your grace!" : "첫 번째 은혜의 나눔을 적어주세요!";
-                            commentsList.innerHTML = `<p style="text-align:center; color:#888;" data-i18n="cmtEmpty">${emptyMsg}</p>`;
-                            return;
-                        }
-                        data.forEach(cmt => {
-                            const div = document.createElement('div');
-                            div.style.cssText = "background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);";
-                            div.innerHTML = `
-                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #eee; padding-bottom: 5px; flex-wrap: wrap;">
-                                    <strong style="color: #333;">👤 ${cmt.nickname}</strong>
-                                    <span style="font-size: 0.85em; color: #999;">${cmt.date}</span>
-                                </div>
-                                <p style="margin: 0; color: #555; line-height: 1.5; word-break: break-all;">${cmt.text}</p>
-                            `;
-                            commentsList.appendChild(div);
-                        });
-                    }
+                    renderComments(await res.json());
                 } catch (error) {
-                    if (commentsList) commentsList.innerHTML = `<p style="text-align:center; color:red;">댓글을 불러오지 못했습니다.</p>`;
+                    list.innerHTML = '';
+                    const failed = document.createElement('p');
+                    failed.style.cssText = 'text-align:center; color:#c0392b;';
+                    failed.textContent = t('cmtErrorLoad', 'Comments could not be loaded.');
+                    list.appendChild(failed);
                 }
             }
 
-            if (commentsList) loadComments();
+            document.addEventListener('DOMContentLoaded', function () {
+                const submitBtn = document.getElementById('submitCmtBtn');
+                const nameInput = document.getElementById('cmtName');
+                const textInput = document.getElementById('cmtText');
 
-            if (submitBtn) {
-                submitBtn.addEventListener('click', async () => {
+                loadComments();
+
+                if (!submitBtn) return;
+                submitBtn.addEventListener('click', async function () {
                     const text = textInput.value.trim();
                     const nickname = nameInput.value.trim();
                     if (!text) {
-                        const lang = localStorage.getItem('userLang') || 'en';
-                        alert(lang === 'en' ? "Please enter your message!" : "댓글 내용을 입력해주세요!");
+                        alert(t('cmtNeedText', 'Please enter your message!'));
                         return;
                     }
                     submitBtn.disabled = true;
-                    submitBtn.innerText = "⏳";
+                    submitBtn.innerText = '⏳';
                     try {
                         const res = await fetch('/api/comments', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ nickname, text })
+                            body: JSON.stringify({ nickname: nickname, text: text })
                         });
-                        if (!res.ok) throw new Error("Post failed");
+                        if (!res.ok) throw new Error('Post failed');
                         textInput.value = '';
-                        await loadComments(); 
+                        await loadComments();
                     } catch (error) {
-                        const lang = localStorage.getItem('userLang') || 'en';
-                        alert(lang === 'en' ? "Failed to post. Please try again." : "전송에 실패했습니다. 잠시 후 다시 시도해주세요.");
+                        alert(t('cmtErrorPost', 'Failed to post. Please try again.'));
                     } finally {
                         submitBtn.disabled = false;
-                        const lang = localStorage.getItem('userLang') || 'en';
-                        submitBtn.innerText = lang === 'en' ? "Post" : "등록"; 
+                        if (window.applyLanguage) window.applyLanguage(window.bdbLang());
                     }
                 });
-            }
-        });
+            });
+
+            document.addEventListener('bdb:langchange', loadComments);
+        })();
     </script>
 </body>
 </html>

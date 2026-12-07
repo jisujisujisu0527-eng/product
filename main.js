@@ -117,14 +117,16 @@ window.getExplanation = function () {
     var input = document.getElementById('verseInput');
     var box = document.getElementById('resultBox');
     if (!input || !box) return;
+    var t = function (key, fallback) {
+        return window.bdbT ? window.bdbT(key, fallback) : fallback;
+    };
     var verse = input.value.trim();
     if (!verse) {
-        box.innerText = 'Please enter a Bible verse.';
+        box.innerText = t('aiNeedVerse', 'Please enter a bible verse.');
         return;
     }
-    var select = document.getElementById('langSelect');
-    var lang = select ? select.value : 'en';
-    box.innerText = lang === 'ko' ? 'Paul AI가 묵상 중입니다... ⏳' : 'Paul AI is reflecting on the scripture... ⏳';
+    var lang = window.bdbLang ? window.bdbLang() : 'en';
+    box.innerText = t('aiThinking', 'Paul AI is reflecting on the scripture... ⏳');
     fetch('/api/explain', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -132,11 +134,9 @@ window.getExplanation = function () {
     })
         .then(function (res) { return res.json(); })
         .then(function (data) {
-            box.innerText = data.explanation || ('Error: ' + (data.error || 'Unknown issue'));
+            box.innerText = data.explanation || t('aiError', 'The commentary could not be loaded. Please try again in a moment.');
         })
         .catch(function () {
-            box.innerText = lang === 'ko'
-                ? 'Paul AI와 연결하는 중 오류가 발생했습니다. 나중에 다시 시도해주세요.'
-                : 'An error occurred while connecting to Paul AI. Please try again later.';
+            box.innerText = t('aiError', 'The commentary could not be loaded. Please try again in a moment.');
         });
 };

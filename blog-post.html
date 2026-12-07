@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            t=l.createElement(r);t.async=1;t.src="https://clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "vksmkum9bc");
     </script>
@@ -44,24 +44,22 @@
 <body>
     <header>
         <div class="container">
-            <nav class="navbar">
+            <nav class="navbar" aria-label="Main Navigation">
                 <div class="nav-logo">
                     <a href="/" data-i18n="site_logo">British Daily Bible</a>
                 </div>
                 <ul class="nav-links">
                     <li><a href="/" data-i18n="navHome">Home</a></li>
-                    <li><a href="/disciple-test" data-i18n="navDisciples">AI Test</a></li>
-                    <li><a href="/faith-checkup" data-i18n="navCheck">Check</a></li>
-                    <li><a href="/community" data-i18n="navCommunity">Community</a></li>
-                    <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
-                    <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                     <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
                     <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
+                    <li><a href="/community" data-i18n="navCommunity">Community</a></li>
+                    <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
+                    <li><a href="/blog" class="active" data-i18n="navBlog">Blog</a></li>
                 </ul>
                 <div class="lang-switcher">
-                    <select class="lang-selector" id="lang-select" style="padding: 5px 10px; border-radius: 15px; background: white; border: 1px solid #ddd; color: #333; font-family: inherit;">
-                        <option value="ko">KO</option>
+                    <select class="lang-selector" aria-label="Select Language" style="padding: 5px 10px; border-radius: 15px; background: white; border: 1px solid #ddd; color: #333; font-family: inherit;">
                         <option value="en">EN</option>
+                        <option value="ko">KO</option>
                     </select>
                 </div>
             </nav>
@@ -70,62 +68,85 @@
 
     <main>
         <div class="container blog-detail-container">
-            <div id="post-content-area"><p>Loading...</p></div>
+            <div id="post-content-area" aria-live="polite"></div>
             <div class="action-bar">
                 <a href="/blog" class="back-btn" id="back-btn-text">
-                    <i class="fas fa-arrow-left"></i> <span data-i18n="navBlog">Back to List</span>
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-i18n="blogBack">Back to all posts</span>
                 </a>
             </div>
         </div>
     </main>
 
-    <footer>
+    <footer role="contentinfo" style="padding: 40px 0; text-align: center; border-top: 1px solid #eee;">
         <div class="container">
-            <div class="footer-content">
-                <p data-i18n="footer_rights">© 2026 British Daily Bible. All rights reserved.</p>
-                <nav class="footer-nav">
-                    <a href="/privacy">Privacy</a>
-                    <a href="/terms">Terms</a>
-                    <a href="/about">About</a>
-                </nav>
-                <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
-                    <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
-                    <a href="https://www.fastfeetnews.site" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
-                    <a href="https://www.youtube.com/@Blingpang" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>
-                </nav>
-            </div>
+            <p data-i18n="blogFooterRights">© 2026 British Daily Bible. Insights for your spiritual walk.</p>
+            <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="/about" data-i18n="footerAbout">About Us</a>
+                <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+                <a href="/terms" data-i18n="footerTerms">Terms of Service</a>
+                <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
+            </nav>
+            <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
+                <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
+                <a href="https://www.fastfeetnews.site" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
+                <a href="https://www.youtube.com/@Blingpang" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>
+            </nav>
         </div>
     </footer>
 
-    <script src="blog-data.js"></script>
-    <script type="module" src="firebase-firestore-service.js"></script>
-    <script type="module" src="main.js?v=3.2" defer></script>
-    <script src="lang.js?v=3.8"></script>
+    <script src="blog-data.js?v=3"></script>
+    <script src="lang.js?v=4.0"></script>
     <script>
-        function loadPost() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const postId = parseInt(urlParams.get('id'));
-            const post = blogPosts.find(p => p.id === postId);
-            const container = document.getElementById('post-content-area');
-            const currentLang = localStorage.getItem('userLang') || 'en';
-            
-            if (post) {
-                const data = post[currentLang] || post['en'];
-                let mediaHtml = post.hasVideo ? `<div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${post.videoId}?rel=0&modestbranding=1" title="${data.title}" frameborder="0" allowfullscreen></iframe></div>` : `<div class="alternate-content">${data.alternateContent || ""}</div>`;
-                container.innerHTML = `<div class="post-header"><span class="post-date">${post.date}</span><h1 class="post-title">${data.title}</h1></div>${mediaHtml}<div class="post-content">${data.content || ''}</div>`;
-                document.title = `${data.title} | Daily Bible Verse`;
-            } else { 
-                container.innerHTML = '<h2>Post Not Found.</h2>'; 
-            }
-        }
+        (function () {
+            const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+            const lang = () => (window.bdbLang ? window.bdbLang() : 'en');
 
-        window.addEventListener('DOMContentLoaded', loadPost);
-        // lang.js might need a way to notify content change if needed, but for now simple reload or event listener
-        document.querySelectorAll('.lang-selector').forEach(select => {
-            select.addEventListener('change', () => {
-                setTimeout(loadPost, 100); // small delay to let localStorage update
-            });
-        });
+            function formatDate(value) {
+                const parts = String(value || '').split('-').map(Number);
+                if (parts.length !== 3 || !parts[0]) return value || '';
+                const d = new Date(parts[0], parts[1] - 1, parts[2]);
+                try {
+                    return lang() === 'ko'
+                        ? d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })
+                        : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+                } catch (e) {
+                    return value;
+                }
+            }
+
+            function escapeHtml(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            }
+
+            function loadPost() {
+                const container = document.getElementById('post-content-area');
+                if (!container) return;
+                const postId = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
+                const post = (typeof blogPosts !== 'undefined') ? blogPosts.find(p => p.id === postId) : null;
+
+                if (!post) {
+                    container.innerHTML = '';
+                    const missing = document.createElement('h2');
+                    missing.style.textAlign = 'center';
+                    missing.textContent = t('blogNotFound', 'Post not found.');
+                    container.appendChild(missing);
+                    return;
+                }
+
+                const data = post[lang()] || post.en || {};
+                const mediaHtml = post.hasVideo && post.videoId
+                    ? `<div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(post.videoId)}?rel=0&modestbranding=1" title="${escapeHtml(data.title)}" frameborder="0" allowfullscreen></iframe></div>`
+                    : (data.alternateContent ? `<div class="alternate-content">${data.alternateContent}</div>` : '');
+
+                container.innerHTML = `<div class="post-header"><span class="post-date">${escapeHtml(formatDate(post.date))}</span><h1 class="post-title">${escapeHtml(data.title)}</h1></div>${mediaHtml}<div class="post-content">${data.content || ''}</div>`;
+                document.title = `${data.title} | British Daily Bible`;
+            }
+
+            document.addEventListener('DOMContentLoaded', loadPost);
+            document.addEventListener('bdb:langchange', loadPost);
+        })();
     </script>
 </body>
 </html>

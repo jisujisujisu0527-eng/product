@@ -73,7 +73,7 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=3.8"></script>
+    <script src="lang.js?v=4.0"></script>
     <script src="bible-quiz-data.js?v=3"></script>
     <script src="bible-explore.js?v=5"></script>
 </head>
@@ -87,8 +87,6 @@
                     <li><a href="/" data-i18n="navHome">Home</a></li>
                     <li><a href="/bible-quiz" class="active" data-i18n="navQuiz">Quiz</a></li>
                     <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
-                    <li><a href="/disciple-test" data-i18n="navDisciples">AI Test</a></li>
-                    <li><a href="/faith-checkup" data-i18n="navCheck">Check</a></li>
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
                     <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                     <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
@@ -116,7 +114,7 @@
                     <span id="quiz-meta">Today's question</span>
                     <span id="quiz-length"></span>
                 </div>
-                <h2 class="quiz-question" id="quiz-question">Loading the question…</h2>
+                <h2 class="quiz-question" id="quiz-question" data-i18n="quizLoading">Loading the question…</h2>
                 <div class="quiz-options" id="quiz-options"></div>
 
                 <div class="quiz-feedback" id="quiz-feedback" hidden></div>
@@ -132,7 +130,7 @@
 
             <section class="card quiz-more" aria-labelledby="quiz-more-title">
                 <h2 id="quiz-more-title" class="classic-serif" data-i18n="quizPickSet">Pick a question set</h2>
-                <p data-i18n="quizMoreNote">Seven sets, six questions each: the beginning of the world, Moses and the exodus, kings and prophets, the life of Jesus, his miracles, his parables, and the animals and plants of the Bible.</p>                <div class="quiz-more-links">
+                <p data-i18n="quizMoreNote">Seven sets with six to eight questions each: the beginning of the world, Moses and the exodus, kings and prophets, the life of Jesus, his miracles, his parables, and the animals and plants of the Bible.</p>                <div class="quiz-more-links">
                     <a class="btn-outline" href="/bible-people" data-i18n="homePeopleCardBtn">Meet the people</a>
                     <a class="btn-outline" href="/" data-i18n="navHome">Home</a>
                 </div>

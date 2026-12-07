@@ -4,7 +4,7 @@
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            t=l.createElement(r);t.async=1;t.src="https://clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "vksmkum9bc");
     </script>
@@ -30,21 +30,20 @@
 <body>
     <header role="banner">
         <div class="container">
-            <nav class="navbar">
+            <nav class="navbar" aria-label="Main Navigation">
                 <div class="nav-logo"><a href="/" data-i18n="site_logo">British Daily Bible</a></div>
                 <ul class="nav-links">
                     <li><a href="/" data-i18n="navHome">Home</a></li>
-                    <li><a href="/disciple-test" data-i18n="navDisciples">AI Test</a></li>
-                    <li><a href="/faith-checkup" data-i18n="navCheck">Check</a></li>
-                    <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                     <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
                     <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
+                    <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
+                    <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                 </ul>
                 <div class="lang-switcher">
                     <select class="lang-selector" aria-label="Select Language" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
-                        <option value="ko">KO</option>
                         <option value="en">EN</option>
+                        <option value="ko">KO</option>
                     </select>
                 </div>
             </nav>
@@ -52,41 +51,49 @@
     </header>
 
     <main class="container about-section" style="padding: 60px 20px;">
-        <h1>About British Daily Bible</h1>
-        
-        <div class="mission-box">
+        <h1 data-i18n="aboutTitle">About British Daily Bible</h1>
+
+        <div class="mission-box" data-i18n="aboutMission">
             "To illuminate every day with the light of God's Word and connect believers across the globe through the power of shared prayer."
         </div>
 
-        <p>British Daily Bible started with a simple mission: to make spiritual growth accessible and community-driven in the digital age. We believe that a few minutes of daily reflection on scripture can transform a life.</p>
+        <p data-i18n="aboutP1">British Daily Bible started with a simple mission: to make spiritual growth accessible and community-driven in the digital age. We believe that a few minutes of daily reflection on scripture can transform a life.</p>
 
-        <h2>Our Vision</h2>
-        <p>We envision a world where every Christian, regardless of their location, can feel the strength of a global church. Through our Daily Verse, Global Prayer Chain, and AI-driven spiritual tools, we provide the resources to deepen your faith journey.</p>
+        <h2 data-i18n="aboutVisionTitle">Our Vision</h2>
+        <p data-i18n="aboutVisionP">We envision a world where every Christian, wherever they are, can feel the strength of a global church. Through our Daily Verse, United Prayer Chain and AI tools, we share resources that deepen the journey of faith.</p>
 
-        <h2>What We Offer</h2>
+        <h2 data-i18n="aboutOfferTitle">What we offer</h2>
         <ul>
-            <li><strong>Daily Scripture:</strong> Hand-picked verses in multiple languages to start your day with grace.</li>
-            <li><strong>Global Prayer Network:</strong> A real-time platform to share burdens and lift each other up in prayer.</li>
-            <li><strong>Spiritual AI Tools:</strong> Innovative technology to help you reflect on your faith and understand the Word deeper.</li>
-            <li><strong>Community Insights:</strong> A space for shared wisdom and encouragement.</li>
+            <li data-i18n="aboutOffer1">Daily Scripture: a verse and a reflection in two languages, to start the day with grace.</li>
+            <li data-i18n="aboutOffer2">United Prayer Network: a place to share burdens and lift one another up in prayer.</li>
+            <li data-i18n="aboutOffer3">AI Bible tools: Paul AI helps you understand the Word more deeply.</li>
+            <li data-i18n="aboutOffer4">Explore Scripture: a quiz and a people card collection for children and new believers.</li>
         </ul>
 
-        <h2>Contact Us</h2>
-        <p>We would love to hear from you. For inquiries, support, or sharing your testimony, please reach out to us at <a href="mailto:support@dailybible.uk">support@dailybible.uk</a>.</p>
+        <h2 data-i18n="aboutContactTitle">Contact Us</h2>
+        <p data-i18n="aboutContactP">For inquiries, support, or to share your testimony, write to us any time at <a href="mailto:support@dailybible.uk">support@dailybible.uk</a>.</p>
 
         <div style="margin-top: 50px;">
-            <a href="/" class="primary-btn">Start Your Journey Today</a>
+            <a href="/" class="primary-btn" data-i18n="aboutCta">Start your journey today</a>
         </div>
     </main>
 
     <footer style="padding: 40px 0; text-align: center; border-top: 1px solid #eee;">
-        <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
-            <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
-            <a href="https://www.fastfeetnews.site" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
-            <a href="https://www.youtube.com/@Blingpang" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>
-        </nav>
-        <p data-i18n="footer_rights">© 2026 British Daily Bible. Walking in faith, together.</p>
+        <div class="container">
+            <p data-i18n="aboutFooterRights">© 2026 British Daily Bible. Walking in faith, together.</p>
+            <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="/about" data-i18n="footerAbout">About Us</a>
+                <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+                <a href="/terms" data-i18n="footerTerms">Terms of Service</a>
+                <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
+            </nav>
+            <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
+                <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
+                <a href="https://www.fastfeetnews.site" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
+                <a href="https://www.youtube.com/@Blingpang" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>
+            </nav>
+        </div>
     </footer>
-    <script src="lang.js?v=3.8"></script>
+    <script src="lang.js?v=4.0"></script>
 </body>
 </html>

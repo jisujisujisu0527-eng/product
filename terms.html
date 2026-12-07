@@ -4,7 +4,7 @@
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            t=l.createElement(r);t.async=1;t.src="https://clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "vksmkum9bc");
     </script>
@@ -18,6 +18,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Service - British Daily Bible</title>
+    <meta name="description" content="Terms of Service for British Daily Bible.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css?v=3.6">
     <style>
@@ -28,21 +29,20 @@
 <body>
     <header role="banner">
         <div class="container">
-            <nav class="navbar">
+            <nav class="navbar" aria-label="Main Navigation">
                 <div class="nav-logo"><a href="/" data-i18n="site_logo">British Daily Bible</a></div>
                 <ul class="nav-links">
                     <li><a href="/" data-i18n="navHome">Home</a></li>
-                    <li><a href="/disciple-test" data-i18n="navDisciples">AI Test</a></li>
-                    <li><a href="/faith-checkup" data-i18n="navCheck">Check</a></li>
-                    <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                     <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
                     <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
+                    <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
+                    <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                 </ul>
                 <div class="lang-switcher">
                     <select class="lang-selector" aria-label="Select Language" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
-                        <option value="ko">KO</option>
                         <option value="en">EN</option>
+                        <option value="ko">KO</option>
                     </select>
                 </div>
             </nav>
@@ -50,30 +50,47 @@
     </header>
 
     <main class="container terms-container" style="padding: 60px 20px;">
-        <h1>Terms of Service</h1>
-        <p>By accessing this website, we assume you accept these terms and conditions. Do not continue to use British Daily Bible if you do not agree to all of the terms and conditions stated on this page.</p>
+        <h1 data-i18n="termsTitle">Terms of Service</h1>
+        <p data-i18n="termsP1">By accessing this website, we assume you accept these terms and conditions. Do not continue to use British Daily Bible if you do not agree to all of the terms stated on this page.</p>
 
-        <h2>1. Intellectual Property Rights</h2>
-        <p>Other than the content you own, under these Terms, British Daily Bible and/or its licensors own all the intellectual property rights and materials contained in this Website.</p>
+        <h2 data-i18n="termsH1">1. Intellectual Property Rights</h2>
+        <p data-i18n="termsP2">Other than the content you own, under these Terms British Daily Bible and/or its licensors own all the intellectual property rights and materials contained in this website.</p>
 
-        <h2>2. Restrictions</h2>
-        <p>You are specifically restricted from all of the following:</p>
+        <h2 data-i18n="termsH2">2. Restrictions</h2>
+        <p data-i18n="termsP3">You are specifically restricted from all of the following:</p>
         <ul>
-            <li>Publishing any Website material in any other media without credit.</li>
-            <li>Selling, sublicensing and/or otherwise commercializing any Website material.</li>
-            <li>Publicly performing and/or showing any Website material.</li>
+            <li data-i18n="termsR1">Publishing any website material in any other media without credit.</li>
+            <li data-i18n="termsR2">Selling, sublicensing and/or otherwise commercialising any website material.</li>
+            <li data-i18n="termsR3">Publicly performing and/or showing any website material.</li>
         </ul>
 
-        <h2>3. Your Content</h2>
-        <p>In these Website Standard Terms and Conditions, "Your Content" shall mean any audio, video text, images or other material you choose to display on this Website. By displaying Your Content, you grant British Daily Bible a non-exclusive license to use it.</p>
+        <h2 data-i18n="termsH3">3. Your Content</h2>
+        <p data-i18n="termsP4">In these Terms, "Your Content" means any audio, video, text, image or other material you choose to display on this website. By displaying Your Content, you grant British Daily Bible a non-exclusive licence to use it.</p>
 
-        <h2>4. No Warranties</h2>
-        <p>This Website is provided "as is," with all faults, and British Daily Bible express no representations or warranties, of any kind related to this Website or the materials contained on this Website.</p>
+        <h2 data-i18n="termsH4">4. No Warranties</h2>
+        <p data-i18n="termsP5">This website is provided "as is", with all faults, and British Daily Bible makes no representations or warranties of any kind relating to this website or the materials on it.</p>
 
         <div style="margin-top: 50px;">
-            <a href="/" class="primary-btn">Accept and Return Home</a>
+            <a href="/" class="primary-btn" data-i18n="termsAccept">Accept and Return Home</a>
         </div>
     </main>
-    <script src="lang.js?v=3.8"></script>
+
+    <footer style="padding: 40px 0; text-align: center; border-top: 1px solid #eee;">
+        <div class="container">
+            <p data-i18n="termsFooterRights">© 2026 British Daily Bible. Safe and fair for everyone.</p>
+            <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="/about" data-i18n="footerAbout">About Us</a>
+                <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+                <a href="/terms" data-i18n="footerTerms">Terms of Service</a>
+                <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
+            </nav>
+            <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
+                <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
+                <a href="https://www.fastfeetnews.site" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
+                <a href="https://www.youtube.com/@Blingpang" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>
+            </nav>
+        </div>
+    </footer>
+    <script src="lang.js?v=4.0"></script>
 </body>
 </html>

@@ -30,6 +30,7 @@ const blogPosts = [
         citation: "Understanding scripture through AI tools provides a multi-dimensional perspective on ancient texts. (Ref: Bible Scholars Weekly)",
         ko: {
             title: "챗GPT를 활용한 성경 공부 가이드",
+            excerpt: "AI를 성경 공부의 조수로 삼는 현실적인 방법을 정리했습니다.",
             alternateContent: `
                 <div class="letter-box">
                     <h3>📖 AI를 성경 공부의 '조수'로 삼는 법</h3>
@@ -39,6 +40,7 @@ const blogPosts = [
         },
         en: {
             title: "A Guide to Bible Study Using ChatGPT",
+            excerpt: "A practical look at using AI as an assistant for Bible study.",
             alternateContent: `
                 <div class="letter-box">
                     <h3>📖 How to Use AI as Your Bible Study Assistant</h3>
