@@ -85,7 +85,11 @@
         return list[pick(state.date, list.length, STEP)] || null;
     }
 
-    function updateStructuredData(v) {
+    function verseText(v, lang) {
+        return lang === 'ko' ? (v.textKo || v.text) : v.text;
+    }
+
+    function updateStructuredData(v, lang) {
         var el = $('verse-jsonld');
         if (!el) return;
         try {
@@ -93,8 +97,9 @@
                 '@context': 'https://schema.org',
                 '@type': 'Quotation',
                 name: "Today's Verse",
-                text: v.text,
-                citation: v.ref,
+                text: verseText(v, lang),
+                citation: lang === 'ko' ? (v.refKo || v.ref) : v.ref,
+                inLanguage: lang === 'ko' ? 'ko' : 'en',
                 datePublished: iso(state.date),
                 publisher: { '@type': 'Organization', name: 'British Daily Bible', url: SITE }
             });
@@ -115,7 +120,7 @@
         var missionEl = $('todayMission');
 
         if (dateEl) dateEl.textContent = formatDate(state.date, lang);
-        if (textEl) textEl.textContent = v.text;
+        if (textEl) textEl.textContent = verseText(v, lang);
         if (refEl) refEl.textContent = lang === 'ko' ? (v.refKo || v.ref) : v.ref;
         if (reflEl) reflEl.textContent = lang === 'ko' ? (v.reflectionKo || v.reflection) : v.reflection;
         if (prayerEl) prayerEl.textContent = lang === 'ko' ? (v.prayerKo || v.prayer) : v.prayer;
@@ -142,7 +147,7 @@
             btn.classList.toggle('is-active', state.mode === 'mood' && btn.dataset.mood === state.mood);
         });
 
-        updateStructuredData(v);
+        updateStructuredData(v, lang);
 
         // Warm the card image so a share tap can open the share sheet straight away.
         setTimeout(function () { ensureCard(v, state.date, lang).catch(function () {}); }, 250);
@@ -253,7 +258,7 @@
 
         var top = 320;
         var height = 560;
-        var fit = fitVerse(ctx, verse.text, 800, height);
+        var fit = fitVerse(ctx, verseText(verse, lang), 800, height);
         var blockHeight = fit.lines.length * fit.lineHeight;
         var y = top + (height - blockHeight) / 2 + fit.size * 0.82;
         ctx.fillStyle = '#F7F2E8';
@@ -299,7 +304,9 @@
 
         ctx.fillStyle = 'rgba(247,242,232,0.4)';
         ctx.font = '400 18px ' + SANS;
-        ctx.fillText('World English Bible, British Edition', CARD_W / 2, 1212);
+        ctx.fillText(lang === 'ko'
+            ? '개역한글판 (퍼블릭 도메인)'
+            : 'World English Bible, British Edition', CARD_W / 2, 1212);
 
         return canvas;
     }
@@ -409,13 +416,13 @@
         if (!v) return;
         var lang = langNow();
         var url = shareUrl();
-        var text = '"' + v.text + '" \u2014 ' + (lang === 'ko' ? (v.refKo || v.ref) : v.ref);
+        var text = '"' + verseText(v, lang) + '" \u2014 ' + (lang === 'ko' ? (v.refKo || v.ref) : v.ref);
         var key = iso(state.date) + '|' + v.ref + '|' + lang;
 
         if (cardCache.key === key && cardCache.blob && navigator.canShare && navigator.share) {
             var file = new File([cardCache.blob], 'dailybible-verse-' + iso(state.date) + '.png', { type: 'image/png' });
             if (navigator.canShare({ files: [file] })) {
-                return navigator.share({ files: [file], title: v.ref + ' \u00b7 dailybible.uk', text: text })
+                return navigator.share({ files: [file], title: (lang === 'ko' ? (v.refKo || v.ref) : v.ref) + ' \u00b7 dailybible.uk', text: text })
                     .catch(function (err) {
                         if (!err || err.name !== 'AbortError') console.warn('Share failed:', err);
                     });

@@ -89,6 +89,15 @@
         }
     }
 
+    // A reference like "시편 23:1" is read aloud as "시편 23장 1절" so the Korean
+    // voice says it the way a reader would, instead of spelling out the colon.
+    function spokenRef(text, lang) {
+        if (lang !== 'ko') return text;
+        return text.replace(/(\d+)\s*:\s*(\d+)(?:\s*-\s*(\d+))?/, function (all, ch, v1, v2) {
+            return ch + '장 ' + v1 + '절' + (v2 ? '에서 ' + v2 + '절' : '');
+        });
+    }
+
     // The verse, its reference, the reflection and today's prayer, in reading order.
     function buildScript() {
         var parts = [];
@@ -96,12 +105,13 @@
         var ref = document.getElementById('verse-ref');
         var reflection = document.getElementById('verse-reflection');
         var prayer = document.getElementById('todayPrayer');
+        var lang = currentLang();
 
         if (verse && verse.textContent.trim()) {
             parts.push(t('speakVerseIntro', "Today's verse."));
             parts.push(verse.textContent.trim());
         }
-        if (ref && ref.textContent.trim()) parts.push(ref.textContent.trim());
+        if (ref && ref.textContent.trim()) parts.push(spokenRef(ref.textContent.trim(), lang));
         if (reflection && reflection.textContent.trim()) {
             parts.push(t('speakReflectionIntro', 'Reflection.'));
             parts.push(reflection.textContent.trim());
