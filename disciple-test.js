@@ -43,7 +43,7 @@
         },
         john: {
             id: 'john',
-            emoji: '🕊️',
+            emoji: '❤️',
             name: { en: 'John', ko: '요한' },
             tagline: {
                 en: 'The one who stayed close',
