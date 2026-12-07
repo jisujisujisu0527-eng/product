@@ -331,6 +331,12 @@
                     const label = btn.querySelector('.pw-label');
                     const count = btn.querySelector('.pw-count');
                     const total = parseInt(data.prayers, 10) || 0;
+                    // Keep the cached list in step with the button, so a language
+                    // change re-renders the new count instead of the old one.
+                    if (lastRequests) {
+                        const record = lastRequests.filter(function (item) { return item && item.id === id; })[0];
+                        if (record) record.prayers = total;
+                    }
                     if (label) label.textContent = t('pwPrayed', '🙏 Prayed together');
                     if (count) {
                         count.textContent = String(total);
