@@ -9,8 +9,10 @@
     var QUIZ_STEP = 17;                 // the person of the day and the verse turn together.
     var PEOPLE_STEP = 7;
     var STATS_KEY = 'bdbQuizStats';
+    var SHARE_URL = 'https://dailybible.uk/bible-quiz';
 
     var LETTERS = ['A', 'B', 'C', 'D'];
+    var toastTimer = null;
 
     // Book names used in the data, so a Korean reader sees 마태복음 3:13 instead of Matthew 3:13.
     var BOOK_KO = {
@@ -72,7 +74,7 @@
        ===================================================================== */
 
     var quizData = window.BIBLE_QUIZ || { categories: [], questions: [] };
-    var quizState = { mode: 'daily', category: null, list: [], index: 0, chosen: null, dailyOffset: 0 };
+    var quizState = { mode: 'daily', category: null, list: [], index: 0, chosen: null, dailyOffset: 0, setCorrect: 0, setAnswered: 0 };
 
     function questionLang(q) {
         return q[lang()] || q.en;
@@ -109,6 +111,74 @@
         return fill(t('quizStats', '{answered} answered · {correct} correct'), { answered: answered, correct: correct });
     }
 
+    function quizToast(message) {
+        var box = byId('quiz-toast');
+        if (!box) {
+            box = el('div', 'toast');
+            box.id = 'quiz-toast';
+            box.setAttribute('role', 'status');
+            box.setAttribute('aria-live', 'polite');
+            document.body.appendChild(box);
+        }
+        box.textContent = message;
+        box.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { box.classList.remove('show'); }, 2600);
+    }
+
+    function legacyCopy(text) {
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            ta.remove();
+            return ok;
+        } catch (e) { return false; }
+    }
+
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+        }
+        return Promise.resolve(legacyCopy(text));
+    }
+
+    function shareQuizScore() {
+        var stats = loadStats();
+        var answered = Object.keys(stats.answered).length;
+        var correct = Object.keys(stats.correct).length;
+        if (!answered) return;
+
+        var text = fill(t('quizShareText', 'I scored {correct}/{answered} on British Daily Bible Quiz! Can you beat me? {url}'), {
+            correct: correct,
+            answered: answered,
+            url: SHARE_URL
+        });
+
+        if (navigator.share) {
+            return navigator.share({ title: t('quizTitle', 'Bible Quiz'), text: text }).catch(function (err) {
+                if (!err || err.name !== 'AbortError') console.warn('Share failed:', err);
+            });
+        }
+
+        return copyText(text).then(function (ok) {
+            quizToast(ok ? t('quizShareCopied', 'Copied!') : t('toastError', 'Something went wrong. Please try again.'));
+        });
+    }
+
+    function shareScoreButton(className) {
+        var btn = el('button', className || 'quiz-share-score', t('quizShareScore', 'Share Score'));
+        btn.type = 'button';
+        btn.addEventListener('click', function (e) { e.preventDefault(); shareQuizScore(); });
+        return btn;
+    }
+
     function renderQuizStats() {
         var box = byId('quiz-stats');
         if (!box) return;
@@ -127,6 +197,8 @@
         });
         box.appendChild(document.createTextNode(' '));
         box.appendChild(reset);
+
+        if (Object.keys(loadStats().answered).length) box.appendChild(shareScoreButton());
     }
 
     function renderQuizCats() {
@@ -158,6 +230,8 @@
         quizState.list = [questions[(pick(questions.length, QUIZ_STEP) + quizState.dailyOffset) % questions.length]];
         quizState.index = 0;
         quizState.chosen = null;
+        quizState.setCorrect = 0;
+        quizState.setAnswered = 0;
         renderQuizCats();
         renderQuestion();
     }
@@ -170,6 +244,8 @@
         quizState.list = questions;
         quizState.index = 0;
         quizState.chosen = null;
+        quizState.setCorrect = 0;
+        quizState.setAnswered = 0;
         renderQuizCats();
         renderQuestion();
     }
@@ -179,6 +255,8 @@
         if (!q || quizState.chosen !== null) return;
 
         quizState.chosen = optionIndex;
+        quizState.setAnswered += 1;
+        if (optionIndex === q.answer) quizState.setCorrect += 1;
         var stats = loadStats();
         stats.answered[q.id] = 1;
         if (optionIndex === q.answer) stats.correct[q.id] = 1;
@@ -216,6 +294,17 @@
 
         var ref = el('span', 'quiz-ref', refText(q.ref));
         feedback.appendChild(ref);
+
+        // At the end of a set, show this round's score with the share button.
+        if (quizState.mode === 'category' && quizState.index >= quizState.list.length - 1) {
+            var summary = el('div', 'quiz-set-summary');
+            summary.appendChild(el('p', null, fill(t('quizSetSummary', 'You finished this set: {correct} of {total} correct!'), {
+                correct: quizState.setCorrect,
+                total: quizState.list.length
+            })));
+            summary.appendChild(shareScoreButton());
+            feedback.appendChild(summary);
+        }
 
         var next = byId('quiz-next');
         if (next) {

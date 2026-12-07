@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v3.4';
+const CACHE_NAME = 'daily-bible-cache-v3.5';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -13,6 +13,8 @@ const ASSETS_TO_CACHE = [
   '/app-features.js',
   '/bible-quiz',
   '/bible-people',
+  '/disciple-test',
+  '/disciple-test.js',
   '/bible-quiz-data.js',
   '/bible-people-data.js',
   '/bible-explore.js',

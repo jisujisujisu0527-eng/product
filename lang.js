@@ -5,7 +5,7 @@ const translations = {
   ko: {
     // 1) Navigation
     navHome: "홈", navCommunity: "커뮤니티", navPaulAI: "바울 AI", navBlog: "블로그",
-    navQuiz: "성경 퀴즈", navPeople: "인물 도감",
+    navQuiz: "성경 퀴즈", navPeople: "인물 도감", navDisciples: "제자 테스트",
     site_logo: "영국 데일리 바이블",
 
     // 2) Home — today's verse
@@ -127,6 +127,36 @@ const translations = {
     quizTryQuiz: "성경 퀴즈 풀기",
     quizLoading: "문제를 불러오는 중…",
 
+    // 9-b) Quiz score sharing
+    quizShareScore: "내 점수 공유하기",
+    quizShareText: "영국 데일리 바이블 퀴즈에서 {answered}문제 중 {correct}개를 맞혔어요! 당신은 이길 수 있을까요? {url}",
+    quizShareCopied: "복사되었어요",
+    quizSetSummary: "이 세트를 마쳤어요. {total}문제 중 {correct}개 정답!",
+
+    // 10) Disciple test
+    discipleEyebrow: "30초 성경 인물 테스트",
+    discipleTitle: "나와 닮은 성경 인물은?",
+    discipleSub: "부담 없는 여섯 가지 질문에 답하면, 당신의 마음과 닮은 제자를 만날 수 있어요. 30초면 충분합니다.",
+    discipleQuestionOf: "{n} / {total}번째 질문",
+    discipleProgressLabel: "테스트 진행률",
+    discipleBack: "이전 질문",
+    discipleResultLabel: "나와 닮은 제자",
+    discipleYouAre: "당신은",
+    discipleResultSub: "당신의 마음과 닮은 제자를 소개합니다.",
+    discipleTraits: "당신을 닮은 말",
+    discipleVerseLabel: "당신을 위한 말씀",
+    discipleSaveCard: "결과 카드 저장",
+    discipleShare: "공유하기",
+    discipleRetake: "다시 테스트하기",
+    discipleTryQuiz: "성경 퀴즈 풀기",
+    discipleExplore: "성경 인물 둘러보기",
+    discipleSaved: "결과 카드를 이미지로 저장했어요.",
+    discipleCopied: "복사되었어요",
+    disciplePreparing: "준비 중…",
+    discipleShareText: "나는 {name}이에요. 당신과 닮은 제자는 누구일까요? 30초 테스트: {url}",
+    discipleCardLabel: "나와 닮은 성경 인물",
+    discipleCardCta: "30초 테스트 · dailybible.uk/disciple-test",
+
     peopleTitle: "성경 인물 도감",
     peopleSub: "성경 속 인물들을 한 장씩 만나 보세요. 이야기와 핵심 구절, 그리고 우리에게 주는 교훈이 담겨 있어요.",
     peopleToday: "오늘의 인물",
@@ -211,7 +241,7 @@ const translations = {
   en: {
     // 1) Navigation
     navHome: "Home", navCommunity: "Community", navPaulAI: "Paul AI", navBlog: "Blog",
-    navQuiz: "Quiz", navPeople: "People",
+    navQuiz: "Quiz", navPeople: "People", navDisciples: "Disciple Test",
     site_logo: "British Daily Bible",
 
     // 2) Home — today's verse
@@ -332,6 +362,36 @@ const translations = {
     quizSource: "Scripture references follow the World English Bible, British Edition (public domain).",
     quizTryQuiz: "Play the Bible quiz",
     quizLoading: "Loading the question…",
+
+    // 9-b) Quiz score sharing
+    quizShareScore: "Share Score",
+    quizShareText: "I scored {correct}/{answered} on British Daily Bible Quiz! Can you beat me? {url}",
+    quizShareCopied: "Copied!",
+    quizSetSummary: "You finished this set: {correct} of {total} correct!",
+
+    // 10) Disciple test
+    discipleEyebrow: "A 30-second Bible test",
+    discipleTitle: "Which disciple are you?",
+    discipleSub: "Six gentle questions, and you will meet the disciple whose heart looks a little like yours. It takes about thirty seconds.",
+    discipleQuestionOf: "Question {n} of {total}",
+    discipleProgressLabel: "Test progress",
+    discipleBack: "Previous question",
+    discipleResultLabel: "Your disciple",
+    discipleYouAre: "You are",
+    discipleResultSub: "Here is the disciple whose heart beats a little like yours.",
+    discipleTraits: "Words that describe you",
+    discipleVerseLabel: "A verse for you",
+    discipleSaveCard: "Save Result Card",
+    discipleShare: "Share",
+    discipleRetake: "Take the test again",
+    discipleTryQuiz: "Try Bible Quiz",
+    discipleExplore: "Explore Bible People",
+    discipleSaved: "Result card saved as an image.",
+    discipleCopied: "Copied!",
+    disciplePreparing: "Preparing…",
+    discipleShareText: "I'm {name} — which disciple are you? Take the 30-second test: {url}",
+    discipleCardLabel: "WHICH DISCIPLE ARE YOU?",
+    discipleCardCta: "30-second test \u00b7 dailybible.uk/disciple-test",
 
     peopleTitle: "Bible People",
     peopleSub: "Meet the men and women of Scripture, one card at a time — their story, their key verse and what they teach us.",
