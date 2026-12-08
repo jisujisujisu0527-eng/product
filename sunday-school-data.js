@@ -1,216 +1,710 @@
-// sunday-school-data.js — the three free starter lessons for /sunday-school
-// Each lesson is written in Korean and English, and each one carries the message
-// it grew from: a Sunday message from Sungrak Church (sungrak.or.kr / @SUNGRAKCHURCH).
-// Verse text is public domain: 개역한글 (Korean, 1961) and the World English Bible,
-// British Edition (English), so any church may print, copy and change these freely.
+// sunday-school-data.js — the free starter lessons for /sunday-school
+// Each lesson is written in Korean and English. The lessons are grouped by the
+// department they were written for:
+//   preschool (유아부 4~7세) — sharing, being cross, being frightened at night
+//   elementary (초등부 8~13세) — being teased, falling out, screens and homework
+//   youth (중고등부 14~19세) — grades and comparison, group chats and loneliness,
+//                              the culture of a school class and keeping faith
+// The three youth lessons carry the messages they grew from: Sunday messages from
+// Sungrak Church (sungrak.or.kr / @SUNGRAKCHURCH). The younger lessons are written
+// straight from their passage. Verse text is public domain: 개역한글 (Korean, 1961)
+// and the World English Bible, British Edition (English), so any church may print,
+// copy and change these freely.
 window.SUNDAY_LESSONS = [
+  {
+    id: 'seed-preschool-sharing',
+    seed: true,
+    age: 'preschool',
+    emoji: '🧸',
+    minutes: 20,
+    passage: 'Luke 6:31',
+    passageKo: '누가복음 6:31',
+    source: '누가복음 6:31 · 유아부 눈높이로 직접 쓴 공과 (본문: 개역한글, 퍼블릭 도메인)',
+    ko: {
+      title: '장난감을 같이 쓰면 마음이 좋아요',
+      subtitle: '친구와 나눠 쓰기, 동생에게 짜증 내지 않기 — 예수님이 가르쳐 주신 한 가지',
+      audience: '유아부 4~7세 · 20분',
+      verse: '남에게 대접을 받고자 하는 대로 너희도 남을 대접하라',
+      verseRef: '누가복음 6:31 (개역한글)',
+      intro: {
+        heading: '도입 · 오늘 있었던 일',
+        questions: [
+          '오늘 친구와 장난감을 같이 썼나요, 아니면 혼자 갖고 싶었나요?',
+          '동생이나 엄마 아빠에게 짜증을 낸 적 있나요? 그때 마음이 어땠어요?',
+          '친구가 나에게 장난감을 빌려 주면 기분이 어때요?'
+        ],
+        activity: '장난감 하나를 가운데 두고 두 명씩 짝을 지어 봅니다. "같이 쓰려면 어떻게 해야 할까?" 물어 보고, 실제로 30초씩 번갈아 써 보게 하세요. 나눠 쓴 뒤에는 꼭 "마음이 어땠어?" 하고 물어봐 주세요.'
+      },
+      word: {
+        heading: '오늘의 말씀',
+        explain: [
+          '예수님은 "남에게 대접을 받고 싶은 대로 남을 대접하라"고 하셨어요. 아주 쉬운 말로 하면 "내가 받고 싶은 만큼 친구에게 해 주기"예요.',
+          '나는 장난감을 빌려 주면 기분이 좋아요. 그럼 친구에게도 빌려 주는 거예요.',
+          '엄마 아빠가 다정하게 말해 주면 좋아요. 그럼 나도 엄마 아빠와 동생에게 다정하게 말하는 거예요.'
+        ]
+      },
+      story: {
+        heading: '핵심 이야기 · 예수님도 나누셨어요',
+        paragraphs: [
+          '예수님은 사람들을 가르치실 때 "내가 받고 싶은 것을 먼저 해 주세요"라고 하셨어요.',
+          '빵 다섯 개와 물고기 두 마리 이야기에서도, 한 아이가 자기 것을 예수님께 드렸어요. 예수님이 그것을 나누어 주시자 많은 사람이 배불리 먹었습니다.',
+          '그런데 나누기는 늘 쉽지 않아요. 내가 먼저 갖고 놀고 싶을 때가 있어요. 그럴 때 예수님이 "잠깐 멈추고 생각해 볼까?" 하고 불러 주세요.',
+          '엄마 아빠나 동생에게 짜증이 날 때도 같아요. 짜증이 사라지는 게 아니라, 짜증이 나도 다정하게 말하는 법을 배우는 거예요. 몸이 피곤할 때는 "엄마, 저 조금 쉬고 싶어요"라고 말해 보세요.'
+        ],
+        echo: '"내가 받고 싶은 만큼, 먼저 친구에게 해 주는 거야." — 오늘의 말씀을 한 줄로'
+      },
+      worksheet: {
+        heading: '활동지 · 미션',
+        items: [
+          '① 오늘 친구와 함께 논 일을 그림으로 그려 보세요.',
+          '② 빈칸 채우기: "남에게 (        ) 받고자 하는 대로 남을 (        )하라"',
+          '③ 내 장난감 하나에 이름표를 붙이고, 이번 주에 누구에게 빌려 줄지 정해 보세요.',
+          '④ 동생이나 엄마 아빠께 다정하게 말할 수 있는 말을 하나 골라 따라 써 보세요. ("고마워요", "같이 할래요?", "조금만 기다려 주세요")'
+        ],
+        mission: '이번 주에 장난감을 한 번 나눠 쓰고, 짜증이 날 때 "조금만 기다려 주세요"라고 한 번 말해 보세요. 해냈으면 열매 나무 활동지 사과에 색칠해요.'
+      },
+      prayer: '예수님, 오늘 친구와 장난감을 같이 쓰고, 엄마 아빠와 동생에게 다정하게 말하게 해 주세요. 짜증이 날 때도 멈추고 한 번 더 생각하게 해 주세요. 예수님이 나누어 주신 것처럼, 저도 나누는 아이가 되게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      tips: [
+        '유아부에서는 "대접"이라는 말 대신 "해 주기", "빌려 주기"로 바꿔 설명해 주세요.',
+        '나눔을 억지로 시키지 마세요. "빌려 주고 돌려받으면 더 오래 갖고 놀 수 있어"처럼 좋은 점으로 알려 주세요.',
+        '준비물: 장난감 두세 개, 이름표 스티커, 색연필.'
+      ],
+      root: {
+        heading: '이 공과의 말씀 뿌리 · 누가복음 6:31',
+        body: '이 공과는 누가복음 6:31 말씀을 유아부 눈높이로 직접 풀어 썼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다. 성락교회 주일예배 말씀을 뿌리로 둔 기본 공과 3편은 중고등부에 있습니다.'
+      }
+    },
+    en: {
+      title: 'Sharing my toys makes my heart happy',
+      subtitle: 'Sharing with a friend, and not snapping at a little brother — one thing Jesus taught',
+      audience: 'Preschool, ages 4–7 · 20 minutes',
+      verse: 'As you would that men should do to you, do ye also to them likewise.',
+      verseRef: 'Luke 6:31 (World English Bible, British Edition)',
+      intro: {
+        heading: 'Opening — what happened today?',
+        questions: [
+          'Did you share a toy with a friend today, or did you want it all to yourself?',
+          'Have you ever been cross with a little brother or with Mum and Dad? How did your heart feel afterwards?',
+          'How do you feel when a friend lends you a toy?'
+        ],
+        activity: 'Put one toy in the middle and pair the children up. Ask, "How can we share it?" Then let them take turns for thirty seconds each. Always finish with "How did your heart feel when you shared?"'
+      },
+      word: {
+        heading: 'Today’s word',
+        explain: [
+          'Jesus said, "Do to others as you would have them do to you." In the simplest words: "Treat a friend the way you would like to be treated."',
+          'I feel happy when a friend lends me a toy — so I lend mine to a friend.',
+          'I like it when Mum and Dad speak kindly to me — so I speak kindly to them and to my little brother or sister.'
+        ]
+      },
+      story: {
+        heading: 'The story — Jesus shared too',
+        paragraphs: [
+          'When Jesus taught the crowds, he said, "Do the thing you would like done to you — do it first."',
+          'In the story of the five loaves and two fish, one boy gave what he had to Jesus. Jesus shared it out, and everyone ate until they were full.',
+          'Sharing is not always easy. Sometimes I want to keep the toy and play first. In that moment Jesus says, "Stop for a second and think."',
+          'It is the same when I feel cross with Mum, Dad or my little brother. The cross feeling does not disappear — I am learning to speak kindly even then. When I am tired I can say, "Mum, I need a little rest."'
+        ],
+        echo: '"Treat a friend the way you would like to be treated — do it first." — today’s verse in one line'
+      },
+      worksheet: {
+        heading: 'Worksheet and mission',
+        items: [
+          '1. Draw what you played with a friend today.',
+          '2. Fill in the blanks: "As you would that men should do to you, do ye also to them (        )."',
+          '3. Put a name sticker on one of your toys and choose who you will lend it to this week.',
+          '4. Choose one kind thing to say to your little brother or to Mum and Dad, and copy it out. ("Thank you", "Shall we play together?", "Just a moment, please")'
+        ],
+        mission: 'This week, share a toy once, and when you feel cross, say "Just a moment, please" once. Colour an apple on the fruit tree worksheet when you do it.'
+      },
+      prayer: 'Jesus, help me to share my toys with my friend today, and to speak kindly to Mum, Dad and my little brother. When I feel cross, help me to stop and think once more. Just as you shared, let me be a child who shares. In Jesus’ name, amen.',
+      tips: [
+        'With preschoolers, do not use the word "treat" — say "lend", "share", "be kind".',
+        'Never force sharing. Show the benefit instead: "If we lend it and get it back, we can play with it for longer."',
+        'You will need: two or three toys, name stickers, crayons.'
+      ],
+      root: {
+        heading: 'Where this lesson comes from · Luke 6:31',
+        body: 'This lesson is written directly from Luke 6:31 for the preschool class. The verse is public domain (개역한글 1961 and the World English Bible), so any church may print and adapt it. The three starter lessons that grew from Sungrak Church Sunday messages are in the youth section.'
+      }
+    }
+  },
+  {
+    id: 'seed-preschool-night',
+    seed: true,
+    age: 'preschool',
+    emoji: '🌙',
+    minutes: 20,
+    passage: 'Psalm 4:8',
+    passageKo: '시편 4:8',
+    source: '시편 4:8 · 유아부 눈높이로 직접 쓴 공과 (본문: 개역한글, 퍼블릭 도메인)',
+    ko: {
+      title: '밤에 무서울 때도 예수님이 함께 계세요',
+      subtitle: '어두운 방, 무서운 꿈 — 혼자가 아니라는 것을 배우는 20분',
+      audience: '유아부 4~7세 · 20분',
+      verse: '내가 평안히 눕고 자기도 하리니 나를 안전히 거하게 하시는 이는 오직 여호와시니이다',
+      verseRef: '시편 4:8 (개역한글)',
+      intro: {
+        heading: '도입 · 무서운 밤 이야기',
+        questions: [
+          '밤에 방이 어두우면 어떤 기분이 들어요?',
+          '무서운 꿈을 꾼 뒤에 엄마 아빠를 부른 적 있나요?',
+          '혼자 있을 때 마음이 편해지려면 무엇이 필요할까요?'
+        ],
+        activity: '"손전등 켜기" — 방을 살짝 어둡게 하고 손전등을 켜 봅니다. 빛이 있으면 물건이 보여서 무섭지 않다는 것을 이야기하고, "예수님은 우리 마음의 빛이야"라고 말해 주세요. 아이들에게 직접 켜 보게 하면 집중도가 올라갑니다.'
+      },
+      word: {
+        heading: '오늘의 말씀',
+        explain: [
+          '시편 기자는 밤에 눕는 이야기를 해요. "내가 평안히 눕고 자기도 하리니" — 무섭지 않아서가 아니라, 하나님이 지켜 주시기 때문이에요.',
+          '하나님은 "나를 안전히 거하게 하시는 이"라고 했어요. 우리가 혼자 무서워하지 않도록 지켜 주시는 분이에요.',
+          '무서운 마음이 사라지지 않아도 괜찮아요. 무서울 때 "예수님, 도와주세요" 하고 말하면 되는 거예요.'
+        ]
+      },
+      story: {
+        heading: '핵심 이야기 · 예수님이 지켜 주세요',
+        paragraphs: [
+          '밤이 되면 세상이 조용해지고, 낮에는 안 보이던 생각이 떠올라요. 유아부 친구들은 어둠이 무섭고, 혼자 있는 게 무서울 수 있어요.',
+          '성경은 밤에도 하나님이 우리를 지켜 주신다고 말해요. 눈을 감고 자는 동안에도 하나님이 우리를 보고 계세요.',
+          '예수님은 제자들이 풍랑 속에서 무서워할 때 "안심하라 내니 두려워 말라" 하고 말해 주셨어요. 우리가 무서울 때 예수님이 먼저 말해 주시는 거예요.',
+          '그래서 밤에 무서우면 이렇게 해 보세요. "예수님, 저 지켜 주세요." 그리고 숨을 크게 한 번 쉬어 보세요. 혼자가 아니에요.'
+        ],
+        echo: '"안심하라 내니 두려워 말라." — 마태복음 14:27'
+      },
+      worksheet: {
+        heading: '활동지 · 미션',
+        items: [
+          '① 무서웠던 밤을 그림으로 그려 보세요. 그리고 그 옆에 예수님을 그려 보세요.',
+          '② 빈칸 채우기: "내가 평안히 (        ) 자기도 하리니"',
+          '③ 밤에 무서울 때 할 말을 하나 정해 따라 써 보세요. ("예수님, 저 지켜 주세요")',
+          '④ 내 방에 붙일 작은 별을 색칠하고, 별 안에 "예수님이 함께 계세요"라고 적어 보세요.'
+        ],
+        mission: '이번 주에 밤에 무서우면 "예수님, 저 지켜 주세요" 하고 세 번 말해 보세요. 그리고 낮에 엄마 아빠께 "밤에 무서우면 어떻게 해?" 하고 물어보세요.'
+      },
+      prayer: '예수님, 어두운 밤이 무서울 때 저와 함께 계셔 주셔서 감사합니다. 눈을 감아도, 불이 꺼져도 예수님이 지켜 주신다는 것을 믿게 해 주세요. 무서우면 "예수님, 도와주세요" 하고 말할 수 있게 해 주시고, 평안히 잘 자게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      tips: [
+        '무서운 이야기를 오래 끌지 말고, 마지막은 반드시 밝고 편안한 말로 마무리해 주세요.',
+        '손전등을 실제로 켜 보면 유아부 집중도가 올라갑니다. 준비물: 손전등, 별 모양 종이, 색연필.',
+        '밤에 혼자 자는 것이 어려운 아이에게는 부모님과 함께 별 종이를 방에 붙이도록 안내해 주세요.'
+      ],
+      root: {
+        heading: '이 공과의 말씀 뿌리 · 시편 4:8',
+        body: '이 공과는 시편 4:8 말씀을 유아부 눈높이로 직접 풀어 썼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+      }
+    },
+    en: {
+      title: 'Jesus is with me when the night is frightening',
+      subtitle: 'A dark room, a bad dream — twenty minutes learning that I am not alone',
+      audience: 'Preschool, ages 4–7 · 20 minutes',
+      verse: 'In peace I will both lay myself down and sleep; for you alone, Lord, make me live in safety.',
+      verseRef: 'Psalm 4:8 (World English Bible, British Edition)',
+      intro: {
+        heading: 'Opening — a frightening night',
+        questions: [
+          'How does it feel when your room is dark at night?',
+          'Have you ever called for Mum or Dad after a bad dream?',
+          'What would help you feel safe when you are on your own?'
+        ],
+        activity: 'The torch — dim the room a little and switch on a torch. Talk about how, with light, you can see what is there and it is not frightening. Say, "Jesus is the light in our hearts." Let the children switch the torch on themselves.'
+      },
+      word: {
+        heading: 'Today’s word',
+        explain: [
+          'The psalm writer talks about lying down at night. "In peace I will lay down and sleep" — not because there is nothing to fear, but because God is keeping him.',
+          'God is the one who makes us "live in safety" — the one who guards us so that we are not frightened alone.',
+          'It is all right if the frightened feeling does not disappear. When you are frightened, you can say, "Jesus, help me."'
+        ]
+      },
+      story: {
+        heading: 'The story — Jesus keeps you',
+        paragraphs: [
+          'At night everything goes quiet, and thoughts that were hidden in the day come up. For a small child, the dark can be frightening, and being alone can be frightening too.',
+          'The Bible says God keeps us at night as well. Even while we sleep with our eyes shut, God is watching over us.',
+          'When the disciples were frightened in the storm, Jesus said, "Cheer up! It is I! Do not be afraid." He speaks first when we are afraid.',
+          'So at night, when you are frightened, try this: "Jesus, please keep me safe." Then take one big breath. You are not alone.'
+        ],
+        echo: '"Cheer up! It is I! Do not be afraid." — Matthew 14:27'
+      },
+      worksheet: {
+        heading: 'Worksheet and mission',
+        items: [
+          '1. Draw a night that frightened you — then draw Jesus beside it.',
+          '2. Fill in the blank: "In peace I will both lay myself down and (        )."',
+          '3. Choose what you will say when you are frightened at night and copy it. ("Jesus, keep me safe")',
+          '4. Colour a small star for your bedroom, and write "Jesus is with me" inside it.'
+        ],
+        mission: 'This week, when you are frightened at night, say "Jesus, keep me safe" three times. And in the daytime, ask Mum or Dad, "What should I do when I am frightened at night?"'
+      },
+      prayer: 'Jesus, thank you for being with me when the dark night is frightening. Help me to believe that you keep me even when I shut my eyes and the light goes out. When I am frightened, help me to say, "Jesus, help me", and to sleep in peace. In Jesus’ name, amen.',
+      tips: [
+        'Do not stay on the frightening part for long — always finish on a bright and comfortable note.',
+        'Switching the torch on lifts preschool attention. You will need: a torch, star-shaped paper, crayons.',
+        'For a child who finds sleeping alone hard, suggest fixing the star sheet on the bedroom wall together with a parent.'
+      ],
+      root: {
+        heading: 'Where this lesson comes from · Psalm 4:8',
+        body: 'This lesson is written directly from Psalm 4:8 for the preschool class. The verse is public domain (개역한글 1961 and the World English Bible), so any church may print and adapt it.'
+      }
+    }
+  },
+  {
+    id: 'seed-elementary-friendship',
+    seed: true,
+    age: 'elementary',
+    emoji: '🤝',
+    minutes: 25,
+    passage: 'Ephesians 4:32',
+    passageKo: '에베소서 4:32',
+    source: '에베소서 4:32 · 요한일서 1:9 · 초등부 눈높이로 직접 쓴 공과 (본문: 개역한글, 퍼블릭 도메인)',
+    ko: {
+      title: '놀림과 다툼 뒤에 먼저 손 내밀기',
+      subtitle: '친구에게 상처받았을 때, 내가 잘못했을 때 — 숨기지 않고 회복하는 법',
+      audience: '초등부 8~13세 · 25분',
+      verse: '서로 인자하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라',
+      verseRef: '에베소서 4:32 (개역한글)',
+      intro: {
+        heading: '도입 · 학교에서 있었던 일',
+        questions: [
+          '학교에서 친구가 나를 놀렸던 적 있나요? 그때 내가 한 말이나 한 행동은 무엇이었나요?',
+          '친구와 다툰 뒤에 화가 풀리지 않아 며칠이나 말을 안 한 적 있나요?',
+          '내가 잘못했는데 들킬까 봐 숨기고 싶었던 적 있나요? 숨기고 나서 마음이 어땠나요?',
+          '먼저 손을 내미는 사람이 되려면 어떤 용기가 필요할까요?'
+        ],
+        activity: '종이 구겨서 펴기 — 종이 한 장을 친구에게 화난 만큼 구겨 봅니다. 다시 펴도 구긴 자국이 남아요. "화난 말은 이렇게 자국을 남겨. 그래서 미안하다고 말하는 게 필요해." 하고 이야기해 주세요.'
+      },
+      word: {
+        heading: '오늘의 말씀',
+        explain: [
+          '오늘 말씀은 "서로 인자하게 하며 불쌍히 여기며 서로 용서하라"고 합니다. 인자하게는 "부드럽게 대해 주기", 불쌍히 여김은 "상대 마음이 아플 수 있다는 걸 알아 주기"예요.',
+          '용서는 "네가 나쁘지 않아"라고 하는 게 아니라, "그 일 때문에 우리가 끝나지 않게 할게"라고 하는 거예요.',
+          '내가 잘못했을 때는 숨기고 싶어요. 그런데 숨기면 마음이 더 무거워져요. 요한일서 1:9은 "자백하면 용서하신다"고 약속해요. 잘못을 말하는 것이 가장 빠른 회복이에요.'
+        ]
+      },
+      story: {
+        heading: '핵심 이야기 · 베드로가 세 번 모른다고 한 뒤에',
+        paragraphs: [
+          '베드로는 예수님이 잡혀가실 때 "나는 그 사람을 몰라요"라고 세 번이나 말했어요. 두려웠기 때문이에요. 그리고 닭이 울자 밖에 나가서 울었습니다.',
+          '그런데 예수님은 다시 살아나신 뒤 베드로를 찾아오셔서 "네가 나를 사랑하느냐?" 하고 세 번 물으시고, 그를 다시 세워 주셨어요. 베드로의 실수는 끝이 아니었습니다.',
+          '친구 사이도 비슷해요. 잘못했을 때 숨기면 관계가 멀어지고, 말하면 관계가 다시 시작됩니다. "미안해, 내가 그렇게 말해서 속상했지?" 이 한마디가 구긴 종이를 펴는 일이에요.',
+          '놀림당했을 때는 참기만 하지 말고, 차분하게 "그 말은 기분 나빠"라고 말해 보세요. 그리고 다툰 뒤에는 내가 먼저 "같이 놀래?" 하고 물어보는 것도 용서예요.',
+          '예수님이 우리를 먼저 용서하셨으니, 우리도 먼저 손을 내밀 수 있어요. 한 번에 다 잘되지 않아도 괜찮아요. 오늘 한 번 해 보면 돼요.'
+        ],
+        echo: '"미안하다고 말하는 건 지는 게 아니야. 다시 시작하는 거야." — 이 공과의 한 줄'
+      },
+      worksheet: {
+        heading: '활동지 · 미션',
+        items: [
+          '① 오늘 마음에 남은 학교 일 하나를 적어 보세요. (놀림, 다툼, 숨기고 싶었던 일)',
+          '② "그때 내 마음은 (        ) 했어요"에 알맞은 말을 넣어 보세요.',
+          '③ 미안한 사람에게 할 말을 한 줄로 써 보세요. ("미안해, 내가 (        ) 해서 속상했지?")',
+          '④ 구긴 종이에 그 일을 적고, 펴서 색칠한 뒤 책상에 붙여 보세요. 회복된 마음의 표시예요.'
+        ],
+        mission: '이번 주에 미안한 사람에게 한 번 먼저 말을 걸어 보세요. 그리고 잘못을 숨기고 싶을 때는 부모님이나 선생님께 "이거 말할 게 있어요" 하고 한 번 말해 보세요.'
+      },
+      prayer: '하나님, 학교에서 놀림과 다툼 속에 살아가는 저를 도와주세요. 상처받았을 때 미워하는 마음만 커지지 않게 하시고, 제가 잘못했을 때 숨기지 않고 말하게 해 주세요. 예수님이 저를 먼저 용서하셨으니 저도 먼저 손을 내미는 어린이가 되게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      tips: [
+        '놀림이나 따돌림이 반복되는 사안이면 수업에서만 다루지 말고 담임 선생님·학부모와 함께 해결해 주세요.',
+        '"먼저 손 내밀기"를 강요하지 마세요. 상처가 큰 아이에게는 "지금은 말하는 것부터"로 안내해 주세요.',
+        '준비물: 종이, 색연필, 구긴 종이 활동.'
+      ],
+      root: {
+        heading: '이 공과의 말씀 뿌리 · 에베소서 4:32',
+        body: '이 공과는 에베소서 4:32 말씀을 초등부 눈높이로 직접 풀어 썼습니다. 잘못을 말하는 부분은 요한일서 1:9을 함께 인용했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+      }
+    },
+    en: {
+      title: 'After the teasing and the quarrel, put your hand out first',
+      subtitle: 'When a friend hurts you, and when you are the one who was wrong — how to mend it instead of hiding it',
+      audience: 'Primary, ages 8–13 · 25 minutes',
+      verse: 'And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you.',
+      verseRef: 'Ephesians 4:32 (World English Bible, British Edition)',
+      intro: {
+        heading: 'Opening — what happened at school?',
+        questions: [
+          'Has a friend at school ever made fun of you? What did you say or do back?',
+          'After a quarrel, have you gone days without speaking because you were still angry?',
+          'Have you ever done something wrong and wanted to hide it so you would not be caught? How did hiding it feel?',
+          'What kind of courage does it take to be the one who puts a hand out first?'
+        ],
+        activity: 'Scrunch and smooth — give each child a sheet of paper and let them scrunch it as hard as their anger at a friend. Smooth it out: the creases stay. Say, "Angry words leave creases like this. That is why saying sorry matters."'
+      },
+      word: {
+        heading: 'Today’s word',
+        explain: [
+          'Today’s verse says, "Be kind, tenderhearted, forgiving one another." Kind means "speaking gently"; tenderhearted means "noticing that the other person’s heart may be hurting".',
+          'Forgiving is not saying "you did nothing wrong". It is saying, "I will not let this be the end of us."',
+          'When I have done wrong I want to hide it — but hiding makes the heart heavier. 1 John 1:9 promises that if we confess, God forgives. Saying it out loud is the quickest way back.'
+        ]
+      },
+      story: {
+        heading: 'The story — after Peter said he did not know him',
+        paragraphs: [
+          'When Jesus was arrested, Peter said three times, "I do not know the man." He was afraid. Then the cock crowed, and he went outside and wept.',
+          'Yet when Jesus rose, he came and found Peter, asked him three times, "Do you love me?", and set him on his feet again. Peter’s mistake was not the end of him.',
+          'Friendships work the same way. Hiding a wrong pushes people apart; saying it starts the relationship again. "I am sorry — did it hurt when I said that?" is what smooths the creased paper.',
+          'When you are the one being teased, do not only put up with it: say calmly, "That is unkind." And after a quarrel, asking first, "Shall we play again?" is forgiveness too.',
+          'Jesus forgave us first, so we can put a hand out first. You do not have to get it all right at once — once today is enough.'
+        ],
+        echo: '"Saying sorry is not losing. It is starting again." — one line for this lesson'
+      },
+      worksheet: {
+        heading: 'Worksheet and mission',
+        items: [
+          '1. Write one thing from school that stayed with you today (teasing, a quarrel, something you wanted to hide).',
+          '2. Fill in: "My heart felt (        ) then."',
+          '3. Write one line to the person you are sorry to. ("I am sorry — it hurt when I (        ), did it not?")',
+          '4. Write it on the creased paper, smooth it out, colour it in and stick it on your desk — the mark of a mended heart.'
+        ],
+        mission: 'This week, be the first to speak to the person you are sorry to. And when you want to hide a wrong, say once to a parent or teacher, "There is something I need to tell you."'
+      },
+      prayer: 'God, help me as I live among teasing and quarrels at school. When I am hurt, do not let only bitterness grow in me; and when I am the one who is wrong, help me to say it instead of hiding it. Since Jesus forgave me first, let me be a child who puts a hand out first. In Jesus’ name, amen.',
+      tips: [
+        'If teasing or exclusion is repeated, do not leave it in the classroom — work it through with the class teacher and the parents.',
+        'Never force "put your hand out first". For a deeply hurt child, start with "saying it out loud".',
+        'You will need: paper, crayons, the creased paper activity.'
+      ],
+      root: {
+        heading: 'Where this lesson comes from · Ephesians 4:32',
+        body: 'This lesson is written directly from Ephesians 4:32 for the primary class, with 1 John 1:9 alongside it for the part about confessing. The verses are public domain (개역한글 1961 and the World English Bible), so any church may print and adapt them.'
+      }
+    }
+  },
+  {
+    id: 'seed-elementary-screens',
+    seed: true,
+    age: 'elementary',
+    emoji: '⏰',
+    minutes: 25,
+    passage: 'Colossians 3:23',
+    passageKo: '골로새서 3:23',
+    source: '골로새서 3:23 · 에베소서 5:15-16 · 초등부 눈높이로 직접 쓴 공과 (본문: 개역한글, 퍼블릭 도메인)',
+    ko: {
+      title: '게임을 멈추고 숙제를 먼저 할 용기',
+      subtitle: '유튜브·게임이 자꾸 손을 잡아끌 때, 내 하루를 내가 고르는 25분',
+      audience: '초등부 8~13세 · 25분',
+      verse: '무슨 일을 하든지 마음을 다하여 주께 하듯 하고 사람에게 하듯 하지 말라',
+      verseRef: '골로새서 3:23 (개역한글)',
+      intro: {
+        heading: '도입 · 오늘도 그랬나요?',
+        questions: [
+          '오늘 숙제를 하기 전에 게임이나 유튜브를 몇 번 봤나요?',
+          '"이것만 보고 할게" 하고 30분이 지나 버린 적 있나요?',
+          '숙제를 미뤘을 때 마음이 편했나요, 아니면 계속 걸렸나요?',
+          '내가 하루를 스스로 고르려면 무엇이 필요할까요?'
+        ],
+        activity: '"타이머 3분" — 숙제 한 가지만 정해 3분 동안 집중해 봅니다. 끝나면 "생각보다 짧지?" 하고 이야기해 보세요. 시작하는 것이 제일 어렵다는 것을 느끼게 해 주세요.'
+      },
+      word: {
+        heading: '오늘의 말씀',
+        explain: [
+          '골로새서 3:23은 "무슨 일을 하든지 마음을 다하여 주께 하듯 하라"고 합니다. 숙제도, 청소도, 게임도 내 하루를 하나님께 드리는 일이 될 수 있어요.',
+          '꼭 "게임은 나쁘고 공부는 좋다"는 뜻은 아니에요. 하나님은 내가 무엇을 먼저 해야 하는지 스스로 고를 수 있는 사람이 되길 원하세요.',
+          '시간은 사라지고 돌아오지 않아요. 하나님은 우리에게 "지혜롭게, 세월을 아끼라"(에베소서 5:15-16)고 하세요.',
+          '그리고 잘못을 숨기고 싶을 때도 기억해요. 하나님은 숨긴 것보다 말한 것을 더 잘 다뤄 주세요.'
+        ]
+      },
+      story: {
+        heading: '핵심 이야기 · 작은 선택이 하루를 바꿔요',
+        paragraphs: [
+          '게임과 유튜브는 재미있어요. 재미있는 것이 죄는 아닙니다. 그런데 "재미있는 것"이 내가 하려던 일을 매번 이기게 되면, 하루가 내 것이 아니게 돼요.',
+          '성경은 일을 하든지 쉬든지 다 하나님께 하듯 하라고 합니다. 그러니 숙제 20분, 게임 20분도 하나님 앞에서 당당하게 정할 수 있어요.',
+          '시작이 어려울 때는 아주 작게 자르세요. "숙제 전부"가 아니라 "수학 한 문제"만요. 시작하면 3분이 지나 마음이 따라옵니다.',
+          '부모님께 "숙제 다 하고 30분 할게" 하고 먼저 정해 말하면, 잔소리 대신 약속이 됩니다. 내가 정한 약속은 지키기가 더 쉬워요.',
+          '실수로 시간을 다 써 버린 날도 있어요. 그때 숨기지 말고 "오늘은 못 했어요. 내일 아침에 할게요"라고 말해 보세요. 그 말이 다시 시작하는 힘이 됩니다.'
+        ],
+        echo: '"시작하는 데 3분이면 충분해. 나머지는 그 3분이 데려다줘." — 이 공과의 한 줄'
+      },
+      worksheet: {
+        heading: '활동지 · 미션',
+        items: [
+          '① 어제 하루에 게임·유튜브·숙제에 쓴 시간을 대략 적어 보세요.',
+          '② 내가 먼저 해야 할 일 세 가지를 순서대로 적어 보세요.',
+          '③ "숙제 다 하고 30분 게임"처럼 가족과 지킬 약속을 한 줄로 써 보세요.',
+          '④ 빈칸 채우기: "무슨 일을 하든지 마음을 다하여 (        )께 하듯 하라"'
+        ],
+        mission: '이번 주에 3일만 "숙제 먼저, 게임 나중"을 해 보고, 해낸 날 열매 나무 활동지 사과에 색칠해 보세요. 하루 못 지켰으면 숨기지 말고 가족에게 말해 보세요.'
+      },
+      prayer: '하나님, 재미있는 것을 좋아하는 저를 사랑해 주셔서 감사합니다. 오늘 제 하루를 제가 고를 수 있는 힘을 주세요. 숙제를 미루지 않고 먼저 시작하게 하시고, 게임과 유튜브도 즐겁게 하되 시간을 아끼는 지혜를 주세요. 못 지킨 날에는 숨기지 않고 솔직히 말하게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      tips: [
+        '게임·유튜브를 죄로 몰아가면 아이들이 말을 닫습니다. "무엇이든 하나님께 하듯"이라는 방향으로 진행해 주세요.',
+        '시간 기록은 대략 적어도 괜찮다고 미리 말해 주세요. 정확한 숫자보다 "내가 고르고 있나"를 보는 활동입니다.',
+        '준비물: 타이머, 색연필.'
+      ],
+      root: {
+        heading: '이 공과의 말씀 뿌리 · 골로새서 3:23',
+        body: '이 공과는 골로새서 3:23 말씀을 초등부 눈높이로 직접 풀어 썼고, 시간을 아끼는 부분은 에베소서 5:15-16을 함께 인용했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+      }
+    },
+    en: {
+      title: 'The courage to stop the game and do the homework first',
+      subtitle: 'When YouTube and games keep tugging your sleeve — twenty-five minutes on choosing your own day',
+      audience: 'Primary, ages 8–13 · 25 minutes',
+      verse: 'And whatsoever ye do, do it heartily, as to the Lord, and not unto men.',
+      verseRef: 'Colossians 3:23 (World English Bible, British Edition)',
+      intro: {
+        heading: 'Opening — was it like that today?',
+        questions: [
+          'How many times did you look at a game or YouTube before you started your homework today?',
+          'Have you ever said "just this one" and then half an hour had gone?',
+          'When you put homework off, did your heart feel settled — or did it keep niggling at you?',
+          'What would help you to choose your own day?'
+        ],
+        activity: 'The three-minute timer — pick one piece of homework and work at it for three minutes. Then ask, "Shorter than you thought, was it not?" Let them feel that starting is the hardest part.'
+      },
+      word: {
+        heading: 'Today’s word',
+        explain: [
+          'Colossians 3:23 says, "Whatever you do, do it heartily, as to the Lord." Homework, tidying up, even a game can be part of a day offered to God.',
+          'It does not mean "games bad, study good". God wants us to be people who can choose for ourselves what to do first.',
+          'Time does not come back. God tells us to be wise and to make the most of the time (Ephesians 5:15-16).',
+          'And when you want to hide a mistake, remember this too: God handles what we say far better than what we hide.'
+        ]
+      },
+      story: {
+        heading: 'The story — a small choice changes the day',
+        paragraphs: [
+          'Games and YouTube are fun, and fun is not a sin. But when the fun thing beats what I meant to do every single time, the day stops being mine.',
+          'The Bible says to do everything as to the Lord, whether working or resting. So twenty minutes of homework and twenty minutes of game can both be decided honestly before God.',
+          'When starting is hard, cut it very small — not "all my homework" but "one maths question". After three minutes your heart catches up.',
+          'Tell your parents your plan first: "I will do my homework, then play for thirty minutes." That turns nagging into an agreement, and an agreement you made is easier to keep.',
+          'There will be days you lose track of time. Do not hide it: say, "I did not manage it today — I will do it tomorrow morning." Those words are the strength to start again.'
+        ],
+        echo: '"Three minutes is enough to start. The rest of it follows those three minutes." — one line for this lesson'
+      },
+      worksheet: {
+        heading: 'Worksheet and mission',
+        items: [
+          '1. Roughly note how long you spent yesterday on games, YouTube and homework.',
+          '2. List, in order, the three things you should do first.',
+          '3. Write one agreement with your family, like "homework first, then thirty minutes of game".',
+          '4. Fill in the blank: "Whatsoever ye do, do it heartily, as to the (        )."'
+        ],
+        mission: 'This week, try "homework first, game after" on three days, and colour an apple on the fruit tree worksheet on the days you manage it. On a day you do not, say so to your family instead of hiding it.'
+      },
+      prayer: 'God, thank you for loving me even though I love fun things. Give me the strength to choose my own day. Help me to start my homework without putting it off, and give me wisdom to enjoy games and YouTube without losing time. On the days I fail, let me say so honestly instead of hiding it. In Jesus’ name, amen.',
+      tips: [
+        'Treating games as sin closes children down. Keep the direction at "whatever you do, as to the Lord".',
+        'Say in advance that rough times are fine — this is about "am I choosing?", not about exact numbers.',
+        'You will need: a timer, crayons.'
+      ],
+      root: {
+        heading: 'Where this lesson comes from · Colossians 3:23',
+        body: 'This lesson is written directly from Colossians 3:23 for the primary class, with Ephesians 5:15-16 for the part about making the most of the time. The verses are public domain (개역한글 1961 and the World English Bible), so any church may print and adapt them.'
+      }
+    }
+  },
   {
     id: 'seed-romans-5-20',
     seed: true,
-    age: 'elementary',
+    age: 'youth',
     emoji: '🧽',
     minutes: 35,
     passage: 'Romans 5:20',
     passageKo: '로마서 5:20',
     source: '성락교회 주일예배 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29, 로마서 5:20) · 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06, 로마서 6:1) — 김성현 감독',
     ko: {
-      title: '실수해도 괜찮아! 은혜가 더 커요',
-      subtitle: '율법이 내 실수를 보여 줄 때, 그 자리에서 더 크신 은혜를 만나요',
-      audience: '초등부 8~10세 · 35분',
+      title: '시험 망친 날에도 은혜가 더 커요',
+      subtitle: '성적표 앞에서 자책할 때, 그 자리에 더 큰 은혜가 와요',
+      audience: '중고등부 14~19세 · 35분',
       verse: '율법이 들어온 것은 범죄를 더하게 하려 함이라 그러나 죄가 더한 곳에 은혜가 더욱 넘쳤나니',
       verseRef: '로마서 5:20 (개역한글)',
       intro: {
-        heading: '도입 · 실수 이야기 나누기',
+        heading: '도입 · 요즘 제일 자책하는 순간',
         questions: [
-          '오늘 하루, 작은 실수를 하나씩 떠올려 볼까요? (숙제, 말, 친구 사이…)',
-          '실수하고 나면 마음이 어떠세요? 숨고 싶나요, 말하고 싶나요?',
-          '실수한 친구에게 어떤 말을 해 주고 싶나요?'
+          '시험 성적표를 받았는데 친구보다 낮았던 적, 그때 머릿속에 무슨 말이 떠올랐나요?',
+          '부모님께 실망시킨 것 같아 성적을 숨기거나 말을 돌려 말하고 싶었던 적이 있나요?',
+          '인스타나 단톡방에서 친구들 잘 사는 모습을 보고 "나는 왜 이렇지" 하고 비교한 적 있나요?',
+          '그 순간, 누군가 나에게 어떤 말을 해 주면 마음이 조금 풀릴 것 같나요?'
         ],
-        activity: '지우개 게임 — 종이에 일부러 크게 잘못 써 봅니다. 지우개로 지우면 자국이 남지요. "지운 자국이 남아도 괜찮아. 새 종이를 한 장 더 받으면 돼. 그게 은혜야." 하고 이야기해 보세요.'
+        activity: '종이 한 장에 최근 가장 자책했던 일을 한 줄로 적고, 아무도 안 보이게 접어서 상자에 넣습니다. "오늘 이 상자 안의 것들 위로 은혜를 이야기할 거야"라고 말해 주세요. 누가 무엇을 적었는지는 절대 읽지 않습니다.'
       },
       word: {
         heading: '오늘의 말씀',
         explain: [
-          '율법은 하나님이 주신 좋은 규칙이에요. 그런데 규칙은 내가 어디서 틀렸는지 콕 집어 보여 줘요.',
-          '죄는 그 규칙에서 벗어난 것이고, 은혜는 내가 받을 자격이 없는데도 하나님이 주시는 사랑이에요.',
-          '"죄가 더한 곳에 은혜가 더욱 넘쳤다"는 말은, 내 실수가 아무리 커도 예수님의 은혜가 그보다 더 크다는 뜻이에요.'
+          '율법은 하나님이 주신 좋은 기준이지만, 기준은 내가 어디서 어긋났는지 정확히 보여 줍니다. 성적표처럼요.',
+          '죄는 그 기준에서 벗어난 것이고, 은혜는 내가 받을 자격이 없는데도 하나님이 주시는 사랑입니다. 노력해서 따는 상이 아니라, 이미 놓여 있는 선물이에요.',
+          '"죄가 더한 곳에 은혜가 더욱 넘쳤다"는 말은, 내 실수가 아무리 커도 예수님의 은혜가 그보다 더 크다는 뜻입니다. 내가 망친 것보다 하나님이 하실 일이 더 크다는 뜻이기도 합니다.'
         ]
       },
       story: {
         heading: '핵심 이야기 · 불을 켜면 먼지가 보여요',
         paragraphs: [
-          '어두운 방에 불을 켜면 먼지와 얼룩이 보여요. 그런데 불이 먼지를 만든 걸까요? 아니에요. 불은 먼지를 보여 주기만 했어요.',
-          '율법도 그래요. 율법이 들어오자 내 마음속 실수가 더 많이 보였어요. 내가 갑자기 나빠진 게 아니라, 몰랐던 것이 보이기 시작한 거예요.',
-          '그때 하나님은 이렇게 말씀하세요. "죄가 많이 보여서 더 아프지? 이제 더 안심해라. 그리스도의 은혜가 훨씬 크단다."',
-          '베드로는 예수님을 세 번이나 모른다고 했어요. 그런데 예수님은 다시 찾아오셔서 "네가 나를 사랑하느냐?" 하고 물으시고, 그를 다시 세워 주셨어요.',
-          '실수는 나를 끝내지 못해요. 실수 위에 은혜가 덮여요. 산처럼 높은 실수보다 바다처럼 깊은 은혜가 더 커요.'
+          '어두운 방에 불을 켜면 먼지와 얼룩이 한꺼번에 보입니다. 그런데 불이 먼지를 만든 걸까요? 아닙니다. 불은 보여 주기만 했어요.',
+          '율법도 그렇습니다. 기준이 들어오자 내가 어디서 어긋났는지가 더 많이 보입니다. 갑자기 내가 나빠진 게 아니라, 몰랐던 것이 보이기 시작한 거예요.',
+          '문제는 그다음입니다. 보이는 것이 많아지면 우리는 스스로를 재단하기 시작합니다. "나는 안 돼", "역시 나는 못해". 그 자책이 공부도, 신앙도, 관계도 다 무겁게 만듭니다.',
+          '그때 하나님이 말씀하십니다. "죄가 많이 보여서 더 아프지? 이제 더 안심해라. 그리스도의 은혜가 훨씬 크란다." 은혜는 자책을 없애 주는 게 아니라, 자책하는 나를 그대로 안아 줍니다.',
+          '베드로는 예수님을 세 번이나 모른다고 했습니다. 그런데 예수님은 다시 찾아오셔서 "네가 나를 사랑하느냐?" 하고 물으시고 그를 다시 세워 주셨어요. 실수는 사람을 끝내지 못합니다. 그 위에 은혜가 덮입니다.'
         ],
         echo: '"율법아, 내 실수를 다 꺼내 봐. 여기 그리스도의 은혜가 있어!" — 성락교회 주일예배 「죄보다 큰 은혜」에서'
       },
       worksheet: {
         heading: '활동지 · 미션',
         items: [
-          '① 내 실수 하나를 종이에 적고, 그 옆에 로마서 5:20을 따라 써 보세요.',
-          '② 실수 글자 위에 은혜 스티커(또는 하트 도장)를 붙여 덮어 보세요. 어떤 마음이 드나요?',
-          '③ 빈칸 채우기: "죄가 더한 곳에 (        )가 더욱 넘쳤나니"',
-          '④ 그림: 높은 실수 산 위로 넓은 은혜 바다를 색칠해 보세요.'
+          '① 요즘 나를 가장 자책하게 만드는 것 하나를 적어 보세요. (성적, 친구 관계, 부모님과의 갈등…)',
+          '② 그 옆에 로마서 5:20을 직접 옮겨 쓰세요.',
+          '③ 그 글 위에 큰 하트를 그려 덮으세요. "은혜가 이걸 덮었어"라고 한 번 읽어 보세요.',
+          '④ 이번 주에 나에게 해 줄 수 있는 작은 회복의 행동을 하나 정하세요. (제때 자고 일어나기, 친구에게 솔직히 말하기, 선생님께 물어보기)'
         ],
-        mission: '이번 주에 실수했을 때, 숨지 말고 "예수님, 은혜 주세요" 하고 세 번 말해 보세요. 그리고 실수한 친구에게 "괜찮아"라고 먼저 말해 주세요.'
+        mission: '이번 주에 결과가 나오는 날, 점수를 보기 전에 먼저 이렇게 기도해 보세요. "하나님, 결과보다 나를 먼저 봐 주세요." 그리고 부모님께 숨기고 싶은 일이 있으면, 숨기는 대신 "이번엔 이랬어요. 다음엔 이렇게 해 볼게요"라고 말해 보세요.'
       },
-      prayer: '사랑의 하나님, 오늘도 실수투성이인 저를 사랑해 주셔서 감사합니다. 제 실수를 숨기지 않고 예수님께 가져가게 해 주세요. 은혜가 제 실수보다 크다는 것을 마음에 새기고, 친구에게도 "괜찮아"라고 말해 주는 어린이가 되게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      prayer: '하나님, 성적과 비교 앞에서 저는 자주 저를 미워합니다. 오늘도 실수투성이인 저를 사랑해 주셔서 감사합니다. 제 실수를 숨기지 않고 예수님께 가져가게 해 주세요. 은혜가 제 실수보다 크다는 것을 알게 하시고, 친구의 성적을 부러워하기보다 함께 기뻐할 수 있는 마음을 주세요. 예수님 이름으로 기도합니다. 아멘.',
       tips: [
-        '실수를 발표하게 하되, 아이가 말한 실수를 절대 지적하지 말고 "그 자리에 은혜가 왔어"로만 받아 주세요.',
-        '은혜가 크다고 일부러 실수해도 된다고 오해하지 않도록, 로마서 6:1 "그럴 수 없느니라"를 한 줄로 꼭 덧붙여 주세요.',
-        '지우개 게임은 종이와 지우개, 스티커만 있으면 됩니다.'
+        '성적 이야기는 민감합니다. 아이가 말한 점수나 등수를 절대 되풀이하지 말고, "그 자리에 은혜가 왔어"로만 받아 주세요.',
+        '은혜가 크다고 일부러 실수해도 된다고 오해하지 않도록 로마서 6:1 "그럴 수 없느니라"를 한 줄로 꼭 덧붙여 주세요.',
+        '상자에 적은 종이는 읽지 말고, 마지막에 함께 기도한 뒤 아이들이 직접 버리게 해 주세요.'
       ],
       root: {
         heading: '이 공과의 말씀 뿌리 · 성락교회',
-        body: '성락교회 공식 채널(sungrak.or.kr)의 최근 주일예배 말씀을 어린이 눈높이로 풀어 썼습니다. 로마서 5:20을 본문으로 전한 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29)와, 이어서 전한 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06)의 「죄보다 큰 은혜」 세 가지 — 죄를 비추는 율법, 은혜로 이끄는 율법, 더욱 넘치는 은혜 — 를 초등부 이야기와 활동으로 옮겼습니다.'
+        body: '성락교회 공식 채널(sungrak.or.kr)의 최근 주일예배 말씀을 중고등부 눈높이로 풀어 썼습니다. 로마서 5:20을 본문으로 전한 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29)와, 이어서 전한 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06)의 「죄보다 큰 은혜」 세 가지 — 죄를 비추는 율법, 은혜로 이끄는 율법, 더욱 넘치는 은혜 — 를 청소년의 성적·비교·자책 이야기로 옮겼습니다.'
       }
     },
     en: {
-      title: 'It is okay to make a mistake — grace is bigger',
-      subtitle: 'When the law shows me my mistakes, grace meets me right there',
-      audience: 'Sunday school, ages 8–10 · 35 minutes',
+      title: 'Grace is bigger, even on the day the exam goes wrong',
+      subtitle: 'When the mark on the paper makes you hate yourself, grace meets you there',
+      audience: 'Youth, ages 14–19 · 35 minutes',
       verse: 'Moreover the law entered, that the trespass might abound. But where sin abounded, grace did much more abound.',
       verseRef: 'Romans 5:20 (World English Bible, British Edition)',
       intro: {
-        heading: 'Opening — let us talk about mistakes',
+        heading: 'Opening — the moment you are hardest on yourself',
         questions: [
-          'Can you think of one small mistake you made today?',
-          'How does your heart feel after a mistake — do you want to hide, or to tell someone?',
-          'What would you like to say to a friend who has just made a mistake?'
+          'When your results came back lower than a friend’s, what did you start saying to yourself?',
+          'Have you ever hidden a mark, or talked around it, because you felt you had let your parents down?',
+          'Have you scrolled past people your age doing well and thought, "What is wrong with me?"',
+          'In that moment, what would someone have to say for your chest to loosen a little?'
         ],
-        activity: 'The eraser game — write something wrong in big letters on paper, then rub it out. A mark is left. Say: "The mark is still there, but that is all right. You can be given a fresh sheet. That is grace."'
+        activity: 'Give everyone a slip of paper and ask them to write, in one line, the thing they have been hardest on themselves about lately. Fold it so no one can see and drop it in a box. Say, "Today we are going to talk about grace over what is in this box." Never read the slips aloud.'
       },
       word: {
-        heading: 'Today\u2019s word',
+        heading: 'Today’s word',
         explain: [
-          'The law is God\u2019s good rule, and a rule shows us exactly where we went wrong.',
-          'Sin is stepping outside that rule. Grace is love given to us when we deserve nothing.',
-          '"Where sin abounded, grace did much more abound" means that however big my mistake is, the grace of Jesus is bigger.'
+          'The law is God’s good standard, and a standard shows exactly where I have fallen short — like a marked exam paper.',
+          'Sin is stepping outside that standard. Grace is the love God gives me when I have earned nothing. Not a prize for effort — a gift already placed in front of me.',
+          '"Where sin abounded, grace did much more abound" means that however great my failure, the grace of Jesus is greater. It also means God has more to do with my life than my worst result.'
         ]
       },
       story: {
         heading: 'The story — turn on the light and you see the dust',
         paragraphs: [
           'Turn on a light in a dark room and you suddenly see the dust and the stains. But the light did not make the dust, did it? It only showed it.',
-          'The law is like that light. When it came in, more of my wrong showed up — not because I had suddenly become worse, but because I could now see what was already there.',
-          'And then God says: "It hurts to see so much wrong, does it not? Now be at peace. The grace of Christ is far greater."',
-          'Peter said three times that he did not know Jesus. Yet Jesus came back to him, asked "Do you love me?", and set him on his feet again.',
-          'A mistake does not finish me. Grace covers it. A sea of grace is deeper than a mountain of mistakes is high.'
+          'The law is like that light. When the standard came in, more of where I have gone wrong showed up — not because I had suddenly become worse, but because I could now see what was already there.',
+          'The trouble comes next. When more wrong is visible, we start passing sentence on ourselves: "I am useless." "I never manage anything." That self-judgement makes study, faith and friendship all heavier.',
+          'And then God says: "It hurts to see so much wrong, does it not? Now be at peace. The grace of Christ is far greater." Grace does not delete the self-judgement; it holds the self who is judging, just as they are.',
+          'Peter said three times that he did not know Jesus. Yet Jesus came back to him, asked "Do you love me?", and set him on his feet again. A mistake does not finish a person. Grace covers it.'
         ],
         echo: '"Law, bring out every one of my mistakes. Here is the grace of Christ!" — from the Sungrak Church Sunday message "Grace Greater Than Sin"'
       },
       worksheet: {
         heading: 'Worksheet and mission',
         items: [
-          '1. Write one mistake of yours on paper, then copy Romans 5:20 beside it.',
-          '2. Cover the word with a grace sticker or a heart stamp. How does your heart feel?',
-          '3. Fill in the blank: "Where sin abounded, (        ) did much more abound."',
-          '4. Draw a tall mountain of mistakes with a wide sea of grace poured over it, and colour it in.'
+          '1. Write one thing that makes you hardest on yourself at the moment (a grade, a friendship, a row at home…).',
+          '2. Copy Romans 5:20 beside it, in your own hand.',
+          '3. Draw a large heart over it. Read once: "Grace has covered this."',
+          '4. Choose one small act of recovery for this week (sleeping at a proper hour, telling a friend the truth, asking a teacher for help).'
         ],
-        mission: 'This week, when you make a mistake, do not hide. Say "Jesus, give me grace" three times — and be the first to say "it is okay" to a friend who has made one.'
+        mission: 'This week, on the day results come out, pray before you look at the mark: "God, see me before you see the result." And if there is something you want to hide from your parents, say instead, "This is how it went — and this is what I will try next time."'
       },
-      prayer: 'Loving God, thank you for loving me today, mistakes and all. Help me to bring my mistakes to Jesus instead of hiding them. Let me know deep down that grace is bigger than my mistakes, and let me be a child who says "it is okay" to a friend. In Jesus\u2019 name, amen.',
+      prayer: 'God, in front of marks and comparisons I am often my own harshest judge. Thank you for loving me today, mistakes and all. Help me to bring my mistakes to Jesus instead of hiding them. Let me know deep down that grace is bigger than my failures, and give me a heart that can be glad for a friend’s mark instead of envious. In Jesus’ name, amen.',
       tips: [
-        'Let children name a mistake, but never correct or shame it — answer only with "grace met you there".',
+        'Marks are sensitive ground. Never repeat a score or a rank a young person has named — answer only with "grace met you there".',
         'Add one line from Romans 6:1 ("Shall we sin, that grace may abound? Certainly not!") so nobody hears "then mistakes do not matter".',
-        'The eraser game needs only paper, an eraser and stickers.'
+        'Do not read the slips in the box. Pray together at the end and let each person throw their own away.'
       ],
       root: {
         heading: 'Where this lesson comes from · Sungrak Church',
-        body: 'This lesson unpacks recent Sunday messages from Sungrak Church\u2019s official channel (sungrak.or.kr) for children. "Where Sin Abounds, Grace Abounds Much More" (29 Nov 2026) took Romans 5:20 as its text, and the following message "Shall We Sin to Invite Grace?" (6 Dec 2026) set out three movements — the law that shows sin, the law that leads to grace, and grace that overflows — which became the story and the worksheet here.'
+        body: 'This lesson unpacks recent Sunday messages from Sungrak Church’s official channel (sungrak.or.kr) for the youth class. "Where Sin Abounds, Grace Abounds Much More" (29 Nov 2026) took Romans 5:20 as its text, and the following message "Shall We Sin to Invite Grace?" (6 Dec 2026) set out three movements — the law that shows sin, the law that leads to grace, and grace that overflows — which became the story and the worksheet here, told through grades, comparison and self-judgement.'
       }
     }
   },
   {
     id: 'seed-matthew-14-22-33',
     seed: true,
-    age: 'elementary',
+    age: 'youth',
     emoji: '🌊',
     minutes: 40,
     passage: 'Matthew 14:22-33',
     passageKo: '마태복음 14:22-33',
     source: '성락교회 주일예배 「환난 중에도 즐거워함」(2026-09-20, 로마서 5:3-4) · 「하나님의 영광의 소망」(2026-09-13) — 김성현 감독',
     ko: {
-      title: '풍랑 속에서도 예수님 손을 잡아요',
-      subtitle: '무서운 밤에도 예수님이 먼저 걸어오셔서 내 손을 꼭 잡아 주세요',
-      audience: '초등부 8~10세 · 40분',
+      title: '진로가 안 보이는 밤에도 손을 놓지 않으세요',
+      subtitle: '단톡방에서 나만 빠진 것 같고, 앞이 안 보일 때 — 예수님이 먼저 걸어오세요',
+      audience: '중고등부 14~19세 · 40분',
       verse: '예수께서 즉시 일러 가라사대 안심하라 내니 두려워 말라',
       verseRef: '마태복음 14:27 (개역한글)',
       intro: {
-        heading: '도입 · 무서울 때 누구를 찾나요?',
+        heading: '도입 · 요즘 밤에 생각나는 것',
         questions: [
-          '무섭거나 힘든 일이 생기면 누구를 가장 먼저 찾나요?',
-          '밤에 혼자 무서웠던 적이 있나요? 그때 어떻게 했나요?',
-          '누군가 손을 꼭 잡아 주면 마음이 어떻게 달라지나요?'
+          '친구들은 다 진로를 정한 것 같은데 나만 모르는 것 같았던 적, 있나요?',
+          '단톡방에서 내 말에 아무도 답을 안 하거나, 나만 빠지고 사진이 올라온 걸 봤을 때 어떤 기분이었나요?',
+          '친구들 앞에서 말 실수하고 나서 몇 시간 동안 그 장면만 떠오른 적 있나요?',
+          '그런 밤에 누구에게도 말 못 하고 혼자 정리했던 적이 있다면, 그때 가장 듣고 싶었던 말은 뭐였나요?'
         ],
-        activity: '손잡고 걷기 — 한 친구는 눈을 감고, 다른 친구가 손을 잡고 교실을 한 바퀴 걷습니다. "눈을 감으면 무섭지만, 손을 잡고 있으면 걸을 수 있어."'
+        activity: '손잡고 걷기 — 한 사람은 눈을 감고, 다른 사람이 손을 잡고 교실을 한 바퀴 인도합니다. 눈을 감으면 무섭지만 손을 잡고 있으면 걸을 수 있다는 것을 몸으로 느껴 보세요.'
       },
       word: {
         heading: '오늘의 말씀',
         explain: [
-          '예수님이 제자들에게 먼저 배를 타고 건너가라고 하셨어요. 순종해서 탄 배였는데, 한밤중에 큰 풍랑이 왔어요.',
-          '예수님은 산에서 기도하시다가, 새벽 3~6시에 바다 위를 걸어 제자들에게 오셨어요.',
-          '"안심하라 내니 두려워 말라" — 이 말씀은 "내가 여기 있다, 용기를 내라"는 뜻이에요.',
-          '베드로가 물 위를 걷다가 바람을 보고 빠졌을 때, 예수님이 즉시 손을 내밀어 붙잡으셨어요. 그리고 배에 오르시자 바람이 그쳤어요.'
+          '예수님이 제자들에게 먼저 배를 타고 건너가라고 하셨습니다. 순종해서 탄 배였는데 한밤중에 큰 풍랑이 왔어요.',
+          '예수님은 산에서 기도하시다가 새벽 3~6시, 바다 위를 걸어 제자들에게 오셨습니다. 가장 무서운 시간에 먼저 오셨어요.',
+          '"안심하라 내니 두려워 말라"는 "내가 여기 있다, 용기를 내라"는 뜻입니다. 상황이 바뀌기 전에 먼저 오시는 분이에요.',
+          '베드로가 물 위를 걷다가 바람을 보고 빠졌을 때, 예수님이 즉시 손을 내밀어 붙잡으셨습니다. 그리고 배에 오르시자 바람이 그쳤어요.'
         ]
       },
       story: {
         heading: '핵심 이야기 · 먼저 걸어오시는 예수님',
         paragraphs: [
-          '제자들은 예수님이 시키셔서 배를 탔어요. 그런데 순종했는데도 폭풍을 만났어요. 힘든 일은 내가 잘못해서만 오는 게 아니에요.',
-          '제자들이 밤새 노를 저으며 지쳐 있을 때, 예수님은 그들을 보시고 바다 위를 걸어오셨어요. 무서운 시간에, 먼저 오셨어요.',
-          '제자들은 유령인 줄 알고 소리쳤지만, 예수님은 "안심하라 내니 두려워 말라" 하고 부르셨어요.',
-          '베드로는 "주여 나를 명하사 물 위로 오라" 하고 말했어요. 예수님이 "오라" 하시자 정말 물 위를 걸었어요. 그런데 바람을 보고 무서워지자 빠져들었어요.',
-          '"주여 나를 구원하소서!" 하고 외치자, 예수님이 즉시 손을 내밀어 붙잡으셨어요. 그리고 함께 배에 오르시자 바람이 그쳤어요.',
-          '우리가 주님을 꼭 붙들고 있는 것 같지만, 사실은 주님이 우리를 꼭 붙들고 계세요. 그래서 풍랑 속에서도 손을 놓지 않아도 돼요.'
+          '제자들은 예수님이 시키셔서 배를 탔습니다. 그런데 순종했는데도 폭풍을 만났어요. 힘든 일이 내가 잘못해서만 오는 건 아닙니다.',
+          '고등학생의 밤도 비슷합니다. 아무 잘못 없이도 성적은 흔들리고, 친구 관계는 어긋나고, 진로는 안 보입니다. 밤새 노를 저어도 배가 나아가지 않는 것 같은 날이 있어요.',
+          '제자들이 지쳐 있을 때 예수님은 그들을 보시고 바다 위를 걸어오셨어요. 무서운 시간에, 먼저 오셨어요.',
+          '제자들은 유령인 줄 알고 소리쳤지만, 예수님은 "안심하라 내니 두려워 말라" 하고 부르셨어요. 이 말은 "네가 정리하고 나면 오겠다"가 아니라 "내가 지금 여기 있다"입니다.',
+          '베드로는 "주여 나를 명하사 물 위로 오라" 하고 말했어요. 예수님이 "오라" 하시자 정말 물 위를 걸었습니다. 그런데 바람을 보고 무서워지자 빠져들었어요.',
+          '"주여 나를 구원하소서!" 하고 외치자 예수님이 즉시 손을 내밀어 붙잡으셨습니다. 함께 배에 오르시자 바람이 그쳤어요.',
+          '우리가 주님을 꼭 붙들고 있는 것 같지만, 사실은 주님이 우리를 붙들고 계십니다. 그래서 오늘 밤 단톡방이 조용해도, 진로가 아직 안 보여도, 손은 놓이지 않습니다.'
         ],
         echo: '"우리 스스로 주님을 붙들고 있는 것 같지만, 실상은 하나님께서 우리를 꼭 붙들고 계십니다." — 성락교회 주일예배 「환난 중에도 즐거워함」에서'
       },
       worksheet: {
         heading: '활동지 · 미션',
         items: [
-          '① 내 마음의 파도 세 가지를 파도 그림 안에 적어 보세요. (시험, 친구, 무서움…)',
-          '② 파도 위에 두 손을 그려 보세요. 왼손은 내 손, 오른손은 예수님 손. 그리고 꼭 잡게 색칠하세요.',
+          '① 내 마음의 파도 세 가지를 파도 그림 안에 적어 보세요. (진로, 성적, 친구 관계, 단톡방…)',
+          '② 파도 위에 두 손을 그려 보세요. 왼손은 내 손, 오른손은 예수님 손. 꼭 잡게 색칠하세요.',
           '③ 순서 맞추기: ( ) 배를 탐 ( ) 풍랑 ( ) 예수님이 걸어오심 ( ) 베드로가 빠짐 ( ) 손을 붙드심 ( ) 바람이 그침',
           '④ 빈칸 채우기: "안심하라 내니 (        ) 말라"'
         ],
-        mission: '이번 주에 무서운 순간이 오면 "주여 나를 구원하소서" 하고 기도해 보세요. 그리고 웃으면서 "예수님이 내 손 잡고 계셔"라고 말해 보세요.'
+        mission: '이번 주에 마음이 무너지는 순간이 오면 "주여 나를 구원하소서" 하고 한 번 말해 보세요. 그리고 혼자인 것 같은 친구에게 먼저 "너 요즘 어때?" 하고 말 걸어 보세요. 단톡방에서 답 없는 친구에게 답을 달아 주는 것도 같은 일이에요.'
       },
-      prayer: '주님, 무서운 일이 생길 때 혼자가 아니라는 것을 알려 주셔서 감사합니다. 풍랑 같은 날에도 먼저 찾아오시고 손을 잡아 주시는 예수님을 바라보게 해 주세요. 바람을 보지 말고 주님을 보게 해 주시고, 넘어질 때 "주여 나를 구원하소서" 하고 부르짖는 믿음을 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      prayer: '주님, 진로가 안 보이고 친구 사이에서 혼자인 것 같은 밤에도 저는 혼자가 아니라는 것을 알려 주셔서 감사합니다. 풍랑 같은 날에도 먼저 찾아오시고 손을 잡아 주시는 예수님을 바라보게 해 주세요. 바람을 보지 말고 주님을 보게 하시고, 넘어질 때 부르짖는 믿음을 주세요. 저도 혼자인 친구에게 먼저 손을 내미는 사람이 되게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
       tips: [
+        '진로·단톡방 이야기는 실제로 아픈 경험이 있을 수 있습니다. 누가 어떤 이야기를 했는지 교실 밖으로 나가지 않게 미리 약속해 주세요.',
         '손잡고 걷기 활동은 교실 안에서만, 천천히 하도록 지도해 주세요.',
-        '베드로를 나무라지 않는 분위기로 진행하세요. "믿음이 작아도 주님이 잡아 주신다"가 이 공과의 중심입니다.',
-        '준비물: 도화지, 색연필, 파도 그림 활동지.'
+        '베드로를 나무라지 않는 분위기로 진행하세요. "믿음이 작아도 주님이 잡아 주신다"가 이 공과의 중심입니다.'
       ],
       root: {
         heading: '이 공과의 말씀 뿌리 · 성락교회',
-        body: '성락교회 공식 채널(sungrak.or.kr)의 주일예배 「환난 중에도 즐거워함」(2026-09-20)에서 전한 "하나님께서 우리를 꼭 붙들고 계신다"는 말씀과 「하나님의 영광의 소망」(2026-09-13)의 소망 이야기를 중심으로, 마태복음 14장의 풍랑 사건을 초등부 눈높이로 풀었습니다.'
+        body: '성락교회 공식 채널(sungrak.or.kr)의 주일예배 「환난 중에도 즐거워함」(2026-09-20)에서 전한 "하나님께서 우리를 꼭 붙들고 계신다"는 말씀과 「하나님의 영광의 소망」(2026-09-13)의 소망 이야기를 중심으로, 마태복음 14장의 풍랑 사건을 중고등부 눈높이로 풀었습니다.'
       }
     },
     en: {
-      title: 'In the storm, I hold on to Jesus\u2019 hand',
-      subtitle: 'Even on a frightening night, Jesus walks to me first and holds my hand',
-      audience: 'Sunday school, ages 8–10 · 40 minutes',
+      title: 'He does not let go, even on a night with no future in sight',
+      subtitle: 'When you seem to be the only one left out of the group chat, and when you cannot see the way ahead',
+      audience: 'Youth, ages 14–19 · 40 minutes',
       verse: 'But immediately Jesus spoke to them, saying, "Cheer up! It is I! Do not be afraid."',
       verseRef: 'Matthew 14:27 (World English Bible, British Edition)',
       intro: {
-        heading: 'Opening — who do you look for when you are afraid?',
+        heading: 'Opening — what comes to mind at night',
         questions: [
-          'When something frightening or hard happens, who do you look for first?',
-          'Have you ever been scared alone at night? What did you do?',
-          'How does your heart change when someone holds your hand tightly?'
+          'Have you ever felt that everyone else has their future sorted and you are the only one who does not?',
+          'When nobody replied to you in the group chat, or you saw a photo of everyone but you, how did that feel?',
+          'After saying the wrong thing in front of friends, have you replayed it for hours afterwards?',
+          'If you have had a night like that and could not tell anyone, what did you most want to hear?'
         ],
-        activity: 'Walk holding hands — one child closes their eyes while a friend holds their hand and leads them once around the room. "With your eyes shut it is frightening, but holding a hand you can walk."'
+        activity: 'Walk holding hands — one person closes their eyes while another leads them once around the room. With your eyes shut it is frightening, but holding a hand you can walk.'
       },
       word: {
-        heading: 'Today\u2019s word',
+        heading: 'Today’s word',
         explain: [
           'Jesus told the disciples to get into the boat first and cross over. They obeyed — and in the middle of the night a great storm came.',
-          'Jesus was praying on the mountain, and in the fourth watch of the night he walked on the sea to reach them.',
-          '"Cheer up! It is I! Do not be afraid" means "I am here — take courage."',
+          'Jesus was praying on the mountain, and in the fourth watch of the night he walked on the sea to reach them. In the most frightening hour, he came first.',
+          '"Cheer up! It is I! Do not be afraid" means "I am here — take courage." He comes before the situation changes.',
           'When Peter walked on the water, saw the wind and began to sink, Jesus immediately stretched out his hand and caught him. And when he got into the boat, the wind ceased.'
         ]
       },
@@ -218,77 +712,80 @@ window.SUNDAY_LESSONS = [
         heading: 'The story — Jesus walks to us first',
         paragraphs: [
           'The disciples were in that boat because Jesus had sent them. They obeyed, and still the storm came. Hard days do not only come because we did something wrong.',
-          'All night they rowed and were worn out. Jesus saw them, and he came to them walking on the sea — in the frightening hour, he came first.',
-          'They cried out in fear, thinking it was a ghost, and he called to them: "Cheer up! It is I! Do not be afraid."',
+          'A teenager’s night is much the same. With no wrongdoing at all, grades wobble, friendships go wrong and the future disappears from view. There are nights it feels as though you rowed all night and the boat has not moved.',
+          'When they were worn out, Jesus saw them and came walking on the sea — in the frightening hour, he came first.',
+          'They cried out, thinking it was a ghost, and he called, "Cheer up! It is I! Do not be afraid." That is not "I will come once you have sorted yourself out" — it is "I am here now."',
           '"Lord, if it is you, command me to come to you on the water." Jesus said, "Come." And Peter walked — until he looked at the wind and began to sink.',
           '"Lord, save me!" he shouted, and immediately Jesus stretched out his hand and caught him. When they climbed into the boat, the wind ceased.',
-          'It feels as though we are holding on to the Lord, but in truth the Lord is holding on to us. So even in the storm, our hand will not be let go.'
+          'It feels as though we are holding on to the Lord, but in truth the Lord is holding on to us. So tonight, even if the group chat is silent and the future is hidden, the hand is not let go.'
         ],
         echo: '"It feels as though we are holding on to the Lord, but in truth God is holding on to us." — from the Sungrak Church Sunday message "Rejoicing in Tribulation"'
       },
       worksheet: {
         heading: 'Worksheet and mission',
         items: [
-          '1. Write three waves of your own heart inside the wave picture (a test, a friend, a fear…).',
-          '2. Draw two hands above the waves — your hand and Jesus\u2019 hand — and colour them so they hold on to each other.',
+          '1. Write three waves of your own heart inside the wave picture (the future, grades, friendships, the group chat…).',
+          '2. Draw two hands above the waves — your hand and Jesus’ hand — and colour them so they hold on to each other.',
           '3. Put the story in order: ( ) they got into the boat ( ) the storm ( ) Jesus walked over ( ) Peter sank ( ) Jesus caught him ( ) the wind stopped',
           '4. Fill in the blank: "Cheer up! It is I! Do not be (        )."'
         ],
-        mission: 'This week, when a frightening moment comes, pray "Lord, save me" — and then say with a smile, "Jesus is holding my hand."'
+        mission: 'This week, when a moment comes that knocks you down, say once, "Lord, save me." Then be the first to say to someone who seems alone, "How have you been lately?" Replying to the person nobody answers in the group chat is the same thing.'
       },
-      prayer: 'Lord, thank you for showing me that I am not alone when frightening things happen. On stormy days, let me look at Jesus, who comes to me first and takes my hand. Let me look at you rather than at the wind, and give me the faith to cry "Lord, save me" when I start to sink. In Jesus\u2019 name, amen.',
+      prayer: 'Lord, thank you for showing me that I am not alone on the nights when the future is hidden and I seem to be on my own among friends. On stormy days, let me look at Jesus, who comes to me first and takes my hand. Let me look at you rather than at the wind, and give me the faith to cry out when I start to sink. Make me someone who puts a hand out first to a friend who is alone. In Jesus’ name, amen.',
       tips: [
+        'The future and group chats can be real wounds. Agree beforehand that nothing anyone says leaves the room.',
         'Keep the hand-holding walk inside the room and at a walking pace.',
-        'Do not scold Peter — the heart of this lesson is "small faith, but the Lord catches him".',
-        'You will need: drawing paper, colour pencils, the wave worksheet.'
+        'Do not scold Peter — the heart of this lesson is "small faith, but the Lord catches him".'
       ],
       root: {
         heading: 'Where this lesson comes from · Sungrak Church',
-        body: 'The centre of this lesson is the Sunday message "Rejoicing in Tribulation" (20 Sep 2026) from Sungrak Church\u2019s official channel (sungrak.or.kr) — that God is holding on to us — together with the hope of "Hope of the Glory of God" (13 Sep 2026). Matthew 14 is told here at a child\u2019s level.'
+        body: 'The centre of this lesson is the Sunday message "Rejoicing in Tribulation" (20 Sep 2026) from Sungrak Church’s official channel (sungrak.or.kr) — that God is holding on to us — together with the hope of "Hope of the Glory of God" (13 Sep 2026). Matthew 14 is told here at a teenager’s level, through the future and through loneliness among friends.'
       }
     }
   },
   {
     id: 'seed-john-3-16',
     seed: true,
-    age: 'preschool',
+    age: 'youth',
     emoji: '💛',
     minutes: 30,
     passage: 'John 3:16',
     passageKo: '요한복음 3:16',
     source: '성락교회 주일예배 「하나님의 사랑의 가장 큰 확증」(2026-10-04, 로마서 5:6-8) · 「하나님의 사랑을 우리 마음에 부으심」(2026-09-27, 로마서 5:5) — 김성현 감독',
     ko: {
-      title: '하나님이 나를 최고로 사랑하신대요!',
-      subtitle: '세상에서 가장 큰 선물을 받은 아이, 바로 나예요',
-      audience: '유치부 · 초등 저학년 6~9세 · 30분',
+      title: '좋아요 수가 내 값을 정하지 않아요',
+      subtitle: 'SNS의 비교와 친구들 문화 속에서, 나는 사랑받는 사람이라는 것을 붙잡는 30분',
+      audience: '중고등부 14~19세 · 30분',
       verse: '하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라',
       verseRef: '요한복음 3:16 (개역한글)',
       intro: {
-        heading: '도입 · 사랑의 크기',
+        heading: '도입 · 요즘 나를 흔드는 것',
         questions: [
-          '하나님이 나를 얼마나 사랑하실까요? 팔을 활짝 벌려서 크기를 표현해 볼까요?',
-          '세상에서 가장 좋은 선물은 뭘까요?',
-          '누군가 나를 위해 자기 아주 소중한 것을 준다면, 어떤 마음이 들까요?'
+          '게시물 좋아요 수나 조회수를 몇 번이나 다시 봤던 적 있나요? 그 숫자가 줄면 기분이 어떻게 달라지나요?',
+          '친구들이 쓰는 욕설이나 술·흡연 유혹 앞에서 "나만 빼면 이상할 것 같아서" 따라간 적 있나요?',
+          '친구가 따돌림당하는 걸 보면서 아무 말도 못 했던 적 있나요? 그 뒤 마음이 어땠나요?',
+          '"나는 어떤 사람인가"라는 질문에 요즘 뭐라고 답하게 되나요?'
         ],
-        activity: '사랑의 팔 — 모두 팔을 벌려 "내가 생각하는 하나님의 사랑은 이만큼!" 하게 해 보세요. 그리고 "실은 그보다 더 크대요" 하고 이야기해 주세요.'
+        activity: '"값표" 활동 — 종이에 요즘 나를 평가하는 것들을 적어 봅니다. (성적, 좋아요 수, 친구 수, 외모…) 다 적은 뒤, 그 종이 아래에 요한복음 3:16을 크게 써 붙이고 "이게 하나님이 매긴 내 값이야"라고 이야기해 보세요.'
       },
       word: {
         heading: '오늘의 말씀',
         explain: [
-          '하나님이 세상을 "이처럼" 사랑하셨어요. 이처럼은 "너무너무", "엄청나게"라는 뜻이에요.',
-          '독생자는 하나님이 아주 아끼는 하나뿐인 아들, 예수님이에요. 그 아들을 우리에게 선물로 주셨어요.',
-          '예수님은 십자가에서 내가 받아야 할 벌을 대신 받으셨어요. 그게 사랑의 증거예요.',
-          '믿는 사람은 멸망하지 않고 영생을 얻게 돼요. 이건 나중에만 아니라 지금부터 시작되는 선물이에요.'
+          '하나님이 세상을 "이처럼" 사랑하셨습니다. "이처럼"은 정도를 말하는 단어예요 — "적당히"가 아니라 "독생자를 줄 만큼".',
+          '독생자는 하나님이 아주 아끼는 하나뿐인 아들, 예수님입니다. 그분을 우리에게 선물로 주셨어요.',
+          '예수님은 십자가에서 내가 받아야 할 벌을 대신 받으셨습니다. 그게 사랑의 증거예요.',
+          '믿는 사람은 멸망하지 않고 영생을 얻습니다. 이건 죽음 뒤에만 시작되는 게 아니라, 오늘 내가 어떤 사람인지가 정해지는 일이에요.'
         ]
       },
       story: {
         heading: '핵심 이야기 · 사랑은 선물로 보여 줘요',
         paragraphs: [
-          '사랑은 "좋아해"라고 말만 하는 게 아니에요. 정말 사랑하면 선물을 줘요.',
-          '하나님은 우리에게 가장 좋은 선물을 주셨어요. 하나님의 아들 예수님이에요.',
-          '우리가 착해서 받은 게 아니에요. 오히려 자격이 없는 우리에게 하나님이 먼저 사랑을 주셨어요.',
-          '그래서 이 사랑은 우리가 잘하거나 못해서 달라지지 않아요. 실수해도, 울어도, 하나님이 나를 사랑하시는 마음은 그대로예요.',
-          '예수님이 내 마음에 들어오시면 영원히 살 수 있는 선물을 받아요. 오늘 그 선물을 두 손으로 받아요.'
+          '사랑은 "좋아해"라고 말만 하는 게 아닙니다. 정말 사랑하면 자기 것을 내어 줍니다.',
+          '하나님은 우리에게 가장 좋은 선물을 주셨습니다. 하나님의 아들 예수님이에요.',
+          '우리가 착해서 받은 게 아닙니다. 오히려 자격이 없는 우리에게 하나님이 먼저 사랑을 주셨어요.',
+          '그래서 이 사랑은 내가 잘하거나 못해서 달라지지 않습니다. 시험을 망쳐도, 단톡방에서 말 실수해도, 좋아요가 하나도 안 눌려도, 하나님이 나를 사랑하시는 마음은 그대로예요.',
+          '친구들 문화 속에서 "나만 빼면 이상해" 하는 마음이 들 때, 먼저 기억할 것이 있습니다. 나는 인정을 받아야 존재하는 사람이 아니라, 이미 사랑받는 사람이라는 것. 그 사랑에서 용기가 나오면 욕설 대신 다른 말을 고르고, 술자리에서 "나는 안 마셔"라고 말하고, 따돌림 앞에서 한마디 할 수 있게 됩니다.',
+          '예수님이 내 마음에 들어오시면 영원히 살 수 있는 선물을 받습니다. 오늘 그 선물을 두 손으로 받아요.'
         ],
         echo: '"원수였던 우리를 위해 독생자를 내주신 하나님께서 자녀 된 우리를 얼마나 더 사랑하시겠습니까?" — 성락교회 주일예배 「하나님의 사랑의 가장 큰 확증」에서'
       },
@@ -297,76 +794,80 @@ window.SUNDAY_LESSONS = [
         items: [
           '① 커다란 하트 안에 내 이름을 쓰세요.',
           '② "하나님이 (        )를 이처럼 사랑하셨어요" 빈칸에 내 이름을 넣어 완성하세요.',
-          '③ 요한복음 3:16을 한 번에 따라 읽고, 스티커를 붙이세요.',
-          '④ 선물 상자 그림에 내가 받은 사랑을 그려 보세요. (가족, 친구, 교회…）'
+          '③ 요한복음 3:16을 한 번에 따라 읽고, 마음에 걸리는 단어 하나에 동그라미를 치세요.',
+          '④ 선물 상자 그림에 하나님이 이미 주신 것들을 적어 보세요. (가족, 친구, 교회, 아직 모르는 미래…)',
+          '⑤ "나만 빼면 이상할 것 같아" 하며 따라가고 싶었던 순간을 하나 적고, 그 자리에서 할 수 있는 다른 선택을 한 줄로 써 보세요.'
         ],
-        mission: '오늘 하루 세 번, 거울을 보고 "나는 하나님의 사랑받는 아이야!" 하고 말해 보세요. 그리고 가족에게 큰 소리로 "하나님이 우리를 정말 사랑하셔!" 하고 말해 보세요.'
+        mission: '이번 주에 SNS를 열기 전에 10초만 멈추고 "나는 좋아요 수가 아니라 사랑받는 사람"이라고 말해 보세요. 그리고 친구가 따돌림당하거나 욕설에 휩쓸릴 때 아무 말도 못 했던 기억이 있다면, 이번에는 작은 한마디라도 해 보세요.'
       },
-      prayer: '하나님, 저를 이처럼 사랑해 주셔서 정말 감사합니다. 예수님이라는 가장 좋은 선물을 주셔서 감사합니다. 제가 잘해서도 못해서도 아니고, 하나님의 사랑이 먼저였어요. 저도 그 사랑을 믿고, 가족과 친구에게 사랑을 나눠 주는 아이가 되게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      prayer: '하나님, 저를 이처럼 사랑해 주셔서 감사합니다. 좋아요 수와 성적과 친구 수가 제 값을 정한다고 생각할 때가 많았습니다. 예수님이라는 가장 좋은 선물을 받은 사람으로 살게 해 주세요. 제가 잘해서도 못해서도 아니고, 하나님의 사랑이 먼저였어요. 그 사랑을 믿고, 친구들 사이에서도 욕설과 유혹에 휩쓸리지 않고, 따돌림 앞에서 외면하지 않는 사람이 되게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
       tips: [
-        '유치부에서는 "이처럼"과 "독생자"만 쉬운 말로 두 번 설명해 주면 충분합니다.',
-        '활동은 짧게 나누어 집중 시간을 10분 이하로 유지해 주세요.',
-        '준비물: 크레파스, 하트 활동지, 이름 스티커, 작은 선물 상자(시연용).'
+        'SNS·친구 문화 이야기는 지적이 아니라 나눔이 되게 해 주세요. 어떤 아이도 자기 친구를 고발하는 자리가 아니라는 것을 먼저 말해 주세요.',
+        '따돌림·폭력·자해로 이어질 수 있는 이야기가 나오면 수업 중에 해결하려 하지 말고 담당 교역자·학부모와 따로 상담하세요.',
+        '술·흡연 유혹은 "안 된다"로 끝내지 말고, 거절하는 실제 문장을 함께 연습해 보세요. ("나 오늘은 안 마셔", "먼저 가 봐야 해")'
       ],
       root: {
         heading: '이 공과의 말씀 뿌리 · 성락교회',
-        body: '성락교회 공식 채널(sungrak.or.kr)의 주일예배 「하나님의 사랑의 가장 큰 확증」(2026-10-04, 로마서 5:6-8)과 「하나님의 사랑을 우리 마음에 부으심」(2026-09-27)에서 전한 "하나님이 독생자를 내주실 만큼 우리를 사랑하셨고, 자녀 된 우리를 더 사랑하신다"는 말씀을 유치부 눈높이로 풀어 썼습니다.'
+        body: '성락교회 공식 채널(sungrak.or.kr)의 주일예배 「하나님의 사랑의 가장 큰 확증」(2026-10-04, 로마서 5:6-8)과 「하나님의 사랑을 우리 마음에 부으심」(2026-09-27)에서 전한 "하나님이 독생자를 내주실 만큼 우리를 사랑하셨고, 자녀 된 우리를 더 사랑하신다"는 말씀을 중고등부 눈높이로 풀어 썼습니다.'
       }
     },
     en: {
-      title: 'God loves me the very most!',
-      subtitle: 'I am the child who received the biggest present in the world',
-      audience: 'Preschool and early years, ages 6–9 · 30 minutes',
+      title: 'The number of likes does not set my worth',
+      subtitle: 'Thirty minutes on holding on to this in the middle of comparison and a school class’s culture: I am loved',
+      audience: 'Youth, ages 14–19 · 30 minutes',
       verse: 'For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.',
       verseRef: 'John 3:16 (World English Bible, British Edition)',
       intro: {
-        heading: 'Opening — how big is love?',
+        heading: 'Opening — what shakes me lately',
         questions: [
-          'How much does God love you? Can you show it with your arms?',
-          'What is the best present in the world?',
-          'How would you feel if someone gave you something very precious because they love you?'
+          'How many times have you reopened a post to check the likes or views? How does it change how you feel when the number drops?',
+          'In front of swearing, drinking or other pressure from friends, have you gone along with it because "it would be weird if it was only me"?',
+          'Have you watched someone being left out and said nothing? How did that feel afterwards?',
+          'If someone asked you who you are at the moment, what would you answer?'
         ],
-        activity: 'Love arms — everyone opens their arms: "I think God\u2019s love is this big!" Then tell them: "It is even bigger than that."'
+        activity: 'The price tag — ask everyone to list what they feel they are judged by (grades, likes, number of friends, looks…). When the list is done, write John 3:16 in large letters underneath and say, "This is the price God put on you."'
       },
       word: {
-        heading: 'Today\u2019s word',
+        heading: 'Today’s word',
         explain: [
-          'God loved the world "so" — that little word means "very, very much".',
+          'God loved the world "so" — that little word is about measure. Not "a bit", but "enough to give his only Son".',
           'The "one and only Son" is Jesus, the Son God loves most. God gave him to us as a present.',
           'On the cross Jesus took the punishment that was mine. That is the proof of love.',
-          'Whoever believes will not perish but have eternal life — a present that starts now, not only later.'
+          'Whoever believes will not perish but have eternal life — a gift that decides who I am today, not only what happens after death.'
         ]
       },
       story: {
         heading: 'The story — love shows itself in a present',
         paragraphs: [
-          'Love is more than words. When someone truly loves you, they give you something.',
+          'Love is more than saying "I like you". Real love hands something of itself over.',
           'God gave us the very best present: Jesus, his own Son.',
           'We did not receive it because we were good. We had done nothing to deserve it, and God loved us first.',
-          'So this love does not change when we are good or when we are naughty. If I make a mistake or cry, God\u2019s love for me is exactly the same.',
+          'So this love does not change when I do well or badly. If I fail an exam, say the wrong thing in the group chat, or get no likes at all, God’s love for me is exactly the same.',
+          'When the feeling comes that "it would be weird if it was only me", remember this first: I am not someone who exists only once approved — I am already loved. Courage comes out of that love: choosing different words instead of swearing, saying "I am not drinking" at the table, saying one word when someone is being left out.',
           'When Jesus comes into my heart, I receive the present of living for ever. Today we hold that present in both hands.'
         ],
-        echo: '"If God gave his only Son for us while we were his enemies, how much more will he love us now that we are his children?" — from the Sungrak Church Sunday message "The Greatest Demonstration of God\u2019s Love"'
+        echo: '"If God gave his only Son for us while we were his enemies, how much more will he love us now that we are his children?" — from the Sungrak Church Sunday message "The Greatest Demonstration of God’s Love"'
       },
       worksheet: {
         heading: 'Worksheet and mission',
         items: [
           '1. Write your name inside the big heart.',
           '2. "God loved (        ) so much" — fill the space with your own name.',
-          '3. Read John 3:16 aloud together and add a sticker.',
-          '4. In the present box, draw the love you have received (family, friends, church…).'
+          '3. Read John 3:16 aloud together and circle the one word that catches you.',
+          '4. In the present box, write what God has already given you (family, friends, church, a future you cannot see yet…).',
+          '5. Write one moment you went along with something because "it would be weird if it was only me", and one different choice you could make there.'
         ],
-        mission: 'Three times today, look in the mirror and say, "I am a child loved by God!" Then tell your family out loud, "God really loves us!"'
+        mission: 'This week, before you open social media, stop for ten seconds and say, "I am not a number of likes — I am loved." And if you remember saying nothing while someone was left out or swept up in swearing, say even one small word this time.'
       },
-      prayer: 'God, thank you for loving me so much. Thank you for the best present of all, Jesus. It was not because I was good or bad — your love came first. Help me to believe that love and to share it with my family and friends. In Jesus\u2019 name, amen.',
+      prayer: 'God, thank you for loving me so much. I have often let likes, grades and the number of my friends decide what I am worth. Let me live as someone who has received the best present of all, Jesus. It was not because I was good or bad — your love came first. Believing that love, let me not be swept along by swearing or pressure among friends, and not look away when someone is left out. In Jesus’ name, amen.',
       tips: [
-        'With preschoolers, explain only two words twice: "so" and "one and only Son".',
-        'Keep each activity short — under ten minutes of sitting still.',
-        'You will need: crayons, the heart worksheet, name stickers, a small present box to show.'
+        'Keep the conversation about social media and school culture a sharing, never a telling-off. Say first that this is not a place to report on a friend.',
+        'If something comes up that could involve bullying, violence or self-harm, do not try to resolve it in the lesson — speak with the minister and the parents separately.',
+        'Do not stop at "do not do it" with drink or smoking. Practise the actual sentence of refusal together. ("I am not drinking today", "I have to get going")'
       ],
       root: {
         heading: 'Where this lesson comes from · Sungrak Church',
-        body: 'This lesson grows from two Sunday messages on Sungrak Church\u2019s official channel (sungrak.or.kr): "The Greatest Demonstration of God\u2019s Love" (4 Oct 2026, Romans 5:6-8) and "God\u2019s Love Poured Out in Our Hearts" (27 Sep 2026) — that God loved us enough to give his only Son, and loves his children even more.'
+        body: 'This lesson grows from two Sunday messages on Sungrak Church’s official channel (sungrak.or.kr): "The Greatest Demonstration of God’s Love" (4 Oct 2026, Romans 5:6-8) and "God’s Love Poured Out in Our Hearts" (27 Sep 2026) — that God loved us enough to give his only Son, and loves his children even more. It is told here through comparison on social media and the culture of a school class.'
       }
     }
   }

@@ -29,6 +29,17 @@
         youth: ['ssFilterYouth', 'Youth']
     };
 
+    // Each filter says, in one line, what it is showing — so a teacher knows at a
+    // glance whether the picture worksheets belong to the class they picked.
+    var HINTS = {
+        all: ['ssHintAll', '모든 부서의 그림 활동지와 교안을 보여 드리고 있어요.'],
+        preschool: ['ssHintPreschool', '유아부(4~7세) — 그림 활동지 2종과 유아부 공과를 보여 드려요.'],
+        elementary: ['ssHintElementary', '초등부(8~13세) — 그림 활동지 2종과 초등부 공과를 보여 드려요.'],
+        youth: ['ssHintYouth', '중고등부(14~19세) — 청소년 고민으로 쓴 텍스트 교안만 보여 드려요. 그림 활동지는 유아부·초등부에 있어요.'],
+        everyone: ['ssHintEveryone', '전 연령 — 학년에 맞게 말만 바꿔 쓰는 만능 그림 활동지예요.'],
+        shared: ['ssHintShared', '우리 교회가 나눈 공과 — 다른 교회 선생님이 올린 교안이에요.']
+    };
+
     function el(tag, className, text) {
         var node = document.createElement(tag);
         if (className) node.className = className;
@@ -61,6 +72,8 @@
     function passesFilter(age, isShared) {
         if (filter === 'all') return true;
         if (filter === 'shared') return isShared;
+        // "All ages" is the shelf of generic picture worksheets, not the lesson list.
+        if (filter === 'everyone') return false;
         return !isShared && age === filter;
     }
 
@@ -117,22 +130,41 @@
         if (!grid) return;
         grid.textContent = '';
 
-        var shown = 0;
-        SEEDS.forEach(function (item) {
-            if (!passesFilter(item.age, false)) return;
-            grid.appendChild(makeCard(item, false));
-            shown++;
-        });
-        community.forEach(function (item) {
-            if (!passesFilter(item.audience, true)) return;
-            grid.appendChild(makeCard(item, true));
-            shown++;
-        });
+        // The picture worksheets belong to the youngest classes: they show up for
+        // All, Preschool, Primary and All ages, and are taken away for Youth and
+        // for the lessons other churches shared (those can be for any age).
+        var shelf = document.getElementById('worksheet-list');
+        var showShelf = filter === 'all' || filter === 'preschool' || filter === 'elementary' || filter === 'everyone';
+        if (shelf) shelf.hidden = !showShelf;
 
-        if (!shown) {
-            grid.appendChild(el('p', 'hub-loading', filter === 'shared'
-                ? t('ssEmptyShared', '아직 우리 교회가 나눈 공과가 없어요. 첫 공과를 올려 주세요!')
-                : t('ssEmpty', '이 연령에는 아직 공과가 없어요.')));
+        var hint = document.getElementById('ssFilterHint');
+        var pair = HINTS[filter] || HINTS.all;
+        if (hint) hint.textContent = t(pair[0], pair[1]);
+
+        var note = document.getElementById('ssEveryoneNote');
+        if (note) note.hidden = filter !== 'everyone';
+
+        var showGrid = filter !== 'everyone';
+        grid.hidden = !showGrid;
+
+        var shown = 0;
+        if (showGrid) {
+            SEEDS.forEach(function (item) {
+                if (!passesFilter(item.age, false)) return;
+                grid.appendChild(makeCard(item, false));
+                shown++;
+            });
+            community.forEach(function (item) {
+                if (!passesFilter(item.audience, true)) return;
+                grid.appendChild(makeCard(item, true));
+                shown++;
+            });
+
+            if (!shown) {
+                grid.appendChild(el('p', 'hub-loading', filter === 'shared'
+                    ? t('ssEmptyShared', '아직 우리 교회가 나눈 공과가 없어요. 첫 공과를 올려 주세요!')
+                    : t('ssEmpty', '이 연령에는 아직 공과가 없어요.')));
+            }
         }
 
         var total = document.getElementById('statLessons');
@@ -455,12 +487,14 @@
     function shareMessage() {
         if (lang() === 'ko') {
             return '📚 주일학교 공과, 저작권·유료 걱정 없이 100% 무료로 나눕니다!\n'
-                + '유치부·초등부 공과 3편 + 다른 교회 선생님들이 나눈 공과까지\n'
+                + '🖍️ 유아부·초등부 그림 활동지 2종 — 바로 인쇄\n'
+                + '📖 초등부·중고등부 교안 — 성적·친구·SNS 고민을 나눔 질문으로\n'
                 + '🖨️ 바로 인쇄 / PDF 저장 · 📋 교안 복사 · 🌏 한국어/English\n'
                 + '👉 https://dailybible.uk/sunday-school';
         }
         return '📚 Sunday school lessons — 100% free, no copyright worries!\n'
-            + 'Three ready-to-use lessons for preschool and primary, plus lessons shared by other churches\n'
+            + '🖍️ Two picture worksheets for preschool and primary — print straight away\n'
+            + '📖 Lessons for primary and youth, with discussion questions on grades, friends and social media\n'
             + '🖨️ Print or save as PDF · 📋 Copy the lesson · 🌏 English / 한국어\n'
             + '👉 https://dailybible.uk/sunday-school';
     }

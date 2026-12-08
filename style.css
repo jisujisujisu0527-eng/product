@@ -1332,7 +1332,34 @@ dialog.lesson-dialog::backdrop { background: rgba(24, 35, 50, 0.55); }
 }
 
 /* Picture worksheets — print-only sheets that fit any passage (/sunday-school) */
-.ws-shelf { margin: 52px 0 10px; }
+.ws-shelf { margin: 30px 0 4px; display: block; }
+.ws-shelf[hidden] { display: none; }
+.lesson-grid[hidden] { display: none; }
+.ws-shelf-head { text-align: center; margin-bottom: 14px; }
+.ws-shelf-title { font-size: clamp(1.15rem, 2.6vw, 1.45rem); color: var(--primary-color); margin-bottom: 8px; }
+.ws-shelf-head p { color: var(--text-muted); font-size: 0.93rem; max-width: 660px; margin: 0 auto; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* The line under the filters that names the department being shown */
+.ss-filter-hint {
+    text-align: center; margin: 12px auto 0; max-width: 720px;
+    font-size: 0.93rem; color: var(--primary-color); line-height: 1.6;
+    word-break: keep-all; overflow-wrap: anywhere;
+}
+.ss-empty-note {
+    text-align: center; margin: 18px auto 0; max-width: 640px;
+    font-size: 0.93rem; color: var(--text-muted); line-height: 1.7;
+    word-break: keep-all; overflow-wrap: anywhere;
+}
+
+/* A teacher's tip on each picture worksheet: which everyday question to ask */
+.ws-tip {
+    font-size: 0.82rem; line-height: 1.62; color: var(--text-main);
+    background: rgba(176, 137, 104, 0.08); border-left: 3px solid var(--accent-color);
+    border-radius: 0 10px 10px 0; padding: 9px 12px; margin-top: 2px;
+    word-break: keep-all; overflow-wrap: anywhere;
+}
+body.dark-mode .ws-tip { background: rgba(176, 137, 104, 0.14); }
+html.large-text .ws-tip { font-size: 0.95rem; }
 .ws-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
