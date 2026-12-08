@@ -34,7 +34,7 @@
     var HINTS = {
         all: ['ssHintAll', '모든 부서의 그림 활동지와 교안을 보여 드리고 있어요.'],
         preschool: ['ssHintPreschool', '유아부(4~7세) — 그림 활동지 2종과 유아부 공과를 보여 드려요.'],
-        elementary: ['ssHintElementary', '초등부(8~13세) — 그림 활동지 2종과 초등부 공과를 보여 드려요.'],
+        elementary: ['ssHintElementary', '초등부(8~13세) — 그림 활동지 2종과 초등부 공과, 다른 교회가 나눈 공과를 보여 드려요.'],
         youth: ['ssHintYouth', '중고등부(14~19세) — 청소년 고민으로 쓴 텍스트 교안만 보여 드려요. 그림 활동지는 유아부·초등부에 있어요.'],
         everyone: ['ssHintEveryone', '전 연령 — 학년에 맞게 말만 바꿔 쓰는 만능 그림 활동지예요.'],
         shared: ['ssHintShared', '우리 교회가 나눈 공과 — 다른 교회 선생님이 올린 교안이에요.']
@@ -74,7 +74,9 @@
         if (filter === 'shared') return isShared;
         // "All ages" is the shelf of generic picture worksheets, not the lesson list.
         if (filter === 'everyone') return false;
-        return !isShared && age === filter;
+        // A department shows its own starter lessons and the lessons other churches
+        // shared for that same department.
+        return age === filter;
     }
 
     function makeCard(item, isShared) {
