@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4.7">
+    <link rel="stylesheet" href="style.css?v=4.8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -86,11 +86,6 @@
       "about": {
         "@type": "Thing",
         "name": "Christianity, Bible study, prayer"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://dailybible.uk/search?q={search_term_string}",
-        "query-input": "required name=search_term_string"
       }
     }
     </script>
@@ -290,7 +285,7 @@
                         <div class="stat-item">
                             <p data-i18n="prayerToday">Praying Together Today</p>
                             <span id="dailyCountText">0</span>
-                            <span class="stat-unit" data-i18n="prayerPeopleUnit">people</span>
+                            <span class="stat-unit" id="dailyCountUnit" data-i18n="prayerPeopleUnit">people</span>
                         </div>
                         <div class="stat-item stat-item-right">
                             <p data-i18n="prayerTotal">Total Prayers Offered</p>
@@ -573,8 +568,25 @@
         document.addEventListener('DOMContentLoaded', async () => {
             const prayBtn = document.getElementById('prayBtn');
             const dailyText = document.getElementById('dailyCountText');
+            const dailyUnit = document.getElementById('dailyCountUnit');
             const yearlyText = document.getElementById('yearlyCountText');
             const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+
+            // "1 people" reads wrong; the unit follows the number.
+            let lastDaily = null;
+            const showDaily = (value) => {
+                lastDaily = value;
+                if (dailyText) dailyText.innerText = value.toLocaleString();
+                if (dailyUnit) {
+                    dailyUnit.textContent = value === 1
+                        ? t('prayerPeopleUnitOne', 'person')
+                        : t('prayerPeopleUnit', 'people');
+                }
+            };
+            // A language switch re-writes every data-i18n label, so the unit is set again after it.
+            document.addEventListener('bdb:langchange', () => {
+                if (lastDaily !== null) showDaily(lastDaily);
+            });
 
             const getTodayStr = () => {
                 const now = new Date();
@@ -586,7 +598,7 @@
             try {
                 const res = await fetch('/api/prayer');
                 const data = await res.json();
-                if (dailyText && typeof data.daily === 'number') dailyText.innerText = data.daily.toLocaleString();
+                if (dailyText && typeof data.daily === 'number') showDaily(data.daily);
                 if (yearlyText && typeof data.yearly === 'number') yearlyText.innerText = data.yearly.toLocaleString();
             } catch (error) {
                 console.error('Prayer data load failed:', error);
@@ -610,7 +622,7 @@
                         const res = await fetch('/api/prayer', { method: 'POST' });
                         const data = await res.json();
 
-                        if (dailyText && typeof data.daily === 'number') dailyText.innerText = data.daily.toLocaleString();
+                        if (dailyText && typeof data.daily === 'number') showDaily(data.daily);
                         if (yearlyText && typeof data.yearly === 'number') yearlyText.innerText = data.yearly.toLocaleString();
 
                         localStorage.setItem('lastPrayerDate', today);

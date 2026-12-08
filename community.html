@@ -31,7 +31,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-mascot-180.png">
     <link rel="canonical" href="https://dailybible.uk/community">
 
-    <link rel="stylesheet" href="style.css?v=4.7">
+    <link rel="stylesheet" href="style.css?v=4.8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -283,6 +283,10 @@
         // Every visitor's words reach the page only as a text node.
         (function () {
             const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
+            // "1 people prayed with this" reads wrong; the count picks singular or plural.
+            const prayCountLabel = (total, fallback) => (total === 1
+                ? t('pwPrayCountLabelOne', 'person prayed with this')
+                : t('pwPrayCountLabel', fallback));
             const listEl = document.getElementById('prayerList');
             const nameEl = document.getElementById('pwName');
             const textEl = document.getElementById('pwText');
@@ -343,7 +347,7 @@
                     if (label) label.textContent = t('pwPrayed', '🙏 Prayed together');
                     if (count) {
                         count.textContent = String(total);
-                        count.setAttribute('aria-label', total + ' ' + t('pwPrayCountLabel', 'people prayed with this'));
+                        count.setAttribute('aria-label', total + ' ' + prayCountLabel(total, 'people prayed with this'));
                     }
                     if (statusEl) statusEl.textContent = t('pwThanks', 'Thank you for praying. May the Lord hold this heart.');
                 } catch (error) {
@@ -397,7 +401,7 @@
                     const count = document.createElement('span');
                     count.className = 'pw-count';
                     count.textContent = String(total);
-                    count.setAttribute('aria-label', total + ' ' + t('pwPrayCountLabel', 'people prayed with this'));
+                    count.setAttribute('aria-label', total + ' ' + prayCountLabel(total, 'people prayed with this'));
 
                     btn.appendChild(label);
                     btn.appendChild(count);
