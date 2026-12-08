@@ -39,7 +39,7 @@ h1, h2, h3, .classic-serif { font-family: 'EB Garamond', serif; font-weight: 500
 /* Navbar Optimization */
 .navbar {
     display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; row-gap: 12px; column-gap: 16px;
+    flex-wrap: wrap; row-gap: 12px;
     padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.05);
 }
 .nav-logo a { font-family: 'EB Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
@@ -52,7 +52,7 @@ h1, h2, h3, .classic-serif { font-family: 'EB Garamond', serif; font-weight: 500
 }
 html.large-text .nav-mascot { width: 30px; height: 30px; }
 body.dark-mode .nav-mascot { border-color: rgba(212, 175, 55, 0.45); }
-.nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; list-style: none; flex: 1 1 auto; min-width: 0; }
+.nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; list-style: none; min-width: 0; }
 .nav-links a { 
     text-decoration: none; color: var(--text-main); font-size: 0.95rem; font-weight: 500; 
     transition: var(--transition); padding: 8px 0; display: inline-block;
