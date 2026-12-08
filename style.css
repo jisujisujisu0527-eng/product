@@ -908,9 +908,9 @@ html.large-text .chat-chips .chip { font-size: 1rem; padding: 12px 18px; }
    it, a slightly smaller label keeps the bar to one line on a desktop, and when
    space runs out the link row drops to its own line rather than overlapping. */
 .navbar { column-gap: 20px; }
-.nav-logo a { font-size: 1.5rem; }
-.nav-links { gap: 16px; }
-.nav-links a { font-size: 0.93rem; }
+.nav-logo a { font-size: 1.45rem; }
+.nav-links { gap: 12px; }
+.nav-links a { font-size: 0.9rem; }
 html.large-text .navbar { column-gap: 12px; }
 html.large-text .nav-logo a { font-size: 1.35rem; }
 html.large-text .nav-links { gap: 8px; }
