@@ -341,19 +341,24 @@
         printSheet.appendChild(foot);
     }
 
+    function clearPrintClasses() {
+        document.body.classList.remove('printing-lesson', 'printing-worksheet');
+    }
+
     function printLesson() {
         if (!current) return;
+        clearPrintClasses();
         buildPrintSheet();
         document.body.classList.add('printing-lesson');
         var done = function () {
-            document.body.classList.remove('printing-lesson');
+            clearPrintClasses();
             window.removeEventListener('afterprint', done);
         };
         window.addEventListener('afterprint', done);
         window.print();
-        // Safari does not always fire afterprint; the class is harmless and is
-        // cleared the next time the page prints or reloads.
-        setTimeout(done, 3000);
+        // The print job renders after this call returns, so the sheet is kept in
+        // place long enough for it; afterprint clears it sooner.
+        setTimeout(done, 60000);
     }
 
     function plainLesson() {
@@ -565,6 +570,7 @@
 
     function printWorksheet(src) {
         if (!printSheet || !src) return;
+        clearPrintClasses();
         printSheet.textContent = '';
 
         var wrap = el('div', 'print-worksheet');
@@ -576,7 +582,7 @@
 
         var ran = false;
         var done = function () {
-            document.body.classList.remove('printing-worksheet');
+            clearPrintClasses();
             window.removeEventListener('afterprint', done);
         };
         var run = function () {
@@ -585,8 +591,9 @@
             document.body.classList.add('printing-worksheet');
             window.addEventListener('afterprint', done);
             window.print();
-            // Some mobile browsers never fire afterprint.
-            setTimeout(done, 3000);
+            // Safari and mobile browsers may never fire afterprint, and the print
+            // job itself renders after this call — keep the sheet a while.
+            setTimeout(done, 60000);
         };
         img.onload = run;
         img.onerror = function () {
