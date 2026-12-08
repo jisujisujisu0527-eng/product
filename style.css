@@ -1362,7 +1362,7 @@ body.dark-mode .ws-tip { background: rgba(176, 137, 104, 0.14); }
 html.large-text .ws-tip { font-size: 0.95rem; }
 .ws-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
     gap: 22px;
     margin: 26px 0 0;
 }

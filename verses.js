@@ -525,6 +525,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:1-2",
+    "refKo": "로마서 6:1-2",
+    "text": "What shall we say then? Shall we continue in sin, that grace may abound? May it never be! We who died to sin, how could we live in it any longer?",
+    "textKo": "그런즉 우리가 무슨 말 하리요 은혜를 더하게 하려고 죄에 거하겠느뇨 그럴 수 없느니라 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요",
+    "reflection": "Grace is not a door left open for tomorrow's sin — it is the power that lets you walk out of it today.",
+    "reflectionKo": "은혜는 내일 또 죄 지으려고 열어 둔 문이 아니라, 오늘 그 자리에서 걸어 나오게 하는 힘이에요.",
+    "prayer": "Lord, thank you that grace is greater than my failure. Let it change how I live today, not only how I feel about yesterday. Amen.",
+    "prayerKo": "주님, 은혜가 제 실패보다 크신 것을 감사합니다. 어제를 덮은 그 은혜로 오늘은 다르게 살게 하소서. 아멘.",
+    "moods": [
+      "grateful",
+      "anxious"
+    ]
+  },
+  {
     "ref": "Psalm 118:24",
     "refKo": "시편 118:24",
     "text": "This is the day that the LORD has made. We will rejoice and be glad in it!",

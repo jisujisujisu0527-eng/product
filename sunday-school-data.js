@@ -5,9 +5,10 @@
 //   elementary (초등부 8~13세) — being teased, falling out, screens and homework
 //   youth (중고등부 14~19세) — grades and comparison, group chats and loneliness,
 //                              the culture of a school class and keeping faith
-// The three youth lessons carry the messages they grew from: Sunday messages from
-// Sungrak Church (sungrak.or.kr / @SUNGRAKCHURCH). The younger lessons are written
-// straight from their passage. Verse text is public domain: 개역한글 (Korean, 1961)
+// The four youth lessons carry the messages they grew from: Sunday messages from
+// Sungrak Church (sungrak.or.kr / @SUNGRAKCHURCH) — the newest on Romans 6:1–2,
+// "Shall we sin, that grace may abound?" (6 Dec 2026). The younger lessons are
+// written straight from their passage. Verse text is public domain: 개역한글 (Korean, 1961)
 // and the World English Bible, British Edition (English), so any church may print,
 // copy and change these freely.
 window.SUNDAY_LESSONS = [
@@ -612,6 +613,130 @@ window.SUNDAY_LESSONS = [
       root: {
         heading: 'Where this lesson comes from · Sungrak Church',
         body: 'This lesson unpacks recent Sunday messages from Sungrak Church’s official channel (sungrak.or.kr) for the youth class. "Where Sin Abounds, Grace Abounds Much More" (29 Nov 2026) took Romans 5:20 as its text, and the following message "Shall We Sin to Invite Grace?" (6 Dec 2026) set out three movements — the law that shows sin, the law that leads to grace, and grace that overflows — which became the story and the worksheet here, told through grades, comparison and self-judgement.'
+      }
+    }
+  },
+  {
+    id: 'seed-romans-6-1-2',
+    seed: true,
+    age: 'youth',
+    emoji: '🌱',
+    minutes: 35,
+    passage: 'Romans 6:1-2',
+    passageKo: '로마서 6:1~2',
+    source: '성락교회 주일예배 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06, 로마서 6:1~2) · 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29, 로마서 5:20)',
+    ko: {
+      title: '은혜는 나중에 회개하려고 미뤄 두는 게 아니에요',
+      subtitle: '시험·진로·단톡방 앞에서 “나중에 회개하면 되지” 싶을 때, 로마서 6:1~2가 건네는 말',
+      audience: '중고등부 14~19세 · 35분',
+      verse: '그런즉 우리가 무슨 말 하리요 은혜를 더하게 하려고 죄에 거하겠느뇨 그럴 수 없느니라 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요',
+      verseRef: '로마서 6:1~2 (개역한글)',
+      intro: {
+        heading: '도입 · 요즘 내가 조용히 타협하는 순간',
+        questions: [
+          '숙제를 안 해 가고 “다음엔 하지 뭐” 하고 넘긴 적 있나요? 그때 마음이 편했나요, 아니면 계속 걸렸나요?',
+          '단톡방에서 누군가를 뒷담화할 때, “나만 안 하면 되지” 하며 같이 웃어 넘긴 적 있나요?',
+          '시험이나 진로 앞에서 “지금은 어쩔 수 없어, 나중에 신앙 잘하면 되지”라고 생각한 적 있나요?',
+          '부모님이나 선생님 몰래 하는 일이 있는데, “하나님이 다 아신다”는 생각이 들 때 어떤 마음이 드나요?'
+        ],
+        activity: '종이 한 장에 “나중에 하지 뭐” 하고 넘긴 일 하나를 아무도 안 보이게 적어 봅니다. 누가 무엇을 적었는지는 읽지 않고, 오늘 이 종이에 적힌 마음 위에 은혜가 어떻게 임하는지 함께 이야기하겠다고 말해 주세요.'
+      },
+      word: {
+        heading: '오늘의 말씀',
+        explain: [
+          '로마서 5장은 “죄가 더한 곳에 은혜가 더욱 넘쳤다”고 말합니다. 그런데 바로 이어서 바울은 스스로 물어요. “그럼 은혜를 더 받으려고 죄를 더 지어도 되나요?”',
+          '바울의 대답은 아주 짧습니다. “그럴 수 없느니라.” 은혜는 죄를 지어도 괜찮다고 허락해 주는 쪽지가 아니에요. 은혜는 우리를 죄에서 건져 내는 사랑입니다.',
+          '“죄에 대하여 죽은 우리”라는 말은, 예수님이 죽으실 때 나의 옛 삶도 함께 끝났다는 뜻이에요. 이미 끝난 삶으로 돌아가 살 수는 없습니다. 은혜는 나를 발견한 그 자리에 그대로 두지 않아요.'
+        ]
+      },
+      story: {
+        heading: '핵심 이야기 · “나중에 회개하면 되지”라는 마음',
+        paragraphs: [
+          '시험 기간에 성경 읽기를 잠시 접어 두고 “이번 시험만 끝나면 다시 할게요”라고 하는 마음, 단톡방에서 같이 웃으려고 친구 험담에 한마디 보태는 마음, 부모님이 모르는 일을 하면서 “나중에 잘하면 되지” 하고 넘기는 마음 — 다 비슷한 자리에서 시작합니다. “지금은 어쩔 수 없다”는 핑계예요.',
+          '그 핑계가 무서운 이유는 죄를 크게 만들어서가 아니라, 마음을 조금씩 무디게 만들기 때문입니다. 처음엔 걸리던 일이 몇 번 지나면 아무렇지 않아져요. 양심이 없어지는 게 아니라, 소리를 내지 않게 되는 거예요.',
+          '바울은 그 마음을 정확히 짚습니다. “은혜를 더하게 하려고 죄에 거하겠느뇨. 그럴 수 없느니라.” 은혜를 미루는 변명으로 쓰지 말라는 거예요.',
+          '여기서 조심할 게 있어요. 이 말씀은 “실수하면 너는 자격 없어”라는 뜻이 아닙니다. 넘어졌을 때 우리는 여전히 은혜로 나아가요. 다만 은혜가 넘치기 때문에, 넘어지는 쪽으로 일부러 걸어가지는 않는다는 거예요.',
+          '베드로는 세 번 부인했지만 다시 세워졌습니다. 은혜는 넘어진 사람을 일으킵니다. 그리고 일으킨 자리에서 이렇게 말해요. “이제 그 길로 다시 가지는 말자.”'
+        ],
+        echo: '“은혜는 내 죄를 덮는 사랑이지, 내 죄를 허락하는 쪽지가 아니에요.” — 성락교회 주일예배 「은혜 불러오려 죄 짓겠느냐?」에서'
+      },
+      worksheet: {
+        heading: '활동지 · 미션',
+        items: [
+          '① 요즘 “나중에 하지 뭐” 하고 넘긴 일 하나를 적어 보세요. (숙제, 단톡방, 부모님께 숨긴 일…)',
+          '② 그 옆에 로마서 6:2를 직접 옮겨 쓰세요.',
+          '③ 그 아래에 “은혜는 허락이 아니라 힘”이라고 한 줄 써 보세요.',
+          '④ 이번 주에 그 일 대신 할 작은 행동을 하나 정하세요. (먼저 사과 문자 보내기, 숙제 먼저 하기, 단톡방에서 한 번 말리기)'
+        ],
+        mission: '이번 주에 “나중에 하면 되지” 싶은 순간이 오면 3초만 멈추고 이렇게 말해 보세요. “지금이 그 나중이야.” 그리고 한 번만 다른 선택을 해 보세요. 해냈으면 친구나 선생님에게 말해 보세요. 혼자보다 함께가 오래갑니다.'
+      },
+      prayer: '하나님, 저는 힘들 때마다 “나중에 회개하면 되지” 하며 마음을 접어 두곤 합니다. 은혜를 핑계로 쓰지 않게 해 주세요. 시험과 진로가 무서워도, 친구들 사이에서 혼자 남는 게 두려워도, 지금 이 자리에서 예수님을 선택하게 해 주세요. 넘어지면 다시 일으켜 주시고, 일으켜진 자리에서 다시는 그 길로 가지 않게 붙들어 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      tips: [
+        '“나중에 회개하면 되지”라고 아이가 말하면 혼내지 말고, 어떤 마음에서 그 말이 나왔는지 먼저 물어 주세요. 대개는 피곤이나 두려움에서 나온 말입니다.',
+        '은혜를 강조하다 “죄 지어도 괜찮다”로 들리지 않도록, 은혜의 두 방향(덮어 주심 · 일으켜 세움)을 꼭 함께 이야기해 주세요.',
+        '단톡방·SNS 이야기는 실제 사례가 나오기 쉽습니다. 친구 이름이나 학교·반 이름은 언급하지 않게 하고 상황만 이야기하게 하세요.',
+        '준비물: 작은 종이, 필기도구. 시간이 짧으면 도입 질문 1·3번과 미션만 해도 충분합니다.'
+      ],
+      root: {
+        heading: '이 공과의 말씀 뿌리 · 성락교회',
+        body: '성락교회 공식 채널(sungrak.or.kr · @SUNGRAKCHURCH)의 2026년 12월 6일 주일예배 말씀 「은혜 불러오려 죄 짓겠느냐?」(로마서 6:1~2)를 중고등부 눈높이로 풀었습니다. 앞선 주일의 「죄가 더한 곳에 은혜가 더욱 넘치다」(로마서 5:20)와 이어지는 흐름으로, 넘치는 은혜가 죄를 허락하는 쪽지가 아니라 건져 내는 힘이라는 것을 청소년의 시험·진로·친구 관계 이야기로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+      }
+    },
+    en: {
+      title: 'Grace is not a rain check for later',
+      subtitle: 'When exams, career pressure and group chats whisper “I can just say sorry later” — what Romans 6:1–2 says back',
+      audience: 'Youth, ages 14–19 · 35 minutes',
+      verse: 'What shall we say then? Shall we continue in sin, that grace may abound? May it never be! We who died to sin, how could we live in it any longer?',
+      verseRef: 'Romans 6:1–2 (World English Bible, British Edition)',
+      intro: {
+        heading: 'Opening — the places I quietly settle for less',
+        questions: [
+          'Have you gone to class without the homework, thinking “I will do it next time”? Did that feel peaceful, or did it stay with you?',
+          'When a group chat turns on someone, have you laughed along, telling yourself “at least I am not the one saying it”?',
+          'Before an exam or a decision about your future, have you thought, “I cannot help it now — I will be a good Christian later”?',
+          'Is there something you keep from your parents or teachers? What happens inside you when you remember that God already sees it?'
+        ],
+        activity: 'Give everyone a slip of paper and ask them to write, where no one can see, one thing they have put off with “I will do it later”. No one will read the slips. Say that today we are going to talk about what grace does over what is written there.'
+      },
+      word: {
+        heading: 'Today’s word',
+        explain: [
+          'Romans 5 says that “where sin abounded, grace did much more abound”. And then Paul asks the question himself: does that mean we should sin more, so that grace can grow?',
+          'His answer is very short: “May it never be!” Grace is not a note excusing sin. Grace is the love that pulls us out of it.',
+          '“We who died to sin” means that when Jesus died, my old life ended with him. I cannot go back and live in a life that is already over. Grace never leaves me where it found me.'
+        ]
+      },
+      story: {
+        heading: 'The story — “I can just repent later”',
+        paragraphs: [
+          'Setting the Bible aside until exams are over, adding one line to a group chat so the laughter is not aimed at me, doing something my parents do not know about and thinking “I will make up for it later” — these all start in the same place: a reason that says, right now I have no other choice.',
+          'What makes that reason dangerous is not that it makes sin bigger. It makes the heart slowly quieter. The first time something stings; after a few times it stops stinging. It is not that the conscience has gone — it has stopped speaking up.',
+          'Paul names it exactly: “Shall we continue in sin, that grace may abound? May it never be!” Do not use grace as an excuse to wait.',
+          'But be careful here. This verse does not mean “if you slip, you are out”. When we fall, we still come to grace. It means that because grace overflows, we do not walk towards the fall on purpose.',
+          'Peter denied Jesus three times, and was set on his feet again. Grace lifts the one who fell — and then says, “let us not take that road again.”'
+        ],
+        echo: '“Grace is the love that covers my sin, not a note that permits it.” — from the Sungrak Church Sunday message “Shall We Sin to Invite Grace?”'
+      },
+      worksheet: {
+        heading: 'Worksheet and mission',
+        items: [
+          '1. Write one thing you have been putting off with “I will do it later” (homework, a group chat, something hidden from your parents…).',
+          '2. Copy Romans 6:2 beside it, in your own hand.',
+          '3. Underneath, write one line: “Grace is not permission — it is power.”',
+          '4. Choose one small thing to do instead this week (send the apology first, do the homework first, say one word to stop the teasing).'
+        ],
+        mission: 'This week, when the thought “I can do it later” comes, stop for three seconds and say, “This is the later.” Then make one different choice. When you do, tell a friend or a teacher — it lasts longer together than alone.'
+      },
+      prayer: 'God, when things get hard I fold my heart away and tell myself I will repent later. Do not let me use grace as an excuse. When exams and the future frighten me, when I am afraid of standing alone among friends, let me choose Jesus here, in this moment. Lift me up when I fall, and hold me so that I do not walk that road again. In Jesus’ name, amen.',
+      tips: [
+        'If a young person says “I can just repent later”, do not correct them first. Ask what is underneath it — usually tiredness or fear.',
+        'So that “grace is great” does not sound like “sin is fine”, always tell both directions of grace: it covers, and it raises up.',
+        'Group chats and social media bring real names up quickly. Ask the group to describe the situation without naming a friend, a school or a class.',
+        'You need: small slips of paper, pens. Short on time? Questions 1 and 3 and the mission are enough.'
+      ],
+      root: {
+        heading: 'Where this lesson comes from · Sungrak Church',
+        body: 'This lesson unpacks the Sungrak Church Sunday message of 6 December 2026, “Shall We Sin to Invite Grace?” (Romans 6:1–2), from the church’s official channel (sungrak.or.kr · @SUNGRAKCHURCH), for the youth class. It follows the earlier message on Romans 5:20, “Where Sin Abounds, Grace Abounds Much More”, and carries the same point into exams, career pressure and friendship: overflowing grace is not a note that permits sin but the power that pulls us out of it. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
       }
     }
   },

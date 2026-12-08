@@ -364,6 +364,32 @@ window.BIBLE_QUIZ = {
         explain: '베드로가 세 번 부인했던 그 자리에서 예수님은 세 번 “네가 나를 사랑하느냐” 물으시고 “내 양을 먹이라” 하시며 다시 세워 주셨어요. 죄가 더한 곳에 은혜가 더욱 넘쳤습니다(요한복음 21:15–17, 로마서 5:20).'
       }
     },
+    {
+      id: 'jesus-grace-no-permission', cat: 'jesus', ref: 'Romans 6:1–2', answer: 0,
+      en: {
+        q: 'Paul asks, “Shall we continue in sin, that grace may abound?” What is his answer?',
+        options: ['“May it never be! We who died to sin, how could we live in it any longer?”', '“Yes, so that grace may grow even more”', '“Only for a little while”', '“Only when no one is hurt”'],
+        explain: 'Paul answers at once: “May it never be!” Grace is not a permission slip to keep sinning. We died to sin, so we can no longer go on living in it (Romans 6:1–2).'
+      },
+      ko: {
+        q: '바울은 “은혜를 더하게 하려고 죄에 거하겠느뇨” 하고 물은 뒤 무엇이라고 답했을까요?',
+        options: ['“그럴 수 없느니라 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요”', '“그렇다, 은혜가 더 넘치도록 그리하라”', '“잠깐만 그리해도 된다”', '“아무도 다치지 않을 때만 된다”'],
+        explain: '바울은 곧바로 “그럴 수 없느니라” 하고 답해요. 은혜는 계속 죄를 지어도 된다는 허락이 아닙니다. 죄에 대하여 죽은 우리는 그 가운데 더 살 수 없어요(로마서 6:1–2).'
+      }
+    },
+    {
+      id: 'jesus-new-life', cat: 'jesus', ref: 'Romans 6:1–2', answer: 2,
+      en: {
+        q: 'Because we have died to sin with Christ, how are we to live now?',
+        options: ['Any way we feel like', 'Just as before, only forgiven', 'A new life, no longer living in sin', 'Only on Sundays'],
+        explain: '“We who died to sin, how could we live in it any longer?” Grace does not leave us where it found us — it lifts us into a new life with Jesus (Romans 6:1–2, 4).'
+      },
+      ko: {
+        q: '그리스도와 함께 죄에 대하여 죽은 우리는 이제 어떻게 살아야 할까요?',
+        options: ['마음대로 살면 된다', '예전 그대로 살되 용서만 받으면 된다', '죄 가운데 살지 않는 새 삶을 살아야 한다', '주일에만 잘 살면 된다'],
+        explain: '“죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요.” 은혜는 우리를 발견한 자리에 그대로 두지 않고, 예수님과 함께 사는 새 삶으로 이끌어요(로마서 6:1–2, 4).'
+      }
+    },
 
     /* ---------- Miracles ---------- */
     {
