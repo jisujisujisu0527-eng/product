@@ -48,6 +48,10 @@
         return item[l] || item.ko || item.en || {};
     }
 
+    function passageLabel(item) {
+        return lang() === 'ko' ? (item.passageKo || item.passage || '') : (item.passage || item.passageKo || '');
+    }
+
     function likeCount(id) {
         return parseInt(likes && likes[id], 10) || 0;
     }
@@ -74,7 +78,7 @@
         head.appendChild(badges);
 
         var title = el('h3', 'lesson-card-title', data.title || t('ssUntitled', '제목 없는 공과'));
-        var passage = el('p', 'lesson-card-passage', item.passage || '');
+        var passage = el('p', 'lesson-card-passage', passageLabel(item));
         card.appendChild(head);
         card.appendChild(title);
         card.appendChild(passage);
@@ -86,7 +90,9 @@
             card.appendChild(el('p', 'lesson-card-preview', preview + (String(item.body || '').length > 110 ? '…' : '')));
         } else {
             card.appendChild(el('p', 'lesson-card-meta', data.subtitle || ''));
-            card.appendChild(el('p', 'lesson-card-meta', (item.minutes ? item.minutes + t('ssMinutes', '분') : '') + (data.audience ? ' · ' + data.audience : '')));
+            var meta = data.audience || '';
+            if (!meta && item.minutes) meta = item.minutes + t('ssMinutes', '분');
+            if (meta) card.appendChild(el('p', 'lesson-card-meta', meta));
         }
 
         var actions = el('div', 'lesson-card-actions');
@@ -208,7 +214,7 @@
         var frag = document.createDocumentFragment();
 
         var header = el('header', 'lesson-head');
-        header.appendChild(el('p', 'lesson-eyebrow', (item.passage || '') + (item.minutes ? ' · ' + item.minutes + t('ssMinutes', '분') : '')));
+        header.appendChild(el('p', 'lesson-eyebrow', passageLabel(item) + (item.minutes ? ' · ' + item.minutes + t('ssMinutes', '분') : '')));
         header.appendChild(el('h2', 'lesson-title', data.title || ''));
         if (data.subtitle) header.appendChild(el('p', 'lesson-subtitle', data.subtitle));
         if (data.audience) header.appendChild(el('p', 'lesson-audience', data.audience));
@@ -357,7 +363,7 @@
 
         if (current.shared) {
             lines.push(item.title || '');
-            lines.push([ageLabel(item.audience), item.passage].filter(Boolean).join(' · '));
+            lines.push([ageLabel(item.audience), passageLabel(item)].filter(Boolean).join(' · '));
             var who = [item.church, item.author].filter(Boolean).join(' · ');
             if (who) lines.push(who);
             lines.push('');
@@ -368,7 +374,7 @@
             if (data.subtitle) lines.push(data.subtitle);
             if (data.audience) lines.push(data.audience);
             lines.push('');
-            lines.push('[본문] ' + (item.passage || ''));
+            lines.push('[본문] ' + passageLabel(item));
             lines.push(data.verse || '');
             lines.push('(' + (data.verseRef || '') + ')');
             lines.push('');
