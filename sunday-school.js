@@ -560,6 +560,49 @@
     var copyBtn = document.getElementById('lessonCopy');
     if (copyBtn) copyBtn.addEventListener('click', copyLesson);
 
+    /* ---------------- picture worksheets ---------------- */
+    // Each card prints its own sheet full-page: the image alone, nothing else.
+
+    function printWorksheet(src) {
+        if (!printSheet || !src) return;
+        printSheet.textContent = '';
+
+        var wrap = el('div', 'print-worksheet');
+        var img = document.createElement('img');
+        img.className = 'print-worksheet-img';
+        img.alt = '';
+        wrap.appendChild(img);
+        printSheet.appendChild(wrap);
+
+        var ran = false;
+        var done = function () {
+            document.body.classList.remove('printing-worksheet');
+            window.removeEventListener('afterprint', done);
+        };
+        var run = function () {
+            if (ran) return;
+            ran = true;
+            document.body.classList.add('printing-worksheet');
+            window.addEventListener('afterprint', done);
+            window.print();
+            // Some mobile browsers never fire afterprint.
+            setTimeout(done, 3000);
+        };
+        img.onload = run;
+        img.onerror = function () {
+            printSheet.textContent = '';
+            window.open(src, '_blank', 'noopener');
+        };
+        img.src = src;
+        if (img.complete && img.naturalWidth) run();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-worksheet-print]'), function (btn) {
+        btn.addEventListener('click', function () {
+            printWorksheet(btn.getAttribute('data-worksheet-print'));
+        });
+    });
+
     document.addEventListener('bdb:langchange', function () {
         render();
         if (current) {

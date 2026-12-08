@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free &amp; Copyright-Free Sunday School Lessons | British Daily Bible</title>
-    <meta name="description" content="100% free, copyright-free Sunday school lessons for every church. Three ready-to-teach lessons for preschool and primary children, plus lessons shared by other churches. Print or save as PDF, in English and Korean.">
+    <meta name="description" content="100% free, copyright-free Sunday school lessons for every church. Three ready-to-teach lessons for preschool and primary children, plus low-ink picture worksheets you can print for any passage, and lessons shared by other churches. Print or save as PDF, in English and Korean.">
     <meta name="keywords" content="free Sunday school lessons, copyright-free Sunday school curriculum, children's ministry resources, 주일학교 공과, 무료 공과, 공과 나눔">
     <meta name="author" content="British Daily Bible Team">
     <link rel="canonical" href="https://dailybible.uk/sunday-school">
@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5.5">
+    <link rel="stylesheet" href="style.css?v=5.6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data -->
@@ -77,7 +77,7 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=5.1"></script>
+    <script src="lang.js?v=5.2"></script>
     <script src="a11y.js?v=1.4" defer></script>
     <script src="sunday-school-data.js?v=4"></script>
 </head>
@@ -118,6 +118,7 @@
                 <div class="hub-cta">
                     <button type="button" id="ssShare" class="primary-btn" data-i18n="ssShareBtn">📲 Copy a message for your teachers’ chat</button>
                     <a href="#lesson-list" class="btn-outline" data-i18n="ssBrowse">See the three starter lessons</a>
+                    <a href="#worksheet-list" class="btn-outline" data-i18n="ssWsCta">🖍️ Print a picture worksheet</a>
                 </div>
                 <p id="ssShareStatus" class="hub-status" role="status" aria-live="polite"></p>
 
@@ -169,6 +170,56 @@
                 <div class="lesson-grid" id="lessonGrid">
                     <p class="hub-loading" data-i18n="ssLoading">Loading the lessons… ⏳</p>
                 </div>
+            </section>
+
+            <!-- Picture worksheets: print-only sheets that fit any passage -->
+            <section id="worksheet-list" class="hub-list ws-shelf" aria-labelledby="ws-list-title">
+                <div class="hub-list-head">
+                    <h2 id="ws-list-title" class="classic-serif" data-i18n="ssWsTitle">🖍️ 바로 인쇄하는 그림 활동지 (저잉크 · 무료)</h2>
+                    <p data-i18n="ssWsSub">어느 설교·어느 본문에도 그대로 쓸 수 있는 만능 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 아이들이 직접 쓰고 그리고 색칠하면서 말씀을 자기 것으로 만들어요. 그대로 인쇄해 나눠 주세요.</p>
+                </div>
+
+                <div class="ws-grid">
+                    <article class="ws-card">
+                        <a class="ws-thumb" href="/images/worksheets/worksheet-1-todays-word.png" target="_blank" rel="noopener" aria-label="Open the full-size worksheet image">
+                            <img src="/images/worksheets/worksheet-1-todays-word-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="오늘의 말씀 그림일기형 활동지 미리보기 / Today’s Word picture diary worksheet preview">
+                        </a>
+                        <div class="ws-body">
+                            <div class="lesson-badges">
+                                <span class="lesson-badge badge-seed" data-i18n="ssWsBadgeAny">어느 본문에나</span>
+                                <span class="lesson-badge" data-i18n="ssWsBadgeInk">저잉크</span>
+                                <span class="lesson-badge" data-i18n="ssWsBadgeAge">유치·초등</span>
+                            </div>
+                            <h3 class="ws-card-title" data-i18n="ssWsStoryTitle">오늘의 말씀 그림일기형</h3>
+                            <p class="ws-card-desc" data-i18n="ssWsStoryDesc">큰 그림 칸에 오늘 들은 설교를 그림으로 그리고, 마음에 남은 말씀과 배운 점을 한 줄씩 적어요. 본문이 무엇이든 그대로 쓸 수 있어요.</p>
+                            <div class="ws-actions">
+                                <button type="button" class="primary-btn ws-print" data-worksheet-print="/images/worksheets/worksheet-1-todays-word.png" data-i18n="ssWsPrint">🖨️ 인쇄하기</button>
+                                <a class="btn-outline ws-save" href="/images/worksheets/worksheet-1-todays-word.png" download="dailybible-worksheet-todays-word.png" data-i18n="ssWsSave">⬇️ 이미지 저장</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ws-card">
+                        <a class="ws-thumb" href="/images/worksheets/worksheet-2-fruit-tree.png" target="_blank" rel="noopener" aria-label="Open the full-size worksheet image">
+                            <img src="/images/worksheets/worksheet-2-fruit-tree-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="실천 열매 나무형 활동지 미리보기 / Fruit of action tree worksheet preview">
+                        </a>
+                        <div class="ws-body">
+                            <div class="lesson-badges">
+                                <span class="lesson-badge badge-seed" data-i18n="ssWsBadgeAny">어느 본문에나</span>
+                                <span class="lesson-badge" data-i18n="ssWsBadgeInk">저잉크</span>
+                                <span class="lesson-badge" data-i18n="ssWsBadgeAge">유치·초등</span>
+                            </div>
+                            <h3 class="ws-card-title" data-i18n="ssWsPromiseTitle">실천 열매 나무형</h3>
+                            <p class="ws-card-desc" data-i18n="ssWsPromiseDesc">사과 세 개에 이번 주에 실천할 일을 적고 색칠해요. 아래 칸에는 내가 꼭 지킬 한 가지와 하나님께 드리는 기도를 적어요.</p>
+                            <div class="ws-actions">
+                                <button type="button" class="primary-btn ws-print" data-worksheet-print="/images/worksheets/worksheet-2-fruit-tree.png" data-i18n="ssWsPrint">🖨️ 인쇄하기</button>
+                                <a class="btn-outline ws-save" href="/images/worksheets/worksheet-2-fruit-tree.png" download="dailybible-worksheet-fruit-tree.png" data-i18n="ssWsSave">⬇️ 이미지 저장</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="ws-hint" data-i18n="ssWsHint">A4 한 장에 딱 맞게 인쇄돼요. 흑백 프린터로도 선이 또렷하게 나오고, 모든 교회·선생님이 저작권 걱정 없이 자유롭게 인쇄·복사해 쓰실 수 있습니다.</p>
             </section>
 
             <!-- Share your own lesson -->
@@ -259,6 +310,6 @@
         </div>
     </footer>
 
-    <script src="sunday-school.js?v=4"></script>
+    <script src="sunday-school.js?v=5"></script>
 </body>
 </html>

@@ -364,7 +364,22 @@ const translations = {
     ssPrayer: "마무리 기도",
     ssTips: "교사를 위한 팁",
     ssRoot: "이 공과의 말씀 뿌리",
-    ssSource: "성경 본문: 개역한글(1961, 퍼블릭 도메인) · World English Bible British Edition(퍼블릭 도메인). 이 페이지의 공과는 어떤 교회든 자유롭게 인쇄·복사·수정해 사용할 수 있습니다."
+    ssSource: "성경 본문: 개역한글(1961, 퍼블릭 도메인) · World English Bible British Edition(퍼블릭 도메인). 이 페이지의 공과는 어떤 교회든 자유롭게 인쇄·복사·수정해 사용할 수 있습니다.",
+
+    // 15) 그림 활동지 (어느 본문에나)
+    ssWsCta: "🖍️ 그림 활동지 바로 인쇄",
+    ssWsTitle: "🖍️ 바로 인쇄하는 그림 활동지 (저잉크 · 무료)",
+    ssWsSub: "어느 설교·어느 본문에도 그대로 쓸 수 있는 만능 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 아이들이 직접 쓰고 그리고 색칠하면서 말씀을 자기 것으로 만들어요. 그대로 인쇄해 나눠 주세요.",
+    ssWsStoryTitle: "오늘의 말씀 그림일기형",
+    ssWsStoryDesc: "큰 그림 칸에 오늘 들은 설교를 그림으로 그리고, 마음에 남은 말씀과 배운 점을 한 줄씩 적어요. 본문이 무엇이든 그대로 쓸 수 있어요.",
+    ssWsPromiseTitle: "실천 열매 나무형",
+    ssWsPromiseDesc: "사과 세 개에 이번 주에 실천할 일을 적고 색칠해요. 아래 칸에는 내가 꼭 지킬 한 가지와 하나님께 드리는 기도를 적어요.",
+    ssWsBadgeAny: "어느 본문에나",
+    ssWsBadgeInk: "저잉크",
+    ssWsBadgeAge: "유치·초등",
+    ssWsPrint: "🖨️ 인쇄하기",
+    ssWsSave: "⬇️ 이미지 저장",
+    ssWsHint: "A4 한 장에 딱 맞게 인쇄돼요. 흑백 프린터로도 선이 또렷하게 나오고, 모든 교회·선생님이 저작권 걱정 없이 자유롭게 인쇄·복사해 쓰실 수 있습니다."
   },
   en: {
     // 1) Navigation
@@ -728,7 +743,22 @@ const translations = {
     ssPrayer: "Closing prayer",
     ssTips: "Notes for the teacher",
     ssRoot: "Where this lesson comes from",
-    ssSource: "Scripture: 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition (public domain). Any church may print, copy and adapt the lessons on this page."
+    ssSource: "Scripture: 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition (public domain). Any church may print, copy and adapt the lessons on this page.",
+
+    // 15) Picture worksheets (any passage)
+    ssWsCta: "🖍️ Print a picture worksheet",
+    ssWsTitle: "🖍️ Picture worksheets you can print right now (low ink · free)",
+    ssWsSub: "One sheet works with any sermon and any passage. White background and line art only — light on ink, while the children write, draw and colour the word into their own hands. Print it and hand it out.",
+    ssWsStoryTitle: "Today’s Word picture diary",
+    ssWsStoryDesc: "Draw today’s sermon in the big frame, then write the verse that stayed with you and one line on what you learned. Fits any passage, any week.",
+    ssWsPromiseTitle: "Fruit of action tree",
+    ssWsPromiseDesc: "Write and colour three things to do this week on the three apples, then add the one you will keep and a prayer to God in the boxes below.",
+    ssWsBadgeAny: "Any passage",
+    ssWsBadgeInk: "Low ink",
+    ssWsBadgeAge: "Preschool · Primary",
+    ssWsPrint: "🖨️ Print",
+    ssWsSave: "⬇️ Save image",
+    ssWsHint: "Each sheet prints on one A4 page. The lines stay crisp on a black-and-white printer, and every church and teacher may print and copy them freely — no copyright, no fee. The headings printed on the sheets are in Korean, so they suit Korean-speaking and bilingual classes."
   }
 };
 

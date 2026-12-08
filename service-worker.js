@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v5.2';
+const CACHE_NAME = 'daily-bible-cache-v5.3';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -26,6 +26,8 @@ const ASSETS_TO_CACHE = [
   '/favicon.svg',
   '/favicon.ico',
   '/images/favicon-mascot-64.png',
+  '/images/worksheets/worksheet-1-todays-word-thumb.jpg',
+  '/images/worksheets/worksheet-2-fruit-tree-thumb.jpg',
   '/images/mascot-icon-192.png',
   '/manifest.json'
 ];
