@@ -1,0 +1,569 @@
+// sunday-school.js — renders the free lesson hub, talks to /api/lessons,
+// and gives every lesson a clean print sheet and a copy button.
+// Every word that comes from another church is inserted as a text node.
+(function () {
+    'use strict';
+
+    var t = function (key, fallback) {
+        try { return window.bdbT ? window.bdbT(key, fallback) : (fallback || key); } catch (e) { return fallback || key; }
+    };
+    var lang = function () {
+        try { return window.bdbLang ? window.bdbLang() : 'en'; } catch (e) { return 'en'; }
+    };
+
+    var SEEDS = Array.isArray(window.SUNDAY_LESSONS) ? window.SUNDAY_LESSONS : [];
+    var community = [];
+    var likes = {};
+    var filter = 'all';
+    var current = null;      // { type:'seed'|'shared', data }
+
+    var grid = document.getElementById('lessonGrid');
+    var dialog = document.getElementById('lessonDialog');
+    var article = document.getElementById('lessonArticle');
+    var printSheet = document.getElementById('printSheet');
+    var shareStatus = document.getElementById('ssShareStatus');
+
+    var AGE_KEYS = {
+        preschool: ['ssFilterPreschool', 'Preschool'],
+        elementary: ['ssFilterElementary', 'Primary'],
+        youth: ['ssFilterYouth', 'Youth']
+    };
+
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+    }
+
+    function ageLabel(age) {
+        var pair = AGE_KEYS[age];
+        return pair ? t(pair[0], pair[1]) : '';
+    }
+
+    function lessonData(item) {
+        // A seed carries both languages; a shared lesson is one text in the
+        // language it was written in.
+        var l = lang();
+        return item[l] || item.ko || item.en || {};
+    }
+
+    function likeCount(id) {
+        return parseInt(likes && likes[id], 10) || 0;
+    }
+
+    /* ---------------- list ---------------- */
+
+    function passesFilter(age, isShared) {
+        if (filter === 'all') return true;
+        if (filter === 'shared') return isShared;
+        return !isShared && age === filter;
+    }
+
+    function makeCard(item, isShared) {
+        var data = lessonData(item);
+        var card = el('article', 'lesson-card' + (isShared ? ' is-shared' : ''));
+
+        var head = el('div', 'lesson-card-head');
+        head.appendChild(el('span', 'lesson-card-emoji', isShared ? '🤝' : (item.emoji || '📖')));
+        var badges = el('div', 'lesson-badges');
+        var age = isShared ? item.audience : item.age;
+        if (age) badges.appendChild(el('span', 'lesson-badge', ageLabel(age)));
+        badges.appendChild(el('span', 'lesson-badge' + (isShared ? ' badge-shared' : ' badge-seed'),
+            isShared ? t('ssSharedBadge', '나눈 공과') : t('ssSeedBadge', '기본 공과')));
+        head.appendChild(badges);
+
+        var title = el('h3', 'lesson-card-title', data.title || t('ssUntitled', '제목 없는 공과'));
+        var passage = el('p', 'lesson-card-passage', item.passage || '');
+        card.appendChild(head);
+        card.appendChild(title);
+        card.appendChild(passage);
+
+        if (isShared) {
+            var who = [item.church, item.author].filter(Boolean).join(' · ');
+            if (who) card.appendChild(el('p', 'lesson-card-meta', who));
+            var preview = String(item.body || '').replace(/\s+/g, ' ').slice(0, 110);
+            card.appendChild(el('p', 'lesson-card-preview', preview + (String(item.body || '').length > 110 ? '…' : '')));
+        } else {
+            card.appendChild(el('p', 'lesson-card-meta', data.subtitle || ''));
+            card.appendChild(el('p', 'lesson-card-meta', (item.minutes ? item.minutes + t('ssMinutes', '분') : '') + (data.audience ? ' · ' + data.audience : '')));
+        }
+
+        var actions = el('div', 'lesson-card-actions');
+        var open = el('button', 'primary-btn lesson-open', t('ssOpen', '공과 열기'));
+        open.type = 'button';
+        open.addEventListener('click', function () { openLesson(item, isShared); });
+
+        var like = el('button', 'lesson-like');
+        like.type = 'button';
+        like.setAttribute('aria-label', t('ssUsedBtnAria', '우리 교회도 썼어요'));
+        like.appendChild(el('span', 'lesson-like-label', t('ssUsedBtn', '🙏 우리 교회도 썼어요')));
+        like.appendChild(el('span', 'lesson-like-count', String(likeCount(item.id))));
+        like.addEventListener('click', function () { sendLike(item.id, like); });
+
+        actions.appendChild(open);
+        actions.appendChild(like);
+        card.appendChild(actions);
+        return card;
+    }
+
+    function render() {
+        if (!grid) return;
+        grid.textContent = '';
+
+        var shown = 0;
+        SEEDS.forEach(function (item) {
+            if (!passesFilter(item.age, false)) return;
+            grid.appendChild(makeCard(item, false));
+            shown++;
+        });
+        community.forEach(function (item) {
+            if (!passesFilter(item.audience, true)) return;
+            grid.appendChild(makeCard(item, true));
+            shown++;
+        });
+
+        if (!shown) {
+            grid.appendChild(el('p', 'hub-loading', filter === 'shared'
+                ? t('ssEmptyShared', '아직 우리 교회가 나눈 공과가 없어요. 첫 공과를 올려 주세요!')
+                : t('ssEmpty', '이 연령에는 아직 공과가 없어요.')));
+        }
+
+        var total = document.getElementById('statLessons');
+        if (total) total.textContent = String(SEEDS.length + community.length);
+    }
+
+    /* ---------------- numbers ---------------- */
+
+    function paintStats(stats) {
+        if (!stats) return;
+        var used = document.getElementById('statUsed');
+        var churches = document.getElementById('statChurches');
+        if (used) used.textContent = String(parseInt(stats.used, 10) || 0);
+        if (churches) churches.textContent = String(parseInt(stats.churches, 10) || 0);
+    }
+
+    async function load() {
+        try {
+            var res = await fetch('/api/lessons', { cache: 'no-store' });
+            var json = await res.json();
+            community = Array.isArray(json && json.community) ? json.community : [];
+            likes = (json && json.likes && typeof json.likes === 'object') ? json.likes : {};
+            paintStats(json && json.stats);
+        } catch (e) {
+            community = [];
+            likes = {};
+        }
+        render();
+    }
+
+    async function sendLike(id, btn) {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        try {
+            var res = await fetch('/api/lessons', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'like', id: id })
+            });
+            var json = await res.json();
+            if (!res.ok || !json.ok) throw new Error('like_failed');
+            likes[id] = json.likes;
+            var count = btn.querySelector('.lesson-like-count');
+            if (count) count.textContent = String(json.likes);
+            var label = btn.querySelector('.lesson-like-label');
+            if (label) label.textContent = t('ssUsedDone', '✅ 우리 교회도 썼어요');
+            var stats = document.getElementById('statUsed');
+            if (stats) stats.textContent = String((parseInt(stats.textContent, 10) || 0) + 1);
+        } catch (e) {
+            btn.disabled = false;
+        }
+    }
+
+    /* ---------------- reader ---------------- */
+
+    function section(heading, build) {
+        var wrap = el('section', 'lesson-section');
+        wrap.appendChild(el('h3', 'lesson-section-title', heading));
+        build(wrap);
+        return wrap;
+    }
+
+    function para(text, className) {
+        return el('p', className || 'lesson-text', text);
+    }
+
+    function listOf(items) {
+        var ul = el('ul', 'lesson-list');
+        (items || []).forEach(function (item) {
+            var li = el('li', null, item);
+            if (String(item).charAt(0) === '[') li.classList.add('lesson-box-line');
+            ul.appendChild(li);
+        });
+        return ul;
+    }
+
+    function buildSeedArticle(item) {
+        var data = lessonData(item);
+        var frag = document.createDocumentFragment();
+
+        var header = el('header', 'lesson-head');
+        header.appendChild(el('p', 'lesson-eyebrow', (item.passage || '') + (item.minutes ? ' · ' + item.minutes + t('ssMinutes', '분') : '')));
+        header.appendChild(el('h2', 'lesson-title', data.title || ''));
+        if (data.subtitle) header.appendChild(el('p', 'lesson-subtitle', data.subtitle));
+        if (data.audience) header.appendChild(el('p', 'lesson-audience', data.audience));
+        frag.appendChild(header);
+
+        // The verse, set apart — this is the word the lesson stands on.
+        var verse = el('blockquote', 'lesson-verse');
+        verse.appendChild(el('p', 'lesson-verse-text', data.verse || ''));
+        verse.appendChild(el('cite', null, data.verseRef || ''));
+        frag.appendChild(verse);
+
+        if (data.intro) {
+            frag.appendChild(section(data.intro.heading || t('ssIntro', '도입'), function (wrap) {
+                wrap.appendChild(listOf(data.intro.questions));
+                if (data.intro.activity) {
+                    var act = el('p', 'lesson-activity', data.intro.activity);
+                    act.setAttribute('data-label', t('ssActivity', '도입 활동'));
+                    wrap.appendChild(act);
+                }
+            }));
+        }
+
+        if (data.word) {
+            frag.appendChild(section(data.word.heading || t('ssWord', '오늘의 말씀'), function (wrap) {
+                wrap.appendChild(listOf(data.word.explain));
+            }));
+        }
+
+        if (data.story) {
+            frag.appendChild(section(data.story.heading || t('ssStory', '핵심 이야기'), function (wrap) {
+                (data.story.paragraphs || []).forEach(function (text) { wrap.appendChild(para(text)); });
+                if (data.story.echo) wrap.appendChild(el('p', 'lesson-echo', data.story.echo));
+            }));
+        }
+
+        if (data.worksheet) {
+            frag.appendChild(section(data.worksheet.heading || t('ssWorksheet', '활동지 · 미션'), function (wrap) {
+                wrap.appendChild(listOf(data.worksheet.items));
+                if (data.worksheet.mission) {
+                    var mission = el('p', 'lesson-mission', data.worksheet.mission);
+                    mission.setAttribute('data-label', t('ssMission', '이번 주 미션'));
+                    wrap.appendChild(mission);
+                }
+            }));
+        }
+
+        if (data.prayer) {
+            frag.appendChild(section(t('ssPrayer', '마무리 기도'), function (wrap) {
+                wrap.appendChild(para(data.prayer, 'lesson-prayer'));
+            }));
+        }
+
+        if (data.tips && data.tips.length) {
+            frag.appendChild(section(t('ssTips', '교사를 위한 팁'), function (wrap) {
+                wrap.appendChild(listOf(data.tips));
+            }));
+        }
+
+        if (data.root) {
+            frag.appendChild(section(data.root.heading || t('ssRoot', '이 공과의 말씀 뿌리'), function (wrap) {
+                wrap.appendChild(para(data.root.body, 'lesson-root'));
+            }));
+        }
+
+        return frag;
+    }
+
+    function buildSharedArticle(item) {
+        var frag = document.createDocumentFragment();
+        var header = el('header', 'lesson-head');
+        header.appendChild(el('p', 'lesson-eyebrow', [ageLabel(item.audience), item.passage, item.date].filter(Boolean).join(' · ')));
+        header.appendChild(el('h2', 'lesson-title', item.title || ''));
+        var who = [item.church, item.author].filter(Boolean).join(' · ');
+        if (who) header.appendChild(el('p', 'lesson-audience', who));
+        frag.appendChild(header);
+
+        var body = el('div', 'lesson-shared-body');
+        String(item.body || '').split(/\n{2,}/).forEach(function (block) {
+            body.appendChild(el('p', 'lesson-text', block.trim()));
+        });
+        frag.appendChild(body);
+
+        frag.appendChild(para(t('ssSharedNotice', '이 공과는 다른 교회 선생님이 무료로 나눈 교안입니다. 인쇄·복사해 자유롭게 쓰세요.'), 'lesson-root'));
+        return frag;
+    }
+
+    function openLesson(item, isShared) {
+        current = { item: item, shared: isShared };
+        article.textContent = '';
+        article.appendChild(isShared ? buildSharedArticle(item) : buildSeedArticle(item));
+        var heading = article.querySelector('.lesson-title');
+        if (heading) heading.id = 'lesson-dialog-title';
+        var status = document.getElementById('lessonStatus');
+        if (status) status.textContent = '';
+        if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+        else if (dialog) dialog.setAttribute('open', '');
+    }
+
+    function closeLesson() {
+        if (dialog && typeof dialog.close === 'function') dialog.close();
+        else if (dialog) dialog.removeAttribute('open');
+    }
+
+    /* ---------------- print & copy ---------------- */
+
+    function buildPrintSheet() {
+        if (!current) return;
+        var item = current.item;
+        printSheet.textContent = '';
+
+        var head = el('div', 'print-head');
+        head.appendChild(el('p', 'print-brand', 'dailybible.uk · 100% 무료 · 저작권 프리 주일학교 공과 나눔터'));
+        head.appendChild(el('p', 'print-note', t('ssPrintNote', '모든 교회가 무료로 인쇄·복사해 사용할 수 있습니다.')));
+        printSheet.appendChild(head);
+
+        var clone = article.cloneNode(true);
+        Array.prototype.forEach.call(clone.querySelectorAll('.lesson-echo'), function (node) {
+            node.remove();
+        });
+        printSheet.appendChild(clone);
+
+        var foot = el('div', 'print-foot');
+        foot.appendChild(el('p', null, t('ssPrintFoot', 'dailybible.uk/sunday-school — 저작권 걱정 없는 주일학교 공과 나눔터')));
+        printSheet.appendChild(foot);
+    }
+
+    function printLesson() {
+        if (!current) return;
+        buildPrintSheet();
+        document.body.classList.add('printing-lesson');
+        var done = function () {
+            document.body.classList.remove('printing-lesson');
+            window.removeEventListener('afterprint', done);
+        };
+        window.addEventListener('afterprint', done);
+        window.print();
+        // Safari does not always fire afterprint; the class is harmless and is
+        // cleared the next time the page prints or reloads.
+        setTimeout(done, 3000);
+    }
+
+    function plainLesson() {
+        if (!current) return '';
+        var item = current.item;
+        var lines = [];
+
+        if (current.shared) {
+            lines.push(item.title || '');
+            lines.push([ageLabel(item.audience), item.passage].filter(Boolean).join(' · '));
+            var who = [item.church, item.author].filter(Boolean).join(' · ');
+            if (who) lines.push(who);
+            lines.push('');
+            lines.push(String(item.body || ''));
+        } else {
+            var data = lessonData(item);
+            lines.push(data.title || '');
+            if (data.subtitle) lines.push(data.subtitle);
+            if (data.audience) lines.push(data.audience);
+            lines.push('');
+            lines.push('[본문] ' + (item.passage || ''));
+            lines.push(data.verse || '');
+            lines.push('(' + (data.verseRef || '') + ')');
+            lines.push('');
+            if (data.intro) {
+                lines.push('[도입] ' + (data.intro.questions || []).join(' / '));
+                if (data.intro.activity) lines.push('활동: ' + data.intro.activity);
+                lines.push('');
+            }
+            if (data.word) {
+                lines.push('[오늘의 말씀]');
+                (data.word.explain || []).forEach(function (text) { lines.push('- ' + text); });
+                lines.push('');
+            }
+            if (data.story) {
+                lines.push('[핵심 이야기]');
+                (data.story.paragraphs || []).forEach(function (text) { lines.push(text); });
+                lines.push('');
+            }
+            if (data.worksheet) {
+                lines.push('[활동지 · 미션]');
+                (data.worksheet.items || []).forEach(function (text) { lines.push(text); });
+                if (data.worksheet.mission) lines.push('미션: ' + data.worksheet.mission);
+                lines.push('');
+            }
+            if (data.prayer) {
+                lines.push('[마무리 기도]');
+                lines.push(data.prayer);
+                lines.push('');
+            }
+            if (data.root) lines.push('[' + (data.root.heading || '') + '] ' + data.root.body);
+        }
+
+        lines.push('');
+        lines.push('— dailybible.uk/sunday-school (100% 무료 · 저작권 프리)');
+        return lines.join('\n');
+    }
+
+    function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+        }
+        return Promise.resolve(legacyCopy(text));
+    }
+
+    function legacyCopy(text) {
+        try {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-1000px';
+            document.body.appendChild(area);
+            area.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(area);
+            return ok;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function copyLesson() {
+        var status = document.getElementById('lessonStatus');
+        copyText(plainLesson()).then(function (ok) {
+            if (status) status.textContent = ok
+                ? t('ssCopied', '📋 교안을 복사했어요. 카톡이나 문서에 붙여 넣으세요.')
+                : t('ssCopyFail', '복사가 안 됐어요. 교안을 길게 눌러 선택해 주세요.');
+        });
+    }
+
+    /* ---------------- share to a teacher chat ---------------- */
+
+    function shareMessage() {
+        if (lang() === 'ko') {
+            return '📚 주일학교 공과, 저작권·유료 걱정 없이 100% 무료로 나눕니다!\n'
+                + '유치부·초등부 공과 3편 + 다른 교회 선생님들이 나눈 공과까지\n'
+                + '🖨️ 바로 인쇄 / PDF 저장 · 📋 교안 복사 · 🌏 한국어/English\n'
+                + '👉 https://dailybible.uk/sunday-school';
+        }
+        return '📚 Sunday school lessons — 100% free, no copyright worries!\n'
+            + 'Three ready-to-use lessons for preschool and primary, plus lessons shared by other churches\n'
+            + '🖨️ Print or save as PDF · 📋 Copy the lesson · 🌏 English / 한국어\n'
+            + '👉 https://dailybible.uk/sunday-school';
+    }
+
+    var shareBtn = document.getElementById('ssShare');
+    if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+            copyText(shareMessage()).then(function (ok) {
+                if (shareStatus) shareStatus.textContent = ok
+                    ? t('ssShareOk', '✅ 복사했어요! 교사 단톡방에 그대로 붙여 넣으면 됩니다.')
+                    : t('ssShareErr', '복사가 안 됐어요. 주소창의 링크를 직접 복사해 주세요: https://dailybible.uk/sunday-school');
+            });
+        });
+    }
+
+    /* ---------------- filters ---------------- */
+
+    var filterRow = document.getElementById('ssFilters');
+    if (filterRow) {
+        filterRow.addEventListener('click', function (event) {
+            var btn = event.target.closest ? event.target.closest('.chip') : null;
+            if (!btn) return;
+            Array.prototype.forEach.call(filterRow.querySelectorAll('.chip'), function (chip) {
+                chip.classList.toggle('is-active', chip === btn);
+            });
+            filter = btn.getAttribute('data-filter') || 'all';
+            render();
+        });
+    }
+
+    /* ---------------- share form ---------------- */
+
+    var submitBtn = document.getElementById('ssSubmit');
+    if (submitBtn) {
+        submitBtn.addEventListener('click', async function () {
+            var status = document.getElementById('ssFormStatus');
+            var title = (document.getElementById('ssTitleInput').value || '').trim();
+            var body = (document.getElementById('ssBodyInput').value || '').trim();
+            var consent = document.getElementById('ssConsent').checked;
+
+            if (!title) {
+                if (status) status.textContent = t('ssNeedTitle', '공과 제목을 적어 주세요.');
+                return;
+            }
+            if (!body) {
+                if (status) status.textContent = t('ssNeedBody', '교안 내용을 적어 주세요.');
+                return;
+            }
+            if (!consent) {
+                if (status) status.textContent = t('ssNeedConsent', '무료·저작권 없이 나누는 데 동의해 주세요.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            if (status) status.textContent = t('ssFormSending', '올리는 중이에요…');
+
+            try {
+                var res = await fetch('/api/lessons', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title: title,
+                        audience: document.getElementById('ssAgeInput').value,
+                        passage: (document.getElementById('ssPassageInput').value || '').trim(),
+                        body: body,
+                        author: (document.getElementById('ssAuthorInput').value || '').trim(),
+                        church: (document.getElementById('ssChurchInput').value || '').trim(),
+                        consent: true
+                    })
+                });
+                var json = await res.json();
+                if (!res.ok || !json.ok) throw new Error((json && json.error) || 'post_failed');
+
+                document.getElementById('ssTitleInput').value = '';
+                document.getElementById('ssPassageInput').value = '';
+                document.getElementById('ssBodyInput').value = '';
+                document.getElementById('ssConsent').checked = false;
+                community = Array.isArray(json.community) ? json.community : community;
+                render();
+                if (status) status.textContent = t('ssFormOk', '🙌 공과를 나눠 주셔서 감사합니다! 아래 목록에서 바로 보실 수 있어요.');
+                var total = document.getElementById('statLessons');
+                if (total) total.textContent = String(SEEDS.length + community.length);
+            } catch (e) {
+                if (status) status.textContent = t('ssFormErr', '올리지 못했어요. 잠시 후 다시 시도해 주세요.');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    }
+
+    /* ---------------- reader buttons ---------------- */
+
+    var closeBtn = document.getElementById('lessonClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeLesson);
+    if (dialog) {
+        dialog.addEventListener('click', function (event) {
+            if (event.target === dialog) closeLesson();
+        });
+    }
+    var printBtn = document.getElementById('lessonPrint');
+    if (printBtn) printBtn.addEventListener('click', printLesson);
+    var copyBtn = document.getElementById('lessonCopy');
+    if (copyBtn) copyBtn.addEventListener('click', copyLesson);
+
+    document.addEventListener('bdb:langchange', function () {
+        render();
+        if (current) {
+            article.textContent = '';
+            article.appendChild(current.shared ? buildSharedArticle(current.item) : buildSeedArticle(current.item));
+            var heading = article.querySelector('.lesson-title');
+            if (heading) heading.id = 'lesson-dialog-title';
+        }
+    });
+
+    render();
+    load();
+})();
