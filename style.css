@@ -915,7 +915,12 @@ html.large-text .nav-logo a { font-size: 1.4rem; }
 html.large-text .nav-links { gap: 10px; }
 html.large-text .nav-links a { font-size: 0.84rem; padding: 9px 0; }
 html.large-text .a11y-toggle { padding: 8px 14px; }
-html.large-text .a11y-toggle .a11y-label { display: none; }
+/* In large text the toggle goes icon-only a little sooner, so the widened
+   labels never push the language selector off the bar. */
+@media (max-width: 1320px) {
+    html.large-text .a11y-toggle { padding: 8px 12px; }
+    html.large-text .a11y-toggle .a11y-label { display: none; }
+}
 
 .hub-hero {
     text-align: center;
