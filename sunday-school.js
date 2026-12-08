@@ -77,7 +77,7 @@
             isShared ? t('ssSharedBadge', '나눈 공과') : t('ssSeedBadge', '기본 공과')));
         head.appendChild(badges);
 
-        var title = el('h3', 'lesson-card-title', data.title || t('ssUntitled', '제목 없는 공과'));
+        var title = el('h3', 'lesson-card-title', (isShared ? item.title : data.title) || t('ssUntitled', '제목 없는 공과'));
         var passage = el('p', 'lesson-card-passage', passageLabel(item));
         card.appendChild(head);
         card.appendChild(title);
@@ -214,7 +214,7 @@
         var frag = document.createDocumentFragment();
 
         var header = el('header', 'lesson-head');
-        header.appendChild(el('p', 'lesson-eyebrow', passageLabel(item) + (item.minutes ? ' · ' + item.minutes + t('ssMinutes', '분') : '')));
+        header.appendChild(el('p', 'lesson-eyebrow', passageLabel(item)));
         header.appendChild(el('h2', 'lesson-title', data.title || ''));
         if (data.subtitle) header.appendChild(el('p', 'lesson-subtitle', data.subtitle));
         if (data.audience) header.appendChild(el('p', 'lesson-audience', data.audience));
