@@ -1088,7 +1088,11 @@ html.large-text .a11y-toggle { padding: 8px 14px; }
     color: var(--accent-color);
 }
 .lesson-card-meta { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
-.lesson-card-preview { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+.lesson-card-preview {
+    font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 .lesson-card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 16px; }
 .lesson-card-actions .primary-btn { padding: 11px 22px; min-height: 44px; font-size: 0.93rem; }
 .lesson-like {

@@ -326,7 +326,7 @@
         printSheet.textContent = '';
 
         var head = el('div', 'print-head');
-        head.appendChild(el('p', 'print-brand', 'dailybible.uk · 100% 무료 · 저작권 프리 주일학교 공과 나눔터'));
+        head.appendChild(el('p', 'print-brand', t('ssPrintBrand', 'dailybible.uk · 100% 무료 · 저작권 프리 주일학교 공과 나눔터')));
         head.appendChild(el('p', 'print-note', t('ssPrintNote', '모든 교회가 무료로 인쇄·복사해 사용할 수 있습니다.')));
         printSheet.appendChild(head);
 
