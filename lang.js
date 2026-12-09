@@ -231,7 +231,7 @@ const translations = {
     peopleSource: "영문 성경 구절은 World English Bible 영국판(퍼블릭 도메인)을 따릅니다.",
 
     homeExploreTitle: "📚 말씀 탐험",
-    homeExploreSub: "새로 더한 두 가지 — 초등부·새신자를 위한 퀴즈와, 성경 인물을 한 장씩 만나는 도감.",
+    homeExploreSub: "네 가지 길 — 초등부·새신자를 위한 퀴즈, 성경 인물 도감, 무료 묵상 배경화면, 그리고 한 장씩 모은 말씀.",
     homeQuizCardTitle: "성경 퀴즈",
     homeQuizCardDesc: "매일 한 문제, 정답을 성경 말씀으로 풀어 드려요.",
     homeQuizCardBtn: "오늘의 퀴즈 풀기",
@@ -686,7 +686,7 @@ const translations = {
     peopleSource: "English quotations follow the World English Bible, British Edition (public domain).",
 
     homeExploreTitle: "📚 Explore Scripture",
-    homeExploreSub: "Two new ways to grow — a quiz for children and new believers, and a card for every person you meet in the Bible.",
+    homeExploreSub: "Four ways to grow — a quiz, the people of the Bible, free wallpapers, and a page for every verse we share.",
     homeQuizCardTitle: "Bible Quiz",
     homeQuizCardDesc: "One question a day, with the answer explained from the Bible.",
     homeQuizCardBtn: "Play today's quiz",

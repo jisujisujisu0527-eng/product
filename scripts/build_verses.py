@@ -189,7 +189,7 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 %s
 %s
-    <script src="/lang.js?v=6.1"></script>
+    <script src="/lang.js?v=6.2"></script>
     <script src="/a11y.js?v=1.6" defer></script>
 </head>""" % (e(title), e(description), e(canonical), e(canonical), e(title), e(description),
                e(og_image), e(title), e(description), ANALYTICS, extra_head, BILINGUAL_BOOT)
