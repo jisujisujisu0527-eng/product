@@ -1868,4 +1868,7 @@ body.dark-mode .vx-text { color: var(--text-muted); }
    few dozen pixels, so the header alone gets a little more width. */
 @media (min-width: 1100px) {
     header .container { max-width: 1180px; }
+    /* Korean shows the toggle's word label, which pushed the bar onto a second
+       row once the menu grew; the mark alone still carries its tooltip. */
+    html .a11y-toggle .a11y-label { display: none; }
 }
