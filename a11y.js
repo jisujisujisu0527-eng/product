@@ -48,6 +48,41 @@
     // Apply before the page paints so a returning reader never sees the small text first.
     document.documentElement.classList.toggle('large-text', largeOn);
 
+    /* ---------------- Dark mode ---------------- */
+
+    var DARK_KEY = 'theme';
+    var darkOn = false;
+    try { darkOn = localStorage.getItem(DARK_KEY) === 'dark'; } catch (e) {}
+
+    function renderDarkButton() {
+        var btn = document.getElementById('themeBtn');
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', darkOn ? 'true' : 'false');
+        btn.setAttribute('aria-label', t(darkOn ? 'aDarkOn' : 'aDarkOff',
+            darkOn ? 'Switch to light mode' : 'Switch to dark mode'));
+        btn.setAttribute('title', btn.getAttribute('aria-label'));
+        var icon = btn.querySelector('.theme-icon');
+        if (icon) icon.textContent = darkOn ? '☀' : '🌙';
+        var label = btn.querySelector('.a11y-label');
+        if (label) {
+            label.setAttribute('data-i18n', 'navDarkMode');
+            label.textContent = t('navDarkMode', 'Dark Mode');
+        }
+    }
+
+    function applyDark(on) {
+        darkOn = !!on;
+        document.body.classList.toggle('dark-mode', darkOn);
+        try { localStorage.setItem(DARK_KEY, darkOn ? 'dark' : 'light'); } catch (e) {}
+        renderDarkButton();
+    }
+
+    // Who reads in the evening keeps the choice, and the page must not flash
+    // white before the toggle exists.
+    try {
+        if (document.body) document.body.classList.toggle('dark-mode', darkOn);
+    } catch (e) {}
+
     /* ---------------- Listen (speech synthesis) ---------------- */
 
     var speaking = false;
@@ -265,11 +300,17 @@
 
     function init() {
         renderLargeButton();
+        renderDarkButton();
         renderListenButton();
 
         var largeBtn = document.getElementById('largeTextBtn');
         if (largeBtn) {
             largeBtn.addEventListener('click', function () { applyLargeText(!largeOn); });
+        }
+
+        var themeBtn = document.getElementById('themeBtn');
+        if (themeBtn) {
+            themeBtn.addEventListener('click', function () { applyDark(!darkOn); });
         }
 
         var listenBtn = document.getElementById('listenVerseBtn');
@@ -286,6 +327,7 @@
         document.addEventListener('bdb:langchange', function () {
             if (speaking) stopSpeaking();
             renderLargeButton();
+            renderDarkButton();
             renderListenButton();
         });
 
@@ -304,6 +346,8 @@
     window.BDBA11y = {
         applyLargeText: applyLargeText,
         isLargeText: function () { return largeOn; },
+        applyDark: applyDark,
+        isDark: function () { return darkOn; },
         toggleText: toggleSpeaking,
         stopSpeaking: stopSpeaking
     };

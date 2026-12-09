@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-mascot-32.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-mascot-180.png">
-    <link rel="stylesheet" href="style.css?v=5.9">
+    <link rel="stylesheet" href="/style.css?v=6.0">
     <style>
         body { background: #FDFBF7; display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; font-family: 'EB Garamond', serif; flex-direction: column; margin: 0; }
         .error-container { padding: 40px; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
@@ -31,12 +31,20 @@
         .home-btn { background: #B08968; color: white; padding: 12px 30px; text-decoration: none; border-radius: 50px; font-weight: bold; transition: background 0.3s; display: inline-block; }
         .home-btn:hover { background: #8d6e63; }
         .lang-switcher { position: absolute; top: 20px; right: 20px; }
+        body.dark-mode { background: #121212; }
+        body.dark-mode .error-container { background: #1E1E1E; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        body.dark-mode h1 { color: #E3C878; }
+        body.dark-mode p { color: #D7C9B4; }
+        body.dark-mode .home-btn { background: #C9A84E; color: #141414; }
+        body.dark-mode .home-btn:hover { background: #D8B75C; }
+        body.dark-mode .lang-switcher select { background: #1E1E1E; color: #E8E3DA; border-color: #444; }
     </style>
 </head>
 <body>
     <div class="lang-switcher">
+        <button id="themeBtn" class="a11y-toggle theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-aria-label="aDarkOff"><span class="a11y-aa theme-icon" aria-hidden="true">🌙</span><span class="a11y-label" data-i18n="navDarkMode">Dark Mode</span></button>
         <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
-        <select class="lang-selector" aria-label="Select Language" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
+        <select class="lang-selector" aria-label="Select Language" data-i18n-aria-label="aSelectLang" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
             <option value="en">EN</option>
             <option value="ko">KO</option>
         </select>
@@ -46,7 +54,7 @@
         <p><span data-i18n="nfP1">Sorry, the page you asked for could not be found.</span><br><span data-i18n="nfP2">Please check that the address is correct.</span></p>
         <a href="/" class="home-btn" data-i18n="nfHome">Back to the home page</a>
     </div>
-    <script src="lang.js?v=5.9"></script>
-    <script src="a11y.js?v=1.4" defer></script>
+    <script src="/lang.js?v=6.0"></script>
+    <script src="/a11y.js?v=1.5" defer></script>
 </body>
 </html>

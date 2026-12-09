@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5.9">
+    <link rel="stylesheet" href="style.css?v=6.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data -->
@@ -77,15 +77,15 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=5.9"></script>
-    <script src="a11y.js?v=1.4" defer></script>
+    <script src="lang.js?v=6.0"></script>
+    <script src="a11y.js?v=1.5" defer></script>
     <script src="sunday-school-data.js?v=6"></script>
 </head>
 
 <body>
     <header role="banner">
         <div class="container">
-            <nav class="navbar" aria-label="Main Navigation">
+            <nav class="navbar" aria-label="Main Navigation" data-i18n-aria-label="aMainNav">
                 <div class="nav-logo"><a href="/" class="nav-brand"><img class="nav-mascot" src="/images/favicon-mascot-64.png" width="30" height="30" alt="" aria-hidden="true" decoding="async"><span data-i18n="site_logo">British Daily Bible</span></a></div>
                 <ul class="nav-links">
                     <li><a href="/" data-i18n="navHome">Home</a></li>
@@ -98,8 +98,9 @@
                     <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                 </ul>
                 <div class="lang-switcher">
+                    <button id="themeBtn" class="a11y-toggle theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-aria-label="aDarkOff"><span class="a11y-aa theme-icon" aria-hidden="true">🌙</span><span class="a11y-label" data-i18n="navDarkMode">Dark Mode</span></button>
                     <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
-                    <select class="lang-selector" aria-label="Select Language">
+                    <select class="lang-selector" aria-label="Select Language" data-i18n-aria-label="aSelectLang">
                         <option value="en">EN</option><option value="ko">KO</option>
                     </select>
                 </div>
@@ -131,7 +132,7 @@
             </section>
 
             <!-- Live numbers; filled from /api/lessons -->
-            <section class="hub-stats" aria-label="Sharing numbers">
+            <section class="hub-stats" aria-label="Sharing numbers" data-i18n-aria-label="aSharingNumbers">
                 <div class="hub-stat">
                     <span class="hub-stat-number" id="statLessons">8</span>
                     <span class="hub-stat-label" data-i18n="ssStatLessons">Lessons shared</span>
@@ -159,7 +160,7 @@
                     <p data-i18n="ssListSub">부서를 고르면 그림 활동지와 교안이 그 부서에 맞게 바뀝니다. 공과를 열면 바로 인쇄하거나 PDF로 저장할 수 있습니다.</p>
                 </div>
 
-                <div class="chip-row" id="ssFilters" role="group" aria-label="Filter by age group">
+                <div class="chip-row" id="ssFilters" role="group" aria-label="Filter by age group" data-i18n-aria-label="aSsFilter">
                     <button type="button" class="chip is-active" data-filter="all" data-i18n="ssFilterAll">All</button>
                     <button type="button" class="chip" data-filter="preschool" data-i18n="ssFilterPreschool">Preschool (4–7)</button>
                     <button type="button" class="chip" data-filter="elementary" data-i18n="ssFilterElementary">Primary (8–13)</button>
@@ -328,7 +329,7 @@
                 <a href="/terms" data-i18n="footerTerms">Terms &amp; Conditions</a>
                 <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
             </nav>
-            <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
+            <nav class="footer-net" aria-label="Bible channels" data-i18n-aria-label="aBibleChannels" style="justify-content: center;">
                 <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
                 <a href="https://blog.dailybible.uk" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
                 <a href="https://www.youtube.com/@DailyBibleUK" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>

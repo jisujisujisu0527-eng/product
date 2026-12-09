@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5.9">
+    <link rel="stylesheet" href="style.css?v=6.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -146,8 +146,8 @@
     <script src="daily-verse.js?v=3.5" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=5.9"></script>
-    <script src="a11y.js?v=1.4" defer></script>
+    <script src="lang.js?v=6.0"></script>
+    <script src="a11y.js?v=1.5" defer></script>
 
     <style>
         #main-loader {
@@ -170,7 +170,7 @@
     <div id="app-content">
         <header role="banner">
             <div class="container">
-                <nav class="navbar" aria-label="Main Navigation">
+                <nav class="navbar" aria-label="Main Navigation" data-i18n-aria-label="aMainNav">
                     <div class="nav-logo"><a href="/" class="nav-brand"><img class="nav-mascot" src="/images/favicon-mascot-64.png" width="30" height="30" alt="" aria-hidden="true" decoding="async"><span data-i18n="site_logo">British Daily Bible</span></a></div>
                     <ul class="nav-links">
                         <li><a href="/" class="active" data-i18n="navHome">Home</a></li>
@@ -183,8 +183,9 @@
                         <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
                     </ul>
                     <div class="lang-switcher">
+                        <button id="themeBtn" class="a11y-toggle theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-aria-label="aDarkOff"><span class="a11y-aa theme-icon" aria-hidden="true">🌙</span><span class="a11y-label" data-i18n="navDarkMode">Dark Mode</span></button>
                         <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
-                        <select class="lang-selector" id="lang-select" aria-label="Select Language">
+                        <select class="lang-selector" id="lang-select" aria-label="Select Language" data-i18n-aria-label="aSelectLang">
                             <option value="en">EN</option><option value="ko">KO</option>
                         </select>
                     </div>
@@ -295,13 +296,13 @@
                         </div>
                     </div>
 
-                    <button id="prayBtn" data-i18n="prayBtn" type="button" class="pray-btn" aria-label="Join Prayer Chain">
+                    <button id="prayBtn" data-i18n="prayBtn" type="button" class="pray-btn" aria-label="Join Prayer Chain" data-i18n-aria-label="prayBtnAria">
                         Offer Prayer &amp; Join 🔥
                     </button>
                 </section>
 
                 <!-- Today's Prayer & Mission -->
-                <section class="grid-2" aria-label="Daily prayer and mission">
+                <section class="grid-2" aria-label="Daily prayer and mission" data-i18n-aria-label="aDailyBlock">
                     <article class="card">
                         <h2 class="classic-serif" data-i18n="dailyPrayerTitle">🙏 Today's Prayer</h2>
                         <p id="todayPrayer" class="daily-text">Loading...</p>
@@ -382,13 +383,13 @@
         <footer role="contentinfo">
             <div class="container">
                 <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
-                <nav class="footer-links" aria-label="Footer">
+                <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
                     <a href="/about" data-i18n="footerAbout">About Us</a>
                     <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
                     <a href="/terms" data-i18n="footerTerms">Terms &amp; Conditions</a>
                     <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
                 </nav>
-                <nav class="footer-net" aria-label="Bible channels">
+                <nav class="footer-net" aria-label="Bible channels" data-i18n-aria-label="aBibleChannels">
                     <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
                     <a href="https://blog.dailybible.uk" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
                     <a href="https://www.youtube.com/@DailyBibleUK" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>

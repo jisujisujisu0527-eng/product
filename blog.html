@@ -41,14 +41,14 @@
     <meta property="og:locale" content="en_GB">
     <meta property="og:locale:alternate" content="ko_KR">
 
-    <link rel="stylesheet" href="style.css?v=5.9">
+    <link rel="stylesheet" href="style.css?v=6.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header role="banner">
         <div class="container">
-            <nav class="navbar" aria-label="Main Navigation">
+            <nav class="navbar" aria-label="Main Navigation" data-i18n-aria-label="aMainNav">
                 <div class="nav-logo"><a href="/" class="nav-brand"><img class="nav-mascot" src="/images/favicon-mascot-64.png" width="30" height="30" alt="" aria-hidden="true" decoding="async"><span data-i18n="site_logo">British Daily Bible</span></a></div>
                 <ul class="nav-links">
                     <li><a href="/" data-i18n="navHome">Home</a></li>
@@ -61,8 +61,9 @@
                     <li><a href="/blog" class="active" data-i18n="navBlog">Blog</a></li>
                 </ul>
                 <div class="lang-switcher">
+                    <button id="themeBtn" class="a11y-toggle theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-aria-label="aDarkOff"><span class="a11y-aa theme-icon" aria-hidden="true">🌙</span><span class="a11y-label" data-i18n="navDarkMode">Dark Mode</span></button>
                     <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
-                    <select class="lang-selector" aria-label="Select Language" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
+                    <select class="lang-selector" aria-label="Select Language" data-i18n-aria-label="aSelectLang" style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background: white;">
                         <option value="en">EN</option>
                         <option value="ko">KO</option>
                     </select>
@@ -95,7 +96,7 @@
                 <a href="/terms" data-i18n="footerTerms">Terms &amp; Conditions</a>
                 <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
             </nav>
-            <nav class="footer-net" aria-label="Bible channels" style="justify-content: center;">
+            <nav class="footer-net" aria-label="Bible channels" data-i18n-aria-label="aBibleChannels" style="justify-content: center;">
                 <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
                 <a href="https://blog.dailybible.uk" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
                 <a href="https://www.youtube.com/@DailyBibleUK" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>
@@ -104,8 +105,8 @@
     </footer>
 
     <script src="blog-data.js?v=6"></script>
-    <script src="lang.js?v=5.9"></script>
-    <script src="a11y.js?v=1.4" defer></script>
+    <script src="lang.js?v=6.0"></script>
+    <script src="a11y.js?v=1.5" defer></script>
     <script>
         (function () {
             const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);

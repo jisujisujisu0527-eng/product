@@ -27,6 +27,10 @@ const translations = {
     // 2-1) 큰 글씨 · 말씀 듣기 (어르신 접근성)
     navLargeText: "큰 글씨",
     aLargeOn: "큰 글씨 모드 끄기", aLargeOff: "큰 글씨 모드 켜기",
+    navDarkMode: "다크 모드",
+    aDarkOn: "라이트 모드로 바꾸기", aDarkOff: "다크 모드로 바꾸기",
+    aMainNav: "주요 메뉴", aSelectLang: "언어 선택", aFooterNav: "바닥글 메뉴",
+    aBibleChannels: "함께하는 성경 채널", aCloseDialog: "닫기",
     verseListen: "말씀 듣기", verseStop: "멈춤",
     verseListenUnavailable: "이 브라우저에서는 음성 듣기를 지원하지 않아요.",
     speakVerseIntro: "오늘의 말씀입니다.",
@@ -49,6 +53,11 @@ const translations = {
     prayerToday: "오늘 함께한 성도", prayerTotal: "누적 기도",
     prayerPeopleUnit: "명", prayerPeopleUnitOne: "명", prayerTimesUnit: "회",
     prayBtn: "지금 기도 올리기 & 참여하기", prayBtnDone: "참여 완료 (내일 다시 참여 가능)",
+    prayBtnAria: "기도 체인 함께하기",
+    chatSendAria: "메시지 보내기",
+    aQuizSets: "문제 세트 고르기", aPeopleFilter: "성경 구분으로 찾기", aSearchPeople: "이름으로 인물 찾기",
+    aSsFilter: "연령부서로 찾기",
+    aSharingNumbers: "나눔 현황", aDailyBlock: "오늘의 기도와 작은 실천",
     spiritualRestTitle: "오늘의 영적 안식", moodPrompt: "오늘의 감정을 골라 보세요.",
     dailyVerseTitle: "📖 오늘의 말씀", dailyPrayerTitle: "🙏 오늘의 기도", dailyMissionTitle: "📢 오늘의 작은 실천",
     saveCardBtn: "📸 카드 저장", streakPrefix: "🔥 ", streakSuffix: "일째 동행 중",
@@ -420,6 +429,10 @@ const translations = {
     // 2-1) Large text · Listen (senior accessibility)
     navLargeText: "Large Text",
     aLargeOn: "Turn off large text", aLargeOff: "Turn on large text",
+    navDarkMode: "Dark Mode",
+    aDarkOn: "Switch to light mode", aDarkOff: "Switch to dark mode",
+    aMainNav: "Main navigation", aSelectLang: "Select language", aFooterNav: "Footer navigation",
+    aBibleChannels: "Bible channels", aCloseDialog: "Close",
     verseListen: "Listen", verseStop: "Stop",
     verseListenUnavailable: "This browser cannot read text aloud.",
     speakVerseIntro: "Today's verse.",
@@ -442,6 +455,11 @@ const translations = {
     prayerToday: "Praying Together Today", prayerTotal: "Total Prayers Offered",
     prayerPeopleUnit: "people", prayerPeopleUnitOne: "person", prayerTimesUnit: "times",
     prayBtn: "Offer Prayer & Join", prayBtnDone: "Joined (come back tomorrow)",
+    prayBtnAria: "Join Prayer Chain",
+    chatSendAria: "Send message",
+    aQuizSets: "Choose a question set", aPeopleFilter: "Filter by part of the Bible", aSearchPeople: "Search people by name",
+    aSsFilter: "Filter by age group",
+    aSharingNumbers: "Sharing numbers", aDailyBlock: "Daily prayer and mission",
     spiritualRestTitle: "Today's Spiritual Rest", moodPrompt: "Choose how you feel today.",
     dailyVerseTitle: "📖 Today's Verse", dailyPrayerTitle: "🙏 Today's Prayer", dailyMissionTitle: "📢 Today's Mission",
     saveCardBtn: "📸 SAVE CARD", streakPrefix: "🔥 Day ", streakSuffix: " of walking together",
@@ -811,6 +829,15 @@ function applyLanguage(lang) {
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     const key = el.getAttribute('data-i18n-placeholder');
     if (translations[lang][key]) el.placeholder = translations[lang][key];
+  });
+
+  // 2-1. 화면 읽기 프로그램이 읽는 이름(aria-label)도 같은 언어로
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria-label');
+    if (translations[lang][key]) {
+      el.setAttribute('aria-label', translations[lang][key]);
+      if (el.hasAttribute('title')) el.setAttribute('title', translations[lang][key]);
+    }
   });
 
   // 3. 입력창 placeholder 변경 (기존 호환성 유지)

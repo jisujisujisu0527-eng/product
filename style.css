@@ -1493,3 +1493,161 @@ html.large-text .lesson-card-title { font-size: 1.4rem; }
         max-height: 260mm; object-fit: contain;
     }
 }
+
+/* Between 851px and 1023px the eight links and three controls no longer share
+   one row; stack the bar as on a phone so nothing hangs off to the left. */
+@media (min-width: 851px) and (max-width: 1023px) {
+    .navbar { flex-direction: column; gap: 12px; text-align: center; }
+    .nav-brand { white-space: normal; }
+}
+
+/* ---------- Theme toggle + dark mode pass (v6.0) ---------- */
+/* The dark rules above grew one section at a time. This block fills in the
+   surfaces that were still light — reading cards, forms, the lesson hub and
+   the Paul AI conversation — so every page reads comfortably at night. */
+
+.theme-toggle { padding: 8px 12px; }
+.theme-toggle .theme-icon { font-size: 1.15em; line-height: 1; }
+/* The bar already carries eight links and the large-text toggle; the moon/sun
+   mark stays on its own so the row never wraps at a laptop width. */
+.theme-toggle .a11y-label { display: none; }
+body.dark-mode .theme-toggle[aria-pressed="true"] {
+    background: #3A3226; border-color: #6B5B3E; color: #F5D98B;
+}
+body.dark-mode .theme-toggle[aria-pressed="true"]:hover {
+    background: #453B2C; border-color: #8A7448; color: #F8E3A6;
+}
+
+body.dark-mode {
+    --text-main: #E8E3DA;
+    --text-muted: #B9B1A6;
+    --primary-color: #E3C878;
+    --accent-color: #D8AE80;
+    color-scheme: dark;
+}
+
+body.dark-mode .navbar { border-bottom-color: #2A2A2A; }
+body.dark-mode .card { border-color: #2C2C2C; }
+body.dark-mode .lang-switcher .lang-selector {
+    background: #1E1E1E !important; color: #E8E3DA !important; border-color: #4A4A4A !important;
+}
+
+/* Buttons */
+body.dark-mode .primary-btn { background: #C9A84E; color: #141414; }
+body.dark-mode .primary-btn:hover { background: #D8B75C; box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45); }
+body.dark-mode .verse-actions .primary-btn,
+body.dark-mode .hub-cta .primary-btn,
+body.dark-mode .prayer-form .pw-submit { background: #2F6F4F; color: #FFFFFF; }
+body.dark-mode .verse-actions .primary-btn:hover,
+body.dark-mode .hub-cta .primary-btn:hover,
+body.dark-mode .prayer-form .pw-submit:hover { background: #38835E; }
+body.dark-mode .btn-outline { background: #1E1E1E; border-color: #4A4A4A; color: #E8E3DA; }
+body.dark-mode .btn-outline:hover { border-color: var(--accent-color); color: var(--accent-color); }
+body.dark-mode .mood-btn { background: #1E1E1E; border-color: #3A3A3A; color: #E8E3DA; }
+body.dark-mode .mood-btn.is-active { background: #2A241B; border-color: var(--accent-color); color: var(--accent-color); }
+
+/* Home — verse, prayer chain, worship, guestbook, AI */
+body.dark-mode .streak-badge { background: #2A2114; color: #F0A94C; }
+body.dark-mode .verse-block { background: linear-gradient(180deg, #1E1E1E 0%, #171717 100%); border-color: rgba(212, 175, 55, 0.28); }
+body.dark-mode .stat-item-right p { color: #B9B1A6; }
+body.dark-mode .global-stats-board { border-color: #3A3A3A; }
+body.dark-mode .worship-card { background: linear-gradient(180deg, #1B1B1B 0%, #161616 100%); border-color: #333; }
+body.dark-mode .worship-song-title { color: #EDE7DA; }
+body.dark-mode .worship-song-note { color: #B9B1A6; }
+body.dark-mode .worship-lyrics-btn { background: #1E1E1E; }
+body.dark-mode .worship-lyrics { background: #1B1B1B; border-color: #333; color: #E3DCD2; }
+body.dark-mode .worship-lyrics-ko { border-top-color: #3A3A3A; }
+body.dark-mode .worship-verseref { background: #1B1B1B; border-left-color: #4A4A4A; color: #C9D2DC; }
+body.dark-mode .worship-verseref cite { color: #AEB9C4; }
+body.dark-mode .ai-section-card { background: #1B1B1B; border-color: #333; }
+body.dark-mode #resultBox { background: #191919; color: #E8E3DA; border-color: #3A3A3A; }
+body.dark-mode .comment-head { border-bottom-color: #333; }
+body.dark-mode .comment-head strong { color: #EDE7DA; }
+body.dark-mode .comment-head span { color: #A79F94; }
+body.dark-mode .empty-note, body.dark-mode .prayer-note, body.dark-mode .hub-loading { color: #B9B1A6; }
+
+/* Community — prayer wall */
+body.dark-mode .prayer-form input,
+body.dark-mode .prayer-form textarea { background: #1E1E1E; border-color: #3A3A3A; color: #E8E3DA; }
+body.dark-mode .prayer-item { background: #1E1E1E; border-color: #333; box-shadow: none; }
+body.dark-mode .prayer-item-head strong { color: #EDE7DA; }
+body.dark-mode .prayer-item-head span { color: #A79F94; }
+body.dark-mode .prayer-pray-btn { background: #1E1E1E; border-color: #3A3A3A; color: #D8AE80; }
+body.dark-mode .prayer-pray-btn[disabled] { background: #1B2A20; border-color: #3E6A50; color: #9BC7AE; }
+body.dark-mode .input-box { background: #1E1E1E; border-color: #3A3A3A; color: #E8E3DA; }
+body.dark-mode .input-box:focus { border-color: var(--accent-color); }
+
+/* Quiz & people */
+body.dark-mode .quiz-more { background: #1B1B1B; border-color: #333; }
+body.dark-mode .quiz-feedback p { color: #E8E3DA; }
+body.dark-mode .quiz-option:hover:not(:disabled) { border-color: var(--accent-color); }
+body.dark-mode .people-count, body.dark-mode .quiz-stats, body.dark-mode #quiz-length { color: #A79F94; }
+body.dark-mode .people-search { background: #1E1E1E; border-color: #3A3A3A; color: #E8E3DA; }
+body.dark-mode .person-card:hover { border-color: rgba(216, 174, 128, 0.45); }
+body.dark-mode .person-of-day { border-color: #3A3A3A; }
+
+/* Disciple test */
+body.dark-mode .disciple-option.is-chosen .opt-key { background: var(--accent-color); color: #141414; }
+body.dark-mode .disciple-name, body.dark-mode .disciple-result-tagline { color: var(--primary-color); }
+body.dark-mode .disciple-you-are, body.dark-mode .disciple-small-label { color: #A79F94; }
+body.dark-mode .quiz-share-score:hover { background: #2A241B; }
+
+/* Chat — Paul AI (the conversation uses inline colours, hence !important) */
+body.dark-mode .chat-head { border-bottom-color: #333; }
+body.dark-mode #chat-box { background: #161616 !important; border-color: #2E2E2E !important; }
+body.dark-mode .message.ai p { background: #2A2A2A !important; color: #E8E3DA !important; }
+body.dark-mode .message.user p { background: #8A6544 !important; color: #FFFFFF !important; }
+body.dark-mode #chat-crisis { background: #2A241B !important; border-color: #4A3F2C !important; color: #E5D6C1 !important; }
+body.dark-mode .chat-chips-label { color: #A79F94; }
+
+/* Sunday school hub */
+body.dark-mode .hub-badge { background: #16241C; border-color: #3E6A50; color: #9BC7AE; }
+body.dark-mode .hub-status { color: #9BC7AE; }
+body.dark-mode .hub-stat-label { color: #B9B1A6; }
+body.dark-mode .hub-stat-number { color: #F0A94C; }
+body.dark-mode .lesson-form-card { background: var(--card-bg); }
+body.dark-mode .lesson-field { color: #D7C9B4; }
+body.dark-mode .lesson-consent { background: #1B1B1B; border-color: #3A3A3A; color: #D7C9B4; }
+body.dark-mode .lesson-form-status, body.dark-mode .lesson-dialog-status { color: #9BC7AE; }
+body.dark-mode .lesson-audience, body.dark-mode .lesson-subtitle { color: #B9B1A6; }
+body.dark-mode .lesson-dialog .dialog-close { background: #1E1E1E; border-color: #3A3A3A; color: #E8E3DA; }
+body.dark-mode .ss-filter-hint { color: var(--primary-color); }
+body.dark-mode .lesson-like-count { background: rgba(216, 174, 128, 0.18); }
+body.dark-mode .ws-thumb { background: #F7F4EE; }
+body.dark-mode .ws-hint { color: #B9B1A6; }
+
+/* Footer */
+body.dark-mode .footer-net-label { color: #B9B1A6; }
+body.dark-mode .footer-source, body.dark-mode .verse-source { color: #A79F94; }
+
+/* Inline colours on the community form need one more nudge in dark mode. */
+body.dark-mode select.input-box { background: #1E1E1E !important; color: #E8E3DA !important; border-color: #3A3A3A !important; }
+body.dark-mode .card label { color: #D7C9B4 !important; }
+body.dark-mode #commentsList { background: #161616 !important; border-color: #2E2E2E; }
+body.dark-mode .comment-item { background: #1E1E1E; box-shadow: none; border: 1px solid #333; }
+body.dark-mode .comment-item p { color: #C9C1B6; }
+.empty-note.is-error { color: #C0564A; }
+body.dark-mode .empty-note.is-error { color: #F0A79E; }
+
+/* In large-text mode every label grows, so the toggle keeps just its 가+ mark
+   and the bar stays on one row at any desktop width. */
+html.large-text .a11y-toggle .a11y-label { display: none; }
+@media (max-width: 1099px) {
+    html.large-text .navbar { flex-direction: column; gap: 12px; text-align: center; }
+    html.large-text .nav-brand { white-space: normal; }
+}
+body.dark-mode .post-content h3 { color: #F0E3C8; border-left-color: #E3A94B; }
+body.dark-mode .disciple-progress-row { color: #B9B1A6; }
+
+/* English labels run longer than Korean ones, so the bar is a touch tighter
+   to keep brand, menu and the three controls on one row at 1024px and up. */
+.navbar { column-gap: 16px; }
+.nav-logo a { font-size: 1.38rem; }
+.nav-links { gap: 10px; }
+.lang-switcher { gap: 12px; }
+
+/* English labels are longer: 'Aa+ Large Text' alone would push the row past
+   the 1100px container, so English keeps the Aa+ mark with its tooltip. */
+html[lang="en-GB"] .a11y-toggle .a11y-label { display: none; }
+.nav-links { gap: 9px; }
+.nav-logo a { font-size: 1.35rem; }
