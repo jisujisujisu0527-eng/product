@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""dailybible.uk — builds the free lock-screen wallpapers in assets/wallpapers/.
+
+Source artwork lives outside the web root (../renovation-draft, ../mascot-proposals
+inside the workspace); this script composites each piece into a 1080x1920 (9:16)
+JPEG and writes a 405x720 thumbnail next to it, so the gallery page stays light.
+
+    python3 scripts/build-wallpapers.py
+
+Every wallpaper is registered in wallpapers-data.js by hand — add the new id there
+when you add a wallpaper here.
+"""
+
+import os
+import random
+import math
+
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+W, H = 1080, 1920
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+WORK = os.path.dirname(ROOT)
+OUT = os.path.join(ROOT, "assets", "wallpapers")
+THUMBS = os.path.join(OUT, "thumbs")
+FONT_DIR = os.path.join(WORK, "fonts")
+
+SERIF = os.path.join(FONT_DIR, "EBGaramond.ttf")
+KO = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.otf"
+
+INK = (58, 46, 34)
+MUTED = (124, 105, 80)
+GOLD = (166, 128, 84)
+CREAM = (251, 245, 233)
+
+
+def font(path, size, weight=None):
+    f = ImageFont.truetype(path, size)
+    if weight is not None:
+        try:
+            f.set_variation_by_axes([weight])
+        except Exception:
+            pass
+    return f
+
+
+def text_width(draw, text, f):
+    box = draw.textbbox((0, 0), text, font=f)
+    return box[2] - box[0]
+
+
+def wrap(draw, text, f, max_width):
+    """Break on spaces; Korean runs break at spaces too, which reads fine at these sizes."""
+    words = text.split()
+    lines, line = [], ""
+    for w in words:
+        test = (line + " " + w) if line else w
+        if text_width(draw, test, f) <= max_width or not line:
+            line = test
+        else:
+            lines.append(line)
+            line = w
+    if line:
+        lines.append(line)
+    return lines
+
+
+def draw_block(img, y, text, f, fill, max_width=860, gap=1.35, tracking=0, align="center"):
+    """Draws wrapped centred text and returns the y just below the block.
+    A \n in `text` forces a line break (used to balance short Korean verses)."""
+    draw = ImageDraw.Draw(img)
+    lines = []
+    for para in str(text).split("\n"):
+        lines.extend(wrap(draw, para, f, max_width))
+    for line in lines:
+        w = text_width(draw, line, f)
+        x = (W - w) / 2 if align == "center" else 120
+        draw.text((x, y), line, font=f, fill=fill)
+        y += f.size * gap
+    return y
+
+
+def draw_tracked(img, y, parts, f, fill, tracking=6):
+    """Letter-spaced label. `parts` is text or a list of (text, font) pairs, so a
+    Latin serif and a Korean face can sit on the same line."""
+    if isinstance(parts, str):
+        parts = [(parts, f)]
+    draw = ImageDraw.Draw(img)
+    runs = []
+    for text, face in parts:
+        for ch in text:
+            runs.append((ch, face, draw.textlength(ch, font=face)))
+    total = sum(r[2] for r in runs) + tracking * (len(runs) - 1)
+    x = (W - total) / 2
+    base = y
+    for ch, face, w in runs:
+        draw.text((x, y + (f.size - face.size) * 0.55), ch, font=face, fill=fill)
+        x += w + tracking
+    return base + f.size * 1.6
+
+
+def paper_background(top, bottom, glow=None):
+    img = Image.new("RGB", (W, H), top)
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        t = y / (H - 1)
+        c = tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
+        d.line([(0, y), (W, y)], fill=c)
+    if glow:
+        g = Image.new("L", (W, H), 0)
+        gd = ImageDraw.Draw(g)
+        gd.ellipse(glow[0], fill=glow[1])
+        g = g.filter(ImageFilter.GaussianBlur(120))
+        warm = Image.new("RGB", (W, H), glow[2])
+        img = Image.composite(warm, img, g)
+    return img
+
+
+def add_grain(img, amount=7):
+    noise = Image.effect_noise((W, H), 42).convert("L")
+    noise = noise.filter(ImageFilter.GaussianBlur(0.5))
+    grain = Image.merge("RGB", (noise, noise, noise))
+    return Image.blend(img, grain, amount / 100)
+
+
+def brand_footer(img):
+    f = font(SERIF, 26)
+    draw = ImageDraw.Draw(img)
+    label = "DAILYBIBLE.UK"
+    widths = [draw.textlength(ch, font=f) for ch in label]
+    tracking = 8
+    total = sum(widths) + tracking * (len(label) - 1)
+    x = (W - total) / 2
+    for ch, w in zip(label, widths):
+        draw.text((x, 1822), ch, font=f, fill=(150, 128, 102))
+        x += w + tracking
+
+
+def rule(img, y, width=180, fill=(196, 170, 132)):
+    d = ImageDraw.Draw(img)
+    d.line([((W - width) / 2, y), ((W + width) / 2, y)], fill=fill, width=2)
+
+
+# ---------------------------------------------------------------- 01 lamp
+
+def build_lamp():
+    src = Image.open(os.path.join(WORK, "renovation-draft", "sample_shorts_9x16.png")).convert("RGB")
+    img = src.resize((W, H), Image.LANCZOS)
+    img = add_grain(img, 4)
+
+    f_ref = font(SERIF, 27, 600)
+    f_ko = font(KO, 50)
+    f_en = font(SERIF, 35)
+
+    y = draw_tracked(img, 300, "PSALM 119:105", f_ref, GOLD, tracking=5)
+    y = draw_block(img, y + 8, "주의 말씀은 내 발에 등이요\n내 길에 빛이니이다", f_ko, INK, 900, 1.45)
+    y = draw_block(img, y + 16, "Your word is a lamp to my feet, and a light for my path.",
+                   f_en, MUTED, 780, 1.4)
+    return img
+
+
+# ------------------------------------------------------------- 02 toon walk
+
+def build_toon():
+    img = paper_background((253, 248, 236), (248, 238, 219))
+    img = add_grain(img, 5)
+
+    f_label = font(SERIF, 26, 600)
+    f_title = font(KO, 82)
+    f_sub = font(SERIF, 33)
+    f_ko = font(KO, 38)
+    f_en = font(SERIF, 30)
+
+    draw_tracked(img, 250, [("MEDITATION TOON · ", f_label), ("묵상툰", font(KO, 30))], f_label, GOLD, tracking=4)
+    y = draw_block(img, 306, "함께 걷는 하루", f_title, INK, 900, 1.25)
+    draw_block(img, y + 6, "We do not walk it alone.", f_sub, MUTED, 800, 1.3)
+
+    toon = Image.open(os.path.join(WORK, "renovation-draft", "toon_4cut_doodle.png")).convert("RGB")
+    toon = toon.resize((936, 936), Image.LANCZOS)
+    # Warm the comic's white paper to the wallpaper cream so the panels sit in
+    # the page instead of glowing white.
+    paper = Image.new("L", toon.size, 0)
+    paper.paste(255, mask=toon.convert("L").point(lambda v: 255 if v > 236 else 0))
+    paper = paper.filter(ImageFilter.GaussianBlur(1.2))
+    toon = Image.composite(Image.new("RGB", toon.size, (252, 246, 232)), toon, paper)
+    img.paste(toon, ((W - 936) // 2, 500))
+
+    y = 1490
+    y = draw_block(img, y, "수고하고 무거운 짐 진 자들아 다 내게로 오라", f_ko, INK, 860, 1.5)
+    draw_block(img, y + 8, "Come to me, all you who labour and are heavily burdened.",
+               f_en, MUTED, 820, 1.4)
+    f_ref = font(SERIF, 24, 600)
+    draw_tracked(img, 1672, "MATTHEW 11:28", f_ref, GOLD, tracking=4)
+    brand_footer(img)
+    return img
+
+
+# -------------------------------------------------------------- 03 lantern
+
+def build_lantern():
+    # The mascot arrives on its own cream ground. Instead of pasting a square onto
+    # a guessed colour, the wallpaper grows out of the artwork itself: the top and
+    # bottom strips repeat the mascot's own first/last row, so no seam can show.
+    mascot = Image.open(os.path.join(WORK, "mascot-proposals", "mascot_3_lantern_640.png")).convert("RGB")
+    size = 880
+    mascot = mascot.resize((size, size), Image.LANCZOS)
+    top = 470
+    img = Image.new("RGB", (W, H), mascot.getpixel((4, 4)))
+
+    head = mascot.crop((0, 0, size, 1)).resize((W, top), Image.LANCZOS)
+    img.paste(head, (0, 0))
+    img.paste(mascot, ((W - size) // 2, top))
+    tail = mascot.crop((0, size - 1, size, size)).resize((W, H - top - size), Image.LANCZOS)
+    img.paste(tail, (0, top + size))
+
+    # one soft light over the whole canvas keeps the two blurred strips and the
+    # sharp artwork on the same tone
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse((180, 380, 900, 1300), fill=70)
+    glow = glow.filter(ImageFilter.GaussianBlur(160))
+    img = Image.composite(Image.new("RGB", (W, H), (255, 250, 235)), img, glow)
+    img = add_grain(img, 3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 46)
+    f_en = font(SERIF, 32)
+
+    y = draw_tracked(img, 1382, [("PSALM 130:5 · ", f_label), ("시편 130:5", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 6, "나 곧 내 영혼이 여호와를 기다리며\n내가 그 말씀을 바라는도다",
+                   f_ko, INK, 900, 1.45)
+    draw_block(img, y + 12, "I wait for the LORD. My soul waits. I hope in his word.",
+               f_en, MUTED, 800, 1.4)
+    brand_footer(img)
+    return img
+
+
+# ------------------------------------------------------------- 04 strength
+
+def build_strength():
+    img = paper_background((254, 252, 245), (246, 236, 218),
+                           glow=((-200, -260, 1280, 900), 190, (255, 247, 227)))
+    img = add_grain(img, 5)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 52)
+    f_en = font(SERIF, 36)
+
+    rule(img, 600, 150)
+    draw_tracked(img, 640, [("ISAIAH 40:31 · ", f_label), ("이사야 40:31", font(KO, 28))],
+                 f_label, GOLD, tracking=4)
+
+    y = draw_block(img, 730, "오직 여호와를 앙망하는 자는\n새 힘을 얻으리니",
+                   f_ko, INK, 940, 1.55)
+    y = draw_block(img, y + 30, "Those who wait for the LORD will renew their strength.",
+                   f_en, MUTED, 780, 1.5)
+    rule(img, y + 40, 150)
+    brand_footer(img)
+    return img
+
+
+def save(img, name):
+    path = os.path.join(OUT, name)
+    img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
+    thumb = img.resize((405, 720), Image.LANCZOS)
+    thumb.save(os.path.join(THUMBS, os.path.splitext(name)[0] + ".jpg"), "JPEG",
+               quality=80, optimize=True, progressive=True)
+    print(name, os.path.getsize(path) // 1024, "KB")
+
+
+def main():
+    os.makedirs(THUMBS, exist_ok=True)
+    for build, name in (
+        (build_lamp, "lamp-to-my-feet.jpg"),
+        (build_toon, "walk-together.jpg"),
+        (build_lantern, "lantern-waiting.jpg"),
+        (build_strength, "new-strength.jpg"),
+    ):
+        save(build(), name)
+
+
+if __name__ == "__main__":
+    main()

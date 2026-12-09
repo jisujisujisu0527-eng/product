@@ -1,0 +1,75 @@
+/* dailybible.uk — free lock-screen wallpapers (9:16, 1080x1920)
+   ------------------------------------------------------------------
+   Every entry here becomes a card on /wallpapers. To add the wallpaper of the
+   day (the 16:00 update):
+
+     1. drop the picture in  assets/wallpapers/{id}.jpg      (1080x1920)
+        and its preview in   assets/wallpapers/thumbs/{id}.jpg (405x720)
+     2. put the new object at the TOP of the list below
+
+   Nothing else needs editing — the page, the download buttons and the share
+   text all read from here. Keep the file under about 300 KB so a phone on 4G
+   loads the gallery quickly.
+
+   Fields: id (also the anchor #id on the page), file, thumb, ref/refKo,
+   verse/verseKo, versePage (a /verse/... page when the verse has one),
+   title/titleKo (a short caption), mood (anxious | grateful | joyful), added. */
+
+window.WALLPAPERS = [
+  {
+    "id": "lamp-to-my-feet",
+    "file": "/assets/wallpapers/lamp-to-my-feet.jpg",
+    "thumb": "/assets/wallpapers/thumbs/lamp-to-my-feet.jpg",
+    "ref": "Psalm 119:105",
+    "refKo": "시편 119:105",
+    "verse": "Your word is a lamp to my feet, and a light for my path.",
+    "verseKo": "주의 말씀은 내 발에 등이요 내 길에 빛이니이다",
+    "versePage": "/verse/psalm-119-105",
+    "title": "A lamp to my feet",
+    "titleKo": "내 발에 등이요",
+    "mood": "grateful",
+    "added": "2026-12-09"
+  },
+  {
+    "id": "walk-together",
+    "file": "/assets/wallpapers/walk-together.jpg",
+    "thumb": "/assets/wallpapers/thumbs/walk-together.jpg",
+    "ref": "Matthew 11:28",
+    "refKo": "마태복음 11:28",
+    "verse": "Come to me, all you who labour and are heavily burdened, and I will give you rest.",
+    "verseKo": "수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라",
+    "versePage": "/verse/matthew-11-28",
+    "title": "We do not walk it alone",
+    "titleKo": "함께 걷는 하루",
+    "mood": "anxious",
+    "added": "2026-12-09"
+  },
+  {
+    "id": "lantern-waiting",
+    "file": "/assets/wallpapers/lantern-waiting.jpg",
+    "thumb": "/assets/wallpapers/thumbs/lantern-waiting.jpg",
+    "ref": "Psalm 130:5",
+    "refKo": "시편 130:5",
+    "verse": "I wait for the LORD. My soul waits. I hope in his word.",
+    "verseKo": "나 곧 내 영혼이 여호와를 기다리며 내가 그 말씀을 바라는도다",
+    "versePage": "/verse/psalm-130-5",
+    "title": "In his word I hope",
+    "titleKo": "그의 말씀을 바랄지라",
+    "mood": "anxious",
+    "added": "2026-12-09"
+  },
+  {
+    "id": "new-strength",
+    "file": "/assets/wallpapers/new-strength.jpg",
+    "thumb": "/assets/wallpapers/thumbs/new-strength.jpg",
+    "ref": "Isaiah 40:31",
+    "refKo": "이사야 40:31",
+    "verse": "Those who wait for the LORD will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.",
+    "verseKo": "오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리의 날개치며 올라감 같을 것이요 달음박질하여도 곤비치 아니하겠고 걸어가도 피곤치 아니하리로다",
+    "versePage": "/verse/isaiah-40-31",
+    "title": "New strength",
+    "titleKo": "새 힘을 얻으리니",
+    "mood": "joyful",
+    "added": "2026-12-09"
+  }
+];

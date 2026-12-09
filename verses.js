@@ -831,6 +831,19 @@ window.DAILY_VERSES = [
     "moods": [
       "anxious"
     ]
+  },
+  {
+    "ref": "Romans 5:18-19",
+    "refKo": "로마서 5:18-19",
+    "text": "So then as through one trespass, all men were condemned; even so through one act of righteousness, all men were justified to life. For as through the one man’s disobedience many were made sinners, even so through the obedience of the one, many will be made righteous.",
+    "textKo": "그런즉 한 범죄로 많은 사람이 정죄에 이른 것 같이 의의 한 행동으로 말미암아 많은 사람이 의롭다 하심을 받아 생명에 이르렀느니라 한 사람의 순종치 아니함으로 많은 사람이 죄인 된 것 같이 한 사람의 순종하심으로 많은 사람이 의인이 되리라",
+    "reflection": "One man’s disobedience opened the door to sin; one man’s obedience opened it again to life. You stand on the second.",
+    "reflectionKo": "한 사람의 불순종이 죄의 문을 열었고, 한 사람의 순종이 다시 생명의 문을 열었어요. 우리는 그 두 번째 문 앞에 서 있습니다.",
+    "prayer": "Jesus, thank you that your obedience counts for me. Let it shape the way I walk today. Amen.",
+    "prayerKo": "예수님, 주님의 순종이 저의 것이 되게 하셔서 감사합니다. 그 순종이 오늘 제 걸음을 빚어 가게 하소서. 아멘.",
+    "moods": [
+      "grateful"
+    ]
   }
 ];
 

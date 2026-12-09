@@ -89,6 +89,12 @@
         return lang === 'ko' ? (v.textKo || v.text) : v.text;
     }
 
+    // The static page for a verse lives at /verse/{slug}; scripts/build_verses.py
+    // writes those pages with the same rule, so the two never drift apart.
+    function verseSlug(ref) {
+        return String(ref).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
     function updateStructuredData(v, lang) {
         var el = $('verse-jsonld');
         if (!el) return;
@@ -122,6 +128,8 @@
         if (dateEl) dateEl.textContent = formatDate(state.date, lang);
         if (textEl) textEl.textContent = verseText(v, lang);
         if (refEl) refEl.textContent = lang === 'ko' ? (v.refKo || v.ref) : v.ref;
+        var permalink = $('versePermalink');
+        if (permalink) permalink.setAttribute('href', '/verse/' + verseSlug(v.ref));
         if (reflEl) reflEl.textContent = lang === 'ko' ? (v.reflectionKo || v.reflection) : v.reflection;
         if (prayerEl) prayerEl.textContent = lang === 'ko' ? (v.prayerKo || v.prayer) : v.prayer;
 

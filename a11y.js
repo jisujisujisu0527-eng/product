@@ -134,6 +134,14 @@
     }
 
     // The verse, its reference, the reflection and today's prayer, in reading order.
+    // On the verse pages both languages sit in the same element, so only the one
+    // the reader is looking at is read aloud.
+    function readable(el) {
+        if (!el) return '';
+        var picked = el.querySelector('.i18n-' + currentLang());
+        return (picked || el).textContent.trim();
+    }
+
     function buildScript() {
         var parts = [];
         var verse = document.getElementById('verse-text');
@@ -142,18 +150,23 @@
         var prayer = document.getElementById('todayPrayer');
         var lang = currentLang();
 
-        if (verse && verse.textContent.trim()) {
+        var verseText = readable(verse);
+        var refText = readable(ref);
+        var reflectionText = readable(reflection);
+        var prayerText = readable(prayer);
+
+        if (verseText) {
             parts.push(t('speakVerseIntro', "Today's verse."));
-            parts.push(verse.textContent.trim());
+            parts.push(verseText);
         }
-        if (ref && ref.textContent.trim()) parts.push(spokenRef(ref.textContent.trim(), lang));
-        if (reflection && reflection.textContent.trim()) {
+        if (refText) parts.push(spokenRef(refText, lang));
+        if (reflectionText) {
             parts.push(t('speakReflectionIntro', 'Reflection.'));
-            parts.push(reflection.textContent.trim());
+            parts.push(reflectionText);
         }
-        if (prayer && prayer.textContent.trim() && !/^Loading/i.test(prayer.textContent.trim())) {
+        if (prayerText && !/^Loading/i.test(prayerText)) {
             parts.push(t('speakPrayerIntro', "Today's prayer."));
-            parts.push(prayer.textContent.trim());
+            parts.push(prayerText);
         }
         return parts.join(' ').replace(/\s+/g, ' ').trim();
     }
