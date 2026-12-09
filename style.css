@@ -1863,3 +1863,9 @@ body.dark-mode .vx-text { color: var(--text-muted); }
     .nav-links { gap: 6px; }
     .nav-links a { font-size: 0.88rem; }
 }
+
+/* The bar carries brand + ten links + three controls; at 1100px it wrapped by a
+   few dozen pixels, so the header alone gets a little more width. */
+@media (min-width: 1100px) {
+    header .container { max-width: 1180px; }
+}
