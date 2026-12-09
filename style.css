@@ -1682,7 +1682,7 @@ html[data-lang="ko"] .i18n-en { display: none; }
 .wp-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(52, 73, 94, 0.1); }
 .wp-card:target { border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(176, 137, 104, 0.2); }
 .wp-shot {
-    display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+    display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover;
     background: #F5EEE1; border-bottom: 1px solid rgba(176, 137, 104, 0.16);
 }
 .wp-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 14px 15px 16px; }
