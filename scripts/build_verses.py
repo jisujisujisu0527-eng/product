@@ -60,7 +60,7 @@ def nav(active):
         ("/bible-quiz", "navQuiz", "Quiz"),
         ("/bible-people", "navPeople", "People"),
         ("/disciple-test", "navDisciples", "Disciple Test"),
-        ("/verse", "navVerses", "Verses"),
+        ("/verse/", "navVerses", "Verses"),
         ("/wallpapers", "navWallpapers", "Wallpapers"),
         ("/community", "navCommunity", "Community"),
         ("/sunday-school", "navSundaySchool", "Sunday School"),
@@ -95,7 +95,7 @@ FOOTER = """    <footer role="contentinfo">
             <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
             <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
-                <a href="/verse" data-i18n="navVerses">Verses</a>
+                <a href="/verse/" data-i18n="navVerses">Verses</a>
                 <a href="/about" data-i18n="footerAbout">About Us</a>
                 <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
                 <a href="/terms" data-i18n="footerTerms">Terms &amp; Conditions</a>
@@ -258,7 +258,7 @@ def verse_page(v, index, verses, wallpapers):
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-                {"@type": "ListItem", "position": 2, "name": "Verses", "item": SITE + "/verse"},
+                {"@type": "ListItem", "position": 2, "name": "Verses", "item": SITE + "/verse/"},
                 {"@type": "ListItem", "position": 3, "name": ref, "item": url},
             ],
         },
@@ -274,7 +274,7 @@ def verse_page(v, index, verses, wallpapers):
         <div class="container">
             <nav class="vs-crumb" aria-label="Breadcrumb">
                 <a href="/" data-i18n="navHome">Home</a><span aria-hidden="true">/</span>
-                <a href="/verse" data-i18n="navVerses">Verses</a><span aria-hidden="true">/</span>
+                <a href="/verse/" data-i18n="navVerses">Verses</a><span aria-hidden="true">/</span>
                 <span>%s</span>
             </nav>
 
@@ -320,7 +320,7 @@ def verse_page(v, index, verses, wallpapers):
                         <a href="/verse/%s">← <span data-i18n="vsPrev">Previous verse</span> · %s</a>
                         <a class="pager-next" href="/verse/%s"><span data-i18n="vsNext">Next verse</span> · %s →</a>
                     </nav>
-                    <p class="vs-pager"><a href="/verse" data-i18n="vsAllVerses">See all verses</a></p>
+                    <p class="vs-pager"><a href="/verse/" data-i18n="vsAllVerses">See all verses</a></p>
                 </section>
             </article>
         </div>
@@ -376,7 +376,7 @@ def short(text, limit):
 # ------------------------------------------------------------------ library
 
 def library_page(verses, wallpapers):
-    url = SITE + "/verse"
+    url = SITE + "/verse/"
     cards = []
     for v in verses:
         s = slug(v["ref"])
