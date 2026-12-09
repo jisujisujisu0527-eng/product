@@ -1856,3 +1856,10 @@ body.dark-mode .vx-text { color: var(--text-muted); }
     .wp-body { padding: 12px 12px 14px; }
     .wp-title { font-size: 1rem; }
 }
+
+/* Ten menu items now share the bar with the brand and three controls, so the
+   row is a touch tighter on wide screens to keep it on one line. */
+@media (min-width: 1100px) {
+    .nav-links { gap: 6px; }
+    .nav-links a { font-size: 0.88rem; }
+}
