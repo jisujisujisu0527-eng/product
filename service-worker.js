@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v6.1';
+const CACHE_NAME = 'daily-bible-cache-v6.6';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -12,7 +12,7 @@ const ASSETS_TO_CACHE = [
   '/firebase-firestore-service.js',
   '/app-features.js',
   '/a11y.js',
-  '/verse',
+  '/verse/',
   '/wallpapers',
   '/wallpapers-data.js',
   '/assets/wallpapers/thumbs/lamp-to-my-feet.jpg',
