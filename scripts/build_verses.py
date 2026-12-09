@@ -185,7 +185,7 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=6.2">
+    <link rel="stylesheet" href="/style.css?v=6.3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 %s
 %s
@@ -275,7 +275,7 @@ def verse_page(v, index, verses, wallpapers):
             <nav class="vs-crumb" aria-label="Breadcrumb">
                 <a href="/" data-i18n="navHome">Home</a><span aria-hidden="true">/</span>
                 <a href="/verse/" data-i18n="navVerses">Verses</a><span aria-hidden="true">/</span>
-                <span>%s</span>
+                <span><span class="i18n-en">%s</span><span class="i18n-ko">%s</span></span>
             </nav>
 
             <article class="vs-page">
@@ -317,8 +317,8 @@ def verse_page(v, index, verses, wallpapers):
 %s
                     </div>
                     <nav class="vs-pager">
-                        <a href="/verse/%s">← <span data-i18n="vsPrev">Previous verse</span> · %s</a>
-                        <a class="pager-next" href="/verse/%s"><span data-i18n="vsNext">Next verse</span> · %s →</a>
+                        <a href="/verse/%s">← <span data-i18n="vsPrev">Previous verse</span> · <span class="i18n-en">%s</span><span class="i18n-ko">%s</span></a>
+                        <a class="pager-next" href="/verse/%s"><span data-i18n="vsNext">Next verse</span> · <span class="i18n-en">%s</span><span class="i18n-ko">%s</span> →</a>
                     </nav>
                     <p class="vs-pager"><a href="/verse/" data-i18n="vsAllVerses">See all verses</a></p>
                 </section>
@@ -357,12 +357,12 @@ def verse_page(v, index, verses, wallpapers):
 %s
 </body>
 </html>
-""" % (nav("navVerses"), e(ref), e(ref), e(ref_ko), e(v["text"]), e(v["textKo"]),
+""" % (nav("navVerses"), e(ref), e(ref_ko), e(ref), e(ref_ko), e(v["text"]), e(v["textKo"]),
        e(reflection), e(reflection_ko), e(prayer), e(prayer_ko),
        wallpaper_href,
        "\n".join(related_card(w) for w in related),
-       slug(prev_v["ref"]), e(prev_v["ref"]),
-       slug(next_v["ref"]), e(next_v["ref"]),
+       slug(prev_v["ref"]), e(prev_v["ref"]), e(prev_v["refKo"]),
+       slug(next_v["ref"]), e(next_v["ref"]), e(next_v["refKo"]),
        FOOTER, e(ref_ko), e(ref), SW_REGISTER)
 
     return head(title, description, url, extra) + "\n\n" + body, extra

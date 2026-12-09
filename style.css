@@ -1745,6 +1745,19 @@ html[data-lang="ko"] .i18n-en { display: none; }
     font-size: clamp(1.24rem, 2.7vw, 1.62rem); line-height: 1.78; color: var(--text-main);
 }
 .vs-verse-source { margin-top: 18px; text-align: center; font-size: 0.74rem; color: #9AA7B4; }
+/* The verse page reuses the home page's #verse-text / #verse-ref ids so the
+   'Listen' button can read them; these rules restore the reading layout here. */
+.vs-page #verse-text {
+    font-family: 'EB Garamond', 'Noto Serif KR', serif; font-weight: 500;
+    font-size: clamp(1.24rem, 2.7vw, 1.62rem); line-height: 1.78;
+    color: var(--text-main); text-align: center;
+}
+.vs-page #verse-ref {
+    display: block; margin: 8px 0 24px; text-align: center;
+    font-family: 'EB Garamond', 'Noto Serif KR', serif; font-weight: 500;
+    font-size: clamp(1.9rem, 4.6vw, 2.6rem); line-height: 1.15;
+    letter-spacing: 0; text-transform: none; color: var(--primary-color);
+}
 .vs-note { display: grid; gap: 14px; margin-top: 24px; }
 .vs-note article {
     padding: 22px 24px; border-radius: 16px; background: var(--card-bg);
