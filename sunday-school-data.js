@@ -741,6 +741,130 @@ window.SUNDAY_LESSONS = [
     }
   },
   {
+    id: 'seed-romans-5-18-19',
+    seed: true,
+    age: 'youth',
+    emoji: '👟',
+    minutes: 35,
+    passage: 'Romans 5:18-19',
+    passageKo: '로마서 5:18~19',
+    source: '성락교회 주일예배 「아담의 불순종과 그리스도의 순종」(2026-11-22, 로마서 5:18~19)',
+    ko: {
+      title: '내 완벽함이 아니라, 그분의 순종이 나를 살려요',
+      subtitle: '성적·외모·SNS 비교로 “나는 원래 안 돼” 싶을 때, 로마서 5:18~19가 건네는 말',
+      audience: '중고등부 14~19세 · 35분',
+      verse: '그런즉 한 범죄로 많은 사람이 정죄에 이른 것 같이 의의 한 행동으로 말미암아 많은 사람이 의롭다 하심을 받아 생명에 이르렀느니라 한 사람의 순종치 아니함으로 많은 사람이 죄인 된 것 같이 한 사람의 순종하심으로 많은 사람이 의인이 되리라',
+      verseRef: '로마서 5:18~19 (개역한글)',
+      intro: {
+        heading: '도입 · “나는 원래 안 돼”가 올라오는 순간',
+        questions: [
+          '시험 성적이나 수행평가를 보고 “역시 나는 안 돼”라고 혼자 중얼거린 적 있나요? 그때 기분이 어땠나요?',
+          '친구들 사진이나 SNS를 보다가 “나는 왜 저렇게 못 하지” 하고 비교한 적 있나요?',
+          '누가 나를 칭찬해도 “운이 좋았지 뭐” 하고 넘긴 적 있나요? 칭찬을 받아들이기 어려운 이유는 뭘까요?',
+          '부모님이나 선생님께 혼난 뒤에 “나는 원래 이런 애야” 하고 스스로를 정리해 버린 적 있나요?'
+        ],
+        activity: '종이 한 장에 요즘 나에게 가장 자주 하는 심한 말을 한 줄 적어 봅니다. 아무도 읽지 않는다고 먼저 말해 주세요. 다 적으면 종이를 뒤집어 두고, 오늘 이 말 대신 무엇을 들을 수 있는지 함께 찾아봅니다.'
+      },
+      word: {
+        heading: '오늘의 말씀',
+        explain: [
+          '바울은 인류를 바꾼 두 사람을 나란히 세웁니다. 한 사람은 아담, 또 한 사람은 예수님이에요. 아담 한 사람의 불순종으로 많은 사람이 죄인이 되었고, 예수님 한 사람의 순종으로 많은 사람이 의인이 되었습니다.',
+          '여기에 복음의 핵심이 있어요. 내가 의인이 된 건 내가 잘해서가 아니라, 한 사람의 순종이 내 것이 되었기 때문입니다. 바울은 자격이 아니라 선물이라고 말해요.',
+          '그러니 이 말씀은 “아무렇게나 살아도 된다”는 뜻이 아닙니다. 오히려 반대예요. 이미 사랑받은 사람이기 때문에, 자책하며 숨는 대신 솔직히 고백하고 다시 일어나는 겁니다.'
+        ]
+      },
+      story: {
+        heading: '핵심 이야기 · 두 사람의 선택, 그리고 내 자리',
+        paragraphs: [
+          '성적표를 받은 날, 친구들 사진이 올라온 밤, 누군가와 비교가 시작되는 순간 — 그때 제일 먼저 올라오는 말이 있어요. “역시 나는 원래 안 돼.” 이 말은 습관처럼 나와서, 어느새 내 이름표가 됩니다.',
+          '그런데 이 말이 무서운 건 틀려서가 아니라, 기준을 잘못 잡아서예요. 세상은 “네가 해낸 만큼만 네 가치”라고 계산기를 두드립니다. 그래서 한 번 미끄러지면 그동안 쌓은 게 다 무너진 기분이 들죠.',
+          '바울은 그 계산기를 다른 자리에 내려놓습니다. 아담의 자리에 계신 한 사람의 순종이 나를 살렸다는 거예요. 내가 죄를 안 지어서 의인이 된 게 아니라, 예수님이 끝까지 순종하셔서 내가 의롭다 하심을 받았습니다.',
+          '그러면 오늘 내가 못한 일은 내 가치를 정하지 못합니다. 실수는 내 이름표가 아니라, 아직 걷고 있는 자리예요. 넘어진 사람을 일으키는 게 은혜니까요.',
+          '그래서 이 복음은 자책을 줄여 줍니다. “잘못하면 버림받을까 봐” 두려운 마음 대신, “이미 용납받았다”는 안도감 속에서 한 걸음이 나와요. 오늘은 잘해야 사랑받는 하루가 아니라, 사랑받기 때문에 다시 걷는 하루입니다.'
+        ],
+        echo: '“내가 잘해서가 아니라, 그분이 순종하셔서 나는 의인이 되었어요.” — 성락교회 주일예배 「아담의 불순종과 그리스도의 순종」에서'
+      },
+      worksheet: {
+        heading: '활동지 · 미션',
+        items: [
+          '① 오늘 실수했거나 다시 해 보고 싶은 일 하나를 적어 보세요. (시험, 발표, 친구와의 일…)',
+          '② 그 옆에 로마서 5:19를 직접 옮겨 쓰세요.',
+          '③ “내가 잘해서가 아니라, 그분의 순종으로”라고 한 줄 써 보세요.',
+          '④ 이번 주에 다시 도전할 아주 작은 한 걸음을 정하세요. (틀린 문제 하나 다시 풀기, 먼저 사과하기, 오늘 한 번 거울 보고 “괜찮아”라고 말하기)'
+        ],
+        mission: '이번 주에 “나는 원래 안 돼”라는 말이 올라오면, 그 말을 그대로 믿지 말고 로마서 5장 19절을 천천히 한 번 읽어 보세요. 그리고 한 걸음만 다시 해 보세요. 한 걸음이면 충분합니다.'
+      },
+      prayer: '하나님, 저는 잘해야만 사랑받는다고 생각하며 스스로를 자주 몰아세웁니다. 성적도 외모도 친구들과의 비교도 저를 쉽게 지치게 해요. 하지만 예수님 한 분의 순종으로 제가 의롭다 하심을 받은 것을 오늘 다시 붙들게 해 주세요. 실수해도 숨지 않고 고백하며 다시 일어나게 하시고, 그 안도감으로 한 걸음씩 걷게 해 주세요. 예수님 이름으로 기도합니다. 아멘.',
+      tips: [
+        '“나는 원래 안 돼”라는 말이 나오면 바로 “그런 말 하지 마”라고 하지 말고, “언제부터 그렇게 생각했어?” 하고 물어 주세요. 대개는 비교가 시작된 장면이 있습니다.',
+        '성적·외모 이야기는 실제 사례가 나오기 쉽습니다. 친구 이름이나 학교, 반 이름은 빼고 상황만 이야기하게 해 주세요.',
+        '은혜를 강조할 때 “그럼 노력 안 해도 되네?”라는 질문이 꼭 나옵니다. “이미 사랑받은 사람이 감사해서 한 걸음 더 걷는 것”이라고 답해 주세요.',
+        '준비물: 작은 종이, 필기도구, 색연필. 시간이 짧으면 도입 질문 1·2번과 미션만 해도 충분합니다.'
+      ],
+      root: {
+        heading: '이 공과의 말씀 뿌리 · 성락교회',
+        body: '성락교회 공식 채널(sungrak.or.kr · @SUNGRAKCHURCH)의 2026년 11월 22일 주일예배 말씀 「아담의 불순종과 그리스도의 순종」(로마서 5:18~19)을 중고등부 눈높이로 풀었습니다. 내가 잘해서 의인이 된 것이 아니라 한 사람의 순종으로 의롭다 하심을 받았다는 복음의 기준을, 청소년이 매일 만나는 성적·외모·SNS 비교와 자책의 자리로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+      }
+    },
+    en: {
+      title: 'His obedience, not my perfection, saves me',
+      subtitle: 'When marks, looks and social media whisper “I am just not good enough” — what Romans 5:18–19 says back',
+      audience: 'Youth, ages 14–19 · 35 minutes',
+      verse: 'So then as through one trespass, all men were condemned; even so through one act of righteousness, all men were justified to life. For as through the one man’s disobedience many were made sinners, even so through the obedience of the one, many will be made righteous.',
+      verseRef: 'Romans 5:18–19 (World English Bible, British Edition)',
+      intro: {
+        heading: 'Opening — the moment “I am just not good enough” arrives',
+        questions: [
+          'Have you looked at a test mark or a report and muttered to yourself, “of course I cannot do it”? How did that feel?',
+          'Have you scrolled someone’s photos and thought, “why can I never be like that?”',
+          'When someone praises you, do you brush it off with “I just got lucky”? Why is it hard to receive a good word?',
+          'After being told off by a parent or a teacher, have you closed the subject with “that is just who I am”?'
+        ],
+        activity: 'Give everyone a slip of paper and ask them to write, where no one can see, the harshest thing they have said to themselves lately. Say first that no one will read the slips. Then turn them face down and spend the lesson finding what can be heard instead.'
+      },
+      word: {
+        heading: 'Today’s word',
+        explain: [
+          'Paul sets two men side by side: Adam and Jesus. Through one man’s disobedience many were made sinners; through one man’s obedience many are made righteous.',
+          'That is the heart of the gospel. I am not righteous because I did well, but because the obedience of one person has become mine. Paul calls it a gift, not a qualification.',
+          'So this is not “then anything goes”. It is the opposite: because I am already loved, I can stop hiding in shame, say the truth, and get up again.'
+        ]
+      },
+      story: {
+        heading: 'The story — two choices, and the place I stand',
+        paragraphs: [
+          'The day the marks come out, the night everyone’s photos go up, the moment a comparison starts — the first sentence that arrives is “I am just not good enough”. It comes like a habit, and soon it becomes a name tag.',
+          'What makes that sentence dangerous is not that it is rude. It is that it uses the wrong measure. The world taps its calculator: your worth is what you produce. So one slip and it feels as if everything you built has come down.',
+          'Paul puts the calculator down somewhere else. The obedience of the one who stands where Adam stood has saved me. I am not righteous because I avoided sin, but because Jesus obeyed to the end and I am counted righteous in him.',
+          'Which means what I failed at today cannot decide what I am worth. A mistake is not my name tag — it is simply the place where I am still walking. Grace is what lifts a person who has fallen.',
+          'So this gospel makes shame quieter. Instead of “what if I am abandoned for getting it wrong”, there is the relief of “I am already accepted” — and out of that relief comes one step. Today is not a day to earn love. It is a day to walk again because you are loved.'
+        ],
+        echo: '“Not because I did well, but because he obeyed, I am counted righteous.” — from the Sungrak Church Sunday message “Adam’s Disobedience and Christ’s Obedience”'
+      },
+      worksheet: {
+        heading: 'Worksheet and mission',
+        items: [
+          '1. Write one thing you got wrong today, or one thing you want to try again (a test, a presentation, something with a friend…).',
+          '2. Copy Romans 5:19 beside it, in your own hand.',
+          '3. Underneath, write one line: “Not because I did well, but because he obeyed.”',
+          '4. Choose one very small step to take again this week (redo one question you got wrong, say sorry first, tell the mirror once today, “it is all right”).'
+        ],
+        mission: 'This week, when “I am just not good enough” arrives, do not believe it straight away. Read Romans 5:19 slowly, once, and take one step again. One step is enough.'
+      },
+      prayer: 'God, I often drive myself hard because I think I am only loved when I do well. Marks, looks and comparisons wear me out quickly. Today let me hold again the truth that I am counted righteous through the obedience of Jesus alone. When I get it wrong, let me confess it instead of hiding and get up again, and let me walk one step at a time out of that relief. In Jesus’ name, amen.',
+      tips: [
+        'When a young person says “I am just not good enough”, do not correct the words first. Ask, “when did you start thinking that?” — there is usually a scene where the comparing began.',
+        'Marks and looks bring real names up quickly. Ask the group to describe the situation without naming a friend, a school or a class.',
+        'The question “so I do not have to try, then?” always comes. Answer: “a person who is already loved takes one more step out of gratitude.”',
+        'You need: small slips of paper, pens, colouring pencils. Short on time? Questions 1 and 2 and the mission are enough.'
+      ],
+      root: {
+        heading: 'Where this lesson comes from · Sungrak Church',
+        body: 'This lesson unpacks the Sungrak Church Sunday message of 22 November 2026, “Adam’s Disobedience and Christ’s Obedience” (Romans 5:18–19), from the church’s official channel (sungrak.or.kr · @SUNGRAKCHURCH), for the youth class. The gospel measure — righteous not because I did well, but because one man obeyed — is carried into the marks, looks and social media comparisons teenagers meet every day. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
+      }
+    }
+  },
+  {
     id: 'seed-matthew-14-22-33',
     seed: true,
     age: 'youth',

@@ -260,6 +260,60 @@ def build_strength():
     return img
 
 
+# ------------------------------------------------------------ 05 grace step
+
+def build_grace_step():
+    # The blog artwork of the day (watercolour: the lantern on a wet bench, light
+    # breaking through). The landscape painting is mounted as a print on the paper
+    # rather than cropped to fill a phone, so nothing is cut in half; the verse
+    # below it runs into a short line of the reflection from the verse page.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-09-romans5-18-19.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w, art_h = 940, int(940 * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 252, 245), (247, 236, 216))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 290
+
+    # soft drop shadow under the print
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 50)
+    f_en = font(SERIF, 33)
+    f_reflect = font(KO, 34)
+
+    draw_tracked(img, 224, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = art_y + art_h + 92
+    y = draw_tracked(img, y, [("ROMANS 5:18\u201319 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 5:18~19", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 6, "\ud55c \uc0ac\ub78c\uc758 \uc21c\uc885\ud558\uc2ec\uc73c\ub85c\n\ub9ce\uc740 \uc0ac\ub78c\uc774 \uc758\uc778\uc774 \ub418\ub9ac\ub77c",
+                   f_ko, INK, 940, 1.55)
+    y = draw_block(img, y + 20, "Through the obedience of the one,\nmany will be made righteous.",
+                   f_en, MUTED, 760, 1.42)
+    rule(img, 1428, 150)
+    draw_block(img, 1508, "\ud55c \uc0ac\ub78c\uc758 \uc21c\uc885\uc774 \ub2e4\uc2dc \uc0dd\uba85\uc758 \ubb38\uc744 \uc5f4\uc5c8\uc5b4\uc694.",
+               f_reflect, (138, 116, 88), 820, 1.5)
+
+    # a fine inset frame keeps the paper from reading as leftover space
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -276,6 +330,7 @@ def main():
         (build_toon, "walk-together.jpg"),
         (build_lantern, "lantern-waiting.jpg"),
         (build_strength, "new-strength.jpg"),
+        (build_grace_step, "grace-step.jpg"),
     ):
         save(build(), name)
 

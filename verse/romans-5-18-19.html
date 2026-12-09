@@ -111,7 +111,7 @@
       // the HTML, and CSS shows the one data-lang names.
       try { document.documentElement.dataset.lang = localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
     </script>
-    <script src="/lang.js?v=6.2"></script>
+    <script src="/lang.js?v=6.3"></script>
     <script src="/a11y.js?v=1.6" defer></script>
 </head>
 
@@ -175,7 +175,7 @@
                 </div>
 
                 <div class="vs-actions">
-                    <a class="primary-btn" href="/wallpapers" data-i18n="vsWallpaper">Get the wallpaper</a>
+                    <a class="primary-btn" href="/wallpapers#grace-step" data-i18n="vsWallpaper">Get the wallpaper</a>
                     <button id="listenVerseBtn" class="btn-outline listen-btn" type="button" aria-pressed="false">
                         <span class="listen-icon" aria-hidden="true">🔊</span> <span class="listen-label" data-i18n="verseListen">Listen</span>
                     </button>

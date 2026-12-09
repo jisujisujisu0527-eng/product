@@ -12,7 +12,7 @@ window.BIBLE_QUIZ = {
     { id: 'beginnings', emoji: '🌍', name: { en: 'Beginnings', ko: '태초 이야기' }, note: { en: 'Genesis 1–11', ko: '창세기 1–11장' } },
     { id: 'exodus', emoji: '🔥', name: { en: 'Moses & Exodus', ko: '모세와 출애굽' }, note: { en: 'Exodus', ko: '출애굽기' } },
     { id: 'kings', emoji: '👑', name: { en: 'Kings & Prophets', ko: '왕들과 선지자' }, note: { en: '1 Samuel – Daniel', ko: '사무엘상–다니엘' } },
-    { id: 'jesus', emoji: '✨', name: { en: 'Jesus & the Gospels', ko: '예수님과 복음서' }, note: { en: 'Matthew – John', ko: '마태–요한복음' } },
+    { id: 'jesus', emoji: '✨', name: { en: 'Jesus & the Gospels', ko: '예수님과 복음서' }, note: { en: 'Matthew – John · Romans', ko: '마태–요한복음 · 로마서' } },
     { id: 'miracles', emoji: '🌟', name: { en: 'Miracles', ko: '기적' }, note: { en: 'Old and New Testament', ko: '구약과 신약' } },
     { id: 'parables', emoji: '🌱', name: { en: 'Parables', ko: '비유' }, note: { en: "Stories Jesus told", ko: '예수님이 들려주신 이야기' } },
     { id: 'animals', emoji: '🐾', name: { en: 'Animals & Nature', ko: '동물과 자연' }, note: { en: 'Creatures in Scripture', ko: '성경 속 피조물' } }
@@ -388,6 +388,33 @@ window.BIBLE_QUIZ = {
         q: '그리스도와 함께 죄에 대하여 죽은 우리는 이제 어떻게 살아야 할까요?',
         options: ['마음대로 살면 된다', '예전 그대로 살되 용서만 받으면 된다', '죄 가운데 살지 않는 새 삶을 살아야 한다', '주일에만 잘 살면 된다'],
         explain: '“죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요.” 은혜는 우리를 발견한 자리에 그대로 두지 않고, 예수님과 함께 사는 새 삶으로 이끌어요(로마서 6:1–2, 4).'
+      }
+    },
+
+    {
+      id: 'romans-one-obedience', cat: 'jesus', ref: 'Romans 5:19', answer: 2,
+      en: {
+        q: 'Paul says that through one man’s disobedience many were made sinners. Through what, then, are many made righteous?',
+        options: ['Through many good deeds done by many people', 'Through the law given by Moses', 'Through the obedience of the one man, Jesus Christ', 'Through the temple offerings'],
+        explain: '“As through the one man’s disobedience many were made sinners, even so through the obedience of the one, many will be made righteous.” One act of obedience — Jesus going all the way to the cross — is what makes us right with God (Romans 5:18–19).'
+      },
+      ko: {
+        q: '바울은 한 사람의 순종치 아니함으로 많은 사람이 죄인이 되었다고 해요. 그러면 많은 사람이 의인이 되는 것은 무엇으로 말미암을까요?',
+        options: ['많은 사람이 많이 착한 일을 해서', '모세가 준 율법을 지켜서', '한 사람 예수 그리스도의 순종하심으로', '성전 제사를 드려서'],
+        explain: '“한 사람의 순종치 아니함으로 많은 사람이 죄인 된 것 같이 한 사람의 순종하심으로 많은 사람이 의인이 되리라.” 예수님이 십자가까지 순종하신 그 한 번의 순종으로 우리가 의롭다 하심을 받아요(로마서 5:18~19).'
+      }
+    },
+    {
+      id: 'romans-gift-not-earned', cat: 'jesus', ref: 'Romans 5:18', answer: 1,
+      en: {
+        q: 'In Romans 5:18–19, being “justified to life” comes to us as…',
+        options: ['A reward we earn by keeping the rules', 'A gift that comes through one act of righteousness', 'A prize for the strongest believers', 'Something only for Israel'],
+        explain: '“Through one act of righteousness, all men were justified to life.” Right with God is not wages paid for our performance but a gift given through what Jesus did (Romans 5:18; see also Ephesians 2:8–9).'
+      },
+      ko: {
+        q: '로마서 5:18~19에서 “의롭다 하심을 받아 생명에 이르는 것”은 무엇과 같을까요?',
+        options: ['규칙을 지켜서 받는 상급', '한 의로운 행동으로 말미암아 주어지는 선물', '가장 강한 믿음의 사람만 받는 상', '이스라엘만 받는 것'],
+        explain: '“의의 한 행동으로 말미암아 많은 사람이 의롭다 하심을 받아 생명에 이르렀느니라.” 의로움은 내가 해낸 것에 대한 품삯이 아니라, 예수님이 이루신 일로 받는 선물이에요(로마서 5:18, 에베소서 2:8~9).'
       }
     },
 

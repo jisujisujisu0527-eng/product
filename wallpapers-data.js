@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "grace-step",
+    "file": "/assets/wallpapers/grace-step.jpg",
+    "thumb": "/assets/wallpapers/thumbs/grace-step.jpg",
+    "ref": "Romans 5:18-19",
+    "refKo": "로마서 5:18~19",
+    "verse": "Through the obedience of the one, many will be made righteous.",
+    "verseKo": "한 사람의 순종하심으로 많은 사람이 의인이 되리라",
+    "versePage": "/verse/romans-5-18-19",
+    "title": "His obedience, not my perfection",
+    "titleKo": "내 완벽함이 아니라 그분의 순종",
+    "mood": "grateful",
+    "added": "2026-12-09"
+  },
+  {
     "id": "lamp-to-my-feet",
     "file": "/assets/wallpapers/lamp-to-my-feet.jpg",
     "thumb": "/assets/wallpapers/thumbs/lamp-to-my-feet.jpg",
