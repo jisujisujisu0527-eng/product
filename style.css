@@ -294,11 +294,16 @@ textarea.input-box { resize: vertical; }
 .draw-flip.is-drawn .draw-front { box-shadow: none; border-color: transparent; }
 .draw-flip:not(.is-drawn) .draw-back { box-shadow: none; border-color: transparent; }
 .draw-face {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
+    display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 10px;
     padding: 26px 26px; border-radius: 18px;
     -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
+/* The card keeps the height of the verse it is showing: the drawn face sits in
+   the flow and the face-down cover is stretched over it, so a long verse grows
+   the card instead of scrolling inside it. */
+.draw-back { position: relative; min-height: 268px; }
+.draw-front { position: absolute; inset: 0; }
 .draw-front {
     background:
         repeating-linear-gradient(135deg, rgba(176,137,104,0.07) 0 10px, transparent 10px 20px),
@@ -318,7 +323,6 @@ textarea.input-box { resize: vertical; }
     background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
     border: 1px solid rgba(47, 111, 79, 0.28);
     box-shadow: 0 10px 26px rgba(47, 111, 79, 0.12);
-    overflow: auto;
 }
 .draw-ref {
     font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700;
