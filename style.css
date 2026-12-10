@@ -289,6 +289,10 @@ textarea.input-box { resize: vertical; }
     transform-style: preserve-3d;
 }
 .draw-flip.is-drawn .draw-inner { transform: rotateY(180deg); }
+/* A face that is turned away still casts its box-shadow, which showed as a thin
+   line above the card; the shadow belongs to whichever face is facing us. */
+.draw-flip.is-drawn .draw-front { box-shadow: none; border-color: transparent; }
+.draw-flip:not(.is-drawn) .draw-back { box-shadow: none; border-color: transparent; }
 .draw-face {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 10px;
