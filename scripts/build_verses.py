@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "verse")
 SITE = "https://dailybible.uk"
-TODAY = "2026-12-09"
+TODAY = "2026-12-10"
 
 
 # ------------------------------------------------------------------ sources
@@ -185,11 +185,11 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=6.6">
+    <link rel="stylesheet" href="/style.css?v=6.7">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 %s
 %s
-    <script src="/lang.js?v=6.2"></script>
+    <script src="/lang.js?v=6.4"></script>
     <script src="/a11y.js?v=1.6" defer></script>
 </head>""" % (e(title), e(description), e(canonical), e(canonical), e(title), e(description),
                e(og_image), e(title), e(description), ANALYTICS, extra_head, BILINGUAL_BOOT)

@@ -33,8 +33,8 @@
     // glance whether the picture worksheets belong to the class they picked.
     var HINTS = {
         all: ['ssHintAll', '모든 부서의 그림 활동지와 교안을 보여 드리고 있어요.'],
-        preschool: ['ssHintPreschool', '유아부(4~7세) — 그림 활동지 4종과 유아부 공과를 보여 드려요.'],
-        elementary: ['ssHintElementary', '초등부(8~13세) — 그림 활동지 4종과 초등부 공과, 다른 교회가 나눈 공과를 보여 드려요.'],
+        preschool: ['ssHintPreschool', '유아부(4~7세) — 그림 활동지 5종과 유아부 공과를 보여 드려요.'],
+        elementary: ['ssHintElementary', '초등부(8~13세) — 그림 활동지 5종과 초등부 공과, 다른 교회가 나눈 공과를 보여 드려요.'],
         youth: ['ssHintYouth', '중고등부(14~19세) — 청소년 고민으로 쓴 텍스트 교안만 보여 드려요. 그림 활동지는 유아부·초등부에 있어요.'],
         everyone: ['ssHintEveryone', '전 연령 — 학년에 맞게 말만 바꿔 쓰는 만능 그림 활동지예요.'],
         shared: ['ssHintShared', '우리 교회가 나눈 공과 — 다른 교회 선생님이 올린 교안이에요.']
@@ -313,6 +313,16 @@
             }));
         }
 
+        // The one-page family summary travels home with the lesson: four short
+        // steps a parent and a child can do in three minutes.
+        if (data.family) {
+            frag.appendChild(section(data.family.heading || t('ssFamily', '가정용 1장 요약'), function (wrap) {
+                if (data.family.lead) wrap.appendChild(para(data.family.lead, 'lesson-activity'));
+                wrap.appendChild(listOf(data.family.points));
+                if (data.family.note) wrap.appendChild(para(data.family.note, 'lesson-root'));
+            }));
+        }
+
         return frag;
     }
 
@@ -444,6 +454,13 @@
                 lines.push('');
             }
             if (data.root) lines.push('[' + (data.root.heading || '') + '] ' + data.root.body);
+            if (data.family) {
+                lines.push('');
+                lines.push('[' + (data.family.heading || '가정용 1장 요약') + ']');
+                if (data.family.lead) lines.push(data.family.lead);
+                (data.family.points || []).forEach(function (text) { lines.push(text); });
+                if (data.family.note) lines.push(data.family.note);
+            }
         }
 
         lines.push('');
@@ -489,13 +506,13 @@
     function shareMessage() {
         if (lang() === 'ko') {
             return '📚 주일학교 공과, 저작권·유료 걱정 없이 100% 무료로 나눕니다!\n'
-                + '🖍️ 유아부·초등부 그림 활동지 4종 — 바로 인쇄 (이번 주 로마서 5:18~19 활동지 포함)\n'
+                + '🖍️ 유아부·초등부 그림 활동지 5종 — 바로 인쇄 (이번 주 로마서 5:17 활동지 포함)\n'
                 + '📖 초등부·중고등부 교안 — 성적·친구·SNS 고민을 나눔 질문으로\n'
                 + '🖨️ 바로 인쇄 / PDF 저장 · 📋 교안 복사 · 🌏 한국어/English\n'
                 + '👉 https://dailybible.uk/sunday-school';
         }
         return '📚 Sunday school lessons — 100% free, no copyright worries!\n'
-            + '🖍️ Four picture worksheets for preschool and primary, including this week’s Romans 5:18–19 sheet — print straight away\n'
+            + '🖍️ Five picture worksheets for preschool and primary, including this week’s Romans 5:17 sheet — print straight away\n'
             + '📖 Lessons for primary and youth, with discussion questions on grades, friends and social media\n'
             + '🖨️ Print or save as PDF · 📋 Copy the lesson · 🌏 English / 한국어\n'
             + '👉 https://dailybible.uk/sunday-school';

@@ -5,9 +5,8 @@
 //   elementary (초등부 8~13세) — being teased, falling out, screens and homework
 //   youth (중고등부 14~19세) — grades and comparison, group chats and loneliness,
 //                              the culture of a school class and keeping faith
-// The four youth lessons carry the messages they grew from: Sunday messages from
-// Sungrak Church (sungrak.or.kr / @SUNGRAKCHURCH) — the newest on Romans 6:1–2,
-// "Shall we sin, that grace may abound?" (6 Dec 2026). The younger lessons are
+// The youth lessons carry the messages they grew from: Sunday messages, the newest
+// on Romans 5:17, "Reigning in the life of Christ" (15 Nov 2026). The younger lessons are
 // written straight from their passage. Verse text is public domain: 개역한글 (Korean, 1961)
 // and the World English Bible, British Edition (English), so any church may print,
 // copy and change these freely.
@@ -72,7 +71,7 @@ window.SUNDAY_LESSONS = [
       ],
       root: {
         heading: '이 공과의 말씀 뿌리 · 누가복음 6:31',
-        body: '이 공과는 누가복음 6:31 말씀을 유아부 눈높이로 직접 풀어 썼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다. 성락교회 주일예배 말씀을 뿌리로 둔 기본 공과 3편은 중고등부에 있습니다.'
+        body: '이 공과는 누가복음 6:31 말씀을 유아부 눈높이로 직접 풀어 썼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다. 주일예배 말씀을 뿌리로 둔 기본 공과는 중고등부에 있습니다.'
       }
     },
     en: {
@@ -126,7 +125,7 @@ window.SUNDAY_LESSONS = [
       ],
       root: {
         heading: 'Where this lesson comes from · Luke 6:31',
-        body: 'This lesson is written directly from Luke 6:31 for the preschool class. The verse is public domain (개역한글 1961 and the World English Bible), so any church may print and adapt it. The three starter lessons that grew from Sungrak Church Sunday messages are in the youth section.'
+        body: 'This lesson is written directly from Luke 6:31 for the preschool class. The verse is public domain (개역한글 1961 and the World English Bible), so any church may print and adapt it. The starter lessons that grew from Sunday messages are in the youth section.'
       }
     }
   },
@@ -502,7 +501,7 @@ window.SUNDAY_LESSONS = [
     minutes: 35,
     passage: 'Romans 5:20',
     passageKo: '로마서 5:20',
-    source: '성락교회 주일예배 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29, 로마서 5:20) · 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06, 로마서 6:1) — 김성현 감독',
+    source: '주일예배 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29, 로마서 5:20) · 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06, 로마서 6:1)',
     ko: {
       title: '시험 망친 날에도 은혜가 더 커요',
       subtitle: '성적표 앞에서 자책할 때, 그 자리에 더 큰 은혜가 와요',
@@ -536,7 +535,7 @@ window.SUNDAY_LESSONS = [
           '그때 하나님이 말씀하십니다. "죄가 많이 보여서 더 아프지? 이제 더 안심해라. 그리스도의 은혜가 훨씬 크란다." 은혜는 자책을 없애 주는 게 아니라, 자책하는 나를 그대로 안아 줍니다.',
           '베드로는 예수님을 세 번이나 모른다고 했습니다. 그런데 예수님은 다시 찾아오셔서 "네가 나를 사랑하느냐?" 하고 물으시고 그를 다시 세워 주셨어요. 실수는 사람을 끝내지 못합니다. 그 위에 은혜가 덮입니다.'
         ],
-        echo: '"율법아, 내 실수를 다 꺼내 봐. 여기 그리스도의 은혜가 있어!" — 성락교회 주일예배 「죄보다 큰 은혜」에서'
+        echo: '"율법아, 내 실수를 다 꺼내 봐. 여기 그리스도의 은혜가 있어!" — 주일예배 「죄보다 큰 은혜」에서'
       },
       worksheet: {
         heading: '활동지 · 미션',
@@ -555,8 +554,8 @@ window.SUNDAY_LESSONS = [
         '상자에 적은 종이는 읽지 말고, 마지막에 함께 기도한 뒤 아이들이 직접 버리게 해 주세요.'
       ],
       root: {
-        heading: '이 공과의 말씀 뿌리 · 성락교회',
-        body: '성락교회 공식 채널(sungrak.or.kr)의 최근 주일예배 말씀을 중고등부 눈높이로 풀어 썼습니다. 로마서 5:20을 본문으로 전한 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29)와, 이어서 전한 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06)의 「죄보다 큰 은혜」 세 가지 — 죄를 비추는 율법, 은혜로 이끄는 율법, 더욱 넘치는 은혜 — 를 청소년의 성적·비교·자책 이야기로 옮겼습니다.'
+        heading: '이 공과의 말씀 뿌리',
+        body: '최근 주일예배 말씀을 중고등부 눈높이로 풀어 썼습니다. 로마서 5:20을 본문으로 전한 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29)와, 이어서 전한 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06)의 「죄보다 큰 은혜」 세 가지 — 죄를 비추는 율법, 은혜로 이끄는 율법, 더욱 넘치는 은혜 — 를 청소년의 성적·비교·자책 이야기로 옮겼습니다.'
       }
     },
     en: {
@@ -592,7 +591,7 @@ window.SUNDAY_LESSONS = [
           'And then God says: "It hurts to see so much wrong, does it not? Now be at peace. The grace of Christ is far greater." Grace does not delete the self-judgement; it holds the self who is judging, just as they are.',
           'Peter said three times that he did not know Jesus. Yet Jesus came back to him, asked "Do you love me?", and set him on his feet again. A mistake does not finish a person. Grace covers it.'
         ],
-        echo: '"Law, bring out every one of my mistakes. Here is the grace of Christ!" — from the Sungrak Church Sunday message "Grace Greater Than Sin"'
+        echo: '"Law, bring out every one of my mistakes. Here is the grace of Christ!" — from the Sunday message "Grace Greater Than Sin"'
       },
       worksheet: {
         heading: 'Worksheet and mission',
@@ -611,8 +610,8 @@ window.SUNDAY_LESSONS = [
         'Do not read the slips in the box. Pray together at the end and let each person throw their own away.'
       ],
       root: {
-        heading: 'Where this lesson comes from · Sungrak Church',
-        body: 'This lesson unpacks recent Sunday messages from Sungrak Church’s official channel (sungrak.or.kr) for the youth class. "Where Sin Abounds, Grace Abounds Much More" (29 Nov 2026) took Romans 5:20 as its text, and the following message "Shall We Sin to Invite Grace?" (6 Dec 2026) set out three movements — the law that shows sin, the law that leads to grace, and grace that overflows — which became the story and the worksheet here, told through grades, comparison and self-judgement.'
+        heading: 'Where this lesson comes from',
+        body: 'This lesson unpacks recent Sunday messages for the youth class. "Where Sin Abounds, Grace Abounds Much More" (29 Nov 2026) took Romans 5:20 as its text, and the following message "Shall We Sin to Invite Grace?" (6 Dec 2026) set out three movements — the law that shows sin, the law that leads to grace, and grace that overflows — which became the story and the worksheet here, told through grades, comparison and self-judgement.'
       }
     }
   },
@@ -624,7 +623,7 @@ window.SUNDAY_LESSONS = [
     minutes: 35,
     passage: 'Romans 6:1-2',
     passageKo: '로마서 6:1~2',
-    source: '성락교회 주일예배 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06, 로마서 6:1~2) · 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29, 로마서 5:20)',
+    source: '주일예배 「은혜 불러오려 죄 짓겠느냐?」(2026-12-06, 로마서 6:1~2) · 「죄가 더한 곳에 은혜가 더욱 넘치다」(2026-11-29, 로마서 5:20)',
     ko: {
       title: '은혜는 나중에 회개하려고 미뤄 두는 게 아니에요',
       subtitle: '시험·진로·단톡방 앞에서 “나중에 회개하면 되지” 싶을 때, 로마서 6:1~2가 건네는 말',
@@ -658,7 +657,7 @@ window.SUNDAY_LESSONS = [
           '여기서 조심할 게 있어요. 이 말씀은 “실수하면 너는 자격 없어”라는 뜻이 아닙니다. 넘어졌을 때 우리는 여전히 은혜로 나아가요. 다만 은혜가 넘치기 때문에, 넘어지는 쪽으로 일부러 걸어가지는 않는다는 거예요.',
           '베드로는 세 번 부인했지만 다시 세워졌습니다. 은혜는 넘어진 사람을 일으킵니다. 그리고 일으킨 자리에서 이렇게 말해요. “이제 그 길로 다시 가지는 말자.”'
         ],
-        echo: '“은혜는 내 죄를 덮는 사랑이지, 내 죄를 허락하는 쪽지가 아니에요.” — 성락교회 주일예배 「은혜 불러오려 죄 짓겠느냐?」에서'
+        echo: '“은혜는 내 죄를 덮는 사랑이지, 내 죄를 허락하는 쪽지가 아니에요.” — 주일예배 「은혜 불러오려 죄 짓겠느냐?」에서'
       },
       worksheet: {
         heading: '활동지 · 미션',
@@ -678,8 +677,8 @@ window.SUNDAY_LESSONS = [
         '준비물: 작은 종이, 필기도구. 시간이 짧으면 도입 질문 1·3번과 미션만 해도 충분합니다.'
       ],
       root: {
-        heading: '이 공과의 말씀 뿌리 · 성락교회',
-        body: '성락교회 공식 채널(sungrak.or.kr · @SUNGRAKCHURCH)의 2026년 12월 6일 주일예배 말씀 「은혜 불러오려 죄 짓겠느냐?」(로마서 6:1~2)를 중고등부 눈높이로 풀었습니다. 앞선 주일의 「죄가 더한 곳에 은혜가 더욱 넘치다」(로마서 5:20)와 이어지는 흐름으로, 넘치는 은혜가 죄를 허락하는 쪽지가 아니라 건져 내는 힘이라는 것을 청소년의 시험·진로·친구 관계 이야기로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+        heading: '이 공과의 말씀 뿌리',
+        body: '2026년 12월 6일 주일예배 말씀 「은혜 불러오려 죄 짓겠느냐?」(로마서 6:1~2)를 중고등부 눈높이로 풀었습니다. 앞선 주일의 「죄가 더한 곳에 은혜가 더욱 넘치다」(로마서 5:20)와 이어지는 흐름으로, 넘치는 은혜가 죄를 허락하는 쪽지가 아니라 건져 내는 힘이라는 것을 청소년의 시험·진로·친구 관계 이야기로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
       }
     },
     en: {
@@ -715,7 +714,7 @@ window.SUNDAY_LESSONS = [
           'But be careful here. This verse does not mean “if you slip, you are out”. When we fall, we still come to grace. It means that because grace overflows, we do not walk towards the fall on purpose.',
           'Peter denied Jesus three times, and was set on his feet again. Grace lifts the one who fell — and then says, “let us not take that road again.”'
         ],
-        echo: '“Grace is the love that covers my sin, not a note that permits it.” — from the Sungrak Church Sunday message “Shall We Sin to Invite Grace?”'
+        echo: '“Grace is the love that covers my sin, not a note that permits it.” — from the Sunday message “Shall We Sin to Invite Grace?”'
       },
       worksheet: {
         heading: 'Worksheet and mission',
@@ -735,8 +734,8 @@ window.SUNDAY_LESSONS = [
         'You need: small slips of paper, pens. Short on time? Questions 1 and 3 and the mission are enough.'
       ],
       root: {
-        heading: 'Where this lesson comes from · Sungrak Church',
-        body: 'This lesson unpacks the Sungrak Church Sunday message of 6 December 2026, “Shall We Sin to Invite Grace?” (Romans 6:1–2), from the church’s official channel (sungrak.or.kr · @SUNGRAKCHURCH), for the youth class. It follows the earlier message on Romans 5:20, “Where Sin Abounds, Grace Abounds Much More”, and carries the same point into exams, career pressure and friendship: overflowing grace is not a note that permits sin but the power that pulls us out of it. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
+        heading: 'Where this lesson comes from',
+        body: 'This lesson unpacks the Sunday message of 6 December 2026, “Shall We Sin to Invite Grace?” (Romans 6:1–2), for the youth class. It follows the earlier message on Romans 5:20, “Where Sin Abounds, Grace Abounds Much More”, and carries the same point into exams, career pressure and friendship: overflowing grace is not a note that permits sin but the power that pulls us out of it. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
       }
     }
   },
@@ -748,7 +747,7 @@ window.SUNDAY_LESSONS = [
     minutes: 35,
     passage: 'Romans 5:18-19',
     passageKo: '로마서 5:18~19',
-    source: '성락교회 주일예배 「아담의 불순종과 그리스도의 순종」(2026-11-22, 로마서 5:18~19)',
+    source: '주일예배 「아담의 불순종과 그리스도의 순종」(2026-11-22, 로마서 5:18~19)',
     ko: {
       title: '내 완벽함이 아니라, 그분의 순종이 나를 살려요',
       subtitle: '성적·외모·SNS 비교로 “나는 원래 안 돼” 싶을 때, 로마서 5:18~19가 건네는 말',
@@ -782,7 +781,7 @@ window.SUNDAY_LESSONS = [
           '그러면 오늘 내가 못한 일은 내 가치를 정하지 못합니다. 실수는 내 이름표가 아니라, 아직 걷고 있는 자리예요. 넘어진 사람을 일으키는 게 은혜니까요.',
           '그래서 이 복음은 자책을 줄여 줍니다. “잘못하면 버림받을까 봐” 두려운 마음 대신, “이미 용납받았다”는 안도감 속에서 한 걸음이 나와요. 오늘은 잘해야 사랑받는 하루가 아니라, 사랑받기 때문에 다시 걷는 하루입니다.'
         ],
-        echo: '“내가 잘해서가 아니라, 그분이 순종하셔서 나는 의인이 되었어요.” — 성락교회 주일예배 「아담의 불순종과 그리스도의 순종」에서'
+        echo: '“내가 잘해서가 아니라, 그분이 순종하셔서 나는 의인이 되었어요.” — 주일예배 「아담의 불순종과 그리스도의 순종」에서'
       },
       worksheet: {
         heading: '활동지 · 미션',
@@ -802,8 +801,8 @@ window.SUNDAY_LESSONS = [
         '준비물: 작은 종이, 필기도구, 색연필. 시간이 짧으면 도입 질문 1·2번과 미션만 해도 충분합니다.'
       ],
       root: {
-        heading: '이 공과의 말씀 뿌리 · 성락교회',
-        body: '성락교회 공식 채널(sungrak.or.kr · @SUNGRAKCHURCH)의 2026년 11월 22일 주일예배 말씀 「아담의 불순종과 그리스도의 순종」(로마서 5:18~19)을 중고등부 눈높이로 풀었습니다. 내가 잘해서 의인이 된 것이 아니라 한 사람의 순종으로 의롭다 하심을 받았다는 복음의 기준을, 청소년이 매일 만나는 성적·외모·SNS 비교와 자책의 자리로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+        heading: '이 공과의 말씀 뿌리',
+        body: '2026년 11월 22일 주일예배 말씀 「아담의 불순종과 그리스도의 순종」(로마서 5:18~19)을 중고등부 눈높이로 풀었습니다. 내가 잘해서 의인이 된 것이 아니라 한 사람의 순종으로 의롭다 하심을 받았다는 복음의 기준을, 청소년이 매일 만나는 성적·외모·SNS 비교와 자책의 자리로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
       }
     },
     en: {
@@ -839,7 +838,7 @@ window.SUNDAY_LESSONS = [
           'Which means what I failed at today cannot decide what I am worth. A mistake is not my name tag — it is simply the place where I am still walking. Grace is what lifts a person who has fallen.',
           'So this gospel makes shame quieter. Instead of “what if I am abandoned for getting it wrong”, there is the relief of “I am already accepted” — and out of that relief comes one step. Today is not a day to earn love. It is a day to walk again because you are loved.'
         ],
-        echo: '“Not because I did well, but because he obeyed, I am counted righteous.” — from the Sungrak Church Sunday message “Adam’s Disobedience and Christ’s Obedience”'
+        echo: '“Not because I did well, but because he obeyed, I am counted righteous.” — from the Sunday message “Adam’s Disobedience and Christ’s Obedience”'
       },
       worksheet: {
         heading: 'Worksheet and mission',
@@ -859,8 +858,156 @@ window.SUNDAY_LESSONS = [
         'You need: small slips of paper, pens, colouring pencils. Short on time? Questions 1 and 2 and the mission are enough.'
       ],
       root: {
-        heading: 'Where this lesson comes from · Sungrak Church',
-        body: 'This lesson unpacks the Sungrak Church Sunday message of 22 November 2026, “Adam’s Disobedience and Christ’s Obedience” (Romans 5:18–19), from the church’s official channel (sungrak.or.kr · @SUNGRAKCHURCH), for the youth class. The gospel measure — righteous not because I did well, but because one man obeyed — is carried into the marks, looks and social media comparisons teenagers meet every day. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
+        heading: 'Where this lesson comes from',
+        body: 'This lesson unpacks the Sunday message of 22 November 2026, “Adam’s Disobedience and Christ’s Obedience” (Romans 5:18–19), for the youth class. The gospel measure — righteous not because I did well, but because one man obeyed — is carried into the marks, looks and social media comparisons teenagers meet every day. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
+      }
+    }
+  },
+  {
+    id: 'seed-romans-5-17',
+    seed: true,
+    age: 'youth',
+    emoji: '👑',
+    minutes: 35,
+    passage: 'Romans 5:17',
+    passageKo: '로마서 5:17',
+    source: '주일설교 「그리스도의 생명으로 왕노릇하다」(2026-11-15, 로마서 5:17)',
+    ko: {
+      title: '감정과 상황에 끌려다니지 않고, 생명으로 다스리는 법',
+      subtitle: '기분에 휘둘리는 하루, 단톡방·SNS 눈치에 지칠 때 — 로마서 5:17이 건네는 말',
+      audience: '중고등부 14~19세 · 35분',
+      verse: '한 사람의 범죄를 인하여 사망이 그 한 사람으로 말미암아 왕노릇 하였은즉 더욱 은혜와 의의 선물을 넘치게 받는 자들이 한 분 예수 그리스도로 말미암아 생명 안에서 왕노릇 하리로다',
+      verseRef: '로마서 5:17 (개역한글)',
+      intro: {
+        heading: '도입 · 오늘 나를 움직인 건 누구였나',
+        questions: [
+          '오늘 아침에 일어나서 지금까지, 기분이 확 올라갔다 내려간 순간이 있었나요? 무엇 때문이었나요?',
+          '시험 성적, 친구의 한마디, 단톡방에서 나만 빠진 대화 — 어떤 일이 하루를 가장 크게 흔드나요?',
+          '기분이 나쁠 때 나는 무엇을 하나요? (폰 보기, 방에 틀어박히기, 짜증 내기, 아무것도 안 하기…)',
+          '“오늘은 내가 내 마음을 다스렸다”고 말할 수 있는 날이 있나요? 그날은 무엇이 달랐나요?'
+        ],
+        activity: '종이를 세로로 나누고 왼쪽에는 “오늘 나를 흔든 것”, 오른쪽에는 “그때 내가 한 일”을 적어 봅니다. 다 적은 뒤 오른쪽 칸에 “그래도 괜찮았던 이유”를 하나씩 더 적어 봅니다. 서로 읽지 않아도 된다고 먼저 말해 주세요.'
+      },
+      word: {
+        heading: '오늘의 말씀',
+        explain: [
+          '바울은 로마서 5장에서 두 가지 왕노릇을 이야기합니다. 한 사람의 범죄로 사망이 왕처럼 군림했고, 그 뒤에 은혜와 의의 선물을 넘치게 받는 사람들이 생명 안에서 왕노릇 합니다. 여기서 “왕노릇”은 남을 지배하는 힘이 아니라, 나를 흔드는 것들에게 끌려다니지 않는 자유예요.',
+          '중요한 건 순서입니다. 우리가 먼저 강해져서 왕이 되는 게 아니라, 이미 은혜와 의의 선물을 받았기 때문에 왕노릇 합니다. 자격을 갖춘 뒤에 시작하는 게 아니라, 선물을 받은 사람이 그 자리에서 시작하는 거예요.',
+          '그래서 이 말씀은 “기분이 안 나쁘게 살아라”는 뜻이 아닙니다. 화가 나고 불안한 건 자연스러운 일이에요. 다만 그 감정이 내 하루의 왕이 되지 않게, 예수님이 내 안에 계신 그 자리에서 한 번 더 고를 수 있다는 뜻입니다.'
+        ]
+      },
+      story: {
+        heading: '핵심 이야기 · 기분은 왕이 아니라 손님',
+        paragraphs: [
+          '아침에 받은 문자의 한마디, 조회 시간에 스친 친구의 표정, 단톡방에서 나만 모르는 이야기. 그 작은 일 하나로 하루의 색이 완전히 바뀌는 날이 있어요. 그때 우리는 “내가 왜 이렇게까지 흔들리지?” 하고 한 번 더 자책합니다.',
+          '그런데 성경은 그 흔들림을 이상하게 보지 않습니다. 사망이 왕노릇 하던 세상에서 태어났기 때문이에요. 문제는 흔들리는 마음이 아니라, 그 마음이 내 하루의 결정권을 다 가져간다는 것입니다. 기분이 나쁘면 공부도, 인사도, 기도도 다 멈춰 버리죠.',
+          '로마서 5:17은 그 자리에 다른 왕을 세웁니다. 은혜와 의의 선물을 받은 사람이 생명 안에서 왕노릇 한다고 말해요. 이 왕은 나를 몰아세우지 않습니다. 이미 사랑받은 사람이라는 자리에서, 오늘 할 수 있는 한 가지를 다시 고르게 합니다.',
+          '그래서 오늘의 목표는 “기분 좋은 하루”가 아니라 “기분에게 하루를 넘겨주지 않는 하루”예요. 화가 나도 인사는 할 수 있고, 불안해도 숙제 한 장은 펼 수 있습니다. 그 한 번의 선택이 왕노릇이에요.',
+          '그리고 이건 혼자 하는 게 아닙니다. 한 분 예수 그리스도로 말미암아, 그 생명 안에서 하는 것입니다. 오늘 내가 그 왕좌에 새로 앉는 게 아니라, 이미 앉아 계신 분과 함께 사는 거예요.'
+        ],
+        echo: '“오늘 내 기분은 손님이지, 왕이 아니에요.” — 로마서 5:17을 한 줄로'
+      },
+      worksheet: {
+        heading: '활동지 · 미션',
+        items: [
+          '① 오늘 나를 가장 크게 흔든 일을 한 줄로 적어 보세요. (성적, 친구, 단톡방, 부모님과의 일…)',
+          '② 그 옆에 그때 하고 싶었던 행동과 실제로 한 행동을 나눠 적어 보세요.',
+          '③ 로마서 5:17을 옮겨 쓰고, “생명 안에서 왕노릇 한다”를 내 말로 한 줄 바꿔 보세요.',
+          '④ 이번 주에 기분이 확 나빠지는 순간에 해 볼 “3초 선택” 하나를 정하세요. (숨 한 번 쉬고, 물 한 잔 마시고, 방에서 나가 보기)'
+        ],
+        mission: '이번 주에 기분이 갑자기 가라앉거나 화가 올라올 때, 3초만 멈추고 이렇게 말해 보세요. “지금 내 기분은 손님이야. 왕이 아니야.” 그리고 할 수 있는 가장 작은 한 가지를 해 보세요. 한 번이면 충분합니다.'
+      },
+      prayer: '하나님, 오늘 저는 성적과 친구의 한마디와 단톡방의 눈치에 제 하루를 자주 넘겨주었습니다. 기분이 나쁘면 아무것도 못 하는 제가 부끄럽기도 합니다. 하지만 예수님 한 분으로 말미암아 저는 이미 은혜와 의의 선물을 받은 사람입니다. 오늘은 그 감정이 제 왕좌에 앉지 못하게 하시고, 생명 안에서 한 번 더 고르게 해 주세요. 작은 한 가지부터 시작하게 하소서. 예수님 이름으로 기도합니다. 아멘.',
+      tips: [
+        '청소년에게 “기분 조절”은 훈계로 들리기 쉽습니다. “기분이 나쁜 건 네 잘못이 아니야. 다만 오늘 결정권을 누구에게 줄지가 중요해”라고 말해 주세요.',
+        '단톡방·SNS 이야기가 나오면 구체적인 대화 내용이나 친구 이름은 묻지 말고, “그때 어떤 마음이었어?”로만 물어 주세요. 캡처를 보여 달라고 하지 마세요.',
+        '“그럼 화내면 안 되는 거예요?”라는 질문이 꼭 나옵니다. “화는 느낄 수 있어. 화가 나도 다정하게 말하는 게 왕노릇이야”라고 답해 주세요.',
+        '준비물: 종이, 필기도구. 시간이 짧으면 도입 질문 1·3번, 본문 설명 첫 문단, 3초 선택 미션만 해도 충분합니다.',
+        '아래 “가정용 1장 요약”은 그대로 인쇄해 가정에 보내 주세요. 부모님께는 “숙제 검사”가 아니라 “3분 나눔”이라고 먼저 설명해 주시면 좋습니다.'
+      ],
+      family: {
+        heading: '가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔',
+        lead: '주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.',
+        points: [
+          '① 함께 읽기 (30초) — 로마서 5:17을 한 사람씩 소리 내어 읽습니다. 아이가 어려워하면 부모가 읽고, 아이는 “생명 안에서 왕노릇”만 따라 읽습니다.',
+          '② 한 가지 묻기 (1분) — 부모: “오늘 화가 나거나 속상했던 일 있었어?” 아이가 말하면 조언하지 말고 “그랬구나”로만 받아 줍니다.',
+          '③ 함께 말하기 (1분) — “기분은 손님이야, 왕이 아니야”를 함께 말해 보고, 오늘 기분에게 하루를 넘기지 않은 순간을 하나씩 찾아봅니다.',
+          '④ 이번 주 약속 (30초) — “기분이 확 나빠질 때 3초 멈추기”를 가족 규칙으로 정하고, 저녁에 한 번만 서로 확인합니다.'
+        ],
+        note: '부모님께 — 이 나눔은 훈계 시간이 아닙니다. 아이가 오늘 느낀 감정을 이름 붙여 주는 것만으로 충분하고, 부모가 먼저 “나도 오늘 화가 났었어”라고 말해 주면 아이가 훨씬 편하게 이야기합니다.'
+      },
+      root: {
+        heading: '이 공과의 말씀 뿌리',
+        body: '2026년 11월 15일 주일설교 「그리스도의 생명으로 왕노릇하다」(로마서 5:17)를 중고등부 눈높이로 풀었습니다. 사망이 왕노릇 하던 자리에서 은혜와 의의 선물을 받은 사람이 생명 안에서 왕노릇 한다는 복음의 기준을, 청소년이 매일 만나는 성적·친구·단톡방·SNS의 흔들림으로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+      }
+    },
+    en: {
+      title: 'Reigning in Life, Not Ruled by Moods',
+      subtitle: 'When a day is decided by a mark, a message or a group chat — what Romans 5:17 says back',
+      audience: 'Youth, ages 14–19 · 35 minutes',
+      verse: 'For if by the trespass of the one, death reigned through the one; much more will those who receive the abundance of grace and of the gift of righteousness reign in life through the one, Jesus Christ.',
+      verseRef: 'Romans 5:17 (World English Bible, British Edition)',
+      intro: {
+        heading: 'Opening — who moved me today?',
+        questions: [
+          'From the moment you woke up until now, was there a point where your mood jumped up or dropped? What caused it?',
+          'A mark, one sentence from a friend, a group chat you were left out of — what shakes a day the most for you?',
+          'What do you do when you feel bad? (scroll, shut yourself in your room, snap at someone, do nothing…)',
+          'Is there a day you could say “today I ruled my own heart”? What was different about it?'
+        ],
+        activity: 'Split a page down the middle. On the left write “what shook me today”, on the right “what I did then”. Then add one more line on the right: “why it was still all right”. Say first that no one has to read theirs aloud.'
+      },
+      word: {
+        heading: 'Today’s word',
+        explain: [
+          'In Romans 5 Paul speaks of two reigns. Through one man’s trespass, death reigned like a king; then those who receive the abundance of grace and the gift of righteousness reign in life. “Reign” here is not power over other people — it is the freedom of not being dragged around by whatever shakes me.',
+          'The order matters. We do not become king by getting strong first; we reign because we have already received the gift of grace and righteousness. It does not start once we qualify — it starts in the person who has received the gift.',
+          'So this verse does not mean “never feel bad”. Anger and anxiety are human. It means the feeling does not have to take the throne of your day: in the place where Jesus is in you, you can choose once more.'
+        ]
+      },
+      story: {
+        heading: 'The story — a mood is a guest, not a king',
+        paragraphs: [
+          'One line in a message in the morning, a friend’s face in the corridor, a group chat where everyone knew but you. One small thing can repaint a whole day, and then we blame ourselves on top of it: “why am I this easily shaken?”',
+          'Scripture does not find that shaking strange. We were born into a world where death reigned. The problem is not that we have feelings — it is when a feeling takes all the decision-making of the day. Bad mood, and study stops, greetings stop, prayer stops.',
+          'Romans 5:17 puts another king in that place. The one who receives the gift reigns in life — and this king does not drive you. From the place of already being loved, he lets you choose one thing you can do today.',
+          'So the aim today is not “a happy day” but “a day I did not hand over to my mood”. Angry, and you can still say hello. Anxious, and you can still open one page of homework. That one choice is reigning.',
+          'And it is not done alone. It is through the one, Jesus Christ, in his life. You are not climbing onto the throne today; you are living with the one already seated there.'
+        ],
+        echo: '“Today my mood is a guest, not a king.” — Romans 5:17 in one line'
+      },
+      worksheet: {
+        heading: 'Worksheet and mission',
+        items: [
+          '1. Write one line: the thing that shook you most today (a mark, a friend, a group chat, something at home…).',
+          '2. Beside it, write separately what you wanted to do and what you actually did.',
+          '3. Copy Romans 5:17, then rewrite “reign in life” in your own words.',
+          '4. Choose one “three-second choice” for this week when your mood drops (breathe once, drink a glass of water, step out of the room).'
+        ],
+        mission: 'This week, when your mood suddenly drops or anger rises, stop for three seconds and say: “My mood is a guest right now. Not a king.” Then do the smallest thing you can. Once is enough.'
+      },
+      prayer: 'God, today I handed my day over to marks, to one sentence from a friend, to what a group chat thought of me. I am ashamed that a bad mood can stop me doing anything. But through Jesus alone I am someone who has received the abundance of grace and the gift of righteousness. Today, do not let that feeling take my throne; let me choose once more in your life. Start me with one small thing. In Jesus’ name, amen.',
+      tips: [
+        '“Managing your mood” can sound like a scolding to a teenager. Say instead: “Feeling bad is not your fault. What matters is who you hand the controls to today.”',
+        'When group chats and social media come up, do not ask for the messages or the friend’s name. Ask only, “how did you feel then?” Never ask them to show a screenshot.',
+        'The question “so I am not allowed to be angry?” always comes. Answer: “You can feel angry. Speaking kindly while angry — that is reigning.”',
+        'You need: paper and pens. Short on time? Questions 1 and 3, the first paragraph of the word, and the three-second mission are enough.',
+        'Print the “One-page family summary” below and send it home. Tell parents first that it is a three-minute conversation, not homework checking.'
+      ],
+      family: {
+        heading: 'One-page family summary · three minutes together',
+        lead: 'One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.',
+        points: [
+          '1) Read together (30 seconds) — take turns reading Romans 5:17 aloud. If it is hard for your child, you read it and they repeat “reign in life”.',
+          '2) One question (1 minute) — parent: “Was there anything today that made you angry or upset?” When they answer, do not advise; just receive it with “I see.”',
+          '3) Say it together (1 minute) — say “a mood is a guest, not a king” together, then each find one moment today when you did not hand the day to your mood.',
+          '4) This week’s promise (30 seconds) — make “stop for three seconds when the mood drops” a family rule, and check in once in the evening.'
+        ],
+        note: 'For parents — this is not a lecture. Naming what your child felt today is already enough, and if you go first with “I was angry today too”, they will talk far more easily.'
+      },
+      root: {
+        heading: 'Where this lesson comes from',
+        body: 'This lesson unpacks the Sunday message of 15 November 2026, “Reigning through the Life of Christ” (Romans 5:17), for the youth class. The gospel measure — that those who receive the gift of grace and righteousness reign in life, where death once reigned — is carried into the marks, friendships, group chats and social media that shake a teenager’s day. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
       }
     }
   },
@@ -872,7 +1019,7 @@ window.SUNDAY_LESSONS = [
     minutes: 40,
     passage: 'Matthew 14:22-33',
     passageKo: '마태복음 14:22-33',
-    source: '성락교회 주일예배 「환난 중에도 즐거워함」(2026-09-20, 로마서 5:3-4) · 「하나님의 영광의 소망」(2026-09-13) — 김성현 감독',
+    source: '주일예배 「환난 중에도 즐거워함」(2026-09-20, 로마서 5:3-4) · 「하나님의 영광의 소망」(2026-09-13)',
     ko: {
       title: '진로가 안 보이는 밤에도 손을 놓지 않으세요',
       subtitle: '단톡방에서 나만 빠진 것 같고, 앞이 안 보일 때 — 예수님이 먼저 걸어오세요',
@@ -909,7 +1056,7 @@ window.SUNDAY_LESSONS = [
           '"주여 나를 구원하소서!" 하고 외치자 예수님이 즉시 손을 내밀어 붙잡으셨습니다. 함께 배에 오르시자 바람이 그쳤어요.',
           '우리가 주님을 꼭 붙들고 있는 것 같지만, 사실은 주님이 우리를 붙들고 계십니다. 그래서 오늘 밤 단톡방이 조용해도, 진로가 아직 안 보여도, 손은 놓이지 않습니다.'
         ],
-        echo: '"우리 스스로 주님을 붙들고 있는 것 같지만, 실상은 하나님께서 우리를 꼭 붙들고 계십니다." — 성락교회 주일예배 「환난 중에도 즐거워함」에서'
+        echo: '"우리 스스로 주님을 붙들고 있는 것 같지만, 실상은 하나님께서 우리를 꼭 붙들고 계십니다." — 주일예배 「환난 중에도 즐거워함」에서'
       },
       worksheet: {
         heading: '활동지 · 미션',
@@ -928,8 +1075,8 @@ window.SUNDAY_LESSONS = [
         '베드로를 나무라지 않는 분위기로 진행하세요. "믿음이 작아도 주님이 잡아 주신다"가 이 공과의 중심입니다.'
       ],
       root: {
-        heading: '이 공과의 말씀 뿌리 · 성락교회',
-        body: '성락교회 공식 채널(sungrak.or.kr)의 주일예배 「환난 중에도 즐거워함」(2026-09-20)에서 전한 "하나님께서 우리를 꼭 붙들고 계신다"는 말씀과 「하나님의 영광의 소망」(2026-09-13)의 소망 이야기를 중심으로, 마태복음 14장의 풍랑 사건을 중고등부 눈높이로 풀었습니다.'
+        heading: '이 공과의 말씀 뿌리',
+        body: '주일예배 「환난 중에도 즐거워함」(2026-09-20)에서 전한 "하나님께서 우리를 꼭 붙들고 계신다"는 말씀과 「하나님의 영광의 소망」(2026-09-13)의 소망 이야기를 중심으로, 마태복음 14장의 풍랑 사건을 중고등부 눈높이로 풀었습니다.'
       }
     },
     en: {
@@ -968,7 +1115,7 @@ window.SUNDAY_LESSONS = [
           '"Lord, save me!" he shouted, and immediately Jesus stretched out his hand and caught him. When they climbed into the boat, the wind ceased.',
           'It feels as though we are holding on to the Lord, but in truth the Lord is holding on to us. So tonight, even if the group chat is silent and the future is hidden, the hand is not let go.'
         ],
-        echo: '"It feels as though we are holding on to the Lord, but in truth God is holding on to us." — from the Sungrak Church Sunday message "Rejoicing in Tribulation"'
+        echo: '"It feels as though we are holding on to the Lord, but in truth God is holding on to us." — from the Sunday message "Rejoicing in Tribulation"'
       },
       worksheet: {
         heading: 'Worksheet and mission',
@@ -987,8 +1134,8 @@ window.SUNDAY_LESSONS = [
         'Do not scold Peter — the heart of this lesson is "small faith, but the Lord catches him".'
       ],
       root: {
-        heading: 'Where this lesson comes from · Sungrak Church',
-        body: 'The centre of this lesson is the Sunday message "Rejoicing in Tribulation" (20 Sep 2026) from Sungrak Church’s official channel (sungrak.or.kr) — that God is holding on to us — together with the hope of "Hope of the Glory of God" (13 Sep 2026). Matthew 14 is told here at a teenager’s level, through the future and through loneliness among friends.'
+        heading: 'Where this lesson comes from',
+        body: 'The centre of this lesson is the Sunday message "Rejoicing in Tribulation" (20 Sep 2026) — that God is holding on to us — together with the hope of "Hope of the Glory of God" (13 Sep 2026). Matthew 14 is told here at a teenager’s level, through the future and through loneliness among friends.'
       }
     }
   },
@@ -1000,7 +1147,7 @@ window.SUNDAY_LESSONS = [
     minutes: 30,
     passage: 'John 3:16',
     passageKo: '요한복음 3:16',
-    source: '성락교회 주일예배 「하나님의 사랑의 가장 큰 확증」(2026-10-04, 로마서 5:6-8) · 「하나님의 사랑을 우리 마음에 부으심」(2026-09-27, 로마서 5:5) — 김성현 감독',
+    source: '주일예배 「하나님의 사랑의 가장 큰 확증」(2026-10-04, 로마서 5:6-8) · 「하나님의 사랑을 우리 마음에 부으심」(2026-09-27, 로마서 5:5)',
     ko: {
       title: '좋아요 수가 내 값을 정하지 않아요',
       subtitle: 'SNS의 비교와 친구들 문화 속에서, 나는 사랑받는 사람이라는 것을 붙잡는 30분',
@@ -1036,7 +1183,7 @@ window.SUNDAY_LESSONS = [
           '친구들 문화 속에서 "나만 빼면 이상해" 하는 마음이 들 때, 먼저 기억할 것이 있습니다. 나는 인정을 받아야 존재하는 사람이 아니라, 이미 사랑받는 사람이라는 것. 그 사랑에서 용기가 나오면 욕설 대신 다른 말을 고르고, 술자리에서 "나는 안 마셔"라고 말하고, 따돌림 앞에서 한마디 할 수 있게 됩니다.',
           '예수님이 내 마음에 들어오시면 영원히 살 수 있는 선물을 받습니다. 오늘 그 선물을 두 손으로 받아요.'
         ],
-        echo: '"원수였던 우리를 위해 독생자를 내주신 하나님께서 자녀 된 우리를 얼마나 더 사랑하시겠습니까?" — 성락교회 주일예배 「하나님의 사랑의 가장 큰 확증」에서'
+        echo: '"원수였던 우리를 위해 독생자를 내주신 하나님께서 자녀 된 우리를 얼마나 더 사랑하시겠습니까?" — 주일예배 「하나님의 사랑의 가장 큰 확증」에서'
       },
       worksheet: {
         heading: '활동지 · 미션',
@@ -1056,8 +1203,8 @@ window.SUNDAY_LESSONS = [
         '술·흡연 유혹은 "안 된다"로 끝내지 말고, 거절하는 실제 문장을 함께 연습해 보세요. ("나 오늘은 안 마셔", "먼저 가 봐야 해")'
       ],
       root: {
-        heading: '이 공과의 말씀 뿌리 · 성락교회',
-        body: '성락교회 공식 채널(sungrak.or.kr)의 주일예배 「하나님의 사랑의 가장 큰 확증」(2026-10-04, 로마서 5:6-8)과 「하나님의 사랑을 우리 마음에 부으심」(2026-09-27)에서 전한 "하나님이 독생자를 내주실 만큼 우리를 사랑하셨고, 자녀 된 우리를 더 사랑하신다"는 말씀을 중고등부 눈높이로 풀어 썼습니다.'
+        heading: '이 공과의 말씀 뿌리',
+        body: '주일예배 「하나님의 사랑의 가장 큰 확증」(2026-10-04, 로마서 5:6-8)과 「하나님의 사랑을 우리 마음에 부으심」(2026-09-27)에서 전한 "하나님이 독생자를 내주실 만큼 우리를 사랑하셨고, 자녀 된 우리를 더 사랑하신다"는 말씀을 중고등부 눈높이로 풀어 썼습니다.'
       }
     },
     en: {
@@ -1095,7 +1242,7 @@ window.SUNDAY_LESSONS = [
           'When the feeling comes that "it would be weird if it was only me", remember this first: I am not someone who exists only once approved — I am already loved. Courage comes out of that love: choosing different words instead of swearing, saying "I am not drinking" at the table, saying one word when someone is being left out.',
           'When Jesus comes into my heart, I receive the present of living for ever. Today we hold that present in both hands.'
         ],
-        echo: '"If God gave his only Son for us while we were his enemies, how much more will he love us now that we are his children?" — from the Sungrak Church Sunday message "The Greatest Demonstration of God’s Love"'
+        echo: '"If God gave his only Son for us while we were his enemies, how much more will he love us now that we are his children?" — from the Sunday message "The Greatest Demonstration of God’s Love"'
       },
       worksheet: {
         heading: 'Worksheet and mission',
@@ -1115,8 +1262,8 @@ window.SUNDAY_LESSONS = [
         'Do not stop at "do not do it" with drink or smoking. Practise the actual sentence of refusal together. ("I am not drinking today", "I have to get going")'
       ],
       root: {
-        heading: 'Where this lesson comes from · Sungrak Church',
-        body: 'This lesson grows from two Sunday messages on Sungrak Church’s official channel (sungrak.or.kr): "The Greatest Demonstration of God’s Love" (4 Oct 2026, Romans 5:6-8) and "God’s Love Poured Out in Our Hearts" (27 Sep 2026) — that God loved us enough to give his only Son, and loves his children even more. It is told here through comparison on social media and the culture of a school class.'
+        heading: 'Where this lesson comes from',
+        body: 'This lesson grows from two Sunday messages: "The Greatest Demonstration of God’s Love" (4 Oct 2026, Romans 5:6-8) and "God’s Love Poured Out in Our Hearts" (27 Sep 2026) — that God loved us enough to give his only Son, and loves his children even more. It is told here through comparison on social media and the culture of a school class.'
       }
     }
   }

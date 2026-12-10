@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "reign-in-life",
+    "file": "/assets/wallpapers/reign-in-life.jpg",
+    "thumb": "/assets/wallpapers/thumbs/reign-in-life.jpg",
+    "ref": "Romans 5:17",
+    "refKo": "로마서 5:17",
+    "verse": "Those who receive the abundance of grace and of the gift of righteousness reign in life through the one, Jesus Christ.",
+    "verseKo": "은혜와 의의 선물을 넘치게 받는 자들이 한 분 예수 그리스도로 말미암아 생명 안에서 왕노릇 하리로다",
+    "versePage": "/verse/romans-5-17",
+    "title": "Reign in life",
+    "titleKo": "생명 안에서 왕노릇",
+    "mood": "anxious",
+    "added": "2026-12-10"
+  },
+  {
     "id": "grace-step",
     "file": "/assets/wallpapers/grace-step.jpg",
     "thumb": "/assets/wallpapers/thumbs/grace-step.jpg",

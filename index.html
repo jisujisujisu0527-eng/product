@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6.6">
+    <link rel="stylesheet" href="style.css?v=6.7">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -142,11 +142,12 @@
 
     <!-- Logic Scripts -->
     <script src="firebase-firestore-service.js?v=3.1" type="module" defer></script>
-    <script src="verses.js?v=4.6" defer></script>
+    <script src="verses.js?v=4.7" defer></script>
     <script src="daily-verse.js?v=3.6" defer></script>
+    <script src="verse-draw.js?v=1.0" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=6.3"></script>
+    <script src="lang.js?v=6.4"></script>
     <script src="a11y.js?v=1.6" defer></script>
 
     <style>
@@ -238,6 +239,40 @@
                     </p>
 
                     <p class="verse-source" data-i18n="verseSourceDaily">Scripture: World English Bible, British Edition (public domain)</p>
+                </section>
+
+                <!-- Draw today's verse -->
+                <section class="draw-card" aria-labelledby="draw-title">
+                    <div class="draw-head">
+                        <h2 id="draw-title" class="classic-serif" data-i18n="drawTitle">🎴 Draw Today's Verse</h2>
+                        <p class="draw-sub" data-i18n="drawSub">Not sure what to read? Turn a card over and let one verse land on today.</p>
+                    </div>
+                    <div class="draw-stage">
+                        <button id="drawFlip" class="draw-flip" type="button" aria-label="Draw today’s verse card" data-i18n-aria-label="drawFlipAria" aria-pressed="false">
+                            <span class="draw-inner">
+                                <span class="draw-face draw-front">
+                                    <span class="draw-front-mark" aria-hidden="true">✦</span>
+                                    <span class="draw-front-text" data-i18n="drawFront">Tap to turn a card</span>
+                                </span>
+                                <span class="draw-face draw-back">
+                                    <span id="drawRef" class="draw-ref"></span>
+                                    <span id="drawText" class="draw-text"></span>
+                                    <span class="draw-source" data-i18n="verseSourceDaily">Scripture: World English Bible, British Edition (public domain)</span>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+                    <div id="drawActions" class="draw-actions" hidden>
+                        <button id="drawShare" class="primary-btn" type="button">
+                            <i class="fas fa-share-nodes" aria-hidden="true"></i> <span data-i18n="drawShare">Share</span>
+                        </button>
+                        <button id="drawCopy" class="btn-outline" type="button">
+                            <i class="fas fa-link" aria-hidden="true"></i> <span data-i18n="drawCopy">Copy link</span>
+                        </button>
+                        <a id="drawOpen" class="btn-outline" href="/verse/" data-i18n="drawOpenPage">Open verse page</a>
+                        <button id="drawAgain" class="draw-again" type="button" data-i18n="drawAgain">Draw another</button>
+                    </div>
+                    <p id="drawToast" class="draw-toast" role="status" aria-live="polite"></p>
                 </section>
 
                 <!-- Today's Worship (step 3) -->

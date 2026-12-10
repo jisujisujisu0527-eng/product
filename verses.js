@@ -471,6 +471,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 5:17",
+    "refKo": "로마서 5:17",
+    "text": "For if by the trespass of the one, death reigned through the one; much more will those who receive the abundance of grace and of the gift of righteousness reign in life through the one, Jesus Christ.",
+    "textKo": "한 사람의 범죄를 인하여 사망이 그 한 사람으로 말미암아 왕노릇 하였은즉 더욱 은혜와 의의 선물을 넘치게 받는 자들이 한 분 예수 그리스도로 말미암아 생명 안에서 왕노릇 하리로다",
+    "reflection": "Death once ruled like a king. Grace now hands ordinary people the crown — today your moods do not get to rule you.",
+    "reflectionKo": "사망이 왕처럼 군림하던 자리에, 은혜가 평범한 우리에게 왕관을 씌워 주셨어요. 오늘은 내 기분이 나를 다스리지 못합니다.",
+    "prayer": "Lord, let your life in me take the throne today, over every worry that wants to rule me. Amen.",
+    "prayerKo": "주님, 오늘 제 마음의 왕좌에 주님의 생명이 앉게 하시고, 저를 흔들려는 걱정들을 물리치게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Romans 8:38-39",
     "refKo": "로마서 8:38-39",
     "text": "For I am persuaded that neither death, nor life, nor angels, nor principalities, nor things present, nor things to come, nor powers, nor height, nor depth, nor any other created thing will be able to separate us from God’s love which is in Christ Jesus our Lord.",

@@ -258,6 +258,122 @@ textarea.input-box { resize: vertical; }
 .verse-source { margin-top: 22px; font-size: 0.75rem; color: #9AA7B4; line-height: 1.5; }
 .footer-source { margin-top: 22px; }
 
+/* ---- Draw today's verse (home) ----------------------------------------
+   A card that turns over in the reader's hand. Kept deliberately small: one
+   tap, one verse, then share / copy / open — the three things a verse card is
+   for. Everything is a span so the flip stays inside one real <button>. */
+.draw-card {
+    margin: 44px 0 8px; padding: 30px 24px 26px; text-align: center;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FBF5EA 100%);
+    border: 1px solid rgba(176, 137, 104, 0.22); border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(52, 73, 94, 0.06);
+}
+.draw-head h2 {
+    font-size: 1.5rem; color: var(--primary-color); margin-bottom: 8px;
+}
+.draw-sub {
+    max-width: 520px; margin: 0 auto 22px; color: var(--text-muted);
+    font-size: 0.95rem; line-height: 1.6;
+}
+.draw-stage { display: flex; justify-content: center; perspective: 1200px; }
+.draw-flip {
+    position: relative; display: block; width: 100%; max-width: 560px;
+    min-height: 268px; padding: 0; border: none; background: none;
+    font: inherit; color: inherit; cursor: pointer; border-radius: 18px;
+    -webkit-tap-highlight-color: transparent;
+}
+.draw-flip:focus-visible { outline: 3px solid rgba(47, 111, 79, 0.55); outline-offset: 4px; }
+.draw-inner {
+    display: block; position: relative; width: 100%; min-height: 268px;
+    transition: transform 0.75s cubic-bezier(0.22, 0.68, 0.28, 1);
+    transform-style: preserve-3d;
+}
+.draw-flip.is-drawn .draw-inner { transform: rotateY(180deg); }
+.draw-face {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    padding: 26px 26px; border-radius: 18px;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.draw-front {
+    background:
+        repeating-linear-gradient(135deg, rgba(176,137,104,0.07) 0 10px, transparent 10px 20px),
+        linear-gradient(180deg, #FFFFFF 0%, #FDF6E9 100%);
+    border: 1px solid rgba(176, 137, 104, 0.3);
+    box-shadow: 0 6px 18px rgba(176, 137, 104, 0.14);
+}
+.draw-front-mark {
+    font-size: 2.1rem; line-height: 1; color: rgba(176, 137, 104, 0.75);
+}
+.draw-front-text {
+    font-family: 'Inter', sans-serif; font-size: 0.86rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-color);
+}
+.draw-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+    border: 1px solid rgba(47, 111, 79, 0.28);
+    box-shadow: 0 10px 26px rgba(47, 111, 79, 0.12);
+    overflow: auto;
+}
+.draw-ref {
+    font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; color: #2F6F4F;
+}
+.draw-text {
+    font-family: 'EB Garamond', 'Noto Serif KR', serif; font-weight: 600;
+    font-size: clamp(1.1rem, 2.6vw, 1.35rem); line-height: 1.55;
+    color: #2C3E50; word-break: keep-all; overflow-wrap: anywhere;
+}
+.draw-source { font-size: 0.72rem; color: #9AA7B4; line-height: 1.4; }
+.draw-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin-top: 20px;
+}
+.draw-actions[hidden] { display: none; }
+.draw-actions .primary-btn { background: #2F6F4F; }
+.draw-actions .primary-btn:hover { background: #276041; }
+.draw-again {
+    align-self: center; background: none; border: none; padding: 8px 4px;
+    font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--accent-color);
+    text-decoration: underline; cursor: pointer;
+}
+.draw-toast {
+    min-height: 1.2rem; margin-top: 10px; font-size: 0.85rem;
+    color: var(--text-muted); opacity: 0; transition: opacity 0.25s;
+}
+.draw-toast.is-on { opacity: 1; }
+
+body.dark-mode .draw-card {
+    background: linear-gradient(180deg, #1B1B1B 0%, #171512 100%);
+    border-color: #333;
+}
+body.dark-mode .draw-front {
+    background: linear-gradient(180deg, #232323 0%, #1D1B17 100%);
+    border-color: #3A3A3A;
+}
+body.dark-mode .draw-back {
+    background: linear-gradient(180deg, #202020 0%, #1A1A1A 100%);
+    border-color: rgba(212, 175, 55, 0.4);
+}
+body.dark-mode .draw-text { color: #EDE7DA; }
+body.dark-mode .draw-ref { color: var(--accent-color); }
+body.dark-mode .draw-source { color: #8F887D; }
+
+/* Respect a reader who asked the system for less motion: the card still
+   changes, it just does not spin. */
+@media (prefers-reduced-motion: reduce) {
+    .draw-inner { transition: none; }
+}
+@media (max-width: 560px) {
+    .draw-card { padding: 24px 16px 20px; margin-top: 34px; }
+    .draw-flip, .draw-inner { min-height: 300px; }
+    .draw-face { padding: 20px 16px; }
+    .draw-actions .primary-btn, .draw-actions .btn-outline { flex: 1 1 45%; padding: 13px 16px; }
+}
+html.large-text .draw-text { font-size: 1.6rem; }
+html.large-text .draw-sub { font-size: 1.1rem; }
+
 /* Prayer chain board */
 .global-stats-board {
     margin-top: 46px; text-align: center;

@@ -314,6 +314,56 @@ def build_grace_step():
     return img
 
 
+def build_reign_in_life():
+    # The blog artwork of the day (watercolour: a woman at a window at sunset, a
+    # lantern on the sill). Same mount as yesterday — the painting sits on the
+    # paper like a print, so the sunset is not cropped to a phone's shape.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-10-romans5-17.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 880
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (247, 233, 209))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 236
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 42)
+    f_en = font(SERIF, 31)
+    f_reflect = font(KO, 33)
+
+    draw_tracked(img, 176, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = art_y + art_h + 78
+    y = draw_tracked(img, y, [("ROMANS 5:17 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 5:17", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 4, "\ud55c \uc0ac\ub78c\uc758 \ubc94\uc8c4\ub97c \uc778\ud558\uc5ec \uc0ac\ub9dd\uc774\n\uadf8 \ud55c \uc0ac\ub78c\uc73c\ub85c \ub9d0\ubbf8\uc554\uc544 \uc655\ub178\ub987 \ud558\uc600\uc740\ucd09\n\ub354\uc6b1 \uc740\ud61c\uc640 \uc758\uc758 \uc120\ubb3c\uc744 \ub118\uce58\uac8c \ubc1b\ub294 \uc790\ub4e4\uc774\n\ud55c \ubd84 \uc608\uc218 \uadf8\ub9ac\uc2a4\ub3c4\ub85c \ub9d0\ubbf8\uc554\uc544\n\uc0dd\uba85 \uc548\uc5d0\uc11c \uc655\ub178\ub987 \ud558\ub9ac\ub85c\ub2e4",
+                   f_ko, INK, 980, 1.5)
+    y = draw_block(img, y + 14, "For if by the trespass of the one, death reigned through the one; much more will those who receive the abundance of grace and of the gift of righteousness reign in life through the one, Jesus Christ.",
+                   f_en, MUTED, 860, 1.4)
+    rule(img, 1500, 150)
+    draw_block(img, 1556, "\uc624\ub298\uc740 \ub0b4 \uae30\ubd84\uc774 \ub098\ub97c \ub2e4\uc2a4\ub9ac\uc9c0 \ubabb\ud569\ub2c8\ub2e4.",
+               f_reflect, (138, 116, 88), 820, 1.5)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -331,6 +381,7 @@ def main():
         (build_lantern, "lantern-waiting.jpg"),
         (build_strength, "new-strength.jpg"),
         (build_grace_step, "grace-step.jpg"),
+        (build_reign_in_life, "reign-in-life.jpg"),
     ):
         save(build(), name)
 
