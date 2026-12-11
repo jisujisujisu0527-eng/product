@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v6.8';
+const CACHE_NAME = 'daily-bible-cache-v6.9';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -16,6 +16,8 @@ const ASSETS_TO_CACHE = [
   '/verse/',
   '/wallpapers',
   '/wallpapers-data.js',
+  '/lanterns',
+  '/assets/wallpapers/thumbs/grace-gift.jpg',
   '/assets/wallpapers/thumbs/reign-in-life.jpg',
   '/assets/wallpapers/thumbs/grace-step.jpg',
   '/assets/wallpapers/thumbs/lamp-to-my-feet.jpg',
@@ -36,6 +38,7 @@ const ASSETS_TO_CACHE = [
   '/favicon.svg',
   '/favicon.ico',
   '/images/favicon-mascot-64.png',
+  '/images/worksheets/worksheet-6-grace-gift-thumb.jpg',
   '/images/worksheets/worksheet-1-todays-word-thumb.jpg',
   '/images/worksheets/worksheet-2-fruit-tree-thumb.jpg',
   '/images/worksheets/worksheet-3-new-life-thumb.jpg',

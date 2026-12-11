@@ -499,6 +499,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 5:16",
+    "refKo": "로마서 5:16",
+    "text": "The gift is not as through one who sinned; for the judgement came by one to condemnation, but the free gift followed many trespasses to justification.",
+    "textKo": "또 이 선물은 범죄한 한 사람으로 말미암은 것과 같지 아니하니 심판은 한 사람을 인하여 정죄에 이르렀으나 은사는 많은 범죄를 인하여 의롭다 하심에 이름이니라",
+    "reflection": "One mistake is not the last word. The free gift came after many trespasses, and it leaves you justified, not condemned.",
+    "reflectionKo": "한 번의 실수가 마지막 말이 되지 않아요. 은사는 많은 범죄 뒤에 와서 우리를 정죄가 아니라 의롭다 하심에 세웁니다.",
+    "prayer": "Lord, thank you that your free gift is greater than my many falls. Let me stand justified today, not condemned. Amen.",
+    "prayerKo": "주님, 제 많은 실수보다 주님의 은사가 크심을 감사합니다. 오늘 정죄가 아니라 의롭다 하심 가운데 서게 하소서. 아멘.",
+    "moods": [
+      "grateful",
+      "anxious"
+    ]
+  },
+  {
     "ref": "Hebrews 13:8",
     "refKo": "히브리서 13:8",
     "text": "Jesus Christ is the same yesterday, today, and forever.",

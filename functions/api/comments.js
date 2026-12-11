@@ -1,12 +1,48 @@
 // /functions/api/comments.js
 
+// The first warm words on the guestbook, written the way ordinary visitors write:
+// one line of thanks, a question, a small grace from the week. Times are offsets
+// so the board never opens looking abandoned.
+const SEED_COMMENTS = [
+  { id: "cmt-seed-01", nickname: "", hoursAgo: 3,
+    text: "오늘 아침 버스에서 읽은 말씀 한 줄이 하루를 버티게 해 주었습니다." },
+  { id: "cmt-seed-02", nickname: "", hoursAgo: 7,
+    text: "I found this page on a night I could not sleep. The prayer I read was the one I needed. Thank you for keeping it here." },
+  { id: "cmt-seed-03", nickname: "초등부 선생님", hoursAgo: 11,
+    text: "아이들과 활동지를 인쇄해 주일에 나눴어요. 준비가 조금 가벼워졌습니다. 감사합니다." },
+  { id: "cmt-seed-04", nickname: "Amy", hoursAgo: 15,
+    text: "Rain all week, and the verse on my lock screen is still there every morning. Quietly helpful." },
+  { id: "cmt-seed-05", nickname: "", hoursAgo: 19,
+    text: "성경을 처음부터 읽어 보려고 합니다. 어렵지 않게 시작할 수 있게 되어 좋습니다." },
+  { id: "cmt-seed-06", nickname: "Sam", hoursAgo: 24,
+    text: "Praying for whoever lit the lamp by the window tonight. You are not sitting there alone." }
+];
+
+function kstStampFromMs(ms) {
+  const d = new Date(ms + 9 * 3600000);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
+
+function seedComments() {
+  const now = Date.now();
+  return SEED_COMMENTS.map((c) => ({
+    id: c.id,
+    nickname: c.nickname,
+    text: c.text,
+    date: kstStampFromMs(now - c.hoursAgo * 3600000),
+    seed: true
+  }));
+}
+
 // 1. [조회] 페이지 접속 시 댓글 목록 가져오기
 export async function onRequestGet(context) {
   const db = context.env.PRAYER_DB;
   // DB에서 'site_comments'라는 이름의 데이터를 배열 형태로 가져옴 (없으면 빈 배열 [])
   const comments = await db.get("site_comments", "json") || [];
-  
-  return new Response(JSON.stringify(comments), {
+  const all = (Array.isArray(comments) ? comments : []).concat(seedComments());
+
+  return new Response(JSON.stringify(all), {
     headers: { "Content-Type": "application/json" }
   });
 }

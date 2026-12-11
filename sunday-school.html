@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6.9">
+    <link rel="stylesheet" href="style.css?v=7.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data -->
@@ -77,9 +77,9 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=6.4"></script>
+    <script src="lang.js?v=6.5"></script>
     <script src="a11y.js?v=1.6" defer></script>
-    <script src="sunday-school-data.js?v=8"></script>
+    <script src="sunday-school-data.js?v=9"></script>
 </head>
 
 <body>
@@ -95,6 +95,8 @@
                     <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
                     <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
+
+                    <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
                     <li><a href="/sunday-school" class="active" data-i18n="navSundaySchool">Sunday School</a></li>
                     <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                     <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
@@ -136,7 +138,7 @@
             <!-- Live numbers; filled from /api/lessons -->
             <section class="hub-stats" aria-label="Sharing numbers" data-i18n-aria-label="aSharingNumbers">
                 <div class="hub-stat">
-                    <span class="hub-stat-number" id="statLessons">10</span>
+                    <span class="hub-stat-number" id="statLessons">11</span>
                     <span class="hub-stat-label" data-i18n="ssStatLessons">Lessons shared</span>
                 </div>
                 <div class="hub-stat">
@@ -181,6 +183,26 @@
                     </div>
 
                     <div class="ws-grid">
+                        <article class="ws-card">
+                            <a class="ws-thumb" href="/images/worksheets/worksheet-6-grace-gift.png" target="_blank" rel="noopener" aria-label="활동지 원본 크기로 열기 / Open the full-size worksheet">
+                                <img src="/images/worksheets/worksheet-6-grace-gift-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="실수해도 괜찮아요 은혜는 선물이에요 활동지 미리보기 / Grace is a gift worksheet preview">
+                            </a>
+                            <div class="ws-body">
+                                <div class="lesson-badges">
+                                    <span class="lesson-badge badge-seed" data-i18n="ssWsBadgeAge">유아부 · 초등부</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeInk">저잉크</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeGraceGift">로마서 5:16</span>
+                                </div>
+                                <h4 class="ws-card-title" data-i18n="ssWsGraceGiftTitle">실수해도 괜찮아요, 은혜는 선물이에요! (로마서 5:16)</h4>
+                                <p class="ws-card-desc" data-i18n="ssWsGraceGiftDesc">로마서 5:16 · 잘못한 뒤 숨고 싶은 마음을 다루는 활동지 — 커튼 뒤에 숨어 걱정하는 아이, 바닥에 떨어진 장난감, 손을 내밀며 선물 상자를 건네는 친구가 그려져 있어요. 아래 두 칸에 오늘 내가 실수해서 숨기고 싶었던 일과, 미안하다고 말할 친구·하나님이 주신 선물을 적어요.</p>
+                                <p class="ws-tip" data-i18n="ssWsGraceGiftTip">💡 나눔 질문 — ① 오늘 실수해서 숨고 싶었던 일이 있나요? 그때 마음이 어땠어요? ② 친구가 손을 내밀면 어떤 기분이 들까요? ③ 미안하다고 말하고 싶은 친구가 있나요, 어떤 말로 말해 볼까요? 교사 팁: “실수는 내가 한 일이지, 내가 누구인지는 아니에요”라고 로마서 5:16을 아이들 말로 읽어 주세요. 선물 상자는 ‘값없이 받는 것’이라고 설명해 주시고, 숨은 아이를 나무라지 말고 커튼에서 나오도록 손을 내미는 장면으로 이야기해 주세요.</p>
+                                <div class="ws-actions">
+                                    <button type="button" class="primary-btn ws-print" data-worksheet-print="/images/worksheets/worksheet-6-grace-gift.png" data-i18n="ssWsPrint">🖨️ 인쇄하기</button>
+                                    <a class="btn-outline ws-save" href="/images/worksheets/worksheet-6-grace-gift.png" download="dailybible-worksheet-grace-gift.png" data-i18n="ssWsSave">⬇️ 이미지 저장</a>
+                                </div>
+                            </div>
+                        </article>
+
                         <article class="ws-card">
                             <a class="ws-thumb" href="/images/worksheets/worksheet-5-reign-in-life.png" target="_blank" rel="noopener" aria-label="활동지 원본 크기로 열기 / Open the full-size worksheet">
                                 <img src="/images/worksheets/worksheet-5-reign-in-life-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="예수님과 함께 마음의 왕이 되어요 활동지 미리보기 / Reign in life with Jesus worksheet preview">
@@ -366,6 +388,7 @@
         <div class="container">
             <p data-i18n="commFooterRights">© 2026 British Daily Bible. Better together in Christ.</p>
             <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                 <a href="/verse/" data-i18n="navVerses">Verses</a>
                 <a href="/about" data-i18n="footerAbout">About Us</a>
@@ -381,6 +404,6 @@
         </div>
     </footer>
 
-    <script src="sunday-school.js?v=11"></script>
+    <script src="sunday-school.js?v=12"></script>
 </body>
 </html>

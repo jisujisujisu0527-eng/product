@@ -364,6 +364,81 @@ def build_reign_in_life():
     return img
 
 
+
+def corner_mark(img):
+    """A small, tidy mark in the corner so a shared picture still says where it
+    came from. Quiet enough not to fight the verse."""
+    f = font(SERIF, 20)
+    draw = ImageDraw.Draw(img)
+    label = "dailybible.uk"
+    w = draw.textlength(label, font=f)
+    draw.text((W - 66 - w, 1856), label, font=f, fill=(168, 146, 118))
+    f2 = font(SERIF, 17)
+    label2 = "@daily_bibleuk"
+    w2 = draw.textlength(label2, font=f2)
+    draw.text((W - 66 - w2, 1884), label2, font=f2, fill=(186, 166, 138))
+
+
+def build_grace_gift():
+    # The blog artwork of the day (the gift given after many mistakes). Mounted as
+    # a print on cream paper like the other verse wallpapers, so the painting is
+    # not cropped to a phone's shape.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-11-romans5-16.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 940
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 198
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 42)
+    f_en = font(SERIF, 30)
+    f_reflect = font(KO, 33)
+    f_reflect_en = font(SERIF, 27)
+
+    draw_tracked(img, 150, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = art_y + art_h + 76
+    y = draw_tracked(img, y, [("ROMANS 5:16 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 5:16", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 6,
+                   "\ub610 \uc774 \uc120\ubb3c\uc740 \ubc94\uc8c4\ud55c \ud55c \uc0ac\ub78c\uc73c\ub85c \ub9d0\ubbf8\uc554\uc740 \uac83\uacfc\n"
+                   "\uac19\uc9c0 \uc544\ub2c8\ud558\ub2c8 \uc2ec\ud310\uc740 \ud55c \uc0ac\ub78c\uc744 \uc778\ud558\uc5ec \uc815\uc8c4\uc5d0\n"
+                   "\uc774\ub974\ub7ec\uc73c\ub098 \uc740\uc0ac\ub294 \ub9ce\uc740 \ubc94\uc8c4\ub97c \uc778\ud558\uc5ec\n"
+                   "\uc758\ub86d\ub2e4 \ud558\uc2ec\uc5d0 \uc774\ub984\uc774\ub2c8\ub77c",
+                   f_ko, INK, 950, 1.5)
+    y = draw_block(img, y + 14,
+                   "The gift is not as through one who sinned; for the judgement\n"
+                   "came by one to condemnation, but the free gift followed many\n"
+                   "trespasses to justification.",
+                   f_en, MUTED, 880, 1.4)
+    rule(img, y + 62, 150)
+    y = draw_block(img, y + 112, "\ud55c \ubc88\uc758 \uc2e4\uc218\uac00 \ub9c8\uc9c0\ub9c9 \ub9d0\uc774 \ub418\uc9c0 \uc54a\uc544\uc694.",
+                   f_reflect, (138, 116, 88), 860, 1.5)
+    draw_block(img, y + 8, "One mistake is not the last word — grace came after it, and still does.",
+               f_reflect_en, (150, 128, 100), 760, 1.45)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -382,6 +457,7 @@ def main():
         (build_strength, "new-strength.jpg"),
         (build_grace_step, "grace-step.jpg"),
         (build_reign_in_life, "reign-in-life.jpg"),
+        (build_grace_gift, "grace-gift.jpg"),
     ):
         save(build(), name)
 

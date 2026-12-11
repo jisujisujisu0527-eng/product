@@ -1266,5 +1266,157 @@ window.SUNDAY_LESSONS = [
         body: 'This lesson grows from two Sunday messages: "The Greatest Demonstration of God’s Love" (4 Oct 2026, Romans 5:6-8) and "God’s Love Poured Out in Our Hearts" (27 Sep 2026) — that God loved us enough to give his only Son, and loves his children even more. It is told here through comparison on social media and the culture of a school class.'
       }
     }
+  },
+  {
+    id: 'seed-romans-5-16',
+    seed: true,
+    age: 'youth',
+    emoji: '🎁',
+    minutes: 35,
+    passage: 'Romans 5:16',
+    passageKo: '로마서 5:16',
+    source: '주일설교 「많은 범죄를 사하는 선물」(2026-11-08, 로마서 5:16)',
+    ko: {
+      title: '한 번의 실수가 내 전부가 아니에요',
+      subtitle: '성적표·단톡방·부모님 눈치 속에서, 자책 대신 은혜로 다시 일어서는 법',
+      audience: '중고등부 14~19세 · 35분',
+      verse: '또 이 선물은 범죄한 한 사람으로 말미암은 것과 같지 아니하니 심판은 한 사람을 인하여 정죄에 이르렀으나 은사는 많은 범죄를 인하여 의롭다 하심에 이름이니라',
+      verseRef: '로마서 5:16 (개역한글)',
+      intro: {
+        heading: '도입 · 실수한 밤에 나는 무슨 말을 하나',
+        questions: [
+          '실수한 날 밤, 혼자 방에서 그 장면을 몇 번이나 다시 돌려보나요?',
+          '그때 스스로에게 하는 말은 무엇인가요? (\"나는 왜 이래\", \"또 실수했네\", \"역시 안 돼\"…)',
+          '누군가 나에게 잘못을 물었을 때, 숨고 싶었던 적이 있나요? 무엇이 두려웠나요?',
+          '실수는 내가 한 일일까요, 아니면 내가 누구인지일까요? 이 둘은 어떻게 다를까요?'
+        ],
+        activity: '종이 한 장에 최근 실수 하나를 떠올려 적습니다. 그 아래에는 그때 스스로에게 한 말을 그대로 적어 봅니다. 다 적은 뒤에는 옆 사람과 바꾸지 않는다고 먼저 말해 주세요. 이 종이는 오늘 수업 끝에 한 줄만 고쳐서 가져갑니다.'
+      },
+      word: {
+        heading: '오늘의 말씀',
+        explain: [
+          '로마서 5:16은 두 문장을 나란히 놓습니다. 심판은 한 사람으로 말미암아 정죄에 이르렀고, 은사는 많은 범죄로 말미암아 의롭다 하심에 이르렀습니다. 앞의 문장은 우리가 이미 아는 이야기예요. 뒤의 문장이 오늘의 소식입니다.',
+          '여기서 “은사”는 선물이라는 뜻입니다. 선물은 값으로 사는 것이 아니라 받는 것이에요. 그래서 내가 오늘 몇 점짜리 실수를 했는지로 그 선물의 값이 달라지지 않습니다.',
+          '중요한 건 순서예요. 정죄가 먼저 왔지만, 은사는 많은 범죄 뒤에 와서 의롭다 하심으로 이끕니다. 다시 말해 실수가 마지막 말이 아니라는 것입니다. 실수 다음에 은혜가 오고, 은혜 다음에 다시 걷는 하루가 옵니다.',
+          '그러니 은혜는 “실수해도 괜찮으니 마음대로 해”가 아닙니다. 은혜는 정죄의 자리에서 나를 일으켜 방향을 바꾸게 합니다. 오늘 우리가 붙들 것은 그 한 가지예요.'
+        ]
+      },
+      story: {
+        heading: '핵심 이야기 · 자책과 회개는 다릅니다',
+        paragraphs: [
+          '시험을 망친 날, 단톡방에서 한마디 잘못 보낸 날, 부모님께 거짓말을 하고 나서 잠이 안 오는 밤. 그때 우리는 그 장면을 계속 다시 돌려봅니다. 그리고 어느새 결론이 굳어요. “나는 원래 안 돼.” 점수 하나가 인생 전체의 증거처럼 느껴집니다.',
+          '그런데 그 밤에 우리를 가장 힘들게 하는 것은 실수 자체가 아닐 때가 많습니다. 실수한 나를 스스로 벌하는 시간이에요. 아무것도 못 하고, 폰을 꺼 버리고, 다음 날도 그 자리에 앉아 있는 것. 그게 자책입니다.',
+          '성경은 자책을 회개라고 부르지 않습니다. 회개는 방향을 돌리는 것이고, 자책은 같은 자리에서 나를 때리는 것입니다. 방향을 돌리려면 먼저 일어나야 하는데, 자책은 일어나지 못하게 붙잡고 있어요.',
+          '로마서 5:16의 은사는 그 붙잡는 손을 풀어 줍니다. 많은 범죄 뒤에도 의롭다 하심에 이르게 하는 선물이 이미 와 있기 때문입니다. 그래서 우리는 벌을 먼저 치르지 않아도 다시 시작할 수 있습니다.',
+          '물론 은혜는 우리를 그 자리에 그대로 두지 않습니다. 은혜를 받은 사람은 방향이 바뀝니다. 미안하다고 말하러 가고, 숨긴 것을 꺼내 놓고, 다음 시험을 위해 한 장을 다시 폅니다. 그게 은혜가 일으킨 걸음이에요.'
+        ],
+        echo: '“실수는 마지막 말이 아니에요. 은혜가 그 뒤에 옵니다.” — 로마서 5:16을 한 줄로'
+      },
+      worksheet: {
+        heading: '활동지 · 미션',
+        items: [
+          '① 최근에 실수하고 숨고 싶었던 일을 한 줄로 적어 보세요. (성적, 친구, 부모님과의 일, 단톡방…)',
+          '② 그때 스스로에게 한 말을 그대로 적어 보세요. 최대한 솔직하게.',
+          '③ 그 문장을 “은혜의 문장”으로 한 번만 바꿔 써 보세요. 예: “또 실수했네” → “실수했지만 나는 아직 사랑받는 사람이야”.',
+          '④ 로마서 5:16을 옮겨 쓰고, “은사”를 내 말로 한 줄 바꿔 보세요. (선물, 값없이 받은 것, 내가 벌어서가 아닌 것…)'
+        ],
+        mission: '이번 주에 실수한 뒤 스스로에게 “또 실수했네”라고 말하려는 순간, 한 번 멈추고 이렇게 바꿔 말해 보세요. “실수했지만 나는 아직 은혜 안에 있어.” 그리고 할 수 있는 가장 작은 한 가지(사과 한마디, 책 한 장 펴기)를 해 보세요. 하루 한 번이면 충분합니다.'
+      },
+      prayer: '하나님, 저는 실수한 밤마다 그 장면을 다시 돌려보며 저를 벌하고 있었습니다. 아무것도 하지 못하는 시간이 길어지고, 그게 회개인 줄도 알았습니다. 하지만 오늘 말씀은 은사가 많은 범죄 뒤에 와서 의롭다 하심에 이르게 한다고 합니다. 벌을 먼저 치르지 않아도 다시 일어설 수 있게 해 주셔서 감사합니다. 오늘은 자책 대신 방향을 돌리게 하시고, 미안하다는 말 한마디와 다시 펴는 책 한 장으로 걸어가게 하소서. 예수님 이름으로 기도합니다. 아멘.',
+      tips: [
+        '자책이 심한 학생이 있을 수 있습니다. “네가 나쁜 애라서가 아니라, 마음이 아파서 그런 거야”라고 먼저 말해 주고, 회개와 자책의 차이를 설명해 주세요.',
+        '성적·가정 문제가 나오면 해결해 주려 하지 말고 “그랬구나”로 받아 주세요. 필요한 경우 상담 선생님이나 담임 목사님과 따로 이야기하도록 안내해 주세요.',
+        '“그럼 잘못해도 되는 거예요?”라는 질문이 꼭 나옵니다. “은혜는 벌을 면제해 주는 게 아니라, 일어나서 방향을 바꾸게 해”라고 답해 주세요.',
+        '신앙을 처음 접하는 학생에게는 “은사”를 “값없이 받는 선물”이라고만 바꿔 설명해도 충분합니다.',
+        '준비물: 종이, 필기도구. 시간이 짧으면 도입 질문 1·2번, 본문 설명 첫 두 문단, ③번 미션만 해도 됩니다.',
+        '아래 “가정용 1장 요약”은 그대로 인쇄해 가정에 보내 주세요. 부모님께는 “숙제 검사”가 아니라 “3분 나눔”이라고 먼저 설명해 주시면 좋습니다.'
+      ],
+      family: {
+        heading: '가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔',
+        lead: '주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.',
+        points: [
+          '① 함께 읽기 (30초) — 로마서 5:16을 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 아이는 “의롭다 하심에 이름이니라”만 따라 읽습니다.',
+          '② 한 가지 묻기 (1분) — 부모: “오늘 실수한 일 있어? 그때 속마음이 어땠어?” 아이가 말하면 조언하지 말고 “그랬구나”로만 받아 줍니다.',
+          '③ 함께 말하기 (1분) — “실수는 마지막 말이 아니야”를 함께 말해 보고, 오늘 스스로에게 했던 가장 가혹한 말과 그것을 바꾼 문장을 하나씩 나눕니다.',
+          '④ 이번 주 약속 (30초) — 실수한 뒤 “또 실수했네”가 나오려는 순간, “실수했지만 나는 아직 사랑받는 사람이야”로 바꿔 말하기를 가족 규칙으로 정합니다.'
+        ],
+        note: '부모님께 — 이 나눔은 훈계 시간이 아닙니다. 부모가 먼저 “나도 오늘 실수했어”라고 말해 주면 아이가 훨씬 편하게 이야기합니다. 잘못을 물을 때는 “왜 그랬어”보다 “그때 어땠어”로 시작해 주세요.'
+      },
+      root: {
+        heading: '이 공과의 말씀 뿌리',
+        body: '2026년 11월 8일 주일설교 「많은 범죄를 사하는 선물」(로마서 5:16)을 중고등부 눈높이로 풀었습니다. 심판이 한 사람으로 말미암아 정죄에 이르렀으나, 은사는 많은 범죄 뒤에 와서 의롭다 하심에 이르게 한다는 복음의 순서를, 청소년이 매일 만나는 성적·실수·자책의 자리로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다.'
+      }
+    },
+    en: {
+      title: 'One mistake is not the whole of me',
+      subtitle: 'A mark, a group chat, a parent’s face — getting up again by grace instead of by self-punishment',
+      audience: 'Youth, ages 14–19 · 35 minutes',
+      verse: 'The gift is not as through one who sinned; for the judgement came by one to condemnation, but the free gift followed many trespasses to justification.',
+      verseRef: 'Romans 5:16 (World English Bible, British Edition)',
+      intro: {
+        heading: 'Opening — what do you say to yourself on the night you got it wrong?',
+        questions: [
+          'On the night you make a mistake, how many times do you replay it in your room?',
+          'What do you say to yourself then? (“Why am I like this”, “Not again”, “I knew I couldn’t”…)',
+          'Have you ever wanted to hide when someone asked about something you did? What were you afraid of?',
+          'Is a mistake something you did, or something you are? How are those two different?'
+        ],
+        activity: 'On a sheet of paper, write down one recent mistake. Under it, write exactly what you said to yourself at the time. Say first that nobody will swap papers. You will only change one line of it before you leave.'
+      },
+      word: {
+        heading: 'Today’s word',
+        explain: [
+          'Romans 5:16 puts two sentences side by side. The judgement came by one to condemnation; the free gift followed many trespasses to justification. The first sentence is the story we already know. The second is today’s news.',
+          '“Free gift” means exactly that — a gift, not a purchase. So the size of the gift does not change with the size of what I did today.',
+          'The order matters. Condemnation came first, but the gift came after many trespasses and leads to justification. In other words, the mistake is not the last word. After the mistake comes grace, and after grace comes a day of walking again.',
+          'So grace is not “it is fine, do as you like”. Grace lifts me out of the seat of condemnation and turns me round. That turning is what we are holding on to today.'
+        ]
+      },
+      story: {
+        heading: 'The story — self-punishment is not repentance',
+        paragraphs: [
+          'The night you fail a test, or send the wrong thing to the group chat, or lie to your parents and cannot sleep. You replay the scene over and over, and a conclusion sets hard: “I am just not good enough.” One mark starts to feel like evidence about your whole life.',
+          'What makes that night unbearable is often not the mistake itself. It is the time you spend punishing yourself for it — doing nothing, turning the phone off, sitting in the same place the next day. That is self-punishment.',
+          'Scripture does not call that repentance. Repentance turns the direction you are walking in; self-punishment hits you in the same spot. To turn, you first have to get up — and self-punishment is what keeps you down.',
+          'The free gift in Romans 5:16 loosens that grip. A gift that follows many trespasses and still leads to justification is already here. So you do not have to pay the debt of punishment before you start again.',
+          'And grace does not leave you where you were. A person who has received it changes direction: goes to say sorry, brings the hidden thing into the open, opens one page of the next test. That step is what grace lifts you into.'
+        ],
+        echo: '“A mistake is not the last word. Grace comes after it.” — Romans 5:16 in one line'
+      },
+      worksheet: {
+        heading: 'Worksheet and mission',
+        items: [
+          '1. Write one line: a recent mistake you wanted to hide (a mark, a friend, something at home, a group chat…).',
+          '2. Write down exactly what you said to yourself at the time. Be honest.',
+          '3. Change that sentence once into a “sentence of grace”. For example: “Not again” → “I got it wrong, and I am still someone who is loved.”',
+          '4. Copy Romans 5:16, then rewrite “free gift” in your own words (a present, something not earned, not paid for by me…).'
+        ],
+        mission: 'This week, when you are about to say “not again” to yourself after a mistake, stop once and change it: “I got it wrong, and I am still inside grace.” Then do the smallest next thing — one apology, one page opened. Once a day is enough.'
+      },
+      prayer: 'God, on the night I got it wrong I kept replaying it and punishing myself, and I thought that was repentance. But today’s verse says the free gift followed many trespasses and leads to justification. Thank you that I do not have to pay first before I can get up. Today, turn me round instead of leaving me in the same seat: one apology, one page opened again. In Jesus’ name, amen.',
+      tips: [
+        'Some students will be hard on themselves. Say first, “It is not because you are bad — it is because it hurts,” then explain the difference between repentance and self-punishment.',
+        'If marks or problems at home come up, do not try to solve them. Receive them with “I see.” Where needed, point them to a school counsellor or the minister afterwards.',
+        'The question “so it is fine to do wrong?” always comes. Answer: “Grace does not excuse you from it — it lifts you up to change direction.”',
+        'With students new to faith, “free gift” can simply be explained as “a present you do not pay for”.',
+        'You need: paper and pens. Short on time? Questions 1 and 2, the first two paragraphs, and item 3 are enough.',
+        'Print the “One-page family summary” below and send it home. Tell parents first that it is a three-minute conversation, not homework checking.'
+      ],
+      family: {
+        heading: 'One-page family summary · three minutes together',
+        lead: 'One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.',
+        points: [
+          '1) Read together (30 seconds) — take turns reading Romans 5:16 aloud. If it is hard for your child, you read it and they repeat “justification”.',
+          '2) One question (1 minute) — parent: “Did you get anything wrong today? How did it feel inside?” When they answer, do not advise; receive it with “I see.”',
+          '3) Say it together (1 minute) — say “a mistake is not the last word” together, then each share the harshest sentence you said to yourself today and the sentence you changed it to.',
+          '4) This week’s promise (30 seconds) — when “not again” is about to come out, change it to “I got it wrong, and I am still someone who is loved.” Make that the family rule.'
+        ],
+        note: 'For parents — this is not a lecture. If you go first with “I got it wrong today too”, they will talk far more easily. And start with “how did it feel then?” rather than “why did you do it?”'
+      },
+      root: {
+        heading: 'Where this lesson comes from',
+        body: 'This lesson unpacks the Sunday message “The Gift That Forgives Many Trespasses” (8 November 2026, Romans 5:16) for the youth class. The gospel order — judgement came by one to condemnation, but the free gift followed many trespasses to justification — is carried into the marks, mistakes and self-punishment a teenager meets every week. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
+      }
+    }
   }
 ];

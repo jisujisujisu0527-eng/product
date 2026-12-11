@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6.9">
+    <link rel="stylesheet" href="style.css?v=7.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -142,12 +142,12 @@
 
     <!-- Logic Scripts -->
     <script src="firebase-firestore-service.js?v=3.1" type="module" defer></script>
-    <script src="verses.js?v=4.7" defer></script>
+    <script src="verses.js?v=4.8" defer></script>
     <script src="daily-verse.js?v=3.6" defer></script>
     <script src="verse-draw.js?v=1.0" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=6.4"></script>
+    <script src="lang.js?v=6.5"></script>
     <script src="a11y.js?v=1.6" defer></script>
 
     <style>
@@ -181,6 +181,8 @@
                         <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
                         <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
                         <li><a href="/community" data-i18n="navCommunity">Community</a></li>
+
+                        <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
                         <li><a href="/sunday-school" data-i18n="navSundaySchool">Sunday School</a></li>
                         <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                         <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
@@ -240,6 +242,16 @@
 
                     <p class="verse-source" data-i18n="verseSourceDaily">Scripture: World English Bible, British Edition (public domain)</p>
                 </section>
+
+                <!-- Lantern Room — the room for the dark hours -->
+                <a class="lantern-banner" href="/lanterns">
+                    <span class="lantern-banner-lamp" aria-hidden="true">🕯️</span>
+                    <span class="lantern-banner-text">
+                        <span class="lantern-banner-title" data-i18n="lnBannerTitle">The Lantern Room</span>
+                        <span class="lantern-banner-sub" data-i18n="lnBannerSub">It is dark by four. Leave one line of prayer and keep a small lamp lit tonight.</span>
+                    </span>
+                    <span class="lantern-banner-cta" data-i18n="lnBannerCta">Go into the room →</span>
+                </a>
 
                 <!-- Draw today's verse -->
                 <section class="draw-card" aria-labelledby="draw-title">
@@ -434,7 +446,8 @@
             <div class="container">
                 <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
                 <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
-                    <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
+                    <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
+                <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                     <a href="/verse/" data-i18n="navVerses">Verses</a>
                     <a href="/about" data-i18n="footerAbout">About Us</a>
                     <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>

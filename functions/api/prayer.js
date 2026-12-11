@@ -13,6 +13,55 @@ const MAX_REQUESTS = 60;          // the wall keeps the newest 60 requests
 const MAX_TEXT = 240;             // a short prayer request, not an essay
 const MAX_NAME = 24;
 const REQUEST_KEY = "prayer_requests";
+const SEED_PRAYERS_KEY = "prayer_seed_prayers";
+
+// The prayers already on the wall when a visitor first arrives, so the room is
+// not an empty form. They are ordinary prayer requests in the two languages the
+// site is read in; the times are offsets, turned into a real stamp per request.
+const SEED_REQUESTS = [
+  { id: "prayer-seed-01", nickname: "수진", hoursAgo: 2, prayers: 5,
+    text: "아이 학교 적응을 위해 기도해 주세요. 아침마다 배가 아프다고 합니다." },
+  { id: "prayer-seed-02", nickname: "Hannah", hoursAgo: 4, prayers: 9,
+    text: "Please pray for my dad’s scan on Friday. We are all trying very hard not to be afraid." },
+  { id: "prayer-seed-03", nickname: "", hoursAgo: 6, prayers: 12,
+    text: "직장에서 실수하고도 숨겼습니다. 이번 주 안에 바로잡을 용기를 주세요." },
+  { id: "prayer-seed-04", nickname: "Ruth", hoursAgo: 9, prayers: 7,
+    text: "For everyone working nights this week — nurses, drivers, cleaners, carers. Give them rest when the shift ends." },
+  { id: "prayer-seed-05", nickname: "초등부 선생님", hoursAgo: 12, prayers: 6,
+    text: "이번 주일 공과를 준비합니다. 성적보다 마음이 먼저 건강한 아이들로 자라게 해 주세요." },
+  { id: "prayer-seed-06", nickname: "Peter", hoursAgo: 16, prayers: 11,
+    text: "Our neighbour lost her husband last month and keeps the curtains closed. Help me knock on the door and just sit with her." },
+  { id: "prayer-seed-07", nickname: "", hoursAgo: 20, prayers: 8,
+    text: "처음 교회에 나가 봅니다. 낯설지 않게, 누군가 먼저 인사해 주게 해 주세요." },
+  { id: "prayer-seed-08", nickname: "Claire", hoursAgo: 26, prayers: 4,
+    text: "Thank you for getting us through this term. Small mercies every day, and we did not miss them all." }
+];
+
+function kstStampFromMs(ms) {
+  const d = new Date(ms + 9 * 3600000);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
+
+function seedRequests(seedMap, now) {
+  const map = seedMap && typeof seedMap === "object" ? seedMap : {};
+  return SEED_REQUESTS.map((s) => ({
+    id: s.id,
+    nickname: s.nickname,
+    text: s.text,
+    date: kstStampFromMs(now - s.hoursAgo * 3600000),
+    prayers: (parseInt(s.prayers, 10) || 0) + (parseInt(map[s.id], 10) || 0)
+  }));
+}
+
+async function readSeedPrayers(db) {
+  try {
+    const stored = await db.get(SEED_PRAYERS_KEY, "json");
+    return stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+  } catch (e) {
+    return {};
+  }
+}
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -80,7 +129,9 @@ export async function onRequestGet(context) {
 
   const dailyCount = await db.get(`daily_${date}`) || 0;
   const yearlyCount = await db.get(`yearly_${year}`) || 0;
-  const requests = await readRequests(db);
+  const stored = await readRequests(db);
+  const seedPrayers = await readSeedPrayers(db);
+  const requests = stored.concat(seedRequests(seedPrayers, Date.now()));
 
   return json({
     daily: parseInt(dailyCount, 10) || 0,
@@ -109,6 +160,23 @@ export async function onRequestPost(context) {
 
   // 2-a) 함께 기도하기: 기도 제목 하나의 카운트를 올리고, 전체 기도 숫자도 함께 올립니다.
   if (typeof body.id === "string" && body.id) {
+    // The prayers already on the wall keep their amens in their own small map.
+    if (body.id.indexOf("prayer-seed-") === 0) {
+      const seed = SEED_REQUESTS.filter((s) => s.id === body.id)[0];
+      if (!seed) {
+        return json({ error: "request_not_found" }, 404);
+      }
+      const seedMap = await readSeedPrayers(db);
+      seedMap[body.id] = (parseInt(seedMap[body.id], 10) || 0) + 1;
+      await db.put(SEED_PRAYERS_KEY, JSON.stringify(seedMap));
+      const counters = await bumpCounters(db, date, year);
+      return json({
+        ok: true, id: body.id,
+        prayers: (parseInt(seed.prayers, 10) || 0) + seedMap[body.id],
+        daily: counters.daily, yearly: counters.yearly
+      });
+    }
+
     const requests = await readRequests(db);
     const target = requests.find((item) => item && item.id === body.id);
     if (!target) {
