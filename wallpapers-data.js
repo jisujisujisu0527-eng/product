@@ -26,7 +26,7 @@ window.WALLPAPERS = [
     "verseKo": "또 이 선물은 범죄한 한 사람으로 말미암은 것과 같지 아니하니 심판은 한 사람을 인하여 정죄에 이르렀으나 은사는 많은 범죄를 인하여 의롭다 하심에 이름이니라",
     "versePage": "/verse/romans-5-16",
     "title": "Grace is a gift, not a wage",
-    "titleKo": "은혜는 삵이 아니라 선물",
+    "titleKo": "은혜는 삯이 아니라 선물",
     "mood": "grateful",
     "added": "2026-12-11"
   },

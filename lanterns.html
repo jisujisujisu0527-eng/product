@@ -75,7 +75,7 @@
       // never sees half a page in English.
       try { document.documentElement.dataset.lang = localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
     </script>
-    <script src="lang.js?v=6.5"></script>
+    <script src="lang.js?v=6.6"></script>
     <script src="a11y.js?v=1.6" defer></script>
 </head>
 
@@ -178,7 +178,7 @@
             <p class="ln-dialog-text" id="ln-dialog-text"></p>
             <p class="ln-dialog-meta" id="lnDialogMeta"></p>
             <div class="ln-dialog-actions">
-                <button type="button" class="primary-btn" id="lnDialogAmen">🙏 <span data-i18n="lnAmen">Amen</span> <span class="ln-amen-count" id="lnDialogCount">0</span></button>
+                <button type="button" class="primary-btn" id="lnDialogAmen"><span data-i18n="lnAmen">Amen</span> <span class="ln-amen-count" id="lnDialogCount">0</span></button>
             </div>
             <p class="ln-dialog-note" data-i18n="lnDialogNote">Amen is not a ‘like’. It is you standing beside this person for a moment.</p>
         </div>
@@ -276,8 +276,18 @@
             if (!then) return '';
             var diff = Math.max(0, Date.now() - then) / 1000;
             if (diff < 3600) return t('lnTimeNow', 'just now');
-            if (diff < 86400) return String(t('lnTimeHours', '{n} hours ago')).replace('{n}', Math.max(1, Math.round(diff / 3600)));
-            return String(t('lnTimeDays', '{n} days ago')).replace('{n}', Math.max(1, Math.round(diff / 86400)));
+            if (diff < 86400) {
+                var hours = Math.max(1, Math.round(diff / 3600));
+                return String(hours === 1 ? t('lnTimeHour', '1 hour ago') : t('lnTimeHours', '{n} hours ago')).replace('{n}', hours);
+            }
+            var days = Math.max(1, Math.round(diff / 86400));
+            return String(days === 1 ? t('lnTimeDay', '1 day ago') : t('lnTimeDays', '{n} days ago')).replace('{n}', days);
+        }
+
+        function amenCountLabel(total) {
+            return (parseInt(total, 10) || 0) === 1
+                ? t('lnAmenCountOne', 'amen')
+                : t('lnAmenCountMany', 'amens');
         }
 
         function cityOf(item) {
@@ -351,7 +361,7 @@
             var amenCount = document.createElement('span');
             amenCount.className = 'ln-amen-count';
             amenCount.textContent = String(parseInt(item.amens, 10) || 0);
-            amenCount.setAttribute('aria-label', amenCount.textContent + ' ' + t('lnAmensLabel', 'amens'));
+            amenCount.setAttribute('aria-label', amenCount.textContent + ' ' + amenCountLabel(amenCount.textContent));
 
             amen.appendChild(amenLabel);
             amen.appendChild(amenCount);
@@ -407,7 +417,10 @@
 
                 item.amens = parseInt(data.amens, 10) || (parseInt(item.amens, 10) || 0) + 1;
                 markAmen(item.id);
-                if (countSpan) countSpan.textContent = String(item.amens);
+                if (countSpan) {
+                    countSpan.textContent = String(item.amens);
+                    countSpan.setAttribute('aria-label', String(item.amens) + ' ' + amenCountLabel(item.amens));
+                }
                 if (card) {
                     applyGlow(card, item.amens);
                     card.classList.add('is-warm');
@@ -500,6 +513,7 @@
 
         document.addEventListener('bdb:langchange', function () {
             if (dialog && dialog.open) dialog.close();
+            if (statusEl) statusEl.textContent = '';
             render();
         });
 
