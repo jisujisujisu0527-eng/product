@@ -54,7 +54,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7.0">
+    <link rel="stylesheet" href="/style.css?v=7.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <script type="application/ld+json">
 {
@@ -111,7 +111,7 @@
       // the HTML, and CSS shows the one data-lang names.
       try { document.documentElement.dataset.lang = localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
     </script>
-    <script src="/lang.js?v=6.6"></script>
+    <script src="/lang.js?v=6.7"></script>
     <script src="/a11y.js?v=1.6" defer></script>
 </head>
 
@@ -129,6 +129,7 @@
                     <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
                     <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
+                    <li><a href="/postcards" data-i18n="navPostcards">Postcards</a></li>
                     <li><a href="/sunday-school" data-i18n="navSundaySchool">Sunday School</a></li>
                     <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                     <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
@@ -188,13 +189,13 @@
                 <section class="vs-more" aria-labelledby="vs-more-title">
                     <h2 id="vs-more-title" data-i18n="vsRelated">Read next</h2>
                     <div class="vs-related">
+                    <a href="/verse/romans-5-15"><span class="r-ref"><span class="i18n-en">Romans 5:15</span><span class="i18n-ko">로마서 5:15</span></span><span class="r-text"><span class="i18n-en">The gift is not a little more than the fall — it overflows. Where sin spread death to man…</span><span class="i18n-ko">은혜는 죄보다 조금 큰 것이 아니라 넘치는 것이에요. 한 사람의 범죄로 죽음이 퍼졌다면, 은혜는 그보다 더…</span></span></a>
                     <a href="/verse/john-14-27"><span class="r-ref"><span class="i18n-en">John 14:27</span><span class="i18n-ko">요한복음 14:27</span></span><span class="r-text"><span class="i18n-en">His peace is not produced by a good day; it is given before the day starts.</span><span class="i18n-ko">주님의 평안은 하루가 잘 풀려서 오는 게 아니라 하루가 시작되기 전에 주어집니다.</span></span></a>
                     <a href="/verse/psalm-62-1-2"><span class="r-ref"><span class="i18n-en">Psalm 62:1-2</span><span class="i18n-ko">시편 62:1-2</span></span><span class="r-text"><span class="i18n-en">One soul, one rest, one rock. It is simpler than we make it.</span><span class="i18n-ko">한 영혼, 한 쉼, 한 반석. 우리가 어렵게 만드는 것보다 단순해요.</span></span></a>
-                    <a href="/verse/psalm-91-1-2"><span class="r-ref"><span class="i18n-en">Psalm 91:1-2</span><span class="i18n-ko">시편 91:1-2</span></span><span class="r-text"><span class="i18n-en">The secret place is not a location; it is the habit of turning to him.</span><span class="i18n-ko">비밀한 곳은 장소가 아니라 하나님께 방향을 돌리는 습관이에요.</span></span></a>
                     </div>
                     <nav class="vs-pager">
                         <a href="/verse/psalm-27-1">← <span data-i18n="vsPrev">Previous verse</span> · <span class="i18n-en">Psalm 27:1</span><span class="i18n-ko">시편 27:1</span></a>
-                        <a class="pager-next" href="/verse/john-14-27"><span data-i18n="vsNext">Next verse</span> · <span class="i18n-en">John 14:27</span><span class="i18n-ko">요한복음 14:27</span> →</a>
+                        <a class="pager-next" href="/verse/romans-5-15"><span data-i18n="vsNext">Next verse</span> · <span class="i18n-en">Romans 5:15</span><span class="i18n-ko">로마서 5:15</span> →</a>
                     </nav>
                     <p class="vs-pager"><a href="/verse/" data-i18n="vsAllVerses">See all verses</a></p>
                 </section>
@@ -206,6 +207,7 @@
         <div class="container">
             <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
             <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
+                <a href="/postcards" data-i18n="navPostcards">Postcards</a>
                 <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                 <a href="/verse/" data-i18n="navVerses">Verses</a>

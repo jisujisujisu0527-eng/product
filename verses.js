@@ -236,6 +236,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 5:15",
+    "refKo": "로마서 5:15",
+    "text": "But the free gift isn\u2019t like the trespass. For if by the trespass of the one the many died, much more did the grace of God and the gift by the grace of the one man, Jesus Christ, abound to the many.",
+    "textKo": "그러나 이 은사는 그 범죄와 같지 아니하니 곧 한 사람의 범죄를 인하여 많은 사람이 죽었은즉 더욱 하나님의 은혜와 또는 한 사람 예수 그리스도의 은혜로 말미암은 선물이 많은 사람에게 넘쳤느니라",
+    "reflection": "The gift is not a little more than the fall \u2014 it overflows. Where sin spread death to many, grace spreads further still.",
+    "reflectionKo": "은혜는 죄보다 조금 큰 것이 아니라 넘치는 것이에요. 한 사람의 범죄로 죽음이 퍼졌다면, 은혜는 그보다 더 멀리 퍼집니다.",
+    "prayer": "Lord, where I only see what went wrong, show me the gift that overflows past it. Let grace be the larger story today. Amen.",
+    "prayerKo": "주님, 제가 잘못한 것만 보이는 날에도 그보다 크게 넘치는 선물을 보게 하소서. 오늘 은혜가 더 큰 이야기가 되게 하소서. 아멘.",
+    "moods": [
+      "grateful",
+      "anxious"
+    ]
+  },
+  {
     "ref": "John 14:27",
     "refKo": "요한복음 14:27",
     "text": "Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful.",

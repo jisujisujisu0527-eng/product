@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.0">
+    <link rel="stylesheet" href="style.css?v=7.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -142,12 +142,12 @@
 
     <!-- Logic Scripts -->
     <script src="firebase-firestore-service.js?v=3.1" type="module" defer></script>
-    <script src="verses.js?v=4.8" defer></script>
+    <script src="verses.js?v=4.9" defer></script>
     <script src="daily-verse.js?v=3.6" defer></script>
     <script src="verse-draw.js?v=1.0" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=6.6"></script>
+    <script src="lang.js?v=6.7"></script>
     <script src="a11y.js?v=1.6" defer></script>
 
     <style>
@@ -183,6 +183,7 @@
                         <li><a href="/community" data-i18n="navCommunity">Community</a></li>
 
                         <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
+                        <li><a href="/postcards" data-i18n="navPostcards">Postcards</a></li>
                         <li><a href="/sunday-school" data-i18n="navSundaySchool">Sunday School</a></li>
                         <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
                         <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
@@ -251,6 +252,16 @@
                         <span class="lantern-banner-sub" data-i18n="lnBannerSub">It is dark by four. Leave one line of prayer and keep a small lamp lit tonight.</span>
                     </span>
                     <span class="lantern-banner-cta" data-i18n="lnBannerCta">Go into the room →</span>
+                </a>
+
+                <!-- UK Word Postcards — put a verse on a painted postcard -->
+                <a class="pc-banner" href="/postcards">
+                    <span class="pc-banner-stamp" aria-hidden="true">✉️</span>
+                    <span class="pc-banner-text">
+                        <span class="pc-banner-title" data-i18n="pcBannerTitle">UK Word Postcards</span>
+                        <span class="pc-banner-sub" data-i18n="pcBannerSub">Put a verse and one line on a painted postcard, and post the link. It arrives with the envelope coming open.</span>
+                    </span>
+                    <span class="pc-banner-cta" data-i18n="pcBannerCta">Go to the post office →</span>
                 </a>
 
                 <!-- Draw today's verse -->
@@ -446,6 +457,7 @@
             <div class="container">
                 <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
                 <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
+                    <a href="/postcards" data-i18n="navPostcards">Postcards</a>
                     <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                     <a href="/verse/" data-i18n="navVerses">Verses</a>

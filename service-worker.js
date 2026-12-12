@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v7.0';
+const CACHE_NAME = 'daily-bible-cache-v7.1';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -17,7 +17,14 @@ const ASSETS_TO_CACHE = [
   '/wallpapers',
   '/wallpapers-data.js',
   '/lanterns',
+  '/postcards',
+  '/postcards-data.js',
+  '/images/postcards/london-rain-thumb.jpg',
+  '/images/postcards/thames-lanterns-thumb.jpg',
+  '/images/postcards/bench-light-thumb.jpg',
+  '/images/postcards/sunset-window-thumb.jpg',
   '/assets/wallpapers/thumbs/grace-gift.jpg',
+  '/assets/wallpapers/thumbs/overflowing-grace.jpg',
   '/assets/wallpapers/thumbs/reign-in-life.jpg',
   '/assets/wallpapers/thumbs/grace-step.jpg',
   '/assets/wallpapers/thumbs/lamp-to-my-feet.jpg',
@@ -39,6 +46,7 @@ const ASSETS_TO_CACHE = [
   '/favicon.ico',
   '/images/favicon-mascot-64.png',
   '/images/worksheets/worksheet-6-grace-gift-thumb.jpg',
+  '/images/worksheets/worksheet-7-overflowing-grace-thumb.jpg',
   '/images/worksheets/worksheet-1-todays-word-thumb.jpg',
   '/images/worksheets/worksheet-2-fruit-tree-thumb.jpg',
   '/images/worksheets/worksheet-3-new-life-thumb.jpg',

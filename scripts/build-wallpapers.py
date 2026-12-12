@@ -439,6 +439,67 @@ def build_grace_gift():
     return img
 
 
+def build_overflowing_grace():
+    # The blog artwork of the day (the rainy London window at dusk, the open Bible
+    # and the cuppa). Mounted as a print on cream paper like the other verse
+    # wallpapers; the verse is the longest of the Romans series, so it is broken
+    # by hand into four even lines that each stay inside the frame.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-12-romans5-15.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 186
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 45)
+    f_en = font(SERIF, 32)
+    f_reflect = font(KO, 36)
+    f_reflect_en = font(SERIF, 27)
+
+    draw_tracked(img, 120, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 66, [("ROMANS 5:15 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 5:15", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 4,
+                   "\uadf8\ub7ec\ub098 \uc774 \uc740\uc0ac\ub294 \uadf8 \ubc94\uc8c4\uc640 \uac19\uc9c0 \uc544\ub2c8\ud558\ub2c8\n"
+                   "\uace7 \ud55c \uc0ac\ub78c\uc758 \ubc94\uc8c4\ub97c \uc778\ud558\uc5ec \ub9ce\uc740 \uc0ac\ub78c\uc774 \uc8fd\uc5c8\uc740\uc989\n"
+                   "\ub354\uc6b1 \ud558\ub098\ub2d8\uc758 \uc740\ud61c\uc640 \ub610\ub294 \ud55c \uc0ac\ub78c \uc608\uc218 \uadf8\ub9ac\uc2a4\ub3c4\uc758\n"
+                   "\uc740\ud61c\ub85c \ub9d0\ubbf8\uc554\uc740 \uc120\ubb3c\uc774 \ub9ce\uc740 \uc0ac\ub78c\uc5d0\uac8c \ub118\ucce4\ub294\ub2c8\ub77c",
+                   f_ko, INK, 1000, 1.55)
+    y = draw_block(img, y + 16,
+                   "But the free gift isn\u2019t like the trespass. For if by the trespass of the one\n"
+                   "the many died, much more did the grace of God and the gift by the grace of\n"
+                   "the one man, Jesus Christ, abound to the many.",
+                   f_en, MUTED, 960, 1.4)
+
+    rule(img, 1452, 150)
+    y = draw_block(img, 1506, "\uc740\ud61c\ub294 \uc8c4\ubcf4\ub2e4 \uc870\uae08 \ud070 \uac83\uc774 \uc544\ub2c8\ub77c\n\ub118\uce58\ub294 \uac83\uc785\ub2c8\ub2e4.",
+                   f_reflect, (138, 116, 88), 900, 1.5)
+    draw_block(img, y + 12, "Grace is not a little more than the fall \u2014 it overflows past it.",
+               f_reflect_en, (150, 128, 100), 820, 1.45)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -458,6 +519,7 @@ def main():
         (build_grace_step, "grace-step.jpg"),
         (build_reign_in_life, "reign-in-life.jpg"),
         (build_grace_gift, "grace-gift.jpg"),
+        (build_overflowing_grace, "overflowing-grace.jpg"),
     ):
         save(build(), name)
 

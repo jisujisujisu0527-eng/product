@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "overflowing-grace",
+    "file": "/assets/wallpapers/overflowing-grace.jpg",
+    "thumb": "/assets/wallpapers/thumbs/overflowing-grace.jpg",
+    "ref": "Romans 5:15",
+    "refKo": "로마서 5:15",
+    "verse": "But the free gift isn’t like the trespass. For if by the trespass of the one the many died, much more did the grace of God and the gift by the grace of the one man, Jesus Christ, abound to the many.",
+    "verseKo": "그러나 이 은사는 그 범죄와 같지 아니하니 곧 한 사람의 범죄를 인하여 많은 사람이 죽었은즉 더욱 하나님의 은혜와 또는 한 사람 예수 그리스도의 은혜로 말미암은 선물이 많은 사람에게 넘쳤느니라",
+    "versePage": "/verse/romans-5-15",
+    "title": "Grace overflows past the fall",
+    "titleKo": "죄보다 크게 넘치는 은혜",
+    "mood": "grateful",
+    "added": "2026-12-12"
+  },
+  {
     "id": "grace-gift",
     "file": "/assets/wallpapers/grace-gift.jpg",
     "thumb": "/assets/wallpapers/thumbs/grace-gift.jpg",

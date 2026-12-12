@@ -1418,5 +1418,157 @@ window.SUNDAY_LESSONS = [
         body: 'This lesson unpacks the Sunday message “The Gift That Forgives Many Trespasses” (8 November 2026, Romans 5:16) for the youth class. The gospel order — judgement came by one to condemnation, but the free gift followed many trespasses to justification — is carried into the marks, mistakes and self-punishment a teenager meets every week. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely.'
       }
     }
+  },
+  {
+      "id": "seed-romans-5-15",
+      "seed": true,
+      "age": "youth",
+      "emoji": "💧",
+      "minutes": 35,
+      "passage": "Romans 5:15",
+      "passageKo": "로마서 5:15",
+      "source": "주일설교 「아담의 범죄를 능가하는 그리스도의 은사」(2026-11-01, 로마서 5:15)",
+      "ko": {
+          "title": "비교로 작아진 마음에, 더 크게 넘치는 은혜",
+          "subtitle": "성적·외모·SNS 속에서 ‘나는 저만 못해’가 될 때, 로마서 5:15가 말하는 넘치는 은혜",
+          "audience": "중고등부 14~19세 · 35분",
+          "verse": "그러나 이 은사는 그 범죄와 같지 아니하니 곧 한 사람의 범죄를 인하여 많은 사람이 죽었은즉 더욱 하나님의 은혜와 또는 한 사람 예수 그리스도의 은혜로 말미암은 선물이 많은 사람에게 넘쳤느니라",
+          "verseRef": "로마서 5:15 (개역한글)",
+          "intro": {
+              "heading": "도입 · 오늘 몇 번이나 남과 나를 견줬나",
+              "questions": [
+                  "오늘 하루에 남의 점수·사진·팔로워를 보고 내 것과 견준 적이 있나요? 몇 번쯤이었나요?",
+                  "그 화면을 닫고 나면 기분이 어떻게 달라지나요?",
+                  "‘나는 왜 저렇게는 안 될까’ 싶었던 것이 있다면 무엇인가요? (성적, 키, 얼굴, 말솜씨, 친구 수…)",
+                  "그 비교는 나를 더 열심히 하게 만드나요, 아니면 아무것도 못 하게 만드나요?"
+              ],
+              "activity": "각자 휴대폰을 뒤집어 책상 위에 내려놓습니다. 그리고 종이에 ‘오늘 나를 작아지게 만든 문장 하나’를 적습니다. 옆 사람에게 보여 주지 않는다고 먼저 말해 주세요. 이 문장은 수업 끝에 한 번 바꿔 봅니다."
+          },
+          "word": {
+              "heading": "오늘의 말씀",
+              "explain": [
+                  "로마서 5:15는 두 사건을 나란히 놓습니다. 한 사람 아담의 범죄로 많은 사람이 죽었습니다. 그리고 한 사람 예수 그리스도의 은혜로 말미암은 선물이 많은 사람에게 넘쳤습니다. 성경은 이 둘을 ‘같다’고 하지 않고 ‘같지 아니하다’고 말합니다.",
+                  "중요한 낱말은 ‘더욱’과 ‘넘쳤느니라’입니다. 은혜는 죄를 겨우 덮는 정도가 아니라 넘칩니다. 컵에 물을 가득 부으면 조금 넘치는 것이 아니라, 흘러내려 주변까지 적시는 것과 같습니다.",
+                  "그러니 오늘의 비교는 은혜의 크기를 재는 자가 될 수 없습니다. 내 점수와 남의 점수를 나란히 놓고 ‘나는 이만큼만 받을 사람’이라고 정하는 순간, 이미 넘치도록 주어진 선물을 손바닥으로 가리고 있는 셈입니다.",
+                  "물론 은혜는 비교를 ‘하지 마’라고 명령만 하지 않습니다. 넘치는 것은 은혜이지 내 성과가 아니라는 사실이, 비교로 작아진 마음을 다시 세워 줍니다. 오늘 우리가 붙들 것은 이 한 가지입니다."
+              ]
+          },
+          "story": {
+              "heading": "핵심 이야기 · 비교와 은혜는 자리가 다릅니다",
+              "paragraphs": [
+                  "쉬는 시간에 친구가 시험 점수를 말합니다. 나보다 열 점이 높습니다. 그 순간부터 나머지 하루가 달라집니다. 수업도, 급식도, 집에 가는 버스도 전부 그 열 점 위에 놓입니다.",
+                  "SNS는 이 비교를 하루 종일 돌립니다. 잘 찍힌 사진, 여행, 축제, 합격 소식. 보는 쪽은 늘 남의 하이라이트와 내 뒷모습을 견주게 됩니다. 그래서 요즘 10대의 마음은 자주 작아집니다.",
+                  "그런데 성경의 순서는 다릅니다. 비교는 ‘내가 무엇을 이루었나’를 봅니다. 은혜는 ‘누가 나를 사랑했나’를 봅니다. 자리가 다르기 때문에, 비교의 자리에서 아무리 잘해도 은혜의 자리는 채워지지 않고, 은혜의 자리에 서면 비교의 자리가 조금씩 힘을 잃습니다.",
+                  "로마서 5:15는 ‘많은 사람이 죽었은즉 더욱 넘쳤다’고 말합니다. 죽음이 퍼진 곳보다 은혜가 더 멀리 퍼졌다는 뜻입니다. 내가 실수하고 비교로 지친 자리까지도 그 은혜가 이미 와 있다는 것입니다.",
+                  "그래서 오늘 우리가 할 일은 남보다 잘하는 것이 아니라, 넘치도록 받은 것을 알아보는 것입니다. 알아보면 마음이 조금 가벼워지고, 가벼워지면 옆에 있는 친구에게도 손을 내밀 수 있습니다."
+              ],
+              "echo": "“비교는 나를 재지만, 은혜는 나를 안아 줍니다.” — 로마서 5:15를 한 줄로"
+          },
+          "worksheet": {
+              "heading": "활동지 · 미션",
+              "items": [
+                  "① 오늘 나를 작아지게 만든 비교를 한 줄로 적어 보세요. (누구와, 무엇을, 언제)",
+                  "② 그때 스스로에게 한 말을 그대로 적어 보세요. “나는 저만 못해”, “역시 안 돼” 같은 문장입니다.",
+                  "③ 그 아래에 로마서 5:15의 ‘더욱 넘쳤느니라’를 내 말로 다시 써 보세요. 예: “내 실수보다 은혜가 더 멀리 와 있다.”",
+                  "④ 이번 주에 비교가 시작되는 순간 할 한 가지를 정해 보세요. (알림 끄기, 화면 닫고 물 한 잔, 친구에게 안부 보내기…)"
+              ],
+              "mission": "이번 주 하루 한 번, SNS를 열기 전에 10초만 멈추고 이렇게 말해 보세요. “나는 남과 견주는 중이야. 하지만 오늘도 은혜가 넘치고 있어.” 그리고 비교 대신 할 수 있는 가장 작은 일 하나(친구에게 좋아요 대신 진짜 안부 한 줄 보내기)를 해 보세요."
+          },
+          "prayer": "하나님, 저는 오늘도 남의 점수와 사진을 보며 저를 재고 있었습니다. 그러고는 혼자 작아져서 아무것도 못 했습니다. 오늘 말씀은 한 사람의 범죄로 죽음이 퍼졌지만, 한 사람 예수 그리스도의 은혜로 말미암은 선물이 더욱 넘쳤다고 합니다. 제가 받은 것이 제 성과가 아니라 선물임을 알게 하시고, 비교의 자리에서 은혜의 자리로 옮겨 주소서. 넘치는 은혜를 알아보는 만큼 마음이 가벼워지게 하시고, 그 가벼운 마음으로 옆 친구에게 먼저 손을 내밀게 하소서. 예수님 이름으로 기도합니다. 아멘.",
+          "tips": [
+              "비교 이야기는 누구에게나 아픕니다. “너 왜 남이랑 비교해”라고 하지 말고 “그럴 수 있어, 나도 그래”로 먼저 받아 주세요.",
+              "외모·성적 이야기가 나오면 조언하지 말고 “그랬구나”로 받아 주세요. SNS에서 심한 비교로 힘들어하는 학생은 상담 선생님이나 담임 목사님과 따로 이야기하도록 안내해 주세요.",
+              "‘그럼 비교를 다 끊어야 하나요?’라는 질문이 나옵니다. “비교를 없애자는 게 아니라, 비교가 나를 정하는 자리를 은혜에게 돌려주자는 것”이라고 답해 주세요.",
+              "휴대폰 사용이 어려운 반이면 도입 활동을 ‘지난주에 나를 작아지게 한 말’로 바꿔도 됩니다.",
+              "준비물: 종이, 필기도구. 시간이 짧으면 도입 질문 1·3번, 본문 첫 두 문단, 활동지 ③번만 해도 됩니다.",
+              "아래 “가정용 1장 요약”은 그대로 인쇄해 가정에 보내 주세요. 부모님께는 ‘숙제 검사’가 아니라 ‘3분 나눔’이라고 먼저 설명해 주시면 좋습니다."
+          ],
+          "family": {
+              "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+              "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+              "points": [
+                  "① 함께 읽기 (30초) — 로마서 5:15를 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 아이는 “넘쳤느니라”만 따라 읽습니다.",
+                  "② 한 가지 묻기 (1분) — 부모: “요즘 누구랑 나를 비교하게 돼? 그때 기분이 어때?” 아이가 말하면 조언하지 말고 “그랬구나”로만 받아 줍니다.",
+                  "③ 함께 말하기 (1분) — “내 실수보다 은혜가 더 크다”를 함께 말해 보고, 오늘 스스로에게 했던 가장 작아지는 말과 그것을 바꾼 문장을 하나씩 나눕니다.",
+                  "④ 이번 주 약속 (30초) — SNS를 열기 전 10초 멈추기, 그리고 하루 한 번 서로에게 “오늘 너는 네가 생각하는 것보다 괜찮아”라고 말해 주기를 가족 규칙으로 정합니다."
+              ],
+              "note": "부모님께 — 이 나눔은 훈계 시간이 아닙니다. 부모가 먼저 “나도 요즘 친구들 SNS 보고 마음이 작아져”라고 말해 주면 아이가 훨씬 편하게 이야기합니다. 점수를 물을 때도 “몇 점이야”보다 “오늘 어떤 기분이었어”로 시작해 주세요."
+          },
+          "root": {
+              "heading": "이 공과의 말씀 뿌리",
+              "body": "2026년 11월 1일 주일설교 「아담의 범죄를 능가하는 그리스도의 은사」(로마서 5:15)를 중고등부 눈높이로 풀었습니다. 한 사람의 범죄로 많은 사람이 죽었으나, 한 사람 예수 그리스도의 은혜로 말미암은 선물이 더욱 많은 사람에게 넘쳤다는 복음의 대조를, 청소년이 매일 만나는 성적·외모·SNS 비교의 자리로 옮겼습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+          }
+      },
+      "en": {
+          "title": "When comparison shrinks you, grace overflows",
+          "subtitle": "Marks, looks and social media telling you ‘I am not as good as them’ — and what Romans 5:15 says about grace that overflows",
+          "audience": "Youth, ages 14–19 · 35 minutes",
+          "verse": "But the free gift isn’t like the trespass. For if by the trespass of the one the many died, much more did the grace of God and the gift by the grace of the one man, Jesus Christ, abound to the many.",
+          "verseRef": "Romans 5:15 (World English Bible, British Edition)",
+          "intro": {
+              "heading": "Opening — how many times did you compare today?",
+              "questions": [
+                  "Today, did you look at someone’s marks, photos or follower count and hold it up against your own? How many times?",
+                  "How do you feel after you close that screen?",
+                  "What is the thing you think “why can’t I be like that”? (marks, height, face, the way you talk, number of friends…)",
+                  "Does that comparison make you try harder, or does it stop you doing anything at all?"
+              ],
+              "activity": "Everyone turns their phone face down on the desk. On a sheet of paper, write one sentence that made you feel small today. Say first that nobody will be shown anyone else’s paper. You will change that sentence once before you leave."
+          },
+          "word": {
+              "heading": "Today’s word",
+              "explain": [
+                  "Romans 5:15 sets two events side by side. Through one man’s trespass, Adam’s, the many died. And the gift by the grace of the one man, Jesus Christ, abounded to the many. Scripture does not call these two the same — it says the free gift is not like the trespass.",
+                  "The words that carry the verse are “much more” and “abound”. Grace does not just cover sin; it overflows. Fill a cup to the brim and it does not merely reach the top — it runs over and soaks what is around it.",
+                  "So today’s comparison cannot be the ruler that measures grace. The moment you line your mark up beside someone else’s and decide “I am only worth this much”, you are covering an overflowing gift with the palm of your hand.",
+                  "And grace does not only command “stop comparing”. The fact that the overflow is grace, not my achievement, is what lifts a heart that comparison has pressed down. That is what we are holding on to today."
+              ]
+          },
+          "story": {
+              "heading": "The story — comparison and grace sit in different places",
+              "paragraphs": [
+                  "At break, a friend tells you their mark. It is ten higher than yours. From that moment the rest of the day changes. Lessons, lunch, the bus home — all of it sits on top of those ten marks.",
+                  "Social media keeps that comparison running all day: the well-framed photo, the trip, the festival, the acceptance letter. The one watching ends up holding other people’s highlights against their own behind-the-scenes. That is why so many teenagers’ hearts are small these days.",
+                  "Scripture puts things in a different order. Comparison looks at what I have achieved. Grace looks at who has loved me. Because they sit in different places, no amount of doing well on the comparison shelf fills the grace shelf — and standing on the grace shelf slowly takes the strength out of comparison.",
+                  "Romans 5:15 says that where the many died, grace much more abounded. Death spread, and grace spread further. Even to the place where you failed and where comparison has worn you out, that grace has already arrived.",
+                  "So today’s work is not to be better than the person beside you. It is to notice what you have been given in overflowing measure. Notice it and the heart gets a little lighter — and a lighter heart can put a hand out to the friend next to it."
+              ],
+              "echo": "“Comparison weighs me; grace holds me.” — Romans 5:15 in one line"
+          },
+          "worksheet": {
+              "heading": "Worksheet and mission",
+              "items": [
+                  "1. Write one line: the comparison that made you feel small today (with whom, about what, when).",
+                  "2. Write down exactly what you said to yourself then — “I am not as good as them”, “I knew I couldn’t”.",
+                  "3. Under it, rewrite “much more abounded” from Romans 5:15 in your own words. For example: “grace has come further than my mistake.”",
+                  "4. Choose one thing to do this week at the moment comparison starts. (Turn the notification off, close the screen and get a glass of water, message a friend first…)"
+              ],
+              "mission": "Once a day this week, before you open social media, stop for ten seconds and say: “I am comparing again. And grace is still overflowing today.” Then do one small thing instead of comparing — one real message to a friend rather than a like."
+          },
+          "prayer": "God, today I was measuring myself against other people’s marks and photos, and then I sat down small and did nothing. But today’s verse says that where death spread through one man’s trespass, the gift by the grace of the one man, Jesus Christ, overflowed much more. Help me see that what I have received is a gift, not my own achievement, and move me from the comparison shelf to the grace shelf. As I notice the overflow, make my heart lighter — and let that lighter heart put a hand out to the friend beside me. In Jesus’ name, amen.",
+          "tips": [
+              "Comparison hurts everyone. Do not say “why are you comparing yourself”; start with “that can happen — me too”.",
+              "If looks or marks come up, do not advise; receive it with “I see.” A student badly worn down by social comparison should be pointed to a school counsellor or the minister afterwards.",
+              "The question “so should I cut it all off?” always comes. Answer: “Not to remove comparison, but to give the place it has taken back to grace.”",
+              "If phones are not allowed in the room, change the opening activity to “one thing someone said last week that made me small”.",
+              "You need: paper and pens. Short on time? Questions 1 and 3, the first two paragraphs, and item 3 are enough.",
+              "Print the “One-page family summary” below and send it home. Tell parents first that it is a three-minute conversation, not homework checking."
+          ],
+          "family": {
+              "heading": "One-page family summary · three minutes together",
+              "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+              "points": [
+                  "1) Read together (30 seconds) — take turns reading Romans 5:15 aloud. If it is hard for your child, you read it and they repeat “abounded”.",
+                  "2) One question (1 minute) — parent: “Who have you been comparing yourself with lately? How does it feel?” When they answer, do not advise; receive it with “I see.”",
+                  "3) Say it together (1 minute) — say “grace is bigger than my mistake” together, then each share the sentence that made you small today and the sentence you put in its place.",
+                  "4) This week’s promise (30 seconds) — ten seconds of stopping before opening social media, and once a day saying to each other: “you are better than you think you are.” Make that the family rule."
+              ],
+              "note": "For parents — this is not a lecture. If you go first with “I look at my friends’ posts and feel small too”, they will talk far more easily. And start with “how did you feel today?” rather than “what did you get?”"
+          },
+          "root": {
+              "heading": "Where this lesson comes from",
+              "body": "This lesson unpacks the Sunday message “The Gift of Christ That Surpasses Adam’s Trespass” (1 November 2026, Romans 5:15) for the youth class. The gospel contrast — death spreading through one man’s trespass, while the gift by the grace of the one man, Jesus Christ, abounded much more to the many — is carried into the marks, looks and social media comparison a teenager meets every day. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+          }
+      }
   }
 ];

@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "verse")
 SITE = "https://dailybible.uk"
-TODAY = "2026-12-11"
+TODAY = "2026-12-12"
 
 
 # ------------------------------------------------------------------ sources
@@ -64,6 +64,7 @@ def nav(active):
         ("/wallpapers", "navWallpapers", "Wallpapers"),
         ("/community", "navCommunity", "Community"),
         ("/lanterns", "navLanterns", "Lantern Room"),
+        ("/postcards", "navPostcards", "Postcards"),
         ("/sunday-school", "navSundaySchool", "Sunday School"),
         ("/chat", "navPaulAI", "Paul AI"),
         ("/blog", "navBlog", "Blog"),
@@ -95,6 +96,7 @@ FOOTER = """    <footer role="contentinfo">
         <div class="container">
             <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
             <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
+                <a href="/postcards" data-i18n="navPostcards">Postcards</a>
                 <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                 <a href="/verse/" data-i18n="navVerses">Verses</a>
@@ -187,11 +189,11 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7.0">
+    <link rel="stylesheet" href="/style.css?v=7.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 %s
 %s
-    <script src="/lang.js?v=6.6"></script>
+    <script src="/lang.js?v=6.7"></script>
     <script src="/a11y.js?v=1.6" defer></script>
 </head>""" % (e(title), e(description), e(canonical), e(canonical), e(title), e(description),
                e(og_image), e(title), e(description), ANALYTICS, extra_head, BILINGUAL_BOOT)
