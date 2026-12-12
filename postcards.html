@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.1">
+    <link rel="stylesheet" href="style.css?v=7.2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <script type="application/ld+json">
@@ -241,7 +241,7 @@
 
     <div id="dv-toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="postcards-data.js?v=1.0"></script>
+    <script src="postcards-data.js?v=1.1"></script>
     <script>
     (function () {
         'use strict';
@@ -308,7 +308,7 @@
             photo.className = 'pc-photo';
             var img = document.createElement('img');
             img.src = card.image;
-            img.alt = pick(card.name, card.nameKo) + ' — ' + card.place;
+            img.alt = pick(card.name, card.nameKo) + ' — ' + pick(card.place, card.placeKo || card.place);
             img.loading = 'lazy';
             img.width = 1200; img.height = 675;
             photo.appendChild(img);
@@ -374,7 +374,7 @@
 
             var born = document.createElement('p');
             born.className = 'pc-born';
-            born.textContent = card.place + '  ·  dailybible.uk';
+            born.textContent = pick(card.place, card.placeKo || card.place) + '  ·  dailybible.uk';
 
             body.appendChild(verseBox);
             body.appendChild(msg);
@@ -403,7 +403,7 @@
                 btn.className = 'pc-pick';
                 btn.setAttribute('data-card', card.id);
                 btn.setAttribute('aria-pressed', card.id === state.card ? 'true' : 'false');
-                btn.setAttribute('aria-label', pick(card.name, card.nameKo) + ' — ' + card.place);
+                btn.setAttribute('aria-label', pick(card.name, card.nameKo) + ' — ' + pick(card.place, card.placeKo || card.place));
                 var im = document.createElement('img');
                 im.src = card.thumb;
                 im.alt = '';

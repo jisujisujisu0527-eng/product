@@ -17,7 +17,8 @@ window.POSTCARD_CARDS = [
     "thumb": "/images/postcards/london-rain-thumb.jpg",
     "name": "Rain on the window",
     "nameKo": "비 내리는 런던 창가",
-    "place": "London · 런던"
+    "place": "London",
+    "placeKo": "런던"
   },
   {
     "id": "thames-lanterns",
@@ -25,7 +26,8 @@ window.POSTCARD_CARDS = [
     "thumb": "/images/postcards/thames-lanterns-thumb.jpg",
     "name": "Lanterns on the Thames",
     "nameKo": "템스강의 등불",
-    "place": "London · 런던"
+    "place": "London",
+    "placeKo": "런던"
   },
   {
     "id": "bench-light",
@@ -33,7 +35,8 @@ window.POSTCARD_CARDS = [
     "thumb": "/images/postcards/bench-light-thumb.jpg",
     "name": "A lamp on a wet bench",
     "nameKo": "비 그친 벤치의 등불",
-    "place": "Cotswolds · 코츠월드"
+    "place": "Cotswolds",
+    "placeKo": "코츠월드"
   },
   {
     "id": "sunset-window",
@@ -41,7 +44,8 @@ window.POSTCARD_CARDS = [
     "thumb": "/images/postcards/sunset-window-thumb.jpg",
     "name": "Light at the window",
     "nameKo": "창가의 저녁 빛",
-    "place": "Manchester · 맨체스터"
+    "place": "Manchester",
+    "placeKo": "맨체스터"
   }
 ];
 
