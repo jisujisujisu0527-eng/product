@@ -2238,7 +2238,7 @@ dialog.ln-dialog::backdrop { background: rgba(8, 12, 22, 0.72); }
     background: none; border: 2px solid #e7ddc9; border-radius: 12px; cursor: pointer;
     color: var(--text-main); font: inherit; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.pc-pick img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.pc-pick img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
 .pc-pick-label { font-size: 0.72rem; line-height: 1.35; text-align: center; padding: 0 2px 4px; }
 .pc-pick:hover { transform: translateY(-2px); }
 .pc-pick[aria-pressed="true"] { border-color: var(--accent-color); box-shadow: 0 8px 20px rgba(176, 137, 104, 0.24); }
