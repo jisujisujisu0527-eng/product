@@ -2300,13 +2300,13 @@ dialog.ln-dialog::backdrop { background: rgba(8, 12, 22, 0.72); }
     text-shadow: 0 0 4px rgba(255, 255, 255, 0.55);
 }
 .pc-postmark-circle {
-    width: 66px; height: 66px; border: 2px solid currentColor; border-radius: 50%;
+    width: 72px; height: 72px; border: 2px solid currentColor; border-radius: 50%;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-family: 'EB Garamond', serif; font-size: 0.52rem; font-weight: 600;
     letter-spacing: 0.1em; line-height: 1.42; background: rgba(255, 253, 246, 0.16);
 }
-.pc-postmark-mid { font-size: 0.44rem; letter-spacing: 0.02em; }
-.pc-postmark-low { font-size: 0.44rem; letter-spacing: 0.16em; }
+.pc-postmark-mid { font-size: 0.37rem; letter-spacing: 0; }
+.pc-postmark-low { font-size: 0.4rem; letter-spacing: 0.14em; }
 .pc-postmark-waves {
     width: 46px; height: 30px; border-radius: 2px; opacity: 0.75;
     background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 6px);
