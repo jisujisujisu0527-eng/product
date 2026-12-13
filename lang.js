@@ -583,7 +583,7 @@ const translations = {
     // 15) 그림 활동지 (어느 본문에나)
     ssWsCta: "🖍️ 그림 활동지 바로 인쇄",
     ssWsTitle: "🖍️ 바로 인쇄하는 그림 활동지 (저잉크 · 무료)",
-    ssWsSub: "유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 5:15)에 맞춰 만든 ‘넘치는 은혜’ 활동지입니다.",
+    ssWsSub: "유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 6:2)에 맞춰 만든 ‘새 사람’ 활동지입니다.",
     ssWsStoryTitle: "오늘의 말씀 그림일기형",
     ssWsStoryDesc: "큰 그림 칸에 오늘 들은 설교를 그림으로 그리고, 마음에 남은 말씀과 배운 점을 한 줄씩 적어요. 본문이 무엇이든 그대로 쓸 수 있어요.",
     ssWsPromiseTitle: "실천 열매 나무형",
@@ -1202,7 +1202,7 @@ const translations = {
     // 15) Picture worksheets (any passage)
     ssWsCta: "🖍️ Print a picture worksheet",
     ssWsTitle: "🖍️ Picture worksheets you can print right now (low ink · free)",
-    ssWsSub: "Sheets for preschool and primary children to write, draw and colour. White background and line art only, so they are light on ink. Two are generic and fit any sermon or passage; the sheet at the front is made for this week’s passage, Romans 5:15 — grace that overflows past the fall.",
+    ssWsSub: "Sheets for preschool and primary children to write, draw and colour. White background and line art only, so they are light on ink. Two are generic and fit any sermon or passage; the sheet at the front is made for this week’s passage, Romans 6:2 — the new person who has died to sin.",
     ssWsStoryTitle: "Today’s Word picture diary",
     ssWsStoryDesc: "Draw today’s sermon in the big frame, then write the verse that stayed with you and one line on what you learned. Fits any passage, any week.",
     ssWsPromiseTitle: "Fruit of action tree",
