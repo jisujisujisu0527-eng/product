@@ -1570,5 +1570,159 @@ window.SUNDAY_LESSONS = [
               "body": "This lesson unpacks the Sunday message “The Gift of Christ That Surpasses Adam’s Trespass” (1 November 2026, Romans 5:15) for the youth class. The gospel contrast — death spreading through one man’s trespass, while the gift by the grace of the one man, Jesus Christ, abounded much more to the many — is carried into the marks, looks and social media comparison a teenager meets every day. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
           }
       }
+  },
+{
+  "id": "seed-romans-6-2",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🌱",
+  "minutes": 35,
+  "passage": "Romans 6:2",
+  "passageKo": "로마서 6:2",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13, 로마서 6:2)",
+  "ko": {
+    "title": "끊고 싶은데 또 반복될 때 — 나는 이미 죄에 대하여 죽었어요",
+    "subtitle": "쇼츠·게임·단톡방 뒷담화, 참으려 해도 또 넘어질 때 로마서 6:2가 말하는 것",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "그럴 수 없느니라 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요",
+    "verseRef": "로마서 6:2 (개역한글)",
+    "intro": {
+      "heading": "도입 · 오늘 또 반복한 것",
+      "questions": [
+        "요즘 ‘이건 끊어야지’ 하면서도 자꾸 반복하게 되는 것이 있나요? (쇼츠, 게임, 야식, 늦잠, 뒷담화…)",
+        "그 일을 하고 나서 기분이 어떻게 되나요? 하기 전과 하고 난 뒤가 다른가요?",
+        "‘나는 의지가 약해서’라고 스스로에게 말한 적 있나요? 그 말을 들으면 더 잘하게 되나요, 더 안 되게 되나요?",
+        "참으려고만 하면 왜 오래 못 갈까요?"
+      ],
+      "activity": "종이에 ‘내가 끊고 싶은 습관 하나’를 적고, 그 옆에 ‘그 습관이 나에게 하는 말’을 적습니다. 예: “하루쯤이야”, “너는 원래 안 돼”. 접어서 주머니에 넣고 수업 끝에 다시 꺼냅니다. 누구에게도 보여 주지 않아도 된다고 먼저 알려 주세요."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "로마서 6장은 “은혜를 더 받으려고 죄에 머물러 있으면 되지 않느냐”는 질문에서 시작합니다. 바울의 대답이 2절입니다. “그럴 수 없느니라 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요.”",
+        "여기서 ‘죽었다’는 기분이 아니라 신분입니다. 그리스도와 함께 죄에 대하여 죽었다는 것, 곧 죄가 나를 주인으로 부릴 권리를 이미 잃었다는 뜻입니다. 죽은 사람은 끌려가지 않습니다.",
+        "그래서 오늘의 싸움은 ‘죄를 참아 내는 싸움’이 아니라 ‘이미 죽은 것을 다시 주인으로 모셔 오지 않는 싸움’입니다. 참는 힘은 내 의지에서 나오지만, 신분에서 나오는 힘은 다릅니다.",
+        "물론 신분이 바뀌었다고 습관이 하루아침에 사라지지는 않습니다. 그러나 순서가 달라집니다. ‘잘해야 사랑받는다’가 아니라 ‘사랑받는 사람이니까 다시 일어난다’입니다."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 참는 것보다 먼저 끝난 것이 있습니다",
+      "paragraphs": [
+        "밤 열두 시, 내일 아침 시험이 있는데도 쇼츠를 넘기고 있는 자신을 발견합니다. “딱 하나만”이 서른 개가 됩니다. 화면을 끄고 나면 후회가 밀려옵니다.",
+        "단톡방에 누군가를 흉보는 말이 올라옵니다. 별생각 없이 웃는 이모지를 눌렀는데, 나중에 그 친구도 그 방에 있다는 것을 알게 됩니다. 지우고 싶지만 이미 지나갔습니다.",
+        "우리는 이런 순간마다 “다음엔 참아야지” 하고 다짐합니다. 그런데 그 다짐은 대개 나를 더 지치게 만듭니다. 다짐이 깨질 때마다 “역시 나는 안 돼”가 조금씩 쌓이기 때문입니다.",
+        "바울은 다른 곳에서 시작합니다. “죄에 대하여 죽은 우리.” 먼저 신분을 말합니다. 참는 것보다 먼저, 이미 끝난 것이 있다는 것입니다. 죄가 내 이름을 부를 권리가 그리스도 안에서 이미 끊어졌습니다.",
+        "그래서 오늘 우리가 할 일은 더 세게 참는 것이 아니라, 내가 누구인지 다시 떠올리는 것입니다. “나는 그 습관이 아니야. 나는 이미 예수님과 함께 그 자리에서 내려왔어.” 그렇게 떠올릴 때, 끊는 힘은 내 의지가 아니라 내 신분에서 옵니다."
+      ],
+      "echo": "“참는 것보다 먼저, 이미 끝난 것이 있어요.” — 로마서 6:2를 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 내가 끊고 싶은 습관 하나를 구체적으로 적어 보세요. (언제, 어디서, 무엇을)",
+        "② 그 습관이 나에게 하는 말을 그대로 적어 보세요. (“하루쯤이야”, “너는 원래 안 돼”)",
+        "③ 로마서 6:2의 ‘죄에 대하여 죽은 우리’를 내 말로 다시 써 보세요. 예: “나는 그 습관이 부르면 따라가는 사람이 아니야.”",
+        "④ 그 습관이 시작되려는 순간에 할 한 가지 행동을 정해 보세요. (폰을 거실에 두기, 물 한 잔 마시고 10초 세기, 친구에게 먼저 안부 보내기)"
+      ],
+      "mission": "이번 주, 끊고 싶은 습관이 시작되려는 순간 10초 멈추고 이렇게 말해 보세요. “나는 이미 이 자리에서 죽었어. 이건 내 주인이 아니야.” 그리고 그 10초에 할 작은 행동 하나를 미리 정해 두세요. 넘어지는 날에는 ‘역시 안 돼’ 대신 ‘나는 아직 배우는 중이야’라고 말해 보세요."
+    },
+    "prayer": "하나님, 저는 끊어야지 하면서도 오늘 또 같은 자리에서 넘어졌습니다. 그리고 “역시 나는 안 돼”라고 저를 정해 버렸습니다. 오늘 말씀은 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살겠느냐고 말합니다. 제가 참는 힘이 약해서가 아니라, 이미 예수님과 함께 죄에 대하여 죽었다는 것을 잊고 살았음을 고백합니다. 제 신분을 다시 알게 하시고, 습관이 나를 부를 때 그 목소리보다 더 크게 주님의 말씀을 듣게 하소서. 넘어지는 날에도 신분은 그대로임을 기억하게 하시고, 내일 다시 일어날 작은 용기를 주소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "습관 이야기에 죄책감을 더하지 마세요. “왜 또 그랬어”보다 “그럴 수 있어, 우리 같이 보자”가 먼저입니다.",
+      "게임·쇼츠·도박·음란물 중독이 의심되는 학생은 혼내지 말고 담임 목사님이나 전문 상담으로 연결해 주세요. 이 공과는 치료를 대신하지 않습니다.",
+      "“그럼 참지 말라는 거예요?”라는 질문이 꼭 나옵니다. “참는 게 아니라, 이미 죽은 사람처럼 사는 것”이라고 답해 주세요. 의지 훈련이 아니라 신분 회복입니다.",
+      "신분 이야기가 ‘완벽해야 한다’는 압박으로 들리지 않도록, 넘어져도 신분은 그대로라고 분명히 말해 주세요.",
+      "휴대폰을 걷는 반이면 도입 활동을 ‘지난주에 나를 이긴 습관 종이에 적기’로 바꿔도 됩니다.",
+      "준비물: 종이, 필기도구(선택: 봉투). 시간이 짧으면 도입 질문 1·3번, 본문 2·3문단, 활동지 ③④번만 해도 됩니다.",
+      "아래 “가정용 1장 요약”은 그대로 인쇄해 가정에 보내 주세요. 부모님께는 ‘숙제 검사’가 아니라 ‘3분 나눔’이라고 먼저 설명해 주시면 좋습니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:2를 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 아이는 “죄에 대하여 죽은 우리”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “요즘 끊고 싶은데 자꾸 반복되는 게 있어? 그때 기분이 어때?” 아이가 말하면 조언하지 말고 “그랬구나”로만 받아 줍니다.",
+        "③ 함께 말하기 (1분) — “나는 그 습관이 아니야”를 함께 말해 보고, 오늘 스스로에게 했던 가장 아픈 말과 그것을 바꾼 문장을 하나씩 나눕니다.",
+        "④ 이번 주 약속 (30초) — 끊고 싶은 습관이 시작되려는 순간 10초 멈추고, 서로에게 “너는 네가 생각하는 그 사람이 아니야”라고 말해 주기를 가족 규칙으로 정합니다."
+      ],
+      "note": "부모님께 — 이 나눔은 훈계 시간이 아닙니다. 부모가 먼저 “나도 요즘 밤에 폰을 놓지 못해”라고 말해 주면 아이가 훨씬 편하게 이야기합니다. 아이의 습관을 ‘네가 의지가 약해서’로 설명하지 말고 “우리 같이 10초 멈춰 보자”로 같이 서 주세요."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」(로마서 6:2)를 중고등부 눈높이로 풀었습니다. 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살겠느냐는 바울의 말을, 청소년이 매일 만나는 반복되는 습관과 유혹의 자리로 옮겼습니다. 참는 것보다 먼저 이미 죽은 신분을 붙드는 것이 이 공과의 중심입니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "When the habit comes back — I have already died to sin",
+    "subtitle": "Shorts, games and group-chat gossip: what Romans 6:2 says when trying harder keeps failing",
+    "audience": "Youth, ages 14–19 · 35 minutes",
+    "verse": "May it never be! We who died to sin, how could we live in it any longer?",
+    "verseRef": "Romans 6:2 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening — the thing you did again today",
+      "questions": [
+        "What is the thing you keep saying you will stop, and then do again? (Shorts, games, late-night snacks, lying in, talking about people…)",
+        "How do you feel afterwards? Is it different from how you felt before?",
+        "Have you ever told yourself “I have no willpower”? Does that sentence help you or sink you?",
+        "Why does holding on by sheer effort never last very long?"
+      ],
+      "activity": "On a sheet of paper, write one habit you want to stop, and beside it what that habit says to you — “just today”, “you were never going to manage it”. Fold it and put it in your pocket; take it out again at the end. Tell them first that nobody has to show anyone their paper."
+    },
+    "word": {
+      "heading": "Today’s word",
+      "explain": [
+        "Romans 6 opens with a question: if grace abounds, should we stay in sin to get more of it? Paul’s answer is verse 2: “May it never be! We who died to sin, how could we live in it any longer?”",
+        "“Died” here is not a feeling but a status. To have died to sin with Christ means sin has already lost the right to call itself your master. A dead person is not dragged along.",
+        "So today’s fight is not the fight to hold sin off by force; it is the fight not to carry something already dead back in as your master. Holding on draws on my willpower; a status draws on something else.",
+        "Of course a change of status does not delete a habit overnight. But the order changes: not “be good and then you will be loved”, but “you are loved, so you get up again”."
+      ]
+    },
+    "story": {
+      "heading": "The story — something finished before the trying",
+      "paragraphs": [
+        "It is midnight, there is a test in the morning, and you find yourself still scrolling. “Just one more” becomes thirty. You put the phone down and the regret arrives.",
+        "In the group chat, someone starts on a classmate. You tap the laughing emoji without thinking. Later you learn that the classmate is in that chat too. You want to delete it; it has already gone.",
+        "Every time, we promise: “next time I will hold back.” That promise usually wears us out, because every time it breaks, another line of “I knew I was useless” gets written.",
+        "Paul starts somewhere else: “we who died to sin”. The status comes first. Before the holding on, something is already finished. Sin’s right to call your name was cut off in Christ.",
+        "So today’s work is not to hold on harder. It is to remember who you are. “I am not that habit. I have already come down from that place with Jesus.” When you remember that, the strength to stop comes from your status, not from your willpower."
+      ],
+      "echo": "“Before the holding on, something is already finished.” — Romans 6:2 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Name one habit you want to stop — specifically (when, where, what).",
+        "2. Write down exactly what that habit says to you. (“Just today”, “you never could.”)",
+        "3. Rewrite “we who died to sin” from Romans 6:2 in your own words. For example: “I am not the kind of person who follows when that habit calls.”",
+        "4. Choose one small action for the moment the habit starts. (Leave the phone in another room, drink a glass of water and count to ten, message a friend first.)"
+      ],
+      "mission": "This week, at the moment the habit starts, stop for ten seconds and say: “I have already died to this place. It is not my master.” Decide beforehand the small action you will take in those ten seconds. On a day you fall, say “I am still learning” instead of “I knew it”."
+    },
+    "prayer": "God, I said I would stop and I fell in the same place again today — and then I wrote myself off: “I knew I was useless.” Today’s verse says that we who died to sin cannot go on living in it. I confess that I had forgotten I already died to sin with Jesus; it was never only about my willpower. Teach me my status again. When the habit calls, let me hear your word more loudly than its voice. Remind me that on the days I fall, my status has not changed, and give me the small courage to get up tomorrow. In Jesus’ name, amen.",
+    "tips": [
+      "Do not add shame to the habit conversation. “That can happen — let us look at it together” comes before “why did you do it again”.",
+      "If you suspect addiction (gaming, shorts, gambling, pornography), do not discipline the student; point them to the minister or a professional counsellor. This lesson does not replace treatment.",
+      "The question “so should I just stop trying?” always comes. Answer: “Not stop trying — live as someone who has already died to it.” It is the recovery of a status, not willpower training.",
+      "Make sure the status language does not land as “you must be perfect”. Say plainly that the status stays the same on the days they fall.",
+      "If phones are collected in your group, change the opening activity to “write down one habit that beat me last week”.",
+      "You need: paper and pens (optionally an envelope). Short on time? Questions 1 and 3, paragraphs 2 and 3, and items 3 and 4 are enough.",
+      "Print the “One-page family summary” below and send it home. Tell parents first that it is a three-minute conversation, not homework checking."
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:2 aloud. If it is hard for your child, you read it and they repeat “we who died to sin”.",
+        "2) One question (1 minute) — parent: “Is there something you want to stop but keep doing? How does it feel?” When they answer, do not advise; receive it with “I see.”",
+        "3) Say it together (1 minute) — say “I am not that habit” together, then each share the hardest sentence you said to yourself today and the sentence you put in its place.",
+        "4) This week’s promise (30 seconds) — ten seconds of stopping when the habit begins, and saying to each other “you are not the person you think you are.” Make that the family rule."
+      ],
+      "note": "For parents — this is not a lecture. If you go first with “I find it hard to put my phone down at night too”, they will talk far more easily. Do not explain their habit as “you have no willpower”; stand with them: “let us both stop for ten seconds.”"
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson unpacks the Sunday message “Died to Sin” (13 December 2026, Romans 6:2) for the youth class. Paul’s question — we who died to sin, how could we live in it any longer? — is carried into the habits and temptations a teenager meets every week. What this lesson holds on to is not holding on harder, but a status that is already finished. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
   }
+}
 ];

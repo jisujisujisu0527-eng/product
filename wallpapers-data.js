@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "died-to-sin",
+    "file": "/assets/wallpapers/died-to-sin.jpg",
+    "thumb": "/assets/wallpapers/thumbs/died-to-sin.jpg",
+    "ref": "Romans 6:2",
+    "refKo": "로마서 6:2",
+    "verse": "May it never be! We who died to sin, how could we live in it any longer?",
+    "verseKo": "그럴 수 없느니라 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요",
+    "versePage": "/verse/romans-6-2",
+    "title": "Sin no longer gets to name you",
+    "titleKo": "죄는 이제 내 주인이 아니에요",
+    "mood": "grateful",
+    "added": "2026-12-13"
+  },
+  {
     "id": "overflowing-grace",
     "file": "/assets/wallpapers/overflowing-grace.jpg",
     "thumb": "/assets/wallpapers/thumbs/overflowing-grace.jpg",

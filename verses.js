@@ -527,6 +527,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:2",
+    "refKo": "로마서 6:2",
+    "text": "May it never be! We who died to sin, how could we live in it any longer?",
+    "textKo": "그럴 수 없느니라 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요",
+    "reflection": "You are not asked to keep patching up the old self. You were given a new one.",
+    "reflectionKo": "옛 사람을 조금씩 고치는 게 아니라, 이미 새 사람이 되었어요.",
+    "prayer": "Lord, when sin calls me back to the old life, remind me that I have already died to it with you. Amen.",
+    "prayerKo": "주님, 죄가 옛 삶으로 부를 때 저는 이미 주님과 함께 죄에 대하여 죽었다는 것을 기억하게 하소서. 아멘.",
+    "moods": [
+      "grateful",
+      "anxious"
+    ]
+  },
+  {
     "ref": "Hebrews 13:8",
     "refKo": "히브리서 13:8",
     "text": "Jesus Christ is the same yesterday, today, and forever.",

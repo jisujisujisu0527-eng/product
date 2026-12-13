@@ -27,7 +27,7 @@ THUMBS = os.path.join(OUT, "thumbs")
 FONT_DIR = os.path.join(WORK, "fonts")
 
 SERIF = os.path.join(FONT_DIR, "EBGaramond.ttf")
-KO = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.otf"
+KO = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
 
 INK = (58, 46, 34)
 MUTED = (124, 105, 80)
@@ -500,6 +500,64 @@ def build_overflowing_grace():
     return img
 
 
+def build_died_to_sin():
+    # The blog artwork of the day (the rainy London window at dusk again, the lamp,
+    # the open Bible and the cuppa). Mounted as a print on cream paper like the
+    # other verse wallpapers. Romans 6:2 is short, so the verse gets a little more
+    # air and the reflection carries the weight underneath it.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-13-romans6-2.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 300
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 50)
+    f_en = font(SERIF, 32)
+    f_reflect = font(KO, 38)
+    f_reflect_en = font(SERIF, 28)
+
+    draw_tracked(img, 226, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 92, [("ROMANS 6:2 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 6:2", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 10,
+                   "\uadf8\ub7f4 \uc218 \uc5c6\ub290\ub2c8\ub77c \uc8c4\uc5d0 \ub300\ud558\uc5ec \uc8fd\uc740 \uc6b0\ub9ac\uac00\n"
+                   "\uc5b4\uc9dc \uadf8 \uac00\uc6b4\ub370 \ub354 \uc0b4\ub9ac\uc694",
+                   f_ko, INK, 960, 1.55)
+    y = draw_block(img, y + 22,
+                   "May it never be! We who died to sin,\nhow could we live in it any longer?",
+                   f_en, MUTED, 880, 1.42)
+
+    rule(img, 1378, 150)
+    y = draw_block(img, 1436, "\uc8c4\ub294 \uc774\uc81c \ub0b4 \uc8fc\uc778\uc774 \uc544\ub2c8\uc5d0\uc694.",
+                   f_reflect, (138, 116, 88), 900, 1.5)
+    draw_block(img, y + 10, "Sin no longer gets to tell me who I am.",
+               f_reflect_en, (150, 128, 100), 820, 1.45)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -520,6 +578,7 @@ def main():
         (build_reign_in_life, "reign-in-life.jpg"),
         (build_grace_gift, "grace-gift.jpg"),
         (build_overflowing_grace, "overflowing-grace.jpg"),
+        (build_died_to_sin, "died-to-sin.jpg"),
     ):
         save(build(), name)
 

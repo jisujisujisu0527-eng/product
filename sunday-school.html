@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.4">
+    <link rel="stylesheet" href="style.css?v=7.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data -->
@@ -77,9 +77,9 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=6.7"></script>
+    <script src="lang.js?v=6.8"></script>
     <script src="a11y.js?v=1.6" defer></script>
-    <script src="sunday-school-data.js?v=10"></script>
+    <script src="sunday-school-data.js?v=11"></script>
 </head>
 
 <body>
@@ -92,6 +92,7 @@
                     <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
                     <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                     <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
+                    <li><a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a></li>
                     <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
                     <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
@@ -139,7 +140,7 @@
             <!-- Live numbers; filled from /api/lessons -->
             <section class="hub-stats" aria-label="Sharing numbers" data-i18n-aria-label="aSharingNumbers">
                 <div class="hub-stat">
-                    <span class="hub-stat-number" id="statLessons">12</span>
+                    <span class="hub-stat-number" id="statLessons">13</span>
                     <span class="hub-stat-label" data-i18n="ssStatLessons">Lessons shared</span>
                 </div>
                 <div class="hub-stat">
@@ -155,7 +156,7 @@
             <!-- What this place is (and is not) -->
             <section class="card hub-note" aria-labelledby="hub-note-title">
                 <h2 id="hub-note-title" data-i18n="ssNoteTitle">What is this place?</h2>
-                <p data-i18n="ssNoteBody">개신교 성경 말씀을 중심으로 한 건전한 주일학교 교안을 나누는 공간입니다. 성경 본문은 퍼블릭 도메인(개역한글 · World English Bible)이라 저작권 걱정 없이 인쇄하고 나눌 수 있습니다. 기본 교안 8편은 중고등부에 있고, 최근 주일예배 말씀을 청소년 눈높이로 풀었습니다. 유아부·초등부에는 아이들이 실제로 겪는 생활 문제를 나눔 질문으로 넣은 그림 활동지와 짧은 공과를 두었습니다. 이단·사이비 자료, 특정 교단을 공격하는 글, 정치·논쟁을 부추기는 글은 올리지 않습니다.</p>
+                <p data-i18n="ssNoteBody">개신교 성경 말씀을 중심으로 한 건전한 주일학교 교안을 나누는 공간입니다. 성경 본문은 퍼블릭 도메인(개역한글 · World English Bible)이라 저작권 걱정 없이 인쇄하고 나눌 수 있습니다. 기본 교안 9편은 중고등부에 있고, 최근 주일예배 말씀을 청소년 눈높이로 풀었습니다. 유아부·초등부에는 아이들이 실제로 겪는 생활 문제를 나눔 질문으로 넣은 그림 활동지와 짧은 공과를 두었습니다. 이단·사이비 자료, 특정 교단을 공격하는 글, 정치·논쟁을 부추기는 글은 올리지 않습니다.</p>
             </section>
 
             <!-- Lessons by department + picture worksheets for the youngest -->
@@ -180,10 +181,30 @@
                 <section id="worksheet-list" class="ws-shelf" aria-labelledby="ws-list-title">
                     <div class="ws-shelf-head">
                         <h3 id="ws-list-title" class="classic-serif ws-shelf-title" data-i18n="ssWsTitle">🖍️ 바로 인쇄하는 그림 활동지 (저잉크 · 무료)</h3>
-                        <p data-i18n="ssWsSub">유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 5:15)에 맞춰 만든 ‘넘치는 은혜’ 활동지입니다.</p>
+                        <p data-i18n="ssWsSub">유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 6:2)에 맞춰 만든 ‘새 사람’ 활동지입니다.</p>
                     </div>
 
                     <div class="ws-grid">
+                        <article class="ws-card">
+                            <a class="ws-thumb" href="/images/worksheets/worksheet-8-died-to-sin.png" target="_blank" rel="noopener" aria-label="활동지 원본 크기로 열기 / Open the full-size worksheet">
+                                <img src="/images/worksheets/worksheet-8-died-to-sin-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="나는 예수님과 함께 새 사람이 되었어요 활동지 미리보기 / A new person in Jesus worksheet preview">
+                            </a>
+                            <div class="ws-body">
+                                <div class="lesson-badges">
+                                    <span class="lesson-badge badge-seed" data-i18n="ssWsBadgeAge">유아부 · 초등부</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeInk">저잉크</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeDiedToSin">로마서 6:2</span>
+                                </div>
+                                <h4 class="ws-card-title" data-i18n="ssWsDiedTitle">나는 예수님과 함께 새 사람이 되었어요! (로마서 6:2)</h4>
+                                <p class="ws-card-desc" data-i18n="ssWsDiedDesc">로마서 6:2 · 끊고 싶은 습관을 다루는 활동지 — 진흙탕에 벗어 둔 낡은 옷을 뒤로하고, 나비와 등불이 있는 밝은 길로 걸어가는 아이가 그려져 있어요. 아래 두 칸에 내가 끊고 싶은 나쁜 습관과 오늘 새로 시작할 좋은 습관을 적어요.</p>
+                                <p class="ws-tip" data-i18n="ssWsDiedTip">💡 나눔 질문 — ① 끊고 싶은 나쁜 습관이 있나요? ② 그 습관을 하고 나면 기분이 어때요? ③ 오늘 새로 시작할 좋은 습관 하나를 정해 볼까요? 교사 팁: “죄에 대하여 죽은 우리가 어찌 그 가운데 더 살겠어요?”라고 로마서 6:2를 아이들 말로 읽어 주세요. 진흙탕 옆 낡은 옷은 ‘예수님이 벗겨 주신 옛 나’라고 설명해 주시고, 참으라고만 하지 말고 “나는 그 습관이 아니야”라고 새 이름을 말해 보게 해 주세요. 낡은 옷을 색칠해 지워 보게 해도 좋아요.</p>
+                                <div class="ws-actions">
+                                    <button type="button" class="primary-btn ws-print" data-worksheet-print="/images/worksheets/worksheet-8-died-to-sin.png" data-i18n="ssWsPrint">🖨️ 인쇄하기</button>
+                                    <a class="btn-outline ws-save" href="/images/worksheets/worksheet-8-died-to-sin.png" download="dailybible-worksheet-died-to-sin.png" data-i18n="ssWsSave">⬇️ 이미지 저장</a>
+                                </div>
+                            </div>
+                        </article>
+
                         <article class="ws-card">
                             <a class="ws-thumb" href="/images/worksheets/worksheet-7-overflowing-grace.png" target="_blank" rel="noopener" aria-label="활동지 원본 크기로 열기 / Open the full-size worksheet">
                                 <img src="/images/worksheets/worksheet-7-overflowing-grace-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="내 실수보다 훨씬 큰 예수님의 은혜 활동지 미리보기 / Grace bigger than my mistake worksheet preview">
@@ -413,6 +434,7 @@
                 <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                 <a href="/verse/" data-i18n="navVerses">Verses</a>
+                <a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a>
                 <a href="/about" data-i18n="footerAbout">About Us</a>
                 <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
                 <a href="/terms" data-i18n="footerTerms">Terms &amp; Conditions</a>
@@ -426,6 +448,6 @@
         </div>
     </footer>
 
-    <script src="sunday-school.js?v=13"></script>
+    <script src="sunday-school.js?v=14"></script>
 </body>
 </html>

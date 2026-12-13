@@ -54,7 +54,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7.4">
+    <link rel="stylesheet" href="/style.css?v=7.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <script type="application/ld+json">
 {
@@ -111,7 +111,7 @@
       // the HTML, and CSS shows the one data-lang names.
       try { document.documentElement.dataset.lang = localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
     </script>
-    <script src="/lang.js?v=6.7"></script>
+    <script src="/lang.js?v=6.8"></script>
     <script src="/a11y.js?v=1.6" defer></script>
 </head>
 
@@ -125,6 +125,7 @@
                     <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
                     <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                     <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
+                    <li><a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a></li>
                     <li><a href="/verse/" class="active" data-i18n="navVerses">Verses</a></li>
                     <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
                     <li><a href="/community" data-i18n="navCommunity">Community</a></li>
@@ -189,13 +190,13 @@
                 <section class="vs-more" aria-labelledby="vs-more-title">
                     <h2 id="vs-more-title" data-i18n="vsRelated">Read next</h2>
                     <div class="vs-related">
+                    <a href="/verse/romans-6-2"><span class="r-ref"><span class="i18n-en">Romans 6:2</span><span class="i18n-ko">로마서 6:2</span></span><span class="r-text"><span class="i18n-en">You are not asked to keep patching up the old self. You were given a new one.</span><span class="i18n-ko">옛 사람을 조금씩 고치는 게 아니라, 이미 새 사람이 되었어요.</span></span></a>
                     <a href="/verse/hebrews-13-8"><span class="r-ref"><span class="i18n-en">Hebrews 13:8</span><span class="i18n-ko">히브리서 13:8</span></span><span class="r-text"><span class="i18n-en">Everything else changed this year. He did not.</span><span class="i18n-ko">올해 많은 것이 바뀌었지만 주님은 바뀌지 않으셨어요.</span></span></a>
                     <a href="/verse/zephaniah-3-17"><span class="r-ref"><span class="i18n-en">Zephaniah 3:17</span><span class="i18n-ko">스바냐 3:17</span></span><span class="r-text"><span class="i18n-en">He is not tapping his foot waiting for you; he is singing over you.</span><span class="i18n-ko">하나님은 조급하게 기다리지 않으세요. 오히려 당신을 두고 노래하십니다.</span></span></a>
-                    <a href="/verse/romans-6-1-2"><span class="r-ref"><span class="i18n-en">Romans 6:1-2</span><span class="i18n-ko">로마서 6:1-2</span></span><span class="r-text"><span class="i18n-en">Grace is not a door left open for tomorrow&#x27;s sin — it is the power that lets you walk out…</span><span class="i18n-ko">은혜는 내일 또 죄 지으려고 열어 둔 문이 아니라, 오늘 그 자리에서 걸어 나오게 하는 힘이에요.</span></span></a>
                     </div>
                     <nav class="vs-pager">
                         <a href="/verse/romans-8-38-39">← <span data-i18n="vsPrev">Previous verse</span> · <span class="i18n-en">Romans 8:38-39</span><span class="i18n-ko">로마서 8:38-39</span></a>
-                        <a class="pager-next" href="/verse/hebrews-13-8"><span data-i18n="vsNext">Next verse</span> · <span class="i18n-en">Hebrews 13:8</span><span class="i18n-ko">히브리서 13:8</span> →</a>
+                        <a class="pager-next" href="/verse/romans-6-2"><span data-i18n="vsNext">Next verse</span> · <span class="i18n-en">Romans 6:2</span><span class="i18n-ko">로마서 6:2</span> →</a>
                     </nav>
                     <p class="vs-pager"><a href="/verse/" data-i18n="vsAllVerses">See all verses</a></p>
                 </section>
@@ -209,6 +210,7 @@
             <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
                 <a href="/postcards" data-i18n="navPostcards">Postcards</a>
                 <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
+                <a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                 <a href="/verse/" data-i18n="navVerses">Verses</a>
                 <a href="/about" data-i18n="footerAbout">About Us</a>

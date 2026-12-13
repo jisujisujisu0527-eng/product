@@ -1,0 +1,461 @@
+/* dailybible.uk — the one-minute verse puzzle (/puzzle)
+   ------------------------------------------------------------------
+   Today's verse (the same rotation as daily-verse.js: dayNumber * 37) is broken
+   into word cards and shuffled. Tap the cards in order to rebuild the verse; a
+   minute is on the clock, and the reflection line from the verse page is kept
+   underneath when it is finished.
+
+   No dependencies. Reads verses.js (window.DAILY_VERSES) and lang.js
+   (window.BDB_I18N) when present, and falls back to the English text otherwise.
+   ES5 on purpose, like the rest of the site's scripts. */
+(function () {
+    'use strict';
+
+    var SITE = 'https://dailybible.uk';
+    var STEP = 37;            // same step as daily-verse.js, so the puzzle is today's verse
+    var SECONDS = 60;         // "a one-minute puzzle"
+    var STORE_KEY = 'pzDone';
+
+    var $ = function (id) { return document.getElementById(id); };
+    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+
+    function langNow() {
+        try { return localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) { return 'en'; }
+    }
+
+    function t(key, fallback) {
+        var dict = window.BDB_I18N && window.BDB_I18N[langNow()];
+        return (dict && dict[key]) || fallback || key;
+    }
+
+    function isoToday() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+
+    function dayNumber(date) {
+        var utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+        return Math.round((utc - Date.UTC(2020, 0, 1)) / 86400000);
+    }
+
+    function verseSlug(ref) {
+        return String(ref).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    var verses = function () {
+        return Array.isArray(window.DAILY_VERSES) ? window.DAILY_VERSES : [];
+    };
+
+    function todayIndex() {
+        var list = verses();
+        if (!list.length) return 0;
+        var raw = (dayNumber(new Date()) * STEP) % list.length;
+        return raw < 0 ? raw + list.length : raw;
+    }
+
+    /* ---------- small deterministic shuffle, so a refresh keeps the same cards ---------- */
+
+    function seedFrom(text) {
+        var h = 2166136261;
+        for (var i = 0; i < text.length; i++) {
+            h ^= text.charCodeAt(i);
+            h = (h * 16777619) >>> 0;
+        }
+        return h >>> 0;
+    }
+
+    function rng(seed) {
+        var s = seed >>> 0;
+        return function () {
+            s = (s + 0x6D2B79F5) >>> 0;
+            var x = s;
+            x = Math.imul(x ^ (x >>> 15), x | 1);
+            x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+            return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    function shuffled(n, seed) {
+        var arr = [];
+        for (var i = 0; i < n; i++) arr.push(i);
+        var rand = rng(seed);
+        for (var j = n - 1; j > 0; j--) {
+            var k = Math.floor(rand() * (j + 1));
+            var tmp = arr[j]; arr[j] = arr[k]; arr[k] = tmp;
+        }
+        return arr;
+    }
+
+    /* ---------- state ---------- */
+
+    var state = {
+        offset: 0,
+        verse: null,
+        tokens: [],
+        order: [],       // shuffled token ids, the order the cards sit in the bank
+        placed: [],      // token ids in the order the reader has tapped them
+        showWrong: false,
+        startedAt: 0,
+        timer: null,
+        finished: false,
+        result: null     // 'done' | 'timeout'
+    };
+
+    function textOf(v) {
+        return langNow() === 'ko' ? (v.textKo || v.text) : v.text;
+    }
+
+    function refOf(v) {
+        return langNow() === 'ko' ? (v.refKo || v.ref) : v.ref;
+    }
+
+    function reflectOf(v) {
+        return langNow() === 'ko' ? (v.reflectionKo || v.reflection) : v.reflection;
+    }
+
+    function tokensOf(v) {
+        return String(textOf(v)).trim().split(/\s+/).filter(function (w) { return w.length; });
+    }
+
+    /* A verse for the "another verse" button: walk forward from today's verse and
+       take the first one short enough to be fair in a minute. */
+    function pickVerse(offset) {
+        var list = verses();
+        if (!list.length) return null;
+        var base = todayIndex();
+        if (!offset) return list[base];
+        for (var step = 1; step < list.length; step++) {
+            var cand = list[(base + step * (offset > 0 ? 1 : -1) + list.length * 99) % list.length];
+            var count = String(langNow() === 'ko' ? (cand.textKo || cand.text) : cand.text)
+                .trim().split(/\s+/).length;
+            if (count >= 6 && count <= 18) {
+                if (offset === 1) return cand;
+                offset -= 1;
+            }
+        }
+        return list[(base + 1) % list.length];
+    }
+
+    /* ---------- rendering ---------- */
+
+    function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function renderSlots() {
+        var box = $('pz-slots');
+        if (!box) return;
+        box.innerHTML = '';
+        state.tokens.forEach(function (word, i) {
+            var id = state.placed[i];
+            if (id === undefined) {
+                var slot = el('span', 'pz-slot', '\u00a0');
+                slot.setAttribute('aria-hidden', 'true');
+                box.appendChild(slot);
+                return;
+            }
+            var card = el('button', 'pz-card pz-placed', state.tokens[id]);
+            card.type = 'button';
+            card.setAttribute('aria-label', t('pzRemoveAria', 'Take this word back') + ': ' + state.tokens[id]);
+            if ((state.finished || state.showWrong) && id !== i) card.className += ' is-bad';
+            card.addEventListener('click', function () {
+                if (state.finished) return;
+                state.showWrong = false;
+                state.placed.splice(i, 1);
+                renderAll();
+                setStatus('pzStart', 'The minute starts with your first tap.');
+            });
+            box.appendChild(card);
+        });
+    }
+
+    function renderBank() {
+        var box = $('pz-bank');
+        if (!box) return;
+        box.innerHTML = '';
+        state.order.forEach(function (id) {
+            if (state.placed.indexOf(id) !== -1) return;
+            var card = el('button', 'pz-card', state.tokens[id]);
+            card.type = 'button';
+            card.setAttribute('aria-label', t('pzPlaceAria', 'Place this word') + ': ' + state.tokens[id]);
+            card.addEventListener('click', function () { place(id); });
+            box.appendChild(card);
+        });
+    }
+
+    function renderCount() {
+        var count = $('pz-count');
+        if (!count) return;
+        var template = t('pzCount', '{done} / {total} words');
+        count.textContent = template.replace('{done}', state.placed.length).replace('{total}', state.tokens.length);
+    }
+
+    function renderAll() {
+        renderSlots();
+        renderBank();
+        renderCount();
+    }
+
+    function setStatus(key, fallback, cls) {
+        var status = $('pz-status');
+        if (!status) return;
+        status.textContent = t(key, fallback);
+        status.className = 'pz-status' + (cls ? ' ' + cls : '');
+    }
+
+    /* ---------- timer ---------- */
+
+    function formatLeft(ms) {
+        var left = Math.max(0, Math.ceil(ms / 1000));
+        return Math.floor(left / 60) + ':' + pad(left % 60);
+    }
+
+    function startTimer() {
+        if (state.timer || state.finished) return;
+        state.startedAt = Date.now();
+        tick();
+        state.timer = setInterval(tick, 250);
+    }
+
+    function tick() {
+        var left = SECONDS * 1000 - (Date.now() - state.startedAt);
+        var label = $('pz-timer');
+        if (label) {
+            label.textContent = '⏱ ' + formatLeft(left);
+            label.className = 'pz-timer' + (left <= 10000 ? ' is-low' : '');
+        }
+        if (left <= 0) timeUp();
+    }
+
+    function stopTimer() {
+        if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    }
+
+    /* ---------- play ---------- */
+
+    function place(id) {
+        if (state.finished) return;
+        if (state.placed.length === 0 && !state.timer) state.showWrong = false;
+        startTimer();
+        state.placed.push(id);
+        renderAll();
+        if (state.placed.length === state.tokens.length) check();
+    }
+
+    function check() {
+        var ok = state.placed.every(function (id, i) { return id === i; });
+        if (ok) {
+            finish('done');
+        } else {
+            state.showWrong = true;
+            renderAll();
+            setStatus('pzWrong', 'Not quite in order. Tap a red card to take it back.', 'is-wrong');
+        }
+    }
+
+    function timeUp() {
+        if (state.finished) return;
+        finish('timeout');
+    }
+
+    function finish(result) {
+        state.finished = true;
+        state.result = result;
+        stopTimer();
+        var used = result === 'done' ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)) : SECONDS;
+
+        var label = $('pz-result-label');
+        var timeLine = $('pz-result-time');
+        if (label) label.textContent = result === 'done' ? t('pzDone', 'Completed') : t('pzTimeUpLabel', 'The minute is up');
+        if (timeLine) {
+            timeLine.textContent = result === 'done'
+                ? t('pzTime', 'Done in {n} seconds.').replace('{n}', used)
+                : '';
+        }
+        var verseEl = $('pz-result-verse');
+        if (verseEl) verseEl.textContent = '“' + textOf(state.verse) + '”';
+        var refEl = $('pz-result-ref');
+        if (refEl) refEl.textContent = refOf(state.verse);
+        var reflectEl = $('pz-result-reflect');
+        if (reflectEl) reflectEl.textContent = reflectOf(state.verse);
+        var page = $('pz-page');
+        if (page) page.href = SITE + '/verse/' + verseSlug(state.verse.ref);
+
+        var resultBox = $('pz-result');
+        if (resultBox) {
+            resultBox.hidden = false;
+            resultBox.className = 'card pz-result' + (result === 'done' ? ' is-done' : ' is-timeout');
+        }
+
+        var timerLabel = $('pz-timer');
+        if (timerLabel) timerLabel.textContent = result === 'done' ? '✓' : '⏱ 0:00';
+        setStatus(result === 'done' ? 'pzCorrect' : 'pzTimeout',
+            result === 'done'
+                ? 'That is it — today’s verse is back together.'
+                : 'The minute is up. Read the verse slowly instead.', result === 'done' ? 'is-good' : 'is-wrong');
+
+        if (result === 'done' && !state.offset) remember(used);
+        renderAll();
+        if (resultBox && resultBox.scrollIntoView) {
+            try { resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { resultBox.scrollIntoView(); }
+        }
+    }
+
+    function remember(seconds) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify({ date: isoToday(), seconds: seconds })); } catch (e) {}
+        showStreak();
+    }
+
+    function showStreak() {
+        var box = $('pz-streak');
+        if (!box) return;
+        var saved = null;
+        try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { saved = null; }
+        if (!saved || saved.date !== isoToday() || !saved.seconds) { box.hidden = true; return; }
+        box.hidden = false;
+        box.textContent = t('pzDoneToday', 'You already finished today’s puzzle — {n}s.').replace('{n}', saved.seconds);
+    }
+
+    /* ---------- start / restart ---------- */
+
+    function init(offset, keepResult) {
+        stopTimer();
+        var verse = pickVerse(offset);
+        state.offset = offset;
+        state.verse = verse;
+        state.tokens = verse ? tokensOf(verse) : [];
+        state.order = shuffled(state.tokens.length, seedFrom(isoToday() + '|' + langNow() + '|' + offset));
+        state.placed = [];
+        state.startedAt = 0;
+        state.finished = false;
+        state.result = null;
+
+        var resultBox = $('pz-result');
+        if (resultBox && !keepResult) resultBox.hidden = true;
+
+        var timerLabel = $('pz-timer');
+        if (timerLabel) { timerLabel.textContent = '⏱ ' + formatLeft(SECONDS * 1000); timerLabel.className = 'pz-timer'; }
+        var refEl = $('pz-ref');
+        if (refEl && verse) refEl.textContent = refOf(verse);
+
+        renderAll();
+        if (!verse) {
+            setStatus('pzEmpty', 'The verse could not be loaded just now. Please try again in a moment.', 'is-wrong');
+            return;
+        }
+        setStatus('pzStart', 'The minute starts with your first tap.');
+        showStreak();
+    }
+
+    function toast(key, fallback) {
+        var box = $('dv-toast');
+        if (!box) return;
+        box.textContent = t(key, fallback);
+        box.classList.add('show');
+        setTimeout(function () { box.classList.remove('show'); }, 2600);
+    }
+
+    function shareText() {
+        var n = state.result === 'done' ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)) : null;
+        if (langNow() === 'ko') {
+            return (n ? '오늘의 말씀(' + refOf(state.verse) + ')을 ' + n + '초 만에 맞췄어요. ' : '오늘의 말씀 ' + refOf(state.verse) + ' — ')
+                + '1분 말씀 퍼즐도 해 보세요: ' + SITE + '/puzzle';
+        }
+        return (n ? 'I put today’s verse (' + refOf(state.verse) + ') back together in ' + n + 's. ' : 'Today’s verse: ' + refOf(state.verse) + '. ')
+            + 'Try the one-minute verse puzzle: ' + SITE + '/puzzle';
+    }
+
+    function verseCopyText() {
+        return '“' + textOf(state.verse) + '” — ' + refOf(state.verse) + '\n' + SITE + '/verse/' + verseSlug(state.verse.ref);
+    }
+
+    function bind() {
+        var undo = $('pz-undo');
+        if (undo) undo.addEventListener('click', function () {
+            if (state.finished || !state.placed.length) return;
+            state.placed.pop();
+            renderAll();
+            setStatus('pzStart', 'The minute starts with your first tap.');
+        });
+
+        var shuffle = $('pz-shuffle');
+        if (shuffle) shuffle.addEventListener('click', function () {
+            if (state.finished) return;
+            state.order = shuffled(state.tokens.length, (Math.random() * 4294967296) >>> 0);
+            renderBank();
+        });
+
+        var hint = $('pz-hint');
+        if (hint) hint.addEventListener('click', function () {
+            if (state.finished) return;
+            if (state.placed.length && state.placed[0] === 0) {
+                toast('pzHintDone', 'The first word is already in place.');
+                return;
+            }
+            state.placed = [0];
+            startTimer();
+            renderAll();
+            setStatus('pzHintDone', 'The first word is placed — the rest is yours.');
+        });
+
+        var share = $('pz-share');
+        if (share) share.addEventListener('click', function () {
+            var text = shareText();
+            if (navigator.share) {
+                navigator.share({ title: t('pzShareTitle', 'The 1-Minute Verse Puzzle'), text: text, url: SITE + '/puzzle' })
+                    .catch(function () {});
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                    toast('pzCopied', 'Copied — paste it into your chat.');
+                }).catch(function () { toast('pzCopyFail', 'Copying did not work; copy the address bar instead.'); });
+            } else {
+                toast('pzCopyFail', 'Copying did not work; copy the address bar instead.');
+            }
+        });
+
+        var copy = $('pz-copy');
+        if (copy) copy.addEventListener('click', function () {
+            var text = verseCopyText();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                    toast('pzCopied', 'Copied — paste it into your chat.');
+                }).catch(function () { toast('pzCopyFail', 'Copying did not work; copy the address bar instead.'); });
+            } else {
+                toast('pzCopyFail', 'Copying did not work; copy the address bar instead.');
+            }
+        });
+
+        var again = $('pz-again');
+        if (again) again.addEventListener('click', function () {
+            init((state.offset || 0) + 1, false);
+            var card = $('pz-slots');
+            if (card && card.scrollIntoView) {
+                try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            }
+        });
+
+        var retry = $('pz-retry');
+        if (retry) retry.addEventListener('click', function () { init(state.offset || 0, false); });
+
+        document.addEventListener('bdb:langchange', function () { init(state.offset || 0, false); });
+    }
+
+    function boot() {
+        if (!$('pz-bank')) return;
+        bind();
+        if (!verses().length) {
+            setStatus('pzEmpty', 'The verse could not be loaded just now. Please try again in a moment.', 'is-wrong');
+            return;
+        }
+        init(0, false);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+})();

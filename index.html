@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.4">
+    <link rel="stylesheet" href="style.css?v=7.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -142,12 +142,12 @@
 
     <!-- Logic Scripts -->
     <script src="firebase-firestore-service.js?v=3.1" type="module" defer></script>
-    <script src="verses.js?v=4.9" defer></script>
+    <script src="verses.js?v=5.0" defer></script>
     <script src="daily-verse.js?v=3.6" defer></script>
     <script src="verse-draw.js?v=1.0" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=6.7"></script>
+    <script src="lang.js?v=6.8"></script>
     <script src="a11y.js?v=1.6" defer></script>
 
     <style>
@@ -178,6 +178,7 @@
                         <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
                         <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
                     <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
+                    <li><a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a></li>
                         <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
                         <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
                         <li><a href="/community" data-i18n="navCommunity">Community</a></li>
@@ -262,6 +263,16 @@
                         <span class="pc-banner-sub" data-i18n="pcBannerSub">Put a verse and one line on a painted postcard, and post the link. It arrives with the envelope coming open.</span>
                     </span>
                     <span class="pc-banner-cta" data-i18n="pcBannerCta">Go to the post office →</span>
+                </a>
+
+                <!-- The 1-Minute Verse Puzzle — today's verse in word cards -->
+                <a class="pz-banner" href="/puzzle">
+                    <span class="pz-banner-lamp" aria-hidden="true">🧩</span>
+                    <span class="pz-banner-text">
+                        <span class="pz-banner-title" data-i18n="pzBannerTitle">The 1-Minute Verse Puzzle</span>
+                        <span class="pz-banner-sub" data-i18n="pzBannerSub">Put today’s verse back together from its word cards. A minute is enough.</span>
+                    </span>
+                    <span class="pz-banner-cta" data-i18n="pzBannerCta">Go and solve it →</span>
                 </a>
 
                 <!-- Draw today's verse -->
@@ -461,6 +472,7 @@
                     <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                     <a href="/verse/" data-i18n="navVerses">Verses</a>
+                    <a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a>
                     <a href="/about" data-i18n="footerAbout">About Us</a>
                     <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
                     <a href="/terms" data-i18n="footerTerms">Terms &amp; Conditions</a>

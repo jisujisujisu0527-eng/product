@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 1-Minute Verse Puzzle — Put Today's Bible Verse in Order | British Daily Bible</title>
+    <meta name="description" content="One verse, one minute. Tap the word cards into the right order and today's Bible verse comes back together — in English or Korean, with a one-line reflection and a share button.">
+    <meta name="keywords" content="daily bible puzzle, verse puzzle, Bible word game, one minute Bible game, Romans 6:2, 말씀 퍼즐, 성경 순서 맞추기, 묵상 게임, youth group game, Sunday school game">
+    <meta name="author" content="British Daily Bible Team">
+    <link rel="canonical" href="https://dailybible.uk/puzzle">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-mascot-64.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-mascot-32.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-mascot-180.png">
+
+    <!-- Social Media (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dailybible.uk/puzzle">
+    <meta property="og:title" content="The 1-Minute Verse Puzzle — British Daily Bible">
+    <meta property="og:description" content="One verse, one minute. Tap the word cards into the right order and today's verse comes back together.">
+    <meta property="og:image" content="https://dailybible.uk/images/mascot-lantern.png">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="The 1-Minute Verse Puzzle — British Daily Bible">
+    <meta name="twitter:description" content="One verse, one minute. Put today's Bible verse back together from its word cards.">
+
+    <!-- PWA Settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Daily Bible">
+    <meta name="theme-color" content="#B08968">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8260879821489900" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5NEGEVBDK8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5NEGEVBDK8');
+    </script>
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "vksmkum9bc");
+    </script>
+
+    <!-- Styles & Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=7.5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Game",
+      "name": "The 1-Minute Verse Puzzle — British Daily Bible",
+      "url": "https://dailybible.uk/puzzle",
+      "description": "A daily one-minute word puzzle: put today's Bible verse back together from shuffled word cards, in English or Korean, with a one-line reflection.",
+      "gameItem": { "@type": "Thing", "name": "Bible verse word order" },
+      "inLanguage": ["en-GB", "ko-KR"],
+      "isPartOf": { "@type": "WebSite", "name": "British Daily Bible", "url": "https://dailybible.uk" }
+    }
+    </script>
+
+    <!-- Logic Scripts -->
+    <script src="lang.js?v=6.8"></script>
+    <script src="a11y.js?v=1.6" defer></script>
+    <script src="verses.js?v=5.0"></script>
+    <script src="puzzle.js?v=1.0" defer></script>
+</head>
+
+<body>
+    <header role="banner">
+        <div class="container">
+            <nav class="navbar" aria-label="Main Navigation" data-i18n-aria-label="aMainNav">
+                <div class="nav-logo"><a href="/" class="nav-brand"><img class="nav-mascot" src="/images/favicon-mascot-64.png" width="30" height="30" alt="" aria-hidden="true" decoding="async"><span data-i18n="site_logo">British Daily Bible</span></a></div>
+                <ul class="nav-links">
+                    <li><a href="/" data-i18n="navHome">Home</a></li>
+                    <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
+                    <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
+                    <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
+                    <li><a href="/puzzle" class="active" data-i18n="navPuzzle">Verse Puzzle</a></li>
+                    <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
+                    <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
+                    <li><a href="/community" data-i18n="navCommunity">Community</a></li>
+                    <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
+                    <li><a href="/postcards" data-i18n="navPostcards">Postcards</a></li>
+                    <li><a href="/sunday-school" data-i18n="navSundaySchool">Sunday School</a></li>
+                    <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
+                    <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
+                </ul>
+                <div class="lang-switcher">
+                    <button id="themeBtn" class="a11y-toggle theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-aria-label="aDarkOff"><span class="a11y-aa theme-icon" aria-hidden="true">🌙</span><span class="a11y-label" data-i18n="navDarkMode">Dark Mode</span></button>
+                    <button id="largeTextBtn" class="a11y-toggle" type="button" aria-pressed="false" aria-label="Large text" title="Large text"><span class="a11y-aa" aria-hidden="true">Aa+</span><span class="a11y-label" data-i18n="navLargeText">Large Text</span></button>
+                    <select class="lang-selector" aria-label="Select Language" data-i18n-aria-label="aSelectLang">
+                        <option value="en">EN</option><option value="ko">KO</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <div class="container">
+            <section class="page-hero pz-hero" aria-labelledby="pz-title">
+                <p class="pz-eyebrow" data-i18n="pzEyebrow">A one-minute pause</p>
+                <h1 id="pz-title" data-i18n="pzTitle">Put today's verse in order</h1>
+                <p data-i18n="pzSub">The words of today's verse are on the table in the wrong order. Tap them back into place — a minute is enough. Then keep the one line underneath.</p>
+                <p class="pz-streak" id="pz-streak" hidden></p>
+            </section>
+
+            <section class="card pz-board" aria-labelledby="pz-prompt">
+                <div class="pz-top">
+                    <span class="pz-timer" id="pz-timer" aria-label="Time left">⏱ 1:00</span>
+                    <span class="pz-ref" id="pz-ref">Romans 6:2</span>
+                    <span class="pz-count" id="pz-count">0 / 12</span>
+                </div>
+
+                <h2 class="pz-prompt" id="pz-prompt" data-i18n="pzPrompt">Tap the words in order</h2>
+
+                <div class="pz-slots" id="pz-slots" aria-label="Your verse so far" data-i18n-aria-label="aPzSlots"></div>
+                <p class="pz-status" id="pz-status" role="status" aria-live="polite" data-i18n="pzStart">The minute starts with your first tap.</p>
+
+                <div class="pz-bank" id="pz-bank" aria-label="Word cards" data-i18n-aria-label="aPzBank"></div>
+
+                <div class="pz-controls">
+                    <button id="pz-undo" class="btn-outline pz-ctl" type="button" data-i18n="pzUndo">↩︎ Last word</button>
+                    <button id="pz-shuffle" class="btn-outline pz-ctl" type="button" data-i18n="pzShuffle">🔀 Shuffle</button>
+                    <button id="pz-hint" class="btn-outline pz-ctl" type="button" data-i18n="pzHint">💡 First word</button>
+                </div>
+            </section>
+
+            <section class="card pz-result" id="pz-result" aria-live="polite" hidden>
+                <p class="pz-result-label" id="pz-result-label" data-i18n="pzDone">Completed</p>
+                <p class="pz-result-time" id="pz-result-time"></p>
+                <blockquote class="pz-result-verse" id="pz-result-verse"></blockquote>
+                <p class="pz-result-ref" id="pz-result-ref"></p>
+                <p class="pz-result-reflect"><span class="pz-result-reflect-label" data-i18n="pzReflectLabel">One line to keep</span><span id="pz-result-reflect"></span></p>
+                <div class="pz-actions">
+                    <button class="primary-btn" id="pz-share" type="button" data-i18n="pzShare">Share</button>
+                    <button class="btn-outline" id="pz-copy" type="button" data-i18n="pzCopy">Copy the verse</button>
+                    <a class="btn-outline" id="pz-page" href="/verse/" data-i18n="pzOpenPage">Open the verse page</a>
+                </div>
+                <div class="pz-actions pz-actions-quiet">
+                    <button class="link-btn" id="pz-again" type="button" data-i18n="pzAgain">Another verse</button>
+                    <button class="link-btn" id="pz-retry" type="button" data-i18n="pzRetry">Start again</button>
+                </div>
+            </section>
+
+            <p class="pz-note" data-i18n="pzNote">Same verse, same minute, every day — a small game for a coffee break, a bus ride, or the last five minutes of a youth group.</p>
+            <p class="verse-source" data-i18n="verseSource">Scripture: World English Bible, British Edition (public domain)</p>
+        </div>
+    </main>
+
+    <div id="dv-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer role="contentinfo">
+        <div class="container">
+            <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
+            <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
+                <a href="/postcards" data-i18n="navPostcards">Postcards</a>
+                <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
+                <a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a>
+                <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
+                <a href="/verse/" data-i18n="navVerses">Verses</a>
+                <a href="/about" data-i18n="footerAbout">About Us</a>
+                <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+                <a href="/terms" data-i18n="footerTerms">Terms &amp; Conditions</a>
+                <a href="mailto:support@dailybible.uk" data-i18n="footerContact">Contact Us</a>
+            </nav>
+            <nav class="footer-net" aria-label="Bible channels" data-i18n-aria-label="aBibleChannels">
+                <span class="footer-net-label" data-i18n="footerNetLabel">Our Bible channels</span>
+                <a href="https://blog.dailybible.uk" target="_blank" rel="noopener" data-i18n="footerNetBlog">Bible Reflections</a>
+                <a href="https://www.youtube.com/@DailyBibleUK" target="_blank" rel="noopener" data-i18n="footerNetShorts">30s Bible Shorts</a>
+            </nav>
+            <p class="verse-source footer-source" data-i18n="verseSource">Scripture: World English Bible, British Edition (public domain)</p>
+        </div>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
