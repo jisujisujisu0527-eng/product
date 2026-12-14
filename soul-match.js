@@ -340,17 +340,20 @@
 
     /* ------------------------------------------------------------------ result */
 
-    function finish() {
-        var res = score(state.answers);
-        state.result = data.people[res.id];
-        state.resultId = res.id;
-
+    function showResult(id) {
+        state.resultId = id;
+        state.result = data.people[id];
         byId('smQuiz').hidden = true;
         var panel = byId('smResult');
         panel.hidden = false;
-
         renderResultText();
-        drawCard(state.resultId);
+        drawCard(id);
+        return panel;
+    }
+
+    function finish() {
+        var res = score(state.answers);
+        var panel = showResult(res.id);
         try {
             localStorage.setItem('smResult', JSON.stringify({ id: res.id, date: new Date().toISOString().slice(0, 10) }));
         } catch (e) { /* private mode */ }
@@ -443,22 +446,22 @@
             c.stroke();
         },
         harp: function (c, s) {
+            // a small harp: the pillar on the right, the neck curving to the base,
+            // and six strings between them
+            var p0 = [0.30, -0.36], p1 = [-0.06, -0.60], p2 = [-0.42, 0.48];
             c.beginPath();
-            c.moveTo(-0.3 * s, 0.5 * s);
-            c.lineTo(-0.3 * s, -0.35 * s);
-            c.quadraticCurveTo(-0.3 * s, -0.55 * s, 0.05 * s, -0.52 * s);
-            c.lineTo(0.38 * s, -0.45 * s);
-            c.lineTo(0.38 * s, 0.5 * s);
+            c.moveTo(0.30 * s, 0.48 * s);
+            c.lineTo(p0[0] * s, p0[1] * s);
+            c.quadraticCurveTo(p1[0] * s, p1[1] * s, p2[0] * s, p2[1] * s);
+            c.lineTo(0.30 * s, 0.48 * s);
             c.stroke();
-            c.beginPath();
-            c.moveTo(-0.3 * s, -0.3 * s);
-            c.lineTo(0.38 * s, 0.2 * s);
-            c.stroke();
-            for (var i = 1; i <= 4; i++) {
-                var x = -0.3 * s + i * 0.135 * s;
+            for (var i = 1; i <= 5; i++) {
+                var t = i / 6;
+                var nx = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0];
+                var ny = (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1];
                 c.beginPath();
-                c.moveTo(x, 0.5 * s);
-                c.lineTo(x - 0.1 * s, -0.42 * s + i * 0.03 * s);
+                c.moveTo(nx * s, ny * s);
+                c.lineTo(nx * s, 0.48 * s);
                 c.stroke();
             }
         },
@@ -683,21 +686,21 @@
             c.strokeStyle = 'rgba(120,104,84,0.55)';
             c.lineWidth = 2;
             c.beginPath();
-            c.arc(770, 322, 62, 0, Math.PI * 2);
+            c.arc(784, 314, 58, 0, Math.PI * 2);
             c.stroke();
             c.beginPath();
-            c.arc(770, 322, 47, 0, Math.PI * 2);
+            c.arc(784, 314, 44, 0, Math.PI * 2);
             c.stroke();
             c.fillStyle = 'rgba(110,95,76,0.78)';
             c.textAlign = 'center';
             c.font = '600 20px ' + SANS;
-            c.fillText('LONDON', 770, 316);
+            c.fillText('LONDON', 784, 310);
             c.font = '600 15px ' + SANS;
-            c.fillText('14 · DEC', 770, 340);
+            c.fillText('14 · DEC', 784, 332);
             for (var w = 0; w < 4; w++) {
                 c.beginPath();
-                c.moveTo(640, 236 + w * 16);
-                c.bezierCurveTo(672, 228 + w * 16, 700, 244 + w * 16, 730, 236 + w * 16);
+                c.moveTo(652, 228 + w * 15);
+                c.bezierCurveTo(684, 220 + w * 15, 712, 236 + w * 15, 742, 228 + w * 15);
                 c.stroke();
             }
             c.restore();
@@ -767,7 +770,7 @@
             c.font = (isKo ? '400 38px ' : 'italic 400 40px ') + SERIF;
             var lines = wrapLines(c, verse, 800);
             var lineH = isKo ? 58 : 60;
-            var regionTop = 968, regionBottom = 1700;
+            var regionTop = 968, regionBottom = 1732;
             var blockH = (lines.length - 1) * lineH + 196;
             if (blockH > regionBottom - regionTop) {
                 lineH = Math.max(44, Math.floor((regionBottom - regionTop - 196) / Math.max(1, lines.length - 1)));
@@ -794,7 +797,19 @@
             // one line of this person's own
             c.fillStyle = '#6C5F49';
             c.font = 'italic 400 30px ' + SERIF;
-            c.fillText(p.echo[lang], W / 2, afterVerse + 78);
+            var echoText = p.echo[lang];
+            c.fillText(echoText, W / 2, afterVerse + 78);
+            var ew = c.measureText(echoText).width / 2 + 22;
+            [-1, 1].forEach(function (dir) {
+                var dx = W / 2 + dir * ew;
+                c.beginPath();
+                c.moveTo(dx, afterVerse + 68);
+                c.lineTo(dx + 5, afterVerse + 74);
+                c.lineTo(dx, afterVerse + 80);
+                c.lineTo(dx - 5, afterVerse + 74);
+                c.closePath();
+                c.fill();
+            });
 
             // footer
             c.textAlign = 'left';
@@ -892,6 +907,15 @@
     function boot() {
         if (!byId('smQuiz')) return;
         renderQuestion();
+
+        // ?p=peter opens that character's card directly (a link someone can pass on)
+        var wanted = null;
+        try { wanted = new URLSearchParams(window.location.search).get('p'); } catch (e) { wanted = null; }
+        if (wanted && data.people[wanted]) {
+            state.answers = [];
+            showResult(wanted);
+            return;
+        }
 
         byId('smBack').addEventListener('click', goBack);
         byId('smAgain').addEventListener('click', restart);
