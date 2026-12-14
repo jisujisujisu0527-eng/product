@@ -2078,10 +2078,11 @@ body.dark-mode .vx-text { color: var(--text-muted); }
 }
 
 .ln-lamp-open {
-    display: flex; gap: 12px; align-items: flex-start; padding: 0;
+    display: flex; gap: 12px; align-items: flex-start; padding: 0; width: 100%;
     background: none; border: 0; color: inherit; font-family: inherit;
     text-align: left; cursor: pointer;
 }
+.ln-lamp-open:focus-visible { outline: 2px solid rgba(255, 205, 130, 0.8); outline-offset: 4px; border-radius: 12px; }
 .ln-lamp-open:focus-visible { outline: 2px solid rgba(255, 205, 130, 0.8); outline-offset: 4px; border-radius: 12px; }
 
 .ln-glass {

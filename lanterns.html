@@ -334,9 +334,12 @@
             card.setAttribute('data-id', item.id);
             applyGlow(card, item.amens);
 
-            var open = document.createElement('button');
-            open.type = 'button';
+            // A div rather than a button: the line inside carries its own
+            // language button, and a button cannot sit inside a button.
+            var open = document.createElement('div');
             open.className = 'ln-lamp-open';
+            open.setAttribute('role', 'button');
+            open.setAttribute('tabindex', '0');
             open.setAttribute('aria-label', t('lnReadAria', 'Read this prayer') + ': ' + shownText(item));
 
             var glass = document.createElement('span');
@@ -375,6 +378,12 @@
             open.appendChild(glass);
             open.appendChild(body);
             open.addEventListener('click', function () { openLamp(item.id); });
+            open.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openLamp(item.id);
+                }
+            });
 
             var amen = document.createElement('button');
             amen.type = 'button';

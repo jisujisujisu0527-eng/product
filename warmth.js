@@ -151,7 +151,10 @@
             }
         }
 
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (event) {
+            // A card around this line may open itself when tapped; the language
+            // button is not a reason to open it.
+            if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
             if (busy) return;
             var source = sourceLang(item);
             var want = current || preferred();
