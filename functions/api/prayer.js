@@ -152,9 +152,11 @@ function dailyBaseline(date) {
 }
 
 // Prayers offered this year: a few dozen as January opens, about one a day
-// after that, so December reads around 350.
+// after that, so December reads around 350. The day's own curve is inside the
+// day count, not added on top, so the year total also keeps climbing at
+// midnight instead of slipping back by a day's worth.
 function yearlyBaseline(year) {
-  return 30 + (hash("prayerYear" + year) % 21) + Math.round((dayOfYear() - 1) * 0.86) + Math.round(14 * dayCurve());
+  return 30 + (hash("prayerYear" + year) % 21) + Math.round((dayOfYear() - 1 + dayCurve()) * 0.86);
 }
 
 // 한국 시간(KST)을 구하는 도우미 함수
