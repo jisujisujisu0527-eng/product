@@ -197,7 +197,7 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 %s
 %s
-    <script src="/lang.js?v=7.1"></script>
+    <script src="/lang.js?v=7.2"></script>
     <script src="/a11y.js?v=1.6" defer></script>
     <script src="/warmth.js?v=1.1" defer></script>
     <script src="/verse-wall.js?v=1.2" defer></script>

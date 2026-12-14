@@ -92,6 +92,7 @@
                     textKo: '내게 이르시기를 내 은혜가 네게 족하도다 이는 내 능력이 약한 데서 온전하여짐이라 하신지라',
                     page: '/verse/2-corinthians-12-9'
                 },
+                echo: { ko: '넘어져도 다시 일어서는 사람이 베드로였어요.', en: 'Peter is the one who got up again.' },
                 motif: 'keys'
             },
             paul: {
@@ -108,6 +109,7 @@
                     textKo: '너희는 이 세대를 본받지 말고 오직 마음을 새롭게 함으로 변화를 받아 하나님의 선하시고 기뻐하시고 온전하신 뜻이 무엇인지 분별하도록 하라',
                     page: '/verse/romans-12-2'
                 },
+                echo: { ko: '한 번 이해한 것은 오래 붙드는 사람.', en: 'The one who holds on to what he understood.' },
                 motif: 'scroll'
             },
             david: {
@@ -124,6 +126,7 @@
                     textKo: '여호와는 마음이 상한 자에게 가까이 하시고 중심에 통회하는 자를 구원하시는도다',
                     page: '/verse/psalm-34-18'
                 },
+                echo: { ko: '마음이 상한 날에도 노래할 수 있어요.', en: 'Even a broken heart can still sing.' },
                 motif: 'harp'
             },
             esther: {
@@ -140,6 +143,7 @@
                     textKo: '여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요 여호와는 내 생명의 능력이시니 내가 누구를 무서워하리요',
                     page: '/verse/psalm-27-1'
                 },
+                echo: { ko: '조용한 용기는 늦게 보일 뿐, 작지 않아요.', en: 'Quiet courage looks late; it is never small.' },
                 motif: 'crown'
             },
             joseph: {
@@ -156,6 +160,7 @@
                     textKo: '우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라',
                     page: '/verse/romans-8-28'
                 },
+                echo: { ko: '보이지 않는 자리에서도 성실했어요.', en: 'Faithful in the place nobody sees.' },
                 motif: 'wheat'
             },
             moses: {
@@ -172,6 +177,7 @@
                     textKo: '너는 마음을 강하게 하고 담대히 하라 그들을 두려워 말라 그들 앞에서 떨지 말라 이는 네 하나님 여호와 그가 너와 함께 행하실 것임이라',
                     page: '/verse/deuteronomy-31-6'
                 },
+                echo: { ko: '부족함을 아는 사람이 더 오래 품어요.', en: 'Those who know their limits carry others further.' },
                 motif: 'staff'
             },
             mary: {
@@ -188,6 +194,7 @@
                     textKo: '너의 하나님 여호와가 너의 가운데 계시니 그는 구원을 베푸실 전능자시라 그가 너로 인하여 기쁨을 이기지 못하여 하시며 너를 잠잠히 사랑하시며 너로 인하여 즐거이 부르며 기뻐하시리라',
                     page: '/verse/zephaniah-3-17'
                 },
+                echo: { ko: '마음에 담아 둔 말씀이 오래 갑니다.', en: 'Words kept in the heart stay for a long time.' },
                 motif: 'lily'
             },
             daniel: {
@@ -204,6 +211,7 @@
                     textKo: '하나님이 우리에게 주신 것은 두려워하는 마음이 아니요 오직 능력과 사랑과 근신하는 마음이니',
                     page: '/verse/2-timothy-1-7'
                 },
+                echo: { ko: '작은 습관이 사람을 지켜요.', en: 'Small habits keep a person.' },
                 motif: 'window'
             }
         }
@@ -680,12 +688,12 @@
             c.beginPath();
             c.arc(770, 322, 47, 0, Math.PI * 2);
             c.stroke();
-            c.fillStyle = 'rgba(110,95,76,0.75)';
+            c.fillStyle = 'rgba(110,95,76,0.78)';
             c.textAlign = 'center';
-            c.font = '600 17px ' + SANS;
-            c.fillText('LONDON', 770, 318);
-            c.font = '400 12px ' + SANS;
-            c.fillText('DAILYBIBLE.UK', 770, 338);
+            c.font = '600 20px ' + SANS;
+            c.fillText('LONDON', 770, 316);
+            c.font = '600 15px ' + SANS;
+            c.fillText('14 · DEC', 770, 340);
             for (var w = 0; w < 4; w++) {
                 c.beginPath();
                 c.moveTo(640, 236 + w * 16);
@@ -722,7 +730,7 @@
             c.fillText(nick, W / 2, 566);
 
             // seal with the motif
-            var scy = 760, r = 112;
+            var scy = 790, r = 126;
             c.save();
             c.strokeStyle = '#C0AB8C';
             c.lineWidth = 2;
@@ -759,12 +767,13 @@
             c.font = (isKo ? '400 38px ' : 'italic 400 40px ') + SERIF;
             var lines = wrapLines(c, verse, 800);
             var lineH = isKo ? 58 : 60;
-            var maxY = 1480;
-            var startY = 1010;
-            if (startY + (lines.length - 1) * lineH > maxY) {
-                lineH = Math.floor((maxY - startY) / Math.max(1, lines.length - 1));
-                lineH = Math.max(lineH, 46);
+            var regionTop = 968, regionBottom = 1700;
+            var blockH = (lines.length - 1) * lineH + 196;
+            if (blockH > regionBottom - regionTop) {
+                lineH = Math.max(44, Math.floor((regionBottom - regionTop - 196) / Math.max(1, lines.length - 1)));
+                blockH = (lines.length - 1) * lineH + 196;
             }
+            var startY = regionTop + Math.max(8, (regionBottom - regionTop - blockH) / 2);
             c.textAlign = 'center';
             lines.forEach(function (line, idx) {
                 c.fillText(line, W / 2, startY + idx * lineH);
@@ -782,13 +791,10 @@
             c.font = '600 26px ' + SANS;
             c.fillText(ref, W / 2, afterVerse + 6);
 
-            // reflection line
+            // one line of this person's own
             c.fillStyle = '#6C5F49';
             c.font = 'italic 400 30px ' + SERIF;
-            var echo = isKo
-                ? '어제의 실수는 묻어두고, 오늘 새 마음으로 걸어요.'
-                : 'Leave yesterday behind; walk in new life today.';
-            c.fillText(echo, W / 2, afterVerse + 78);
+            c.fillText(p.echo[lang], W / 2, afterVerse + 78);
 
             // footer
             c.textAlign = 'left';
