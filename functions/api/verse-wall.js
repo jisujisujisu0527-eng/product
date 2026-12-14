@@ -56,49 +56,49 @@ function baseCounts(slug) {
 
 const SEED_NOTES = {
   "romans-6-2": [
-    { name: "현주", hoursAgo: 2,
+    { name: "현주", lang: "ko", hoursAgo: 2,
       ko: "끊고 싶은 게 또 생각났는데, ‘나는 그게 아니야’라고 말해 봤어요. 생각보다 마음이 가벼웠습니다.",
       en: "The old habit came back to mind, so I said out loud, ‘that is not who I am.’ Lighter than I expected." },
-    { name: "Mark", hoursAgo: 7,
+    { name: "Mark", lang: "en", hoursAgo: 7,
       en: "Baptised last spring. Still learning that this is a position, not a performance.",
       ko: "지난봄에 세례를 받았어요. 이게 성과가 아니라 신분이라는 걸 아직 배우는 중입니다." },
-    { name: "서연", hoursAgo: 15,
+    { name: "서연", lang: "ko", hoursAgo: 15,
       ko: "죄에 대하여 죽었다는 말이 무섭게만 느껴졌는데, 오늘은 편안하게 읽혔어요.",
       en: "‘Died to sin’ used to frighten me. Today it read like relief." }
   ],
   "romans-5-15": [
-    { name: "지훈", hoursAgo: 4,
+    { name: "지훈", lang: "ko", hoursAgo: 4,
       ko: "친구랑 비교하다가 하루를 다 써 버렸어요. 은혜는 비교로 줄어들지 않는다는 게 위로가 됩니다.",
       en: "I spent a whole day comparing myself with a friend. It helps that grace does not shrink when I do." },
-    { name: "Rachel", hoursAgo: 19,
+    { name: "Rachel", lang: "en", hoursAgo: 19,
       en: "One gift, many people. I keep forgetting the ‘many’ includes me.",
       ko: "한 선물이 많은 사람에게. 그 ‘많은’에 내가 들어 있다는 걸 자꾸 잊어요." }
   ],
   "romans-5-16": [
-    { name: "은정", hoursAgo: 6,
+    { name: "은정", lang: "ko", hoursAgo: 6,
       ko: "실수하고 숨긴 일이 있었는데, 자책과 회개는 다르다는 말을 붙들고 오늘 인정하러 갑니다.",
       en: "I hid a mistake. Holding on to ‘self-blame is not repentance’, I am going to own it today." },
-    { name: "Tom", hoursAgo: 22,
+    { name: "Tom", lang: "en", hoursAgo: 22,
       en: "The gift is not the same as the trespass. Reading that twice was enough for today.",
       ko: "은사는 범죄와 같지 않다 — 이 한 줄을 두 번 읽은 것으로 오늘은 충분합니다." }
   ],
   "romans-5-17": [
-    { name: "민지", hoursAgo: 9,
+    { name: "민지", lang: "ko", hoursAgo: 9,
       ko: "기분에 끌려다니는 하루였어요. 생명으로 다스린다는 게 오늘은 ‘한 번 멈추는 것’으로 들렸습니다.",
       en: "A day spent being dragged around by my moods. ‘Reigning in life’ sounded like ‘stop once’ today." }
   ],
   "romans-6-1-2": [
-    { name: "Claire", hoursAgo: 12,
+    { name: "Claire", lang: "en", hoursAgo: 12,
       en: "Grace is not a rain check for next week's mistake. Needed to hear it plainly.",
       ko: "은혜는 다음 주 실수를 위해 미뤄 둔 표가 아니에요. 분명하게 듣고 싶었습니다." }
   ],
   "psalm-23-1": [
-    { name: "Noah", hoursAgo: 5,
+    { name: "Noah", lang: "en", hoursAgo: 5,
       en: "Read it on a night bus with the shopping on my knees. Still true.",
       ko: "장 본 것을 무릎에 올려놓은 채 밤버스에서 읽었어요. 여전히 사실이네요." }
   ],
   "matthew-11-28": [
-    { name: "유진", hoursAgo: 3,
+    { name: "유진", lang: "ko", hoursAgo: 3,
       ko: "지쳐서 아무것도 못 하는 날이었는데, ‘내게로 오라’는 말이 혼내는 말로 안 들렸어요.",
       en: "A day too tired to do anything, and ‘come to me’ did not sound like a telling-off." }
   ]
@@ -106,7 +106,7 @@ const SEED_NOTES = {
 
 function withLanguages(item, now) {
   const source = String(item.text || item.ko || item.en || "");
-  const lang = guessLang(source);
+  const lang = item.lang === "ko" || item.lang === "en" ? item.lang : guessLang(source);
   const ko = item.ko || (lang === "ko" ? source : "");
   const en = item.en || (lang === "en" ? source : "");
   const ts = item.ts || new Date(now - (item.hoursAgo || 0) * 3600000).toISOString();
@@ -129,6 +129,7 @@ function seedNotes(slug, now) {
     id: `vn-seed-${slug}-${i + 1}`,
     verse: slug,
     name: s.name,
+    lang: s.lang,
     ko: s.ko,
     en: s.en,
     hoursAgo: s.hoursAgo,
