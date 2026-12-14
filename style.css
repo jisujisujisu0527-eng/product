@@ -2711,3 +2711,7 @@ body.dark-mode .pc-share-board strong { color: #EDE7DA; }
     color: #f0d9b5; border-color: rgba(246, 234, 215, 0.35); margin-top: 5px;
 }
 .ln-lamp .wm-toggle:hover, .ln-dialog .wm-toggle:hover { background: rgba(246, 234, 215, 0.12); }
+
+/* the language button sits under the lamp card, outside the tap area */
+.ln-card-toggle { align-self: flex-start; margin: 2px 0 0 40px; }
+@media (max-width: 640px) { .ln-card-toggle { margin-left: 38px; } }
