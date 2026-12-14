@@ -497,13 +497,12 @@
             });
         },
         staff: function (c, s) {
+            // a shepherd's crook: a straight shaft with the hook turned over at the top
             c.beginPath();
-            c.moveTo(-0.4 * s, 0.5 * s);
-            c.lineTo(0.28 * s, -0.5 * s);
-            c.stroke();
-            c.beginPath();
-            c.moveTo(0.05 * s, -0.06 * s);
-            c.bezierCurveTo(0.34 * s, 0.1 * s, 0.14 * s, 0.34 * s, 0.36 * s, 0.3 * s);
+            c.moveTo(-0.16 * s, 0.52 * s);
+            c.lineTo(-0.16 * s, -0.16 * s);
+            c.quadraticCurveTo(-0.16 * s, -0.5 * s, 0.1 * s, -0.48 * s);
+            c.quadraticCurveTo(0.36 * s, -0.46 * s, 0.32 * s, -0.2 * s);
             c.stroke();
         },
         lily: function (c, s) {
@@ -524,25 +523,24 @@
             c.stroke();
         },
         window: function (c, s) {
+            // Daniel's open window: an arched frame with a cross of bars
             c.beginPath();
-            c.moveTo(-0.34 * s, 0.44 * s);
-            c.lineTo(-0.34 * s, -0.2 * s);
-            c.quadraticCurveTo(-0.34 * s, -0.48 * s, 0, -0.48 * s);
-            c.quadraticCurveTo(0.34 * s, -0.48 * s, 0.34 * s, -0.2 * s);
-            c.lineTo(0.34 * s, 0.44 * s);
+            c.moveTo(-0.36 * s, 0.5 * s);
+            c.lineTo(-0.36 * s, -0.16 * s);
+            c.quadraticCurveTo(-0.36 * s, -0.5 * s, 0, -0.5 * s);
+            c.quadraticCurveTo(0.36 * s, -0.5 * s, 0.36 * s, -0.16 * s);
+            c.lineTo(0.36 * s, 0.5 * s);
             c.closePath();
             c.stroke();
             c.beginPath();
-            c.moveTo(0, 0.44 * s);
-            c.lineTo(0, -0.46 * s);
-            c.moveTo(-0.34 * s, 0.06 * s);
-            c.lineTo(0.34 * s, 0.06 * s);
+            c.moveTo(0, -0.5 * s);
+            c.lineTo(0, 0.5 * s);
+            c.moveTo(-0.36 * s, 0.02 * s);
+            c.lineTo(0.36 * s, 0.02 * s);
             c.stroke();
-            // a small flame inside the window
             c.beginPath();
-            c.moveTo(0, 0.34 * s);
-            c.bezierCurveTo(-0.1 * s, 0.2 * s, 0.1 * s, 0.14 * s, 0, 0.02 * s);
-            c.bezierCurveTo(0.12 * s, 0.16 * s, 0.1 * s, 0.26 * s, 0, 0.34 * s);
+            c.moveTo(-0.36 * s, 0.5 * s);
+            c.lineTo(0.36 * s, 0.5 * s);
             c.stroke();
         }
     };
@@ -760,7 +758,7 @@
             c.lineJoin = 'round';
             c.lineCap = 'round';
             var motif = MOTIFS[p.motif] || MOTIFS.window;
-            motif(c, r * 0.9);
+            motif(c, r * 0.78);
             c.restore();
 
             // verse
