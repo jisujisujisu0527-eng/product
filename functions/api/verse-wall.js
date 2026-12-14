@@ -113,6 +113,8 @@ function withLanguages(item, now) {
   return {
     id: item.id,
     verse: item.verse,
+    ref: item.ref || "",
+    refKo: item.refKo || "",
     name: item.name || "",
     text: source,
     ko: ko,
@@ -218,6 +220,8 @@ export async function onRequestPost(context) {
   const note = {
     id: `vn${Date.now()}${Math.floor(Math.random() * 1000)}`,
     verse: slug,
+    ref: cleanText(body.ref, 40),
+    refKo: cleanText(body.refKo, 40),
     name: cleanText(body.name, MAX_NAME),
     text: text,
     ko: pair.ko || "",

@@ -59,15 +59,41 @@ function rel(minutes, lang) {
   return `${d} day${d === 1 ? "" : "s"} ago`;
 }
 
-function slugToRef(slug) {
-  const parts = String(slug || "").split("-").filter(Boolean);
-  if (parts.length < 3) return String(slug || "").replace(/-/g, " ");
-  const verse = parts[parts.length - 1];
-  const chapter = parts[parts.length - 2];
-  const book = parts.slice(0, -2).map((p) => (/^\d+$/.test(p) ? p : p.charAt(0).toUpperCase() + p.slice(1))).join(" ");
-  return `${book} ${chapter}:${verse}`;
-}
+const BOOK_KO = {
+  "romans": "로마서", "psalm": "시편", "john": "요한복음", "matthew": "마태복음",
+  "hebrews": "히브리서", "isaiah": "이사야", "zephaniah": "스바냐", "ephesians": "에베소서",
+  "1-corinthians": "고린도전서", "2-corinthians": "고린도후서", "1-peter": "베드로전서",
+  "1-john": "요한일서", "2-timothy": "디모데후서", "colossians": "골로새서", "deuteronomy": "신명기",
+  "galatians": "갈라디아서", "james": "야고보서", "jeremiah": "예레미야", "joshua": "여호수아",
+  "lamentations": "예레미야애가", "micah": "미가", "nehemiah": "느헤미야", "philippians": "빌립보서",
+  "proverbs": "잠언", "revelation": "요한계시록", "1-thessalonians": "데살로니가전서",
+  "2-thessalonians": "데살로니가후서", "acts": "사도행전", "mark": "마가복음", "luke": "누가복음"
+};
 
+// "romans-6-2" -> { en: "Romans 6:2", ko: "로마서 6:2" }. A range
+// ("1-thessalonians-5-16-18") keeps its first chapter and verse, which is what
+// a one-line feed needs.
+function slugToRefs(slug) {
+  const parts = String(slug || "").split("-").filter(Boolean);
+  const book = [];
+  let i = 0;
+  if (/^\d+$/.test(parts[0] || "")) {
+    book.push(parts[0]);
+    i = 1;
+  }
+  while (i < parts.length && !/^\d+$/.test(parts[i])) {
+    book.push(parts[i]);
+    i++;
+  }
+  const chapter = parts[i] || "";
+  const verse = parts[i + 1] || "";
+  const key = book.join("-");
+  const enBook = book.map((p) => (/^\d+$/.test(p) ? p : p.charAt(0).toUpperCase() + p.slice(1))).join(" ");
+  const ref = (enBook + " " + chapter + (verse ? ":" + verse : "")).trim();
+  const koBook = BOOK_KO[key] || enBook;
+  const refKo = (koBook + " " + chapter + (verse ? ":" + verse : "")).trim();
+  return { ref: ref, refKo: refKo };
+}
 async function readJson(db, key, fallback) {
   try {
     const stored = await db.get(key, "json");
@@ -174,12 +200,16 @@ export async function onRequestGet(context) {
   const note = (Array.isArray(notes) ? notes : []).filter((n) => n && n.ts)[0];
   if (note) {
     const m = minutesSince(note.ts);
-    const ref = slugToRef(note.verse);
+    const refs = note.ref || note.refKo ? { ref: note.ref || "", refKo: note.refKo || "" } : slugToRefs(note.verse);
     items.push({
       kind: "note",
       minutesAgo: Math.round(m),
-      ko: `${rel(m, "ko")} ${ref} 아래에 한 줄 묵상이 남았어요`,
-      en: `A one-line note was left under ${ref} ${rel(m, "en")}`
+      ko: refs.refKo
+        ? `${rel(m, "ko")} ${refs.refKo} 아래에 한 줄 묵상이 남았어요`
+        : `${rel(m, "ko")} 말씀 페이지 아래에 한 줄 묵상이 남았어요`,
+      en: refs.ref
+        ? `A one-line note was left under ${refs.ref} ${rel(m, "en")}`
+        : `A one-line note was left under a verse ${rel(m, "en")}`
     });
   }
 

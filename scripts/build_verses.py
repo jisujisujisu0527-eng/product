@@ -198,7 +198,7 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
     <script src="/lang.js?v=7.0"></script>
     <script src="/a11y.js?v=1.6" defer></script>
     <script src="/warmth.js?v=1.1" defer></script>
-    <script src="/verse-wall.js?v=1.1" defer></script>
+    <script src="/verse-wall.js?v=1.2" defer></script>
 </head>""" % (e(title), e(description), e(canonical), e(canonical), e(title), e(description),
                e(og_image), e(title), e(description), ANALYTICS, extra_head, BILINGUAL_BOOT)
 

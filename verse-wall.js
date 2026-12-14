@@ -16,6 +16,13 @@
     if (!slug) return;
 
     var REACT_KEY = 'bdbVerseReactions';
+
+    // The verse's own name, in both languages, from the page heading, so the
+    // note can say where it stands without guessing it from the slug.
+    function refText(which) {
+        var el = document.querySelector('#verse-ref .i18n-' + which);
+        return el ? el.textContent.trim() : '';
+    }
     var reactionsBox = host.querySelector('.vw-reactions');
     var notesBox = host.querySelector('.vw-notes') || document.getElementById('vwNotes');
     var textEl = document.getElementById('vwText');
@@ -153,7 +160,13 @@
             fetch('/api/verse-wall', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ verse: slug, text: note, name: nameEl ? nameEl.value.trim() : '' })
+                body: JSON.stringify({
+                    verse: slug,
+                    text: note,
+                    name: nameEl ? nameEl.value.trim() : '',
+                    ref: refText('en'),
+                    refKo: refText('ko')
+                })
             }).then(function (res) { return res.json(); }).then(function (data) {
                 btn.disabled = false;
                 if (!data || !data.ok) throw new Error('failed');
