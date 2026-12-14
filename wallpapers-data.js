@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "newness-of-life",
+    "file": "/assets/wallpapers/newness-of-life.jpg",
+    "thumb": "/assets/wallpapers/thumbs/newness-of-life.jpg",
+    "ref": "Romans 6:4",
+    "refKo": "로마서 6:4",
+    "verse": "We were buried therefore with him through baptism into death, that just as Christ was raised from the dead through the glory of the Father, so we also might walk in newness of life.",
+    "verseKo": "그러므로 우리가 그의 죽으심과 합하여 세례를 받음으로 그와 함께 장사되었나니 이는 아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이 우리로 또한 새 생명 가운데서 행하게 하려 함이니라",
+    "versePage": "/verse/romans-6-4",
+    "title": "Yesterday is buried; today is a new road",
+    "titleKo": "어제는 무덤에, 오늘은 새 길",
+    "mood": "grateful",
+    "added": "2026-12-14"
+  },
+  {
     "id": "died-to-sin",
     "file": "/assets/wallpapers/died-to-sin.jpg",
     "thumb": "/assets/wallpapers/thumbs/died-to-sin.jpg",

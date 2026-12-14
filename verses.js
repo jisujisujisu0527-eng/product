@@ -472,6 +472,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:4",
+    "refKo": "로마서 6:4",
+    "text": "We were buried therefore with him through baptism into death, that just as Christ was raised from the dead through the glory of the Father, so we also might walk in newness of life.",
+    "textKo": "그러므로 우리가 그의 죽으심과 합하여 세례를 받음으로 그와 함께 장사되었나니 이는 아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이 우리로 또한 새 생명 가운데서 행하게 하려 함이니라",
+    "reflection": "Yesterday is buried with him; today is a road you have never walked before.",
+    "reflectionKo": "어제는 주님과 함께 묻혔어요. 오늘은 한 번도 걸어 본 적 없는 새 길입니다.",
+    "prayer": "Lord, let me walk in newness of life today, not in the shadow of yesterday. Amen.",
+    "prayerKo": "주님, 어제의 그림자가 아니라 새 생명 가운데 오늘을 걷게 하소서. 아멘.",
+    "moods": [
+      "grateful",
+      "anxious"
+    ]
+  },
+  {
     "ref": "1 John 4:18",
     "refKo": "요한일서 4:18",
     "text": "There is no fear in love; but perfect love casts out fear, because fear has punishment. He who fears is not made perfect in love.",

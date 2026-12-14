@@ -59,6 +59,7 @@ def nav(active):
         ("/", "navHome", "Home"),
         ("/bible-quiz", "navQuiz", "Quiz"),
         ("/bible-people", "navPeople", "People"),
+        ("/soul-match", "navSoulMatch", "Soul Match"),
         ("/disciple-test", "navDisciples", "Disciple Test"),
         ("/puzzle", "navPuzzle", "Verse Puzzle"),
         ("/verse/", "navVerses", "Verses"),
@@ -97,6 +98,7 @@ FOOTER = """    <footer role="contentinfo">
         <div class="container">
             <p data-i18n="footer_rights">© 2026 British Daily Bible. Quiet faith for ordinary days.</p>
             <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="aFooterNav">
+                <a href="/soul-match" data-i18n="navSoulMatch">Soul Match</a>
                 <a href="/postcards" data-i18n="navPostcards">Postcards</a>
                 <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a>
@@ -191,11 +193,11 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7.7">
+    <link rel="stylesheet" href="/style.css?v=7.8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 %s
 %s
-    <script src="/lang.js?v=7.0"></script>
+    <script src="/lang.js?v=7.1"></script>
     <script src="/a11y.js?v=1.6" defer></script>
     <script src="/warmth.js?v=1.1" defer></script>
     <script src="/verse-wall.js?v=1.2" defer></script>

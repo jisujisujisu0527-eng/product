@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.7">
+    <link rel="stylesheet" href="style.css?v=7.8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data -->
@@ -77,10 +77,10 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=7.0"></script>
+    <script src="lang.js?v=7.1"></script>
     <script src="a11y.js?v=1.6" defer></script>
     <script src="warmth.js?v=1.1" defer></script>
-    <script src="sunday-school-data.js?v=11"></script>
+    <script src="sunday-school-data.js?v=12"></script>
 </head>
 
 <body>
@@ -92,6 +92,7 @@
                     <li><a href="/" data-i18n="navHome">Home</a></li>
                     <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
                     <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
+                    <li><a href="/soul-match" data-i18n="navSoulMatch">Soul Match</a></li>
                     <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
                     <li><a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a></li>
                     <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
@@ -142,7 +143,7 @@
             <!-- Live numbers; filled from /api/lessons -->
             <section class="hub-stats" aria-label="Sharing numbers" data-i18n-aria-label="aSharingNumbers">
                 <div class="hub-stat">
-                    <span class="hub-stat-number" id="statLessons">13</span>
+                    <span class="hub-stat-number" id="statLessons">14</span>
                     <span class="hub-stat-label" data-i18n="ssStatLessons">Lessons shared</span>
                 </div>
                 <div class="hub-stat">
@@ -183,10 +184,30 @@
                 <section id="worksheet-list" class="ws-shelf" aria-labelledby="ws-list-title">
                     <div class="ws-shelf-head">
                         <h3 id="ws-list-title" class="classic-serif ws-shelf-title" data-i18n="ssWsTitle">🖍️ 바로 인쇄하는 그림 활동지 (저잉크 · 무료)</h3>
-                        <p data-i18n="ssWsSub">유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 6:2)에 맞춰 만든 ‘새 사람’ 활동지입니다.</p>
+                        <p data-i18n="ssWsSub">유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 6:4)에 맞춰 만든 ‘새 생명’ 활동지입니다.</p>
                     </div>
 
                     <div class="ws-grid">
+                        <article class="ws-card">
+                            <a class="ws-thumb" href="/images/worksheets/worksheet-9-newness-of-life.png" target="_blank" rel="noopener" aria-label="활동지 원본 크기로 열기 / Open the full-size worksheet">
+                                <img src="/images/worksheets/worksheet-9-newness-of-life-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="어제의 실수는 묻어두고 오늘 새 마음으로 걸어요 활동지 미리보기 / Leave yesterday behind worksheet preview">
+                            </a>
+                            <div class="ws-body">
+                                <div class="lesson-badges">
+                                    <span class="lesson-badge badge-seed" data-i18n="ssWsBadgeAge">유아부 · 초등부</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeInk">저잉크</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeNewness">로마서 6:4</span>
+                                </div>
+                                <h4 class="ws-card-title" data-i18n="ssWsNewnessTitle">어제의 실수는 묻어두고, 오늘 새 마음으로 걸어요! (로마서 6:4)</h4>
+                                <p class="ws-card-desc" data-i18n="ssWsNewnessDesc">로마서 6장 4절 · 어제의 실수를 두고 새 마음으로 걷는 연습 — 흙더미에 묻어 둔 종이뭉치(어제의 실수) 옆에 작은 삽을 두고, 아침 해와 나비가 있는 길로 걸어가는 아이가 그려져 있어요. 아래 두 칸에 어제의 실수를 묻어 둘 곳과 오늘 새 마음으로 할 일을 적어요.</p>
+                                <p class="ws-tip" data-i18n="ssWsNewnessTip">💡 나눔 질문 — ① 어제 실수해서 마음에 남은 일이 있나요? ② 그 일을 계속 들고 다니면 어떤 기분이 들까요? ③ 오늘 새 마음으로 할 수 있는 일 하나를 정해 볼까요? 교사 팁: “우리가 예수님과 함께 장사되었고, 예수님이 살아나신 것처럼 우리도 새 생명으로 걸어가요”라고 로마서 6:4를 아이들 말로 읽어 주세요. 흙더미에 묻은 종이뭉치는 ‘이미 예수님이 맡아 주신 어제’라고 설명해 주고, 잊으라고만 하지 말고 “오늘은 새 마음으로!”를 한 번 외쳐 보게 해 주세요. 아이마다 어제 실수 하나를 말하고 종이에 적어 흙더미에 묻는 시늉을 해 보아도 좋아요.</p>
+                                <div class="ws-actions">
+                                    <button type="button" class="primary-btn ws-print" data-worksheet-print="/images/worksheets/worksheet-9-newness-of-life.png" data-i18n="ssWsPrint">🖨️ 인쇄하기</button>
+                                    <a class="btn-outline ws-save" href="/images/worksheets/worksheet-9-newness-of-life.png" download="dailybible-worksheet-newness-of-life.png" data-i18n="ssWsSave">⬇️ 이미지 저장</a>
+                                </div>
+                            </div>
+                        </article>
+
                         <article class="ws-card">
                             <a class="ws-thumb" href="/images/worksheets/worksheet-8-died-to-sin.png" target="_blank" rel="noopener" aria-label="활동지 원본 크기로 열기 / Open the full-size worksheet">
                                 <img src="/images/worksheets/worksheet-8-died-to-sin-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="나는 예수님과 함께 새 사람이 되었어요 활동지 미리보기 / A new person in Jesus worksheet preview">
@@ -462,6 +483,7 @@
         <div class="container">
             <p data-i18n="commFooterRights">© 2026 British Daily Bible. Better together in Christ.</p>
             <nav class="footer-links" style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="/soul-match" data-i18n="navSoulMatch">Soul Match</a>
                 <a href="/postcards" data-i18n="navPostcards">Postcards</a>
                 <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
@@ -480,6 +502,6 @@
         </div>
     </footer>
 
-    <script src="sunday-school.js?v=14"></script>
+    <script src="sunday-school.js?v=15"></script>
 </body>
 </html>

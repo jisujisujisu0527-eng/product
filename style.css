@@ -2715,3 +2715,113 @@ body.dark-mode .pc-share-board strong { color: #EDE7DA; }
 /* the language button sits under the lamp card, outside the tap area */
 .ln-card-toggle { align-self: flex-start; margin: 2px 0 0 40px; }
 @media (max-width: 640px) { .ln-card-toggle { margin-left: 38px; } }
+
+/* ------------------------------------------------------------------
+   soul-match — "which Bible character are you most like?" (1-minute test)
+   Paper quiz, four soft answers, one postcard card drawn on a canvas.
+   ------------------------------------------------------------------ */
+.sm-hero { padding-bottom: 2px; }
+.sm-eyebrow {
+    display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent-color); margin-bottom: 8px;
+}
+.sm-quiz { margin-top: 10px; padding: 24px 26px 20px; border: 1px solid rgba(176, 137, 104, 0.25); border-radius: 18px; }
+.sm-progress { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.sm-step { font-size: 0.78rem; font-weight: 600; color: var(--accent-color); white-space: nowrap; }
+.sm-bar { flex: 1 1 auto; height: 5px; border-radius: 999px; background: rgba(176, 137, 104, 0.16); overflow: hidden; }
+.sm-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #c8a077, #b08968); transition: width 0.35s ease; }
+.sm-q {
+    font-family: 'EB Garamond', 'Noto Serif KR', serif; font-size: 1.5rem; line-height: 1.35;
+    font-weight: 600; color: var(--text-main); margin: 0 0 18px;
+}
+.sm-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+.sm-option {
+    display: flex; align-items: flex-start; gap: 11px; text-align: left;
+    font: inherit; font-size: 0.94rem; line-height: 1.45; padding: 13px 15px;
+    border-radius: 14px; border: 1px solid rgba(176, 137, 104, 0.34);
+    background: var(--card-bg); color: var(--text-main); cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.sm-option:hover, .sm-option:focus-visible {
+    transform: translateY(-1px); border-color: rgba(176, 137, 104, 0.6);
+    background: #fbf4e7; box-shadow: 0 6px 16px rgba(120, 94, 62, 0.13);
+}
+.sm-option-num {
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px; margin-top: 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 700; color: #8a6a44;
+    background: rgba(176, 137, 104, 0.16);
+}
+.sm-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+.sm-hint { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+.sm-result { margin-top: 10px; padding: 26px 26px 22px; border: 1px solid rgba(176, 137, 104, 0.28); border-radius: 18px; }
+.sm-result-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent-color); margin-bottom: 4px;
+}
+.sm-name { font-family: 'EB Garamond', 'Noto Serif KR', serif; font-size: 2.4rem; line-height: 1.15; font-weight: 600; margin: 0; }
+.sm-name-alt { font-size: 0.95rem; color: var(--text-muted); margin: 6px 0 0; }
+.sm-traits { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 2px; }
+.sm-trait {
+    font-size: 0.75rem; font-weight: 600; padding: 3px 11px; border-radius: 999px;
+    background: rgba(176, 137, 104, 0.13); color: #7a5a34;
+}
+.sm-bio { font-size: 0.98rem; line-height: 1.72; color: var(--text-main); margin: 14px 0 0; }
+.sm-verse {
+    margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+    background: rgba(176, 137, 104, 0.06); border: 1px dashed rgba(176, 137, 104, 0.32);
+}
+.sm-verse-text { font-family: 'EB Garamond', 'Noto Serif KR', serif; font-size: 1.16rem; line-height: 1.6; margin: 0 0 8px; }
+.sm-verse-ref { font-size: 0.85rem; font-weight: 600; color: var(--accent-color); margin: 0 0 6px; }
+.sm-cardwrap { margin-top: 22px; text-align: center; }
+.sm-card-label { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 10px; }
+#smCanvas {
+    width: 100%; max-width: 420px; height: auto; border-radius: 14px;
+    box-shadow: 0 14px 38px rgba(94, 74, 46, 0.22); background: #F7F0E1;
+}
+.sm-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; justify-content: center; }
+.sm-actions-quiet { margin-top: 10px; gap: 20px; }
+.sm-note { text-align: center; font-size: 0.82rem; color: var(--text-muted); margin: 18px auto 4px; max-width: 640px; }
+
+body.dark-mode .sm-option { background: #24211b; border-color: rgba(212, 175, 55, 0.26); }
+body.dark-mode .sm-option:hover, body.dark-mode .sm-option:focus-visible { background: #2d281f; border-color: rgba(212, 175, 55, 0.45); }
+body.dark-mode .sm-option-num { background: rgba(212, 175, 55, 0.18); color: #e0c69a; }
+body.dark-mode .sm-trait { background: rgba(212, 175, 55, 0.14); color: #e0c69a; }
+body.dark-mode .sm-verse { background: rgba(212, 175, 55, 0.06); border-color: rgba(212, 175, 55, 0.28); }
+body.dark-mode .sm-q, body.dark-mode .sm-name, body.dark-mode .sm-bio, body.dark-mode .sm-verse-text { color: #EDE7DA; }
+body.dark-mode .sm-bar { background: rgba(212, 175, 55, 0.18); }
+
+/* home banner for the soul match test — warm clay paper, above the puzzle banner */
+.sm-banner {
+    display: flex; align-items: center; gap: 16px; justify-content: space-between;
+    padding: 18px 22px; margin: 14px 0 0; border-radius: 18px;
+    background: linear-gradient(120deg, #fbf1e5 0%, #f6e7d5 58%, #f1dcc6 100%);
+    border: 1px solid rgba(176, 137, 104, 0.34);
+    color: #4a3826; text-decoration: none;
+    box-shadow: 0 10px 26px rgba(140, 104, 66, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sm-banner:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(140, 104, 66, 0.22); }
+.sm-banner-text { display: flex; flex-direction: column; gap: 4px; }
+.sm-banner-title { font-family: 'EB Garamond', 'Noto Serif KR', serif; font-size: 1.28rem; font-weight: 600; color: #5a4227; }
+.sm-banner-sub { font-size: 0.86rem; color: #7a6144; line-height: 1.5; }
+.sm-banner-cta {
+    flex: 0 0 auto; padding: 9px 18px; border-radius: 999px;
+    border: 1px solid rgba(150, 110, 70, 0.45); color: #6b4d2e; font-size: 0.84rem; font-weight: 700;
+}
+.sm-banner-mark { font-size: 1.7rem; line-height: 1; filter: drop-shadow(0 2px 5px rgba(140, 104, 66, 0.25)); }
+body.dark-mode .sm-banner { background: linear-gradient(120deg, #2a2118 0%, #33281c 100%); border-color: rgba(212, 175, 55, 0.24); color: #e8dccb; }
+body.dark-mode .sm-banner-title { color: #f0dcc0; }
+body.dark-mode .sm-banner-sub { color: #cbb596; }
+body.dark-mode .sm-banner-cta { border-color: rgba(212, 175, 55, 0.4); color: #e6cfae; }
+@media (max-width: 640px) {
+    .sm-banner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .sm-quiz, .sm-result { padding: 20px 16px 18px; }
+    .sm-q { font-size: 1.24rem; }
+    .sm-name { font-size: 1.9rem; }
+    .sm-options { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sm-option, .sm-banner, .sm-bar i { transition: none; }
+}

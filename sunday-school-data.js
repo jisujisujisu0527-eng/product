@@ -1724,5 +1724,161 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson unpacks the Sunday message “Died to Sin” (13 December 2026, Romans 6:2) for the youth class. Paul’s question — we who died to sin, how could we live in it any longer? — is carried into the habits and temptations a teenager meets every week. What this lesson holds on to is not holding on harder, but a status that is already finished. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
-}
+},
+  {
+    "id": "seed-romans-6-4",
+    "seed": true,
+    "age": "youth",
+    "emoji": "🌅",
+    "minutes": 35,
+    "passage": "Romans 6:4",
+    "passageKo": "로마서 6:4",
+    "source": "주일설교 「죄에 대하여 죽다」(2026-12-13, 로마서 6:4)",
+    "ko": {
+      "title": "망친 것 같아서 다시 시작하기 겁날 때 — 어제의 나를 묻고 새 생명으로 걷기",
+      "subtitle": "시험을 망친 날, 실수한 뒤의 단톡방, 다시 시작하기 두려운 마음에 로마서 6:4가 말하는 것",
+      "audience": "중고등부 14~19세 · 35분",
+      "verse": "그러므로 우리가 그의 죽으심과 합하여 세례를 받음으로 그와 함께 장사되었나니 이는 아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이 우리로 또한 새 생명 가운데서 행하게 하려 함이니라",
+      "verseRef": "로마서 6:4 (개역한글)",
+      "intro": {
+        "heading": "도입 · 다시 시작하는 게 무서운 이유",
+        "questions": [
+          "최근에 “이건 완전히 망쳤다” 싶었던 일이 있나요? (시험, 발표, 친구와의 일, 부모님과의 다툼…)",
+          "망친 뒤에 다시 시작하는 게 왜 그렇게 무서울까요? 두려운 쪽은 ‘실패’인가요, ‘또 실패할 나’인가요?",
+          "“이번엔 진짜 안 될 것 같아”라고 스스로에게 말한 적 있나요? 그 말은 어디서 왔을까요?",
+          "장례 다음에 오는 것은 무엇일까요? ‘묻는다’와 ‘끝낸다’는 어떻게 다를까요?"
+        ],
+        "activity": "종이 한 장을 세로로 반 접어 나눕니다. 왼쪽에 ‘어제 무겁게 남은 일’을 한 줄 적고, 오른쪽은 비워 둡니다. 왼쪽을 안쪽으로 접어 책상 아래에 내려놓습니다. 수업 끝에 오른쪽에 ‘오늘부터 걸어 볼 한 걸음’을 적고, 종이는 각자 가져갑니다. 아무에게도 보여 주지 않아도 된다고 먼저 알려 주세요."
+      },
+      "word": {
+        "heading": "오늘의 말씀",
+        "explain": [
+          "로마서 6장 4절은 세례를 장례에 비유합니다. “그와 함께 장사되었나니.” 복음은 우리에게 더 세게 붙들라고 하는 이야기가 아니라, 이미 끝난 것을 어떻게 받아들이는지의 이야기입니다.",
+          "장사에는 끝이 있습니다. 무덤 앞에서 사람들은 돌을 굴려 막고 돌아섭니다. 그 자리에서 무언가를 다시 되살리려 애쓰지 않습니다. 4절은 우리의 어제가 그렇게 처리되었다고 말합니다.",
+          "그런데 4절은 거기서 멈추지 않습니다. “아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이.” 장례 다음에 아침이 있다는 것입니다. 예수님이 죽은 자 가운데서 걸어 나오셨기 때문에 우리에게도 새 생명 가운데 걸을 길이 열렸습니다.",
+          "‘행하게 하려 함이라’는 아직 걷는 중이라는 뜻입니다. 새 생명은 한 번의 감동이 아니라 오늘 옮기는 한 걸음입니다. 어제의 실수를 다 잊어야 걸을 수 있는 것이 아니라, 이미 묻혔다는 것을 믿기 때문에 걸을 수 있습니다.",
+          "그래서 다시 시작은 ‘완벽한 리셋’이 아닙니다. 어제의 내가 무덤에 있고, 오늘의 내가 그 앞을 걸어가는 일입니다. 새 생명은 성적이 아니라 걸음으로 확인됩니다."
+        ]
+      },
+      "story": {
+        "heading": "핵심 이야기 · 무덤 앞에서 돌아서는 법",
+        "paragraphs": [
+          "시험지를 내고 나오는 길에 답이 하나 떠오릅니다. 그 순간 얼굴이 뜨거워지고 머릿속에서 “망했다”가 반복됩니다. 집에 와서도 그 장면이 계속 재생됩니다.",
+          "실수한 뒤의 단톡방은 더 조용합니다. 사과를 하려고 입력창을 열었다가 지웁니다. “지금 말하면 더 이상해질 것 같아서.” 다음 날 아무 일 없던 것처럼 굴지만, 마음은 계속 그 방에 서 있습니다.",
+          "우리는 이런 날 “처음부터 다시 하면 되지”라고 말합니다. 그런데 그 말은 대개 아무 힘이 없습니다. 어제의 내가 여전히 등 뒤에 서 있어서, 새 출발이 자꾸 ‘완벽한 재도전’처럼 느껴지기 때문입니다.",
+          "바울은 다른 그림을 그립니다. 장례입니다. 예수님과 함께 장사되었고, 아버지의 영광으로 예수님이 살아나신 것처럼 우리도 새 생명 가운데 행하게 되었다는 그림입니다. 어제는 무덤에 있고, 우리는 그 앞을 걷습니다.",
+          "그러니 오늘의 질문은 “어제를 어떻게 잊지?”가 아니라 “어제가 어디에 있는지 알고 있나?”입니다. 이미 묻혔다는 것을 알면, 다시 시작은 새로 시작하는 것이 아니라 이어서 걷는 것이 됩니다."
+        ],
+        "echo": "“어제는 무덤에 있고, 오늘은 새 길입니다.” — 로마서 6:4를 한 줄로"
+      },
+      "worksheet": {
+        "heading": "활동지 · 미션",
+        "items": [
+          "① ‘어제 무겁게 남은 일’을 한 줄로 적어 보세요. (구체적으로, 한 가지만)",
+          "② 그 일을 지금도 들고 다니면 오늘 하루가 어떻게 달라질까요?",
+          "③ 로마서 6:4의 “그와 함께 장사되었나니”를 내 말로 다시 써 보세요. 예: “그 일은 이미 무덤에 있어요. 나는 그 앞을 걸어가요.”",
+          "④ 오늘 새 생명 가운데서 걸어 볼 한 걸음은 무엇인가요? (사과 한마디, 책상 정리, 10분 걷기, 다시 문제 하나 풀기)"
+        ],
+        "mission": "이번 주, 어제 일이 떠오를 때마다 이렇게 말해 보세요. “그건 무덤에 있어.” 그러고 나서 바로 한 걸음을 실제로 옮기세요. 물 한 잔을 마시고, 창문을 열고, 미뤄 둔 메시지를 보내는 것처럼 아주 작은 걸음이면 충분합니다. 걷는 사람만 길을 알게 됩니다."
+      },
+      "prayer": "하나님, 어제 실수한 일이 오늘도 저를 붙들고 있습니다. 그 일을 떠올릴 때마다 “역시 나는 안 돼”라는 말이 먼저 나옵니다. 오늘 말씀은 우리가 예수님과 함께 장사되었고, 아버지의 영광으로 예수님이 살아나신 것처럼 우리도 새 생명 가운데 행하게 되었다고 말합니다. 제가 어제를 붙들고 있었던 것을 고백합니다. 어제는 이미 주님이 맡아 두셨다는 것을 믿게 하시고, 오늘 옮겨야 할 작은 한 걸음을 보게 하소서. 완벽하게 다시 시작하는 것이 아니라 주님과 함께 걷게 하시고, 넘어지는 날에도 무덤이 이미 비어 있음을 기억하게 하소서. 예수님 이름으로 기도합니다. 아멘.",
+      "tips": [
+        "실수 이야기가 나오면 “왜 그랬어”보다 “그래서 지금 마음이 어떠니”를 먼저 물어 주세요. 이 공과의 첫 문장은 훈계가 아니라 경청입니다.",
+        "“그럼 그냥 잊으라는 거예요?”라는 질문이 꼭 나옵니다. “잊는 게 아니라, 어디에 두었는지 아는 것”이라고 답해 주세요. 묻음과 망각은 다릅니다.",
+        "자책이 깊은 학생(가족 문제, 심한 자기비하, 자해 언급)은 혼자 다루지 말고 담임 목사님이나 전문 상담으로 연결해 주세요. 이 공과는 상담을 대신하지 않습니다.",
+        "‘새 생명’을 성적 반등이나 분위기 회복으로 오해하지 않게 해 주세요. 새 생명은 점수가 아니라 걸음입니다.",
+        "도입 활동에서 적은 종이는 걷어 가지 마세요. 스스로 접어 두고 가져가게 두는 편이 안전합니다.",
+        "준비물: A4 종이, 필기도구. 시간이 남으면 흙을 담은 작은 화분에 종이를 접어 ‘묻는’ 시늉을 해 보세요. 장면이 오래 남습니다.",
+        "아래 “가정용 1장 요약”은 그대로 인쇄해 가정에 보내 주세요. 부모님께는 ‘숙제 검사’가 아니라 ‘3분 나눔’이라고 먼저 설명해 주시면 좋습니다."
+      ],
+      "family": {
+        "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+        "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+        "points": [
+          "① 함께 읽기 (30초) — 로마서 6:4를 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 아이는 “새 생명 가운데서 행하게 하려 함이니라”만 따라 읽습니다.",
+          "② 한 가지 묻기 (1분) — 부모: “요즘 다시 시작하기 겁나는 일이 있어? 그때 마음이 어때?” 아이가 말하면 조언하지 말고 “그랬구나”로만 받아 줍니다.",
+          "③ 함께 말하기 (1분) — “그건 무덤에 있어”를 함께 말해 보고, 어제 일이 떠오를 때 대신 할 아주 작은 행동 하나를 가족이 각자 정합니다.",
+          "④ 이번 주 약속 (30초) — 이번 주에 한 번, 가족이 함께 밖으로 나가 10분만 걸어 보세요. 걷는 동안 오늘 걸어 볼 한 걸음을 서로 이야기합니다."
+        ],
+        "note": "부모님께 — 이 나눔은 훈계 시간이 아닙니다. 부모가 먼저 “나도 어제 일 하나는 아직 마음에 걸려”라고 말해 주면 아이가 훨씬 편하게 이야기합니다. 아이의 실수를 “네가 의지가 약해서”로 설명하지 말고 “그건 이미 묻혔어, 우리 오늘 한 걸음만 걸어 보자”로 함께 서 주세요."
+      },
+      "root": {
+        "heading": "이 공과의 말씀 뿌리",
+        "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」(로마서 6:4)를 중고등부 눈높이로 풀었습니다. ‘그와 함께 장사되었나니’와 ‘새 생명 가운데서 행하게 하려 함이라’는 두 문장을, 청소년이 매일 만나는 망친 시험·실수 뒤의 자책·다시 시작하는 두려움의 자리로 옮겼습니다. 어제를 잊는 것이 아니라 이미 묻혔음을 붙들고 오늘 한 걸음을 걷는 것이 이 공과의 중심입니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+      }
+    },
+    "en": {
+      "title": "When starting again feels too hard — bury yesterday, walk in new life",
+      "subtitle": "The exam you messed up, the group chat after a mistake, and the fear of beginning again: what Romans 6:4 says",
+      "audience": "Youth, ages 14–19 · 35 minutes",
+      "verse": "We were buried therefore with him through baptism into death, that just as Christ was raised from the dead through the glory of the Father, so we also might walk in newness of life.",
+      "verseRef": "Romans 6:4 (World English Bible, British Edition)",
+      "intro": {
+        "heading": "Opening — why starting again is frightening",
+        "questions": [
+          "What is the last thing you thought “I have completely ruined this” about? (An exam, a presentation, a friendship, an argument at home…)",
+          "Why is starting again so frightening? Is it the failure, or the idea that you are the kind of person who fails?",
+          "Have you ever told yourself “this time it will definitely not work”? Where did that sentence come from?",
+          "What comes after a funeral? What is the difference between burying something and giving up on it?"
+        ],
+        "activity": "Fold a sheet of paper in half lengthways. On the left, write one line: “what is still heavy from yesterday.” Leave the right side empty. Fold the left side inwards and put the paper under the desk. At the end of the lesson, write “one step I will walk today” on the right side and take the paper home. Tell them first that nobody has to show anyone their paper."
+      },
+      "word": {
+        "heading": "Today’s word",
+        "explain": [
+          "Romans 6:4 compares baptism to a funeral: “we were buried therefore with him.” The gospel is not a story about gripping harder; it is a story about how we receive something that is already finished.",
+          "A burial has an end. At the grave, people roll a stone across, then turn and go home. Nobody stands there trying to revive what is in the ground. Verse 4 says that is what has happened to our yesterday.",
+          "But verse 4 does not stop there: “just as Christ was raised from the dead through the glory of the Father.” There is a morning after the funeral. Because Jesus walked out of the grave, a road has opened for us to walk in newness of life.",
+          "“Might walk” means we are still walking. New life is not one moving moment; it is the step you take today. You do not have to forget yesterday to walk — you walk because you believe it is already buried.",
+          "So starting again is not a perfect reset. It is yesterday in the ground and today walking past the grave. New life is measured in steps, not in marks."
+        ]
+      },
+      "story": {
+        "heading": "The story — the way to turn away from a grave",
+        "paragraphs": [
+          "You hand in the exam and walk out, and then one answer surfaces in your head. Your face goes hot and “I’ve ruined it” starts looping. The loop is still running when you get home.",
+          "The group chat is quieter after a mistake. You open the message box to apologise, then delete it — “if I say it now it will only make it worse.” The next day you act as if nothing happened, but your mind is still standing in that room.",
+          "On days like that we say, “I can just start over.” The words usually have no strength in them, because yesterday is still standing behind you — so the new start keeps feeling like a perfect re-run.",
+          "Paul paints a different picture: a funeral. Buried with Jesus, and — as Jesus was raised through the glory of the Father — walking in newness of life. Yesterday is in the ground; we walk past the grave.",
+          "So today’s question is not “how do I forget yesterday?” but “do I know where yesterday is?” Once you know it is buried, starting again is not starting over — it is carrying on walking."
+        ],
+        "echo": "“Yesterday is in the ground; today is a new road.” — Romans 6:4 in one line"
+      },
+      "worksheet": {
+        "heading": "Worksheet and mission",
+        "items": [
+          "1. Write one line: what is still heavy from yesterday. (Be specific — just one thing.)",
+          "2. If you keep carrying it today, how will today be different?",
+          "3. Rewrite “we were buried with him” from Romans 6:4 in your own words. For example: “That is already in the ground. I am walking past it.”",
+          "4. What is one step you can walk today in new life? (One apology, tidying your desk, a ten-minute walk, one more question attempted.)"
+        ],
+        "mission": "This week, whenever yesterday comes back, say: “That is in the ground.” Then take one real step straight away — a glass of water, opening a window, sending the message you have been putting off. A very small step is enough. Only the person walking learns the road."
+      },
+      "prayer": "God, yesterday’s mistake still has hold of me today. Every time it surfaces, “I knew I was useless” arrives first. Today’s verse says we were buried with Jesus, and that as he was raised through the glory of the Father, we too might walk in newness of life. I confess that I have been holding on to yesterday. Let me believe it is already in your keeping, and let me see the small step I am to take today. Not a perfect start, but a walk with you — and on the days I fall, remind me that the grave is already empty. In Jesus’ name, amen.",
+      "tips": [
+        "When a mistake comes up, ask “how do you feel about it now” before “why did you do it”. The first sentence of this lesson is listening, not correction.",
+        "The question “so am I just supposed to forget it?” always comes. Answer: “Not forget — know where it is.” Burying and forgetting are different things.",
+        "If a student carries deep self-blame (family breakdown, severe self-loathing, any mention of self-harm), do not handle it alone — point them to the minister or a professional counsellor. This lesson does not replace counselling.",
+        "Make sure “new life” is not heard as “marks will go back up” or “the mood will lift”. New life is a walk, not a score.",
+        "Do not collect the papers from the opening activity. Let each person fold theirs up and take it with them.",
+        "You need: A4 paper and pens. If you have time, let them fold the paper into a small pot of soil to mime burying it — the picture stays with them.",
+        "Print the “One-page family summary” below and send it home. Tell parents first that it is a three-minute conversation, not homework checking."
+      ],
+      "family": {
+        "heading": "One-page family summary · three minutes together",
+        "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+        "points": [
+          "1) Read together (30 seconds) — take turns reading Romans 6:4 aloud. If it is hard for your child, you read it and they repeat “so we also might walk in newness of life”.",
+          "2) One question (1 minute) — parent: “Is there anything you are afraid to start again? How does it feel?” When they answer, do not advise; receive it with “I see.”",
+          "3) Say it together (1 minute) — say “that is in the ground” together, then each choose one very small thing to do instead when yesterday comes back.",
+          "4) This week’s promise (30 seconds) — go for one ten-minute walk together this week, and talk about the one step each of you will walk today."
+        ],
+        "note": "For parents — this is not a lecture. If you go first with “there is something from yesterday still on my mind too”, they will talk far more easily. Do not explain their mistake as “you have no willpower”; stand with them: “that is already buried — let us walk one step today.”"
+      },
+      "root": {
+        "heading": "Where this lesson comes from",
+        "body": "This lesson unpacks the Sunday message “Died to Sin” (13 December 2026, Romans 6:4) for the youth class. The two sentences — “we were buried with him” and “so we also might walk in newness of life” — are carried into the places a teenager actually meets every week: a ruined exam, self-blame after a mistake, and the fear of beginning again. What this lesson holds on to is not forgetting yesterday but knowing it is already buried, and taking one step today. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+      }
+    }
+  }
 ];

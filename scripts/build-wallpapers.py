@@ -558,6 +558,69 @@ def build_died_to_sin():
     return img
 
 
+def build_newness_of_life():
+    # The blog artwork of the day (the rainy London window at first light, the open
+    # Bible and the lamp) mounted as a print on cream paper, with Romans 6:4.
+    # The verse is long, so the Korean is broken into four balanced lines and the
+    # English sits under it in three; the reflection closes the page.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-14-romans6-4.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 288
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 42)
+    f_en = font(SERIF, 30)
+    f_reflect = font(KO, 36)
+    f_reflect_en = font(SERIF, 26)
+
+    draw_tracked(img, 214, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 74, [("ROMANS 6:4 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 6:4", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 10,
+                   "\uadf8\ub7ec\ubb34\ub85c \uc6b0\ub9ac\uac00 \uadf8\uc758 \uc8fd\uc73c\uc2ec\uacfc \ud569\ud558\uc5ec\n"
+                   "\uc138\ub840\ub97c \ubc1b\uc73c\ub73c\ub85c \uadf8\uc640 \ud568\uaed8 \uc7a5\uc0ac\ub418\uc5c8\ub098\ub2c8\n"
+                   "\uc774\ub294 \uc544\ubc84\uc9c0\uc758 \uc601\uad11\uc73c\ub85c \ub9d0\ubbf8\uc554\uc544 \uadf8\ub9ac\uc2a4\ub3c4\ub97c\n"
+                   "\uc8fd\uc740 \uc790 \uac00\uc6b4\ub370\uc11c \uc0b4\ub9ac\uc2ec\uacfc \uac19\uc774 \uc6b0\ub9ac\ub85c \ub610\ud55c\n"
+                   "\uc0c8 \uc0dd\uba85 \uac00\uc6b4\ub370\uc11c \ud589\ud558\uac8c \ud558\ub824 \ud568\uc774\ub2c8\ub77c",
+                   f_ko, INK, 1000, 1.40)
+    y = draw_block(img, y + 20,
+                   "We were buried therefore with him through baptism into death,\n"
+                   "that just as Christ was raised from the dead through the glory of the Father,\n"
+                   "so we also might walk in newness of life.",
+                   f_en, MUTED, 930, 1.36)
+
+    rule(img, int(y) + 20, 150)
+    y = draw_block(img, int(y) + 66, "\uc5b4\uc81c\ub294 \ubb34\ub364\uc5d0 \uc788\uace0, \uc624\ub298\uc740 \uc0c8 \uae38\uc785\ub2c8\ub2e4.",
+                   f_reflect, (138, 116, 88), 900, 1.45)
+    draw_block(img, y + 8, "Yesterday is in the ground; today is a new road.",
+               f_reflect_en, (150, 128, 100), 860, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -579,6 +642,7 @@ def main():
         (build_grace_gift, "grace-gift.jpg"),
         (build_overflowing_grace, "overflowing-grace.jpg"),
         (build_died_to_sin, "died-to-sin.jpg"),
+        (build_newness_of_life, "newness-of-life.jpg"),
     ):
         save(build(), name)
 
