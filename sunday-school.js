@@ -220,6 +220,7 @@
     // counter. It goes up when a teacher presses print or save here; the number
     // starts from the prints the hub had already had.
     var SHEET_IDS = {
+        'worksheet-9-newness-of-life': 'ws-9-newness-of-life',
         'worksheet-8-died-to-sin': 'ws-8-died-to-sin',
         'worksheet-7-overflowing-grace': 'ws-7-overflowing-grace',
         'worksheet-6-grace-gift': 'ws-6-grace-gift',
