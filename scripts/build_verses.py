@@ -286,7 +286,7 @@ def verse_page(v, index, verses, wallpapers):
                 <span><span class="i18n-en">%s</span><span class="i18n-ko">%s</span></span>
             </nav>
 
-            <div class="wm-feed" data-live-feed role="status" aria-label="Reading now"></div>
+            <div class="wm-feed" data-live-feed role="status" aria-label="Reading now · 함께 읽는 지금"></div>
 
             <article class="vs-page">
                 <p class="vs-label" data-i18n="vsLabel">One verse</p>

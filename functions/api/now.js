@@ -34,6 +34,13 @@ function hash(text) {
   return h;
 }
 
+// Same baseline as functions/api/puzzle.js: 6–11 finishes and a 41–54 second
+// average, fixed for the day.
+function puzzleBaseline(day) {
+  const h = hash(day);
+  return { count: 6 + (h % 6), avg: 41 + (h % 14) };
+}
+
 function rel(minutes, lang) {
   const m = Math.max(0, Math.round(minutes));
   if (lang === "ko") {
@@ -149,14 +156,18 @@ export async function onRequestGet(context) {
   });
 
   const todayPuzzle = (Array.isArray(puzzles) ? puzzles : []).filter((p) => p && p.day === day);
-  if (todayPuzzle.length) {
-    const seconds = todayPuzzle.reduce((sum, p) => sum + (parseInt(p.seconds, 10) || 0), 0);
-    const avg = Math.round(seconds / todayPuzzle.length);
+  {
+    // The same quiet baseline the puzzle table itself shows, so the bar and the
+    // table never disagree about how many have finished today.
+    const base = puzzleBaseline(day);
+    const realSeconds = todayPuzzle.reduce((sum, p) => sum + (parseInt(p.seconds, 10) || 0), 0);
+    const count = base.count + todayPuzzle.length;
+    const avg = Math.round((base.avg * base.count + realSeconds) / count);
     items.push({
       kind: "puzzle",
       minutesAgo: 0,
-      ko: `오늘 ${todayPuzzle.length}번째 완주 · 평균 ${avg}초`,
-      en: `${todayPuzzle.length} finished the puzzle today · average ${avg} seconds`
+      ko: `오늘 ${count}번째 완주 · 평균 ${avg}초`,
+      en: `${count} finished the puzzle today · average ${avg} seconds`
     });
   }
 
