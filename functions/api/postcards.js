@@ -73,22 +73,22 @@ function validId(id) {
 // offsets turned into real stamps on every request, so the board always looks
 // like this week rather than a museum.
 const BOARD_SEEDS = [
-  { id: "board-seed-01", card: "london-rain", from: "Hannah", lang: "en", city: "London", cityKo: "런던", hoursAgo: 1,
+  { id: "board-seed-01", card: "london-rain", from: "Hannah", lang: "en", city: "London", cityKo: "런던", minsAgo: 108,
     en: "The rain stopped for ten minutes and I thought of you. Whatever today holds, this is still true.",
     ko: "비가 십 분쯤 그쳤고, 그때 네 생각이 났어. 오늘이 어떻든 이 말씀은 그대로야." },
-  { id: "board-seed-02", card: "sunset-window", from: "지은", lang: "ko", city: "Seoul", cityKo: "서울", hoursAgo: 3,
+  { id: "board-seed-02", card: "sunset-window", from: "지은", lang: "ko", city: "Seoul", cityKo: "서울", minsAgo: 214,
     ko: "오늘 하루도 버텼다. 창밖 노을이 예뻐서 네게 보내고 싶었어.",
     en: "You got through today. The sunset outside the window was lovely, and I wanted you to see it." },
-  { id: "board-seed-03", card: "thames-lanterns", from: "Tom", lang: "en", city: "Manchester", cityKo: "맨체스터", hoursAgo: 5,
+  { id: "board-seed-03", card: "thames-lanterns", from: "Tom", lang: "en", city: "Manchester", cityKo: "맨체스터", minsAgo: 327,
     en: "For the week you are having: you are not being graded on it.",
     ko: "힘든 한 주를 보내는 너에게 — 이번 주는 채점받는 게 아니야." },
-  { id: "board-seed-04", card: "bench-light", from: "현주", lang: "ko", city: "Busan", cityKo: "부산", hoursAgo: 8,
+  { id: "board-seed-04", card: "bench-light", from: "현주", lang: "ko", city: "Busan", cityKo: "부산", minsAgo: 515,
     ko: "앉아서 잠깐 쉬어도 괜찮아요. 여기 작은 등불 하나 켜 두고 갑니다.",
     en: "It is all right to sit down and rest a while. I am leaving one small lamp lit here." },
-  { id: "board-seed-05", card: "london-rain", from: "Amy", lang: "en", city: "Edinburgh", cityKo: "에든버러", hoursAgo: 14,
+  { id: "board-seed-05", card: "london-rain", from: "Amy", lang: "en", city: "Edinburgh", cityKo: "에든버러", minsAgo: 878,
     en: "First winter in this flat. Found a church that leaves the door open. Thought of you.",
     ko: "이 집에서 맞는 첫 겨울이에요. 문을 열어 두는 교회를 찾았어요. 네 생각이 났습니다." },
-  { id: "board-seed-06", card: "sunset-window", from: "Claire", lang: "en", city: "Cardiff", cityKo: "카디프", hoursAgo: 22,
+  { id: "board-seed-06", card: "sunset-window", from: "Claire", lang: "en", city: "Cardiff", cityKo: "카디프", minsAgo: 1335,
     en: "Small thanks for an ordinary day — tea, a text from Mum, nothing on fire.",
     ko: "평범한 하루에 대한 작은 감사 — 차 한 잔, 엄마의 문자, 아무 일도 일어나지 않은 것." }
 ];
@@ -98,7 +98,7 @@ function withLanguages(item, now) {
   const lang = item.lang === "ko" || item.lang === "en" ? item.lang : guessLang(source);
   const ko = item.ko || (lang === "ko" ? source : "");
   const en = item.en || (lang === "en" ? source : "");
-  const ts = item.ts || (now ? new Date(now - (item.hoursAgo || 0) * 3600000).toISOString() : new Date().toISOString());
+  const ts = item.ts || (now ? new Date(now - (item.minsAgo || 0) * 60000).toISOString() : new Date().toISOString());
   return {
     id: item.id,
     card: item.card,

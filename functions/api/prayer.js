@@ -19,30 +19,31 @@ const SEED_PRAYERS_KEY = "prayer_seed_prayers";
 
 // The prayers already on the wall when a visitor first arrives, so the room is
 // not an empty form. They are ordinary prayer requests in the two languages the
-// site is read in; the times are offsets, turned into a real stamp per request.
+// site is read in; the times are uneven minute offsets, turned into a real
+// stamp per request so no two requests on the wall share a minute.
 const SEED_REQUESTS = [
-  { id: "prayer-seed-01", nickname: "수진", hoursAgo: 2, prayers: 5,
+  { id: "prayer-seed-01", nickname: "수진", minsAgo: 173, prayers: 5,
     text: "아이 학교 적응을 위해 기도해 주세요. 아침마다 배가 아프다고 합니다.",
     textEn: "Please pray for my child settling in at school. Most mornings they say their tummy hurts." },
-  { id: "prayer-seed-02", nickname: "Hannah", hoursAgo: 4, prayers: 9,
+  { id: "prayer-seed-02", nickname: "Hannah", minsAgo: 265, prayers: 9,
     text: "Please pray for my dad’s scan on Friday. We are all trying very hard not to be afraid.",
     textKo: "금요일 아버지 검사 일정을 위해 기도해 주세요. 가족 모두 애써 담담한 척하고 있습니다." },
-  { id: "prayer-seed-03", nickname: "", hoursAgo: 6, prayers: 12,
+  { id: "prayer-seed-03", nickname: "", minsAgo: 366, prayers: 12,
     text: "직장에서 실수하고도 숨겼습니다. 이번 주 안에 바로잡을 용기를 주세요.",
     textEn: "I made a mistake at work and hid it. Give me the courage to put it right this week." },
-  { id: "prayer-seed-04", nickname: "Ruth", hoursAgo: 9, prayers: 7,
+  { id: "prayer-seed-04", nickname: "Ruth", minsAgo: 582, prayers: 7,
     text: "For everyone working nights this week — nurses, drivers, cleaners, carers. Give them rest when the shift ends.",
     textKo: "이번 주 야간 근무를 서는 모든 사람을 위해 — 간호사, 운전기사, 청소하는 분들, 돌보는 분들. 근무가 끝나면 쉬게 해 주세요." },
-  { id: "prayer-seed-05", nickname: "초등부 선생님", hoursAgo: 12, prayers: 6,
+  { id: "prayer-seed-05", nickname: "초등부 선생님", minsAgo: 737, prayers: 6,
     text: "이번 주일 공과를 준비합니다. 성적보다 마음이 먼저 건강한 아이들로 자라게 해 주세요.",
     textEn: "I am preparing this Sunday's lesson. Let the children grow up with healthy hearts before good marks." },
-  { id: "prayer-seed-06", nickname: "Peter", hoursAgo: 16, prayers: 11,
+  { id: "prayer-seed-06", nickname: "Peter", minsAgo: 965, prayers: 11,
     text: "Our neighbour lost her husband last month and keeps the curtains closed. Help me knock on the door and just sit with her.",
     textKo: "이웃이 지난달 남편을 잃고 커튼을 계속 닫아 두고 삽니다. 문을 두드려 그냥 곁에 앉아 있을 수 있게 해 주세요." },
-  { id: "prayer-seed-07", nickname: "", hoursAgo: 20, prayers: 8,
+  { id: "prayer-seed-07", nickname: "", minsAgo: 1203, prayers: 8,
     text: "처음 교회에 나가 봅니다. 낯설지 않게, 누군가 먼저 인사해 주게 해 주세요.",
     textEn: "I am going to church for the first time. Let it not feel strange — let someone say hello first." },
-  { id: "prayer-seed-08", nickname: "Claire", hoursAgo: 26, prayers: 4,
+  { id: "prayer-seed-08", nickname: "Claire", minsAgo: 1604, prayers: 4,
     text: "Thank you for getting us through this term. Small mercies every day, and we did not miss them all.",
     textKo: "이번 학기를 무사히 지나게 해 주셔서 감사합니다. 매일 작은 은혜가 있었고, 다 놓치지는 않았어요." }
 ];
@@ -82,7 +83,7 @@ function seedRequests(seedMap, now) {
     text: s.text,
     textKo: s.textKo,
     textEn: s.textEn,
-    date: kstStampFromMs(now - s.hoursAgo * 3600000),
+    date: kstStampFromMs(now - s.minsAgo * 60000),
     prayers: (parseInt(s.prayers, 10) || 0) + (parseInt(map[s.id], 10) || 0),
     seed: true
   }));

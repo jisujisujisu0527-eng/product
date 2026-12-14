@@ -68,16 +68,16 @@ function baseline(day) {
 // One-line notes already left on the board. They are about the minute itself,
 // not about today's verse, so they stay true on any day.
 const SEED_NOTES = [
-  { name: "Jamie", lang: "en", hoursAgo: 3,
+  { name: "Jamie", lang: "en", minsAgo: 204,
     en: "Four goes at the same sentence before it made sense. Kept it anyway.",
     ko: "같은 문장을 네 번이나 다시 놓았어요. 그래도 마음에 남겨 두었습니다." },
-  { name: "수아", lang: "ko", hoursAgo: 9,
+  { name: "수아", lang: "ko", minsAgo: 592,
     ko: "한 단어에서 계속 막혔는데, 끝나고 나니 마음이 조금 가벼워졌어요.",
     en: "One word kept stopping me. Once it was done, my mind was a little lighter." },
-  { name: "Peter", lang: "en", hoursAgo: 21,
+  { name: "Peter", lang: "en", minsAgo: 1269,
     en: "Did it on the bus and missed my stop. Worth it.",
     ko: "버스에서 하다가 내릴 곳을 지나쳤어요. 그래도 아깝지 않았습니다." },
-  { name: "은정", lang: "ko", hoursAgo: 30,
+  { name: "은정", lang: "ko", minsAgo: 1813,
     ko: "아이랑 같이 했어요. 순서를 다 맞히고 나서 둘이 한참 웃었습니다.",
     en: "Did it with my child. We laughed for a while once the order came right." }
 ];
@@ -96,7 +96,7 @@ function withLanguages(item, now) {
     en: en,
     lang: lang,
     name: item.name || "",
-    ts: item.ts || (now ? new Date(now - (item.hoursAgo || 0) * 3600000).toISOString() : new Date().toISOString()),
+    ts: item.ts || (now ? new Date(now - (item.minsAgo || 0) * 60000).toISOString() : new Date().toISOString()),
     seed: !!item.seed
   };
 }

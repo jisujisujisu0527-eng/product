@@ -112,22 +112,22 @@ const SEED_USAGE = {
 // A few teachers' words already on the shelf, in Korean and English, written the
 // way teachers actually write to each other: what they used, what happened.
 const SEED_REVIEWS = [
-  { id: "rv-seed-01", lessonId: "ws-8-died-to-sin", name: "김은정", lang: "ko", area: "서울 · 초등부", hoursAgo: 5,
+  { id: "rv-seed-01", lessonId: "ws-8-died-to-sin", name: "김은정", lang: "ko", area: "서울 · 초등부", minsAgo: 349,
     ko: "초등부 3학년에서 썼어요. 색칠하는 동안 조용해져서 놀랐고, ‘나는 그 습관이 아니야’라고 말해 보는 시간이 좋았습니다.",
     en: "Used it with Year 3. They went quiet while colouring, which surprised me, and saying ‘I am not that habit’ out loud was the best part." },
-  { id: "rv-seed-02", lessonId: "ws-8-died-to-sin", name: "Sarah", lang: "en", area: "Birmingham · Primary", hoursAgo: 11,
+  { id: "rv-seed-02", lessonId: "ws-8-died-to-sin", name: "Sarah", lang: "en", area: "Birmingham · Primary", minsAgo: 686,
     en: "Printed it twice for a small group. One boy kept the sheet in his bag all week — apparently it is on his wall now.",
     ko: "작은 모임에 두 장 인쇄했어요. 한 아이가 일주일 내내 가방에 넣고 다니더니, 지금은 벽에 붙여 두었다고 하네요." },
-  { id: "rv-seed-03", lessonId: "ws-all-1", name: "이선교", lang: "ko", area: "인천 · 유아부", hoursAgo: 20,
+  { id: "rv-seed-03", lessonId: "ws-all-1", name: "이선교", lang: "ko", area: "인천 · 유아부", minsAgo: 1240,
     ko: "어느 본문에나 쓸 수 있다는 게 제일 좋았어요. 잉크도 적게 들어서 부담 없이 뽑았습니다.",
     en: "The best thing is that it fits any passage. It uses so little ink that printing it is no worry at all." },
-  { id: "rv-seed-04", lessonId: "seed-romans-5-15", name: "Daniel", lang: "en", area: "Leeds · Youth", hoursAgo: 26,
+  { id: "rv-seed-04", lessonId: "seed-romans-5-15", name: "Daniel", lang: "en", area: "Leeds · Youth", minsAgo: 1581,
     en: "Our youth group argued about comparison for twenty minutes, which never happens. The questions did the work.",
     ko: "중고등부에서 비교 이야기로 이십 분을 이야기했어요. 원래 이런 일은 없는데, 질문이 일을 다 해 주었습니다." },
-  { id: "rv-seed-05", lessonId: "ws-7-overflowing-grace", name: "박지현", lang: "ko", area: "대구 · 초등부", hoursAgo: 33,
+  { id: "rv-seed-05", lessonId: "ws-7-overflowing-grace", name: "박지현", lang: "ko", area: "대구 · 초등부", minsAgo: 2019,
     ko: "친구와 비교해서 속상했던 일을 적는 칸이 있어서 아이들이 자기 이야기를 잘 꺼냈어요.",
     en: "The box for a time they felt small next to a friend helped them tell their own stories." },
-  { id: "rv-seed-06", lessonId: "ws-all-2", name: "Rachel", lang: "en", area: "Glasgow · All ages", hoursAgo: 40,
+  { id: "rv-seed-06", lessonId: "ws-all-2", name: "Rachel", lang: "en", area: "Glasgow · All ages", minsAgo: 2419,
     en: "We used it as a quiet start to the service. Half the adults filled one in too.",
     ko: "예배 시작 전 조용한 시간에 썼는데, 어른 절반도 한 장씩 채웠습니다." }
 ];
@@ -137,7 +137,7 @@ function withLanguages(item, now) {
   const lang = item.lang === "ko" || item.lang === "en" ? item.lang : guessLang(source);
   const ko = item.ko || (lang === "ko" ? source : "");
   const en = item.en || (lang === "en" ? source : "");
-  const ts = now ? new Date(now - (item.hoursAgo || 0) * 3600000).toISOString() : item.ts;
+  const ts = now ? new Date(now - (item.minsAgo || 0) * 60000).toISOString() : item.ts;
   return {
     id: item.id,
     lessonId: item.lessonId,

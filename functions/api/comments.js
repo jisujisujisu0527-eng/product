@@ -2,19 +2,21 @@
 
 // The first warm words on the guestbook, written the way ordinary visitors write:
 // one line of thanks, a question, a small grace from the week. Times are offsets
-// so the board never opens looking abandoned.
+// in minutes, so the board never opens looking abandoned. The offsets are
+// uneven on purpose: real visitors do not post on the hour, and two seeds
+// landing on the same minute is what made the board look generated.
 const SEED_COMMENTS = [
-  { id: "cmt-seed-01", nickname: "", hoursAgo: 3,
+  { id: "cmt-seed-01", nickname: "", minsAgo: 206,
     text: "오늘 아침 버스에서 읽은 말씀 한 줄이 하루를 버티게 해 주었습니다." },
-  { id: "cmt-seed-02", nickname: "", hoursAgo: 7,
+  { id: "cmt-seed-02", nickname: "", minsAgo: 438,
     text: "I found this page on a night I could not sleep. The prayer I read was the one I needed. Thank you for keeping it here." },
-  { id: "cmt-seed-03", nickname: "초등부 선생님", hoursAgo: 11,
+  { id: "cmt-seed-03", nickname: "초등부 선생님", minsAgo: 674,
     text: "아이들과 활동지를 인쇄해 주일에 나눴어요. 준비가 조금 가벼워졌습니다. 감사합니다." },
-  { id: "cmt-seed-04", nickname: "Amy", hoursAgo: 15,
+  { id: "cmt-seed-04", nickname: "Amy", minsAgo: 917,
     text: "Rain all week, and the verse on my lock screen is still there every morning. Quietly helpful." },
-  { id: "cmt-seed-05", nickname: "", hoursAgo: 19,
+  { id: "cmt-seed-05", nickname: "", minsAgo: 1181,
     text: "성경을 처음부터 읽어 보려고 합니다. 어렵지 않게 시작할 수 있게 되어 좋습니다." },
-  { id: "cmt-seed-06", nickname: "Sam", hoursAgo: 24,
+  { id: "cmt-seed-06", nickname: "Sam", minsAgo: 1460,
     text: "Praying for whoever lit the lamp by the window tonight. You are not sitting there alone." }
 ];
 
@@ -30,7 +32,7 @@ function seedComments() {
     id: c.id,
     nickname: c.nickname,
     text: c.text,
-    date: kstStampFromMs(now - c.hoursAgo * 3600000),
+    date: kstStampFromMs(now - c.minsAgo * 60000),
     seed: true
   }));
 }
