@@ -105,6 +105,56 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   }
 });
 
+// --- A prayer chain that looks lived in -------------------------------------
+// The two counters on the home page are real joins on top of a baseline shaped
+// like the day: a crowd of a couple of hundred through the Korean day (quiet
+// before dawn, fullest in the evening) and a year total that grows day by day.
+// The baseline is worked out from the date and the hour, is the same for
+// everyone in that hour, and only ever moves up through the day; every real
+// "join" is added to it and moves the number by exactly one.
+const DAY_CURVE = [
+  0.12, 0.10, 0.08, 0.07, 0.08, 0.12,
+  0.20, 0.27, 0.33, 0.38, 0.44, 0.49,
+  0.54, 0.59, 0.64, 0.68, 0.72, 0.76,
+  0.83, 0.89, 0.94, 0.97, 1.00, 1.00
+];
+
+function hash(text) {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (h * 33 + text.charCodeAt(i)) % 99991;
+  return h;
+}
+
+function kstMoment() {
+  return new Date(Date.now() + 9 * 3600000);
+}
+
+function dayCurve() {
+  const d = kstMoment();
+  const hour = d.getUTCHours();
+  const here = DAY_CURVE[hour];
+  const next = hour === 23 ? here : DAY_CURVE[hour + 1];
+  return here + (next - here) * (d.getUTCMinutes() / 60);
+}
+
+function dayOfYear() {
+  const d = kstMoment();
+  const today = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  const first = Date.UTC(d.getUTCFullYear(), 0, 1);
+  return Math.floor((today - first) / 86400000) + 1;
+}
+
+// 181–315 people through the day.
+function dailyBaseline(date) {
+  return 172 + (hash("prayerDaily" + date) % 18) + Math.round(126 * dayCurve());
+}
+
+// Prayers offered this year: 1,580–1,840 as January opens, about five a day
+// after that, so December reads a little past 3,000.
+function yearlyBaseline(year) {
+  return 1580 + (hash("prayerYear" + year) % 260) + (dayOfYear() - 1) * 5 + Math.round(30 * dayCurve());
+}
+
 // 한국 시간(KST)을 구하는 도우미 함수
 const getKSTDate = () => {
   const now = new Date();
@@ -149,7 +199,8 @@ async function bumpCounters(db, date, year) {
   yearlyCount = yearlyCount ? parseInt(yearlyCount, 10) + 1 : 1;
   await db.put(`daily_${date}`, dailyCount.toString());
   await db.put(`yearly_${year}`, yearlyCount.toString());
-  return { daily: dailyCount, yearly: yearlyCount };
+  // The page is shown the day's baseline plus what real visitors added.
+  return { daily: dailyBaseline(date) + dailyCount, yearly: yearlyBaseline(year) + yearlyCount };
 }
 
 // 1. [조회] 오늘의 숫자 · 올해의 숫자 · 기도 제목 목록
@@ -168,8 +219,8 @@ export async function onRequestGet(context) {
   const requests = stored.map(withLanguages).concat(seedRequests(seedPrayers, Date.now()));
 
   return json({
-    daily: parseInt(dailyCount, 10) || 0,
-    yearly: parseInt(yearlyCount, 10) || 0,
+    daily: dailyBaseline(date) + (parseInt(dailyCount, 10) || 0),
+    yearly: yearlyBaseline(year) + (parseInt(yearlyCount, 10) || 0),
     requests: requests
   });
 }

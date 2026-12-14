@@ -9,9 +9,11 @@
 //   `puzzle_board`  the newest 400 finishes { id, day, seconds, verse, note, ko, en, name, ts }
 //
 // "Today" is counted in Korean time, the way the rest of the site counts a day.
-// The starter numbers are a quiet baseline — a few people already at the table
-// when you arrive — so the board does not read "0 finished, average 0s" on a
-// quiet morning. They are fixed per day and do not grow.
+// The starter numbers are the people already at the table when you arrive, so
+// the board does not read "0 finished, average 0s" on a quiet morning: 40–80
+// finishes and a 41–54 second average, fixed per day and not growing. They are
+// worked out from the date alone, exactly as functions/api/now.js works them
+// out, so the table and the "Reading now" bar always agree.
 
 import { translatePair, guessLang } from "../_lib/bilingual.js";
 
@@ -43,11 +45,16 @@ function kstDay(date) {
   return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`;
 }
 
-// A few people already at the table: 6–11 finishes, averaging 41–54 seconds.
+// The people already at the table: 40–80 finishes, averaging 41–54 seconds.
+// The same formula lives in functions/api/now.js for its one-line feed.
 function baseline(day) {
-  let h = 0;
-  for (let i = 0; i < day.length; i++) h = (h * 33 + day.charCodeAt(i)) % 99991;
-  return { count: 6 + (h % 6), avg: 41 + (h % 14) };
+  const key = "avg" + day;
+  let a = 0;
+  for (let i = 0; i < key.length; i++) a = (a * 33 + key.charCodeAt(i)) % 99991;
+  const k = "puzzle" + day;
+  let c = 0;
+  for (let i = 0; i < k.length; i++) c = (c * 33 + k.charCodeAt(i)) % 99991;
+  return { count: 40 + (c % 41), avg: 41 + (a % 14) };
 }
 
 // One-line notes already left on the board. They are about the minute itself,
