@@ -243,8 +243,9 @@ const translations = {
 
     // 5-2) 1분 말씀 퍼즐 (/puzzle)
     pzEyebrow: "1분의 쉼",
-    pzTitle: "오늘의 말씀을 순서대로 맞춰 보세요",
-    pzSub: "오늘의 말씀이 단어 카드로 흩어져 있어요. 차례대로 눌러 한 문장으로 되돌려 보세요. 1분이면 충분합니다. 완성하면 한 줄 묵상이 남습니다.",
+    pzTitle: "말씀을 순서대로 맞춰 보세요",
+    pzSub: "말씀이 단어 카드로 흩어져 있어요. 차례대로 눌러 한 문장으로 되돌려 보세요. 1분이면 충분합니다. 한 줄은 맞추기 전에도, 시간이 다 된 뒤에도 남길 수 있어요.",
+    pzWhy: "오늘의 말씀은 길어서, 1분에 맞는 짧은 말씀으로 준비했어요. 오늘의 말씀 전체는 홈에 있습니다.",
     pzPrompt: "단어를 차례대로 눌러 보세요",
     pzStart: "첫 단어를 누르면 1분이 시작돼요.",
     pzUndo: "↩︎ 마지막 단어",
@@ -678,11 +679,12 @@ const translations = {
 
     // 9-2) 퍼즐 완주 보드
     pzBoardTitle: "🧩 오늘의 퍼즐 탁자",
-    pzBoardSub: "오늘 몇 번째로 완주했는지, 평균 몇 초 걸렸는지, 그리고 완주하고 남긴 한 줄입니다.",
+    pzBoardSub: "오늘 몇 번째로 완주했는지, 평균 몇 초 걸렸는지, 그리고 탁자에 놓인 한 줄 한 줄입니다. 한 줄은 맞추기 전에도, 맞춘 뒤에도 남길 수 있어요.",
+    pzTableLine: "오늘 {n}번째 완주 · 평균 {m}초",
     pzTodayLabel: "오늘",
     pzTodayDone: "번째 완주",
     pzAvgLabel: "평균",
-    pzNoteLabel: "완주하고 남기는 한 줄 (선택)",
+    pzNoteLabel: "탁자에 남길 한 줄 (맞추기 전이어도 괜찮아요)",
     pzNotePh: "예: 한 단어에서 계속 막혔는데, 끝나고 나니 마음이 조금 가벼워졌어요.",
     pzNoteBtn: "한 줄 남기기",
     pzNoteThanks: "고맙습니다. 한 줄이 탁자에 놓였어요.",
@@ -962,8 +964,9 @@ const translations = {
 
     // 5-2) the one-minute verse puzzle (/puzzle)
     pzEyebrow: "A one-minute pause",
-    pzTitle: "Put today’s verse in order",
-    pzSub: "The words of today’s verse are on the table in the wrong order. Tap them back into place — a minute is enough. Then keep the one line underneath.",
+    pzTitle: "Put the verse in order",
+    pzSub: "The words of the verse are on the table in the wrong order. Tap them back into place — a minute is enough. And you can leave a line before you start, after the minute, or after a timeout.",
+    pzWhy: "Today's verse is a long one, so the puzzle takes a shorter verse for the minute — the whole of it is on the home page.",
     pzPrompt: "Tap the words in order",
     pzStart: "The minute starts with your first tap.",
     pzUndo: "↩︎ Last word",
@@ -1397,11 +1400,12 @@ const translations = {
 
     // 9-2) the puzzle table
     pzBoardTitle: "🧩 Today's puzzle table",
-    pzBoardSub: "How many have finished today, how long it took on average, and one line left behind afterwards.",
+    pzBoardSub: "How many have finished today, how long it took on average, and the lines left on the table — yours can go up before you solve it, or after.",
+    pzTableLine: "Today: {n} finished · average {m} seconds",
     pzTodayLabel: "Today",
     pzTodayDone: "finished",
     pzAvgLabel: "average",
-    pzNoteLabel: "One line for the table (optional)",
+    pzNoteLabel: "One line for the table (before or after the minute)",
     pzNotePh: "e.g. One word kept stopping me. Once it was done, my mind was a little lighter.",
     pzNoteBtn: "Leave the line",
     pzNoteThanks: "Thank you — your line is on the table.",

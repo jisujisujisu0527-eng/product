@@ -1,9 +1,15 @@
 /* dailybible.uk — the one-minute verse puzzle (/puzzle)
    ------------------------------------------------------------------
-   Today's verse (the same rotation as daily-verse.js: dayNumber * 37) is broken
-   into word cards and shuffled. Tap the cards in order to rebuild the verse; a
-   minute is on the clock, and the reflection line from the verse page is kept
-   underneath when it is finished.
+   A verse is broken into word cards and shuffled. Tap the cards in order to
+   rebuild the verse; a minute is on the clock, and the reflection line from the
+   verse page is kept underneath when it is finished.
+
+   The verse is today's own (the same rotation as daily-verse.js: dayNumber * 37)
+   when a minute can actually hold it — six to eighteen cards, checked in both
+   languages. On days when today's verse runs longer than that (Romans 6:4 is
+   twenty-eight words), the day's place in a fair rotation brings a verse that a
+   minute can hold, so the puzzle is solvable before the clock runs out and the
+   cards are never a cut-off half of a sentence.
 
    No dependencies. Reads verses.js (window.DAILY_VERSES) and lang.js
    (window.BDB_I18N) when present, and falls back to the English text otherwise.
@@ -12,8 +18,11 @@
     'use strict';
 
     var SITE = 'https://dailybible.uk';
-    var STEP = 37;            // same step as daily-verse.js, so the puzzle is today's verse
+    var STEP = 37;            // same step as daily-verse.js, so today's verse is the first pick
     var SECONDS = 60;         // "a one-minute puzzle"
+    var MIN_WORDS = 6;        // fewer cards than this and there is nothing to solve
+    var MAX_WORDS_KO = 18;    // more than this and the minute is a lie (어절)
+    var MAX_WORDS_EN = 20;    // the same ceiling, counted in English words
     var STORE_KEY = 'pzDone';
 
     var $ = function (id) { return document.getElementById(id); };
@@ -117,23 +126,47 @@
         return String(textOf(v)).trim().split(/\s+/).filter(function (w) { return w.length; });
     }
 
-    /* A verse for the "another verse" button: walk forward from today's verse and
-       take the first one short enough to be fair in a minute. */
+    function wordCount(v, lang) {
+        var text = lang === 'ko' ? (v.textKo || v.text) : v.text;
+        return String(text || '').trim().split(/\s+/)
+            .filter(function (w) { return w.length; }).length;
+    }
+
+    /* A verse a minute can hold. The cards are tapped one at a time, so a verse
+       of twenty-eight words is not a one-minute game however good the verse is.
+       The count is checked in both languages, so English and Korean readers are
+       handed the same verse and neither reading is given an unfair one. */
+    function holdsInAMinute(v) {
+        if (!v) return false;
+        var ko = wordCount(v, 'ko');
+        var en = wordCount(v, 'en');
+        return ko >= MIN_WORDS && ko <= MAX_WORDS_KO && en >= MIN_WORDS && en <= MAX_WORDS_EN;
+    }
+
+    function fairIndexes() {
+        var list = verses();
+        var out = [];
+        for (var i = 0; i < list.length; i++) {
+            if (holdsInAMinute(list[i])) out.push(i);
+        }
+        return out;
+    }
+
+    /* Today's own verse when a minute holds it; otherwise the day's place in the
+       fair rotation, which brings a different verse every day. "Another verse"
+       walks the same rotation, so it is always one a minute can hold too. */
     function pickVerse(offset) {
         var list = verses();
         if (!list.length) return null;
-        var base = todayIndex();
-        if (!offset) return list[base];
-        for (var step = 1; step < list.length; step++) {
-            var cand = list[(base + step * (offset > 0 ? 1 : -1) + list.length * 99) % list.length];
-            var count = String(langNow() === 'ko' ? (cand.textKo || cand.text) : cand.text)
-                .trim().split(/\s+/).length;
-            if (count >= 6 && count <= 18) {
-                if (offset === 1) return cand;
-                offset -= 1;
-            }
+        offset = offset || 0;
+        var fair = fairIndexes();
+        if (!fair.length) {
+            return list[(todayIndex() + offset + list.length * 99) % list.length];
         }
-        return list[(base + 1) % list.length];
+        var base = fair.indexOf(todayIndex());
+        if (base === -1) base = (dayNumber(new Date()) * STEP) % fair.length;
+        var pos = ((base + offset) % fair.length + fair.length) % fair.length;
+        return list[fair[pos]];
     }
 
     /* ---------- rendering ---------- */
@@ -298,11 +331,7 @@
                 : 'The minute is up. Read the verse slowly instead.', result === 'done' ? 'is-good' : 'is-wrong');
 
         if (result === 'done' && !state.offset) remember(used);
-        if (result === 'done') {
-            postFinish(used);
-            var noteForm = $('pzNoteForm');
-            if (noteForm) noteForm.hidden = false;
-        }
+        if (result === 'done') postFinish(used);
         renderAll();
         if (resultBox && resultBox.scrollIntoView) {
             try { resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { resultBox.scrollIntoView(); }
@@ -320,10 +349,10 @@
 
     function todayLine(today) {
         if (!today) return '';
-        if (langNow() === 'ko') {
-            return '오늘 ' + today.count + '번째 완주 · 평균 ' + today.avg + '초';
-        }
-        return 'Today: ' + today.count + ' finished · average ' + today.avg + ' seconds';
+        var template = t('pzTableLine', langNow() === 'ko'
+            ? '오늘 {n}번째 완주 · 평균 {m}초'
+            : 'Today: {n} finished · average {m} seconds');
+        return template.replace('{n}', today.count).replace('{m}', today.avg);
     }
 
     function paintTable(data) {
@@ -410,10 +439,13 @@
             if (!note) { input.focus(); return; }
             if (!window.BDBWarm) return;
             btn.disabled = true;
+            var name = nameEl ? nameEl.value.trim() : '';
+            /* A line can be left before the puzzle, or after a timeout, as well as
+               after the minute. A line on its own is not a finish, so it goes up
+               with no time beside it and today's count stays about real finishes. */
             var payload = finishId
-                ? { id: finishId, note: note, name: nameEl ? nameEl.value.trim() : '' }
-                : { seconds: state.result === 'done' ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)) : 60,
-                    verse: state.verse ? state.verse.ref : '', note: note, name: nameEl ? nameEl.value.trim() : '' };
+                ? { id: finishId, note: note, name: name }
+                : { note: note, name: name, verse: state.verse ? state.verse.ref : '' };
             window.BDBWarm.post('/api/puzzle', payload).then(function (out) {
                 btn.disabled = false;
                 if (!out.ok) { if (status) status.textContent = t('pzCopyFail', 'Copying did not work; copy the address bar instead.'); return; }
@@ -459,6 +491,13 @@
         if (timerLabel) { timerLabel.textContent = '⏱ ' + formatLeft(SECONDS * 1000); timerLabel.className = 'pz-timer'; }
         var refEl = $('pz-ref');
         if (refEl && verse) refEl.textContent = refOf(verse);
+
+        /* On a day whose own verse is too long for the minute, say plainly that
+           the puzzle is a shorter verse, so nobody thinks the wrong verse came up. */
+        var why = $('pz-why');
+        if (why) {
+            why.hidden = !(verse && !offset && !holdsInAMinute(verses()[todayIndex()]));
+        }
 
         renderAll();
         if (!verse) {

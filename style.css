@@ -2452,6 +2452,7 @@ body.dark-mode .pc-banner-cta { border-color: rgba(220, 190, 140, 0.45); color: 
 .pz-timer.is-low { color: #a8452f; background: rgba(168, 69, 47, 0.12); }
 .pz-ref { font-family: 'EB Garamond', serif; font-size: 1.02rem; color: var(--text-muted); }
 .pz-count { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.pz-why { font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); text-align: center; margin: 10px auto 0; max-width: 560px; }
 .pz-prompt { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; text-align: center; margin: 16px 0 12px; }
 .pz-slots {
     display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;
@@ -2628,6 +2629,7 @@ body.dark-mode .wm-card-quote { color: #EDE7DA; }
 
 /* ---------- one small form used by the boards ---------- */
 .wm-form { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+.wm-form + .wm-board { margin-top: 20px; }
 .wm-form textarea, .wm-form input[type="text"] {
     width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.12);
     background: var(--card-bg); color: var(--text-main); font-family: inherit; font-size: 0.9rem;

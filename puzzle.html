@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.8">
+    <link rel="stylesheet" href="style.css?v=7.9">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data -->
@@ -73,11 +73,11 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=7.2"></script>
+    <script src="lang.js?v=7.3"></script>
     <script src="a11y.js?v=1.6" defer></script>
     <script src="warmth.js?v=1.1" defer></script>
     <script src="verses.js?v=5.1"></script>
-    <script src="puzzle.js?v=1.0" defer></script>
+    <script src="puzzle.js?v=8.4" defer></script>
 </head>
 
 <body>
@@ -117,8 +117,8 @@
             <div class="wm-feed" data-live-feed role="status" aria-label="Reading now · 함께 읽는 지금"></div>
             <section class="page-hero pz-hero" aria-labelledby="pz-title">
                 <p class="pz-eyebrow" data-i18n="pzEyebrow">A one-minute pause</p>
-                <h1 id="pz-title" data-i18n="pzTitle">Put today's verse in order</h1>
-                <p data-i18n="pzSub">The words of today's verse are on the table in the wrong order. Tap them back into place — a minute is enough. Then keep the one line underneath.</p>
+                <h1 id="pz-title" data-i18n="pzTitle">Put the verse in order</h1>
+                <p data-i18n="pzSub">The words of the verse are on the table in the wrong order. Tap them back into place — a minute is enough. And you can leave a line on the table whenever you like: before you start, after the minute, or after a timeout.</p>
                 <p class="pz-streak" id="pz-streak" hidden></p>
             </section>
 
@@ -128,6 +128,8 @@
                     <span class="pz-ref" id="pz-ref">Romans 6:2</span>
                     <span class="pz-count" id="pz-count">0 / 12</span>
                 </div>
+
+                <p class="pz-why" id="pz-why" hidden data-i18n="pzWhy">Today's verse is a long one, so the puzzle takes a shorter verse for the minute — the whole of it is on the home page.</p>
 
                 <h2 class="pz-prompt" id="pz-prompt" data-i18n="pzPrompt">Tap the words in order</h2>
 
@@ -166,16 +168,13 @@
             <section class="wm-section" id="pzTable" aria-labelledby="pz-table-title">
                 <div class="wm-section-head">
                     <h2 id="pz-table-title" class="classic-serif" data-i18n="pzBoardTitle">🧩 Today's puzzle table</h2>
-                    <p data-i18n="pzBoardSub">How many have finished today, how long it took on average, and one line left behind afterwards.</p>
+                    <p data-i18n="pzBoardSub">How many have finished today, how long it took on average, and the lines left on the table — yours can go up before you solve it, or after.</p>
                 </div>
                 <p class="wm-count" id="pzTableStats"></p>
-                <div class="wm-board" id="pzNotes">
-                    <p class="wm-empty" data-i18n="pzBoardEmpty">No lines yet. Yours could be the first today.</p>
-                </div>
 
-                <form class="wm-form" id="pzNoteForm" hidden>
+                <form class="wm-form" id="pzNoteForm">
                     <label>
-                        <span class="wm-hint" data-i18n="pzNoteLabel">One line for the table (optional)</span>
+                        <span class="wm-hint" data-i18n="pzNoteLabel">One line for the table (before or after the minute)</span>
                         <textarea id="pzNoteInput" rows="2" maxlength="160" data-i18n-placeholder="pzNotePh" placeholder="e.g. One word kept stopping me. Once it was done, my mind was a little lighter."></textarea>
                     </label>
                     <div class="wm-form-row">
@@ -184,6 +183,10 @@
                     </div>
                     <p class="wm-status" id="pzNoteStatus" role="status" aria-live="polite"></p>
                 </form>
+
+                <div class="wm-board" id="pzNotes">
+                    <p class="wm-empty" data-i18n="pzBoardEmpty">No lines yet. Yours could be the first today.</p>
+                </div>
             </section>
             <p class="verse-source" data-i18n="verseSource">Scripture: World English Bible, British Edition (public domain)</p>
         </div>

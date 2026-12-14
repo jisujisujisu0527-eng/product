@@ -3,7 +3,13 @@
 //
 //   GET  /api/puzzle                  -> { ok, today:{count, avg}, notes:[...] }
 //   POST /api/puzzle {seconds, verse}                -> a finish, counted once
-//   POST /api/puzzle {id, note, name}                -> the line left after it
+//   POST /api/puzzle {id, note, name}                -> the line left on a finish
+//   POST /api/puzzle {note, verse, name}             -> a line on its own, no time
+//
+// A line on its own is not a finish. The form on /puzzle is open before the
+// puzzle and after a timeout as well as after the minute, so a reader can leave
+// a line without having finished anything: that record carries seconds 0, shows
+// on the table without a time, and is not counted in "finished today".
 //
 // Storage is the PRAYER_DB KV binding:
 //   `puzzle_board`  the newest 400 finishes { id, day, seconds, verse, note, ko, en, name, ts }
@@ -107,7 +113,9 @@ async function readBoard(db) {
 function todayStats(records) {
   const day = kstDay();
   const base = baseline(day);
-  const mine = records.filter((r) => r && r.day === day);
+  // Only records with a time are finishes; a line left before (or without) the
+  // minute sits on the table with seconds 0 and must not move the count.
+  const mine = records.filter((r) => r && r.day === day && (parseInt(r.seconds, 10) || 0) > 0);
   const realSeconds = mine.reduce((sum, r) => sum + (parseInt(r.seconds, 10) || 0), 0);
   const count = base.count + mine.length;
   const avg = Math.round((base.avg * base.count + realSeconds) / count);
@@ -165,7 +173,34 @@ export async function onRequestPost(context) {
     return json({ ok: true, today: todayStats(records), notes: boardNotes(records, now) });
   }
 
-  // 2) A finish.
+  // 2) A line on its own, from someone who has not finished the minute (or has
+  //    not started it). It goes on the table with no time beside it.
+  if (!parseInt(body.seconds, 10)) {
+    const note = cleanText(body.note, MAX_NOTE);
+    if (!note) return json({ ok: false, error: "note_required" }, 400);
+
+    const pair = await translatePair(context.env, note, { context: "a one-line note left on the one-minute Bible verse puzzle table" });
+    const noteRecord = {
+      id: `pz${Date.now()}${Math.floor(Math.random() * 1000)}`,
+      day: kstDay(),
+      seconds: 0,
+      verse: cleanText(body.verse, 60),
+      note: note,
+      ko: pair.ko || "",
+      en: pair.en || "",
+      name: cleanText(body.name, MAX_NAME),
+      ts: new Date().toISOString()
+    };
+
+    const board = await readBoard(db);
+    board.unshift(noteRecord);
+    while (board.length > MAX_RECORDS) board.pop();
+    await db.put(BOARD_KEY, JSON.stringify(board));
+
+    return json({ ok: true, id: noteRecord.id, today: todayStats(board), notes: boardNotes(board, Date.now()) });
+  }
+
+  // 3) A finish.
   const seconds = Math.max(1, Math.min(600, parseInt(body.seconds, 10) || 0));
   if (!seconds) return json({ ok: false, error: "seconds_required" }, 400);
 
