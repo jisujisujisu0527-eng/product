@@ -31,7 +31,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-mascot-180.png">
     <link rel="canonical" href="https://dailybible.uk/community">
 
-    <link rel="stylesheet" href="style.css?v=7.5">
+    <link rel="stylesheet" href="style.css?v=7.6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -69,6 +69,7 @@
     </header>
 
     <main id="main-content" class="container" style="padding: 60px 20px;">
+        <div class="wm-feed" data-live-feed role="status" aria-label="Reading now"></div>
         <div class="text-center mb-40">
             <h1 class="classic-serif" style="font-size: 3rem;" data-i18n="commTitle">Community of Faith</h1>
             <p style="color: #666; max-width: 700px; margin: 20px auto;" data-i18n="commSub">We believe in the power of unity and shared prayer. Join us to share, pray, and grow spiritually together.</p>
@@ -177,8 +178,9 @@
     </footer>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=6.9"></script>
+    <script src="lang.js?v=7.0"></script>
     <script src="a11y.js?v=1.6" defer></script>
+    <script src="warmth.js?v=1.0" defer></script>
     <script>
         // Anonymous guestbook: read and post through /api/comments.
         (function () {
@@ -392,7 +394,12 @@
                     head.appendChild(when);
 
                     const body = document.createElement('p');
-                    body.textContent = item.text || '';
+                    body.className = 'prayer-item-text';
+                    if (window.BDBWarm) {
+                        window.BDBWarm.bilingual(body, item, { context: 'a short prayer request on a church prayer wall' });
+                    } else {
+                        body.textContent = item.text || '';
+                    }
 
                     const total = parseInt(item.prayers, 10) || 0;
                     const already = done.indexOf(item.id) !== -1;

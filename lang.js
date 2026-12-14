@@ -619,7 +619,74 @@ const translations = {
     ssWsPromiseTip: "💡 생활 질문 팁 — 유아부: 사과에 “동생에게 장난감 빌려 주기”, “엄마 아빠께 짜증 내지 않기”, “밤에 무서우면 기도하기”를 적어 주세요. 초등부: “놀린 친구에게 먼저 말 걸기”, “게임 30분만 하고 숙제하기”, “잘못은 숨기지 않고 말하기”를 적고, 해낼 때마다 색칠하게 하세요.",
     ssWsPrint: "🖨️ 인쇄하기",
     ssWsSave: "⬇️ 이미지 저장",
-    ssWsHint: "A4 한 장에 딱 맞게 인쇄되고, 흑백 프린터로도 선이 또렷하게 나와요. 모든 교회·선생님이 저작권 걱정 없이 자유롭게 인쇄·복사해 쓰실 수 있습니다."
+    ssWsHint: "A4 한 장에 딱 맞게 인쇄되고, 흑백 프린터로도 선이 또렷하게 나와요. 모든 교회·선생님이 저작권 걱정 없이 자유롭게 인쇄·복사해 쓰실 수 있습니다.",
+
+    // 9) 사람 온기 · 한영 상호 번역 (warmth.js)
+    wmFeedLabel: "함께 읽는 지금",
+    wmFeedQuiet: "지금은 조용한 시간이에요.",
+    wmToEn: "영어로 보기",
+    wmToKo: "한국어로 보기",
+    wmToEnAria: "이 글을 영어로 보기",
+    wmToKoAria: "이 글을 한국어로 보기",
+    wmOriginal: "원문 보기",
+    wmOriginalAria: "쓴 사람이 쓴 그대로 보기",
+    wmTranslate: "번역 보기",
+    wmTranslating: "번역 중…",
+    wmTranslateAria: "이 글을 다른 언어로 보기",
+
+    // 9-1) 엽서 공개 엽서함
+    pcBoardTitle: "📮 오간 엽서함",
+    pcBoardSub: "누군가 다른 누군가에게 보낸 한 줄들입니다. 비워 두지 않도록 몇 장은 함께 두었어요. 내가 쓴 엽서도 공개로 남길 수 있습니다.",
+    pcBoardEmpty: "아직 공개로 남긴 엽서가 없어요.",
+    pcShareLabel: "이 엽서를 공개 엽서함에도 남기기",
+    pcShareHint: "받는 사람과 나누고 싶은 격려라면 공개로 남겨 주세요. 받는 사람 이름은 공개하지 않습니다.",
+    pcBoardTo: "에게",
+    pcSharedOk: "✉️ 엽서가 공개 엽서함에도 놓였어요.",
+
+    // 9-2) 퍼즐 완주 보드
+    pzBoardTitle: "🧩 오늘의 퍼즐 탁자",
+    pzBoardSub: "오늘 몇 번째로 완주했는지, 평균 몇 초 걸렸는지, 그리고 완주하고 남긴 한 줄입니다.",
+    pzTodayLabel: "오늘",
+    pzTodayDone: "번째 완주",
+    pzAvgLabel: "평균",
+    pzNoteLabel: "완주하고 남기는 한 줄 (선택)",
+    pzNotePh: "예: 한 단어에서 계속 막혔는데, 끝나고 나니 마음이 조금 가벼워졌어요.",
+    pzNoteBtn: "한 줄 남기기",
+    pzNoteThanks: "고맙습니다. 한 줄이 탁자에 놓였어요.",
+    pzBoardEmpty: "아직 한 줄이 없어요. 오늘의 첫 줄을 남겨 보세요.",
+    pzNoteName: "이름 (선택)",
+
+    // 9-3) 교사 후기 · 활용 수
+    ssRevTitle: "🧑‍🏫 선생님들의 한마디",
+    ssRevSub: "이 활동지와 교안을 실제로 써 본 선생님들의 짧은 기록입니다. 쓰신 뒤 한 줄 남겨 주시면 다른 교회 선생님께 큰 도움이 됩니다.",
+    ssRevWho: "선생님 이름 (선택)",
+    ssRevArea: "부서 · 지역 (선택)",
+    ssRevAreaPh: "예: 서울 · 초등부",
+    ssRevText: "써 보신 소감 한 줄 *",
+    ssRevPh: "예: 유아부에서 썼어요. 색칠하는 동안 조용해져서 놀랐습니다.",
+    ssRevPick: "어느 자료에 대한 이야기인가요?",
+    ssRevBtn: "한 줄 남기기",
+    ssRevThanks: "고맙습니다. 선생님의 한 줄이 놓였어요.",
+    ssRevNote: "광고·비방·정치·교단 공격 글은 남기지 않습니다.",
+    ssRevEmpty: "아직 한 줄이 없어요.",
+    ssUseCount: "번 인쇄했어요",
+    ssUseBtn: "🖨 인쇄했어요",
+    ssUseBtnAria: "이 자료를 인쇄했어요",
+
+    // 9-4) 말씀 페이지의 아멘 · 한 줄 묵상
+    vwTitle: "이 말씀 앞에서",
+    vwSub: "말씀 앞에 잠깐 서 계신 분들이 남긴 표시와 한 줄입니다. 눌러도 되고, 한 줄 남기셔도 됩니다.",
+    vwAmen: "아멘",
+    vwHeart: "힘 얻었어요",
+    vwNotePh: "예: 오늘은 이 한 줄이면 충분했어요.",
+    vwNoteName: "이름 (선택)",
+    vwNoteBtn: "한 줄 남기기",
+    vwNoteThanks: "고맙습니다. 한 줄이 남았어요.",
+    vwEmpty: "아직 한 줄이 없어요. 이 말씀 아래 첫 줄을 남겨 보세요.",
+    vwLoadError: "한 줄을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
+    vwNoteNeed: "한 줄을 먼저 적어 주세요.",
+    vwAmenThanks: "아멘으로 함께 섰습니다.",
+    vwHeartThanks: "마음이 조금 가벼워지셨기를 바랍니다."
   },
   en: {
     // 1) Navigation
@@ -1238,7 +1305,74 @@ const translations = {
     ssWsPromiseTip: "💡 Question tip — Preschool: on the apples write “lend my toy to my little brother”, “do not snap at Mum and Dad”, “pray when I am frightened at night”. Primary: “speak first to the friend I teased”, “do homework first, then thirty minutes of game”, “tell the truth instead of hiding it” — and colour one when they manage it.",
     ssWsPrint: "🖨️ Print",
     ssWsSave: "⬇️ Save image",
-    ssWsHint: "Each sheet prints on one A4 page. The lines stay crisp on a black-and-white printer, and every church and teacher may print and copy them freely — no copyright, no fee. The headings printed on the sheets are in Korean, so they suit Korean-speaking and bilingual classes."
+    ssWsHint: "Each sheet prints on one A4 page. The lines stay crisp on a black-and-white printer, and every church and teacher may print and copy them freely — no copyright, no fee. The headings printed on the sheets are in Korean, so they suit Korean-speaking and bilingual classes.",
+
+    // 9) Warmth · reading each other across the language line (warmth.js)
+    wmFeedLabel: "Reading now",
+    wmFeedQuiet: "It is quiet here just now.",
+    wmToEn: "Read in English",
+    wmToKo: "Read in Korean",
+    wmToEnAria: "Read this line in English",
+    wmToKoAria: "Read this line in Korean",
+    wmOriginal: "Show original",
+    wmOriginalAria: "Show the words the writer used",
+    wmTranslate: "Show translation",
+    wmTranslating: "Translating…",
+    wmTranslateAria: "Read this line in the other language",
+
+    // 9-1) the public postcard board
+    pcBoardTitle: "📮 Cards that went out",
+    pcBoardSub: "One line someone posted to someone else. A few are left here so the shelf is not bare — and you can pin your own card here too.",
+    pcBoardEmpty: "No cards have been pinned here yet.",
+    pcShareLabel: "Pin this card to the public board as well",
+    pcShareHint: "Leave it here if it is an encouragement worth sharing. The name of the person it is for is never shown.",
+    pcBoardTo: "for",
+    pcSharedOk: "✉️ Your card is on the public board too.",
+
+    // 9-2) the puzzle table
+    pzBoardTitle: "🧩 Today's puzzle table",
+    pzBoardSub: "How many have finished today, how long it took on average, and one line left behind afterwards.",
+    pzTodayLabel: "Today",
+    pzTodayDone: "finished",
+    pzAvgLabel: "average",
+    pzNoteLabel: "One line for the table (optional)",
+    pzNotePh: "e.g. One word kept stopping me. Once it was done, my mind was a little lighter.",
+    pzNoteBtn: "Leave the line",
+    pzNoteThanks: "Thank you — your line is on the table.",
+    pzBoardEmpty: "No lines yet. Yours could be the first today.",
+    pzNoteName: "Name (optional)",
+
+    // 9-3) teachers' words · how often a sheet is used
+    ssRevTitle: "🧑‍🏫 A word from teachers",
+    ssRevSub: "Short notes from teachers who have actually used these sheets and lessons. One line from you helps the next church along.",
+    ssRevWho: "Your name (optional)",
+    ssRevArea: "Department · place (optional)",
+    ssRevAreaPh: "e.g. Seoul · Primary",
+    ssRevText: "One line about using it *",
+    ssRevPh: "e.g. Used it in preschool. They went quiet while colouring, which surprised me.",
+    ssRevPick: "Which resource is this about?",
+    ssRevBtn: "Leave the line",
+    ssRevThanks: "Thank you — your line is on the shelf.",
+    ssRevNote: "No advertising, insults, party politics or attacks on a denomination.",
+    ssRevEmpty: "No notes yet.",
+    ssUseCount: "prints",
+    ssUseBtn: "🖨 I printed this",
+    ssUseBtnAria: "I printed this sheet",
+
+    // 9-4) the wall under a verse
+    vwTitle: "Standing at this verse",
+    vwSub: "Quiet marks and one-liners from people who have stood here. Tap one, or leave a line of your own.",
+    vwAmen: "Amen",
+    vwHeart: "That helped me",
+    vwNotePh: "e.g. This one line was enough for today.",
+    vwNoteName: "Name (optional)",
+    vwNoteBtn: "Leave the line",
+    vwNoteThanks: "Thank you — your line is here.",
+    vwEmpty: "No lines yet. Yours could be the first under this verse.",
+    vwLoadError: "The wall could not be loaded just now. Please try again in a moment.",
+    vwNoteNeed: "Write one line first.",
+    vwAmenThanks: "You have stood with them. Amen.",
+    vwHeartThanks: "May your heart be a little lighter."
   }
 };
 

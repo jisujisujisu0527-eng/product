@@ -14,6 +14,8 @@
     var SEEDS = Array.isArray(window.SUNDAY_LESSONS) ? window.SUNDAY_LESSONS : [];
     var community = [];
     var likes = {};
+    var usage = {};
+    var reviews = [];
     var filter = 'all';
     var current = null;      // { type:'seed'|'shared', data }
 
@@ -125,6 +127,15 @@
         actions.appendChild(open);
         actions.appendChild(like);
         card.appendChild(actions);
+
+        var uses = useCount(item.id);
+        if (uses > 0) {
+            var count = el('span', 'wm-count');
+            var strong = el('strong', null, String(uses));
+            count.appendChild(strong);
+            count.appendChild(document.createTextNode(' ' + t('ssUseCount', 'prints')));
+            card.appendChild(count);
+        }
         return card;
     }
 
@@ -189,12 +200,186 @@
             var json = await res.json();
             community = Array.isArray(json && json.community) ? json.community : [];
             likes = (json && json.likes && typeof json.likes === 'object') ? json.likes : {};
+            usage = (json && json.usage && typeof json.usage === 'object') ? json.usage : {};
+            reviews = Array.isArray(json && json.reviews) ? json.reviews : [];
             paintStats(json && json.stats);
         } catch (e) {
             community = [];
             likes = {};
+            usage = {};
+            reviews = [];
         }
         render();
+        paintUsage();
+        paintReviews();
+    }
+
+    /* ---------------- how often each sheet is actually used ---------------- */
+
+    // The eight picture sheets and the two all-age sheets each have a small
+    // counter. It goes up when a teacher presses print or save here; the number
+    // starts from the prints the hub had already had.
+    var SHEET_IDS = {
+        'worksheet-8-died-to-sin': 'ws-8-died-to-sin',
+        'worksheet-7-overflowing-grace': 'ws-7-overflowing-grace',
+        'worksheet-6-grace-gift': 'ws-6-grace-gift',
+        'worksheet-5-reign-in-life': 'ws-5-reign-in-life',
+        'worksheet-4-grace-step': 'ws-4-grace-step',
+        'worksheet-3-new-life': 'ws-3-new-life',
+        'worksheet-1-todays-word': 'ws-all-1',
+        'worksheet-2-fruit-tree': 'ws-all-2'
+    };
+
+    function sheetIdFrom(path) {
+        var name = String(path || '').split('/').pop().replace(/\.png$/i, '');
+        return SHEET_IDS[name] || '';
+    }
+
+    function useCount(id) {
+        return parseInt(usage && usage[id], 10) || 0;
+    }
+
+    function paintUsage() {
+        Array.prototype.forEach.call(document.querySelectorAll('.ws-card'), function (card) {
+            var printBtn = card.querySelector('[data-worksheet-print]');
+            if (!printBtn) return;
+            var id = sheetIdFrom(printBtn.getAttribute('data-worksheet-print'));
+            var actions = card.querySelector('.ws-actions');
+            if (!id || !actions) return;
+            var span = actions.querySelector('.wm-count');
+            if (!span) {
+                span = el('span', 'wm-count');
+                actions.appendChild(span);
+            }
+            span.textContent = '';
+            var strong = el('strong', null, String(useCount(id)));
+            span.appendChild(strong);
+            span.appendChild(document.createTextNode(' ' + t('ssUseCount', 'prints')));
+        });
+    }
+
+    function bumpUse(id) {
+        if (!id) return;
+        fetch('/api/lessons', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'use', id: id })
+        }).then(function (res) { return res.json(); }).then(function (json) {
+            if (json && json.ok) {
+                usage[id] = json.uses;
+                paintUsage();
+            }
+        }).catch(function () {});
+    }
+
+    /* ---------------- a word from teachers ---------------- */
+
+    function reviewTargets() {
+        var list = [];
+        // The picture sheets first, named in the reader's language from the page.
+        Array.prototype.forEach.call(document.querySelectorAll('.ws-card'), function (card) {
+            var printBtn = card.querySelector('[data-worksheet-print]');
+            var title = card.querySelector('.ws-card-title');
+            if (!printBtn) return;
+            var id = sheetIdFrom(printBtn.getAttribute('data-worksheet-print'));
+            if (!id) return;
+            list.push({ id: id, label: '🖍️ ' + (title ? title.textContent.trim() : id) });
+        });
+        SEEDS.forEach(function (item) {
+            var data = item.ko || item.en || {};
+            list.push({ id: item.id, label: (item.emoji ? item.emoji + ' ' : '') + (data.title || t('ssUntitled', '제목 없는 공과')) });
+        });
+        return list;
+    }
+
+    function paintReviewOptions() {
+        var select = document.getElementById('rvLesson');
+        if (!select) return;
+        var keep = select.value;
+        select.textContent = '';
+        reviewTargets().forEach(function (target) {
+            var opt = document.createElement('option');
+            opt.value = target.id;
+            opt.textContent = String(target.label).slice(0, 70);
+            select.appendChild(opt);
+        });
+        if (keep) select.value = keep;
+    }
+
+    function paintReviews() {
+        var grid = document.getElementById('rvGrid');
+        if (!grid) return;
+        grid.textContent = '';
+        if (!reviews.length) {
+            grid.appendChild(el('p', 'wm-empty', t('ssRevEmpty', 'No notes yet.')));
+            return;
+        }
+        reviews.slice(0, 9).forEach(function (item) {
+            var card = el('article', 'rv-card');
+            var who = el('div', 'rv-who');
+            who.appendChild(el('strong', null, item.name || t('lnAnon', 'Anonymous')));
+            who.appendChild(el('span', null, item.area || ''));
+            card.appendChild(who);
+
+            var text = el('div', 'rv-text');
+            if (window.BDBWarm) {
+                window.BDBWarm.bilingual(text, item, { context: "a teacher's short note about a Sunday school lesson" });
+            } else {
+                text.textContent = item[lang()] || item.en || item.ko || '';
+            }
+            card.appendChild(text);
+
+            var meta = el('p', 'wm-card-meta');
+            var when = el('span', null, window.BDBWarm ? window.BDBWarm.timeAgo(item.ts) : '');
+            meta.appendChild(when);
+            card.appendChild(meta);
+            grid.appendChild(card);
+        });
+
+        var prints = document.getElementById('rvPrints');
+        if (prints) {
+            prints.textContent = t('ssUseCount', 'prints');
+            var total = Object.keys(usage).reduce(function (sum, key) { return sum + (parseInt(usage[key], 10) || 0); }, 0);
+            prints.textContent = '';
+            var strong = el('strong', null, String(total));
+            prints.appendChild(strong);
+            prints.appendChild(document.createTextNode(' ' + t('ssUseCount', 'prints')));
+        }
+    }
+
+    function bindReviewForm() {
+        var btn = document.getElementById('rvBtn');
+        var text = document.getElementById('rvText');
+        var status = document.getElementById('rvStatus');
+        if (!btn || !text) return;
+        btn.addEventListener('click', function () {
+            var note = text.value.trim();
+            var select = document.getElementById('rvLesson');
+            if (!note) { text.focus(); return; }
+            btn.disabled = true;
+            fetch('/api/lessons', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'review',
+                    id: select ? select.value : '',
+                    text: note,
+                    name: (document.getElementById('rvName') || {}).value || '',
+                    area: (document.getElementById('rvArea') || {}).value || ''
+                })
+            }).then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
+                .then(function (out) {
+                    btn.disabled = false;
+                    if (!out.ok || !out.json || !out.json.ok) throw new Error('failed');
+                    text.value = '';
+                    reviews = Array.isArray(out.json.reviews) ? out.json.reviews : reviews;
+                    paintReviews();
+                    if (status) status.textContent = t('ssRevThanks', 'Thank you — your line is on the shelf.');
+                }).catch(function () {
+                    btn.disabled = false;
+                    if (status) status.textContent = t('ssFormErr', '올리지 못했어요. 잠시 후 다시 시도해 주세요.');
+                });
+        });
     }
 
     async function sendLike(id, btn) {
@@ -391,6 +576,7 @@
 
     function printLesson() {
         if (!current) return;
+        if (current.item && current.item.id) bumpUse(current.item.id);
         clearPrintClasses();
         buildPrintSheet();
         document.body.classList.add('printing-lesson');
@@ -623,6 +809,7 @@
 
     function printWorksheet(src) {
         if (!printSheet || !src) return;
+        bumpUse(sheetIdFrom(src));
         clearPrintClasses();
         printSheet.textContent = '';
 
@@ -663,8 +850,21 @@
         });
     });
 
+    // Saving the image counts as using the sheet too.
+    Array.prototype.forEach.call(document.querySelectorAll('.ws-save'), function (link) {
+        link.addEventListener('click', function () {
+            bumpUse(sheetIdFrom(link.getAttribute('href')));
+        });
+    });
+
+    paintReviewOptions();
+    bindReviewForm();
+
     document.addEventListener('bdb:langchange', function () {
         render();
+        paintUsage();
+        paintReviewOptions();
+        paintReviews();
         if (current) {
             article.textContent = '';
             article.appendChild(current.shared ? buildSharedArticle(current.item) : buildSeedArticle(current.item));

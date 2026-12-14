@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.5">
+    <link rel="stylesheet" href="style.css?v=7.6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -147,8 +147,9 @@
     <script src="verse-draw.js?v=1.0" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=6.9"></script>
+    <script src="lang.js?v=7.0"></script>
     <script src="a11y.js?v=1.6" defer></script>
+    <script src="warmth.js?v=1.0" defer></script>
 
     <style>
         #main-loader {
@@ -244,6 +245,9 @@
 
                     <p class="verse-source" data-i18n="verseSourceDaily">Scripture: World English Bible, British Edition (public domain)</p>
                 </section>
+
+                <!-- 함께 읽는 지금 — one quiet line about the room right now -->
+                <div class="wm-feed" data-live-feed role="status" aria-label="Reading now"></div>
 
                 <!-- Lantern Room — the room for the dark hours -->
                 <a class="lantern-banner" href="/lanterns">

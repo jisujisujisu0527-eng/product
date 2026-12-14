@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.5">
+    <link rel="stylesheet" href="style.css?v=7.6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <script type="application/ld+json">
@@ -75,8 +75,9 @@
       // never sees half a page in English.
       try { document.documentElement.dataset.lang = localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
     </script>
-    <script src="lang.js?v=6.9"></script>
+    <script src="lang.js?v=7.0"></script>
     <script src="a11y.js?v=1.6" defer></script>
+    <script src="warmth.js?v=1.0" defer></script>
 </head>
 
 <body>
@@ -112,6 +113,7 @@
 
     <main id="main-content" role="main">
         <div class="container">
+            <div class="wm-feed" data-live-feed role="status" aria-label="Reading now"></div>
             <section class="ln-hero" aria-labelledby="ln-title">
                 <p class="ln-kicker" data-i18n="lnKicker">A ROOM FOR THE DARK HOURS · 밤의 등불방</p>
                 <h1 id="ln-title" class="ln-title" data-i18n="lnTitle">The Lantern Room</h1>
@@ -309,6 +311,23 @@
             el.style.setProperty('--glow', glowLevel(amens).toFixed(3));
         }
 
+        // The one line of prayer, with the other language one small tap away.
+        // warmth.js does the work; if it is not there yet, the line still shows.
+        function mountText(node, item) {
+            if (window.BDBWarm) {
+                return window.BDBWarm.bilingual(node, item, { context: 'a one-line prayer left on a small lamp in a dark winter room' });
+            }
+            node.textContent = item.text || item.ko || item.en || '';
+            return null;
+        }
+
+        function shownText(item) {
+            if (window.BDBWarm) {
+                return window.BDBWarm.side(item, window.BDBWarm.lang()) || item.text || '';
+            }
+            return item.text || '';
+        }
+
         function lampCard(item) {
             var card = document.createElement('article');
             card.className = 'ln-lamp';
@@ -318,7 +337,7 @@
             var open = document.createElement('button');
             open.type = 'button';
             open.className = 'ln-lamp-open';
-            open.setAttribute('aria-label', t('lnReadAria', 'Read this prayer') + ': ' + item.text);
+            open.setAttribute('aria-label', t('lnReadAria', 'Read this prayer') + ': ' + shownText(item));
 
             var glass = document.createElement('span');
             glass.className = 'ln-glass';
@@ -330,9 +349,13 @@
             var body = document.createElement('span');
             body.className = 'ln-body';
 
+            var textWrap = document.createElement('span');
+            textWrap.className = 'ln-bi';
+
             var text = document.createElement('span');
             text.className = 'ln-text';
-            text.textContent = item.text;
+            textWrap.appendChild(text);
+            mountText(text, item);
 
             var meta = document.createElement('span');
             meta.className = 'ln-meta';
@@ -346,7 +369,7 @@
             meta.appendChild(who);
             meta.appendChild(when);
 
-            body.appendChild(text);
+            body.appendChild(textWrap);
             body.appendChild(meta);
 
             open.appendChild(glass);
@@ -393,7 +416,7 @@
             var item = lanterns.filter(function (l) { return l.id === id; })[0];
             if (!item || !dialog) return;
             openId = id;
-            dialogText.textContent = item.text;
+            mountText(dialogText, item);
             var city = cityOf(item);
             dialogMeta.textContent = whoOf(item) + (city ? ' · ' + city : '') + ' · ' + timeAgo(item.ts);
             dialogCount.textContent = String(parseInt(item.amens, 10) || 0);

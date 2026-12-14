@@ -298,6 +298,11 @@
                 : 'The minute is up. Read the verse slowly instead.', result === 'done' ? 'is-good' : 'is-wrong');
 
         if (result === 'done' && !state.offset) remember(used);
+        if (result === 'done') {
+            postFinish(used);
+            var noteForm = $('pzNoteForm');
+            if (noteForm) noteForm.hidden = false;
+        }
         renderAll();
         if (resultBox && resultBox.scrollIntoView) {
             try { resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { resultBox.scrollIntoView(); }
@@ -307,6 +312,120 @@
     function remember(seconds) {
         try { localStorage.setItem(STORE_KEY, JSON.stringify({ date: isoToday(), seconds: seconds })); } catch (e) {}
         showStreak();
+    }
+
+    /* ---------- the puzzle table (how today is going, one line after) ---------- */
+
+    var finishId = null;
+
+    function todayLine(today) {
+        if (!today) return '';
+        if (langNow() === 'ko') {
+            return '오늘 ' + today.count + '번째 완주 · 평균 ' + today.avg + '초';
+        }
+        return 'Today: ' + today.count + ' finished · average ' + today.avg + ' seconds';
+    }
+
+    function paintTable(data) {
+        var stats = $('pzTableStats');
+        if (stats) {
+            stats.textContent = '';
+            if (data && data.today) {
+                var strong = document.createElement('strong');
+                strong.textContent = todayLine(data.today);
+                stats.appendChild(strong);
+            }
+        }
+
+        var grid = $('pzNotes');
+        if (!grid) return;
+        grid.textContent = '';
+        var notes = (data && Array.isArray(data.notes)) ? data.notes : [];
+        if (!notes.length) {
+            var empty = document.createElement('p');
+            empty.className = 'wm-empty';
+            empty.textContent = t('pzBoardEmpty', 'No lines yet. Yours could be the first today.');
+            grid.appendChild(empty);
+            return;
+        }
+        notes.forEach(function (item) {
+            var card = document.createElement('article');
+            card.className = 'wm-card';
+            var quote = document.createElement('p');
+            quote.className = 'wm-card-quote';
+            if (window.BDBWarm) {
+                window.BDBWarm.bilingual(quote, item, { context: 'a one-line note after finishing a one-minute Bible verse puzzle' });
+            } else {
+                quote.textContent = item[langNow()] || item.en || item.ko || '';
+            }
+            var meta = document.createElement('div');
+            meta.className = 'wm-card-meta';
+            if (item.name) {
+                var who = document.createElement('span');
+                who.className = 'wm-place';
+                who.textContent = item.name;
+                meta.appendChild(who);
+            }
+            var when = document.createElement('span');
+            when.textContent = window.BDBWarm ? window.BDBWarm.timeAgo(item.ts) : '';
+            meta.appendChild(when);
+            if (item.seconds) {
+                var secs = document.createElement('span');
+                secs.textContent = '⏱ ' + item.seconds + 's';
+                meta.appendChild(secs);
+            }
+            card.appendChild(quote);
+            card.appendChild(meta);
+            grid.appendChild(card);
+        });
+    }
+
+    function loadTable() {
+        if (!$('pzTable')) return;
+        fetch('/api/puzzle', { cache: 'no-store' })
+            .then(function (res) { return res.json(); })
+            .then(function (data) { paintTable(data); })
+            .catch(function () { paintTable(null); });
+    }
+
+    // One finish, counted once. The line comes later, if they feel like it.
+    function postFinish(seconds) {
+        if (!window.BDBWarm || finishId) return;
+        window.BDBWarm.post('/api/puzzle', { seconds: seconds, verse: state.verse ? state.verse.ref : '' })
+            .then(function (out) {
+                if (out.ok && out.data && out.data.id) finishId = out.data.id;
+                paintTable(out.data || null);
+            })
+            .catch(function () { loadTable(); });
+    }
+
+    function bindTable() {
+        var btn = $('pzNoteBtn');
+        var input = $('pzNoteInput');
+        var nameEl = $('pzNoteName');
+        var status = $('pzNoteStatus');
+        if (!btn || !input) return;
+        btn.addEventListener('click', function () {
+            var note = input.value.trim();
+            if (!note) { input.focus(); return; }
+            if (!window.BDBWarm) return;
+            btn.disabled = true;
+            var payload = finishId
+                ? { id: finishId, note: note, name: nameEl ? nameEl.value.trim() : '' }
+                : { seconds: state.result === 'done' ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)) : 60,
+                    verse: state.verse ? state.verse.ref : '', note: note, name: nameEl ? nameEl.value.trim() : '' };
+            window.BDBWarm.post('/api/puzzle', payload).then(function (out) {
+                btn.disabled = false;
+                if (!out.ok) { if (status) status.textContent = t('pzCopyFail', 'Copying did not work; copy the address bar instead.'); return; }
+                if (out.data && out.data.id) finishId = out.data.id;
+                input.value = '';
+                if (status) status.textContent = t('pzNoteThanks', 'Thank you — your line is on the table.');
+                paintTable(out.data || null);
+            }).catch(function () {
+                btn.disabled = false;
+                if (status) status.textContent = t('pzCopyFail', 'Copying did not work; copy the address bar instead.');
+            });
+        });
     }
 
     function showStreak() {
@@ -440,12 +559,17 @@
         var retry = $('pz-retry');
         if (retry) retry.addEventListener('click', function () { init(state.offset || 0, false); });
 
-        document.addEventListener('bdb:langchange', function () { init(state.offset || 0, false); });
+        document.addEventListener('bdb:langchange', function () {
+            init(state.offset || 0, false);
+            loadTable();
+        });
     }
 
     function boot() {
         if (!$('pz-bank')) return;
         bind();
+        bindTable();
+        loadTable();
         if (!verses().length) {
             setStatus('pzEmpty', 'The verse could not be loaded just now. Please try again in a moment.', 'is-wrong');
             return;

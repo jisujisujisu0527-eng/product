@@ -6,20 +6,31 @@
 // envelope come open and the postcard inside.
 //
 //   GET  /api/postcards?id=abcd2345                       -> { ok, postcard }
-//   POST /api/postcards {card, ref, msg, to, from}        -> { ok, id, url }
+//   GET  /api/postcards?board=1                            -> { ok, board: [...] }
+//   POST /api/postcards {card, ref, msg, to, from, share}  -> { ok, id, url }
 //
 // Storage is the PRAYER_DB KV binding that already backs /api/prayer,
 // /api/comments and /api/lanterns:
-//   `postcard:{id}`  one JSON record per postcard.
+//   `postcard:{id}`     one JSON record per postcard.
+//   `postcards_board`   the newest 60 postcards whose sender chose to pin them
+//                       to the public board on /postcards.
 //
 // A postcard holds nothing but what the sender typed, so it carries no account,
 // no address and no email. The text is stripped of markup here as well as being
 // written to the page with textContent.
+//
+// Every note is kept in both languages (see ../_lib/bilingual.js), so a line
+// written in Seoul is read in English by the friend who opens it, and a line
+// written in Leeds can be read in Korean.
+
+import { translatePair, guessLang } from "../_lib/bilingual.js";
 
 const MAX_MSG = 240;
 const MAX_NAME = 30;
 const MAX_REF = 40;
+const MAX_BOARD = 60;
 const KEY = (id) => `postcard:${id}`;
+const BOARD_KEY = "postcards_board";
 
 // The four cards that ship with /postcards (see postcards-data.js). Only these
 // ids are stored, so a link can never point at an arbitrary picture.
@@ -58,10 +69,82 @@ function validId(id) {
   return typeof id === "string" && /^[23456789abcdefghjkmnpqrstuvwxyz]{6,12}$/.test(id);
 }
 
+// The cards already on the board when the post office opens. Their times are
+// offsets turned into real stamps on every request, so the board always looks
+// like this week rather than a museum.
+const BOARD_SEEDS = [
+  { id: "board-seed-01", card: "london-rain", from: "Hannah", city: "London", cityKo: "런던", hoursAgo: 1,
+    en: "The rain stopped for ten minutes and I thought of you. Whatever today holds, this is still true.",
+    ko: "비가 십 분쯤 그쳤고, 그때 네 생각이 났어. 오늘이 어떻든 이 말씀은 그대로야." },
+  { id: "board-seed-02", card: "sunset-window", from: "지은", city: "Seoul", cityKo: "서울", hoursAgo: 3,
+    ko: "오늘 하루도 버텼다. 창밖 노을이 예뻐서 네게 보내고 싶었어.",
+    en: "You got through today. The sunset outside the window was lovely, and I wanted you to see it." },
+  { id: "board-seed-03", card: "thames-lanterns", from: "Tom", city: "Manchester", cityKo: "맨체스터", hoursAgo: 5,
+    en: "For the week you are having: you are not being graded on it.",
+    ko: "힘든 한 주를 보내는 너에게 — 이번 주는 채점받는 게 아니야." },
+  { id: "board-seed-04", card: "bench-light", from: "현주", city: "Busan", cityKo: "부산", hoursAgo: 8,
+    ko: "앉아서 잠깐 쉬어도 괜찮아요. 여기 작은 등불 하나 켜 두고 갑니다.",
+    en: "It is all right to sit down and rest a while. I am leaving one small lamp lit here." },
+  { id: "board-seed-05", card: "london-rain", from: "Amy", city: "Edinburgh", cityKo: "에든버러", hoursAgo: 14,
+    en: "First winter in this flat. Found a church that leaves the door open. Thought of you.",
+    ko: "이 집에서 맞는 첫 겨울이에요. 문을 열어 두는 교회를 찾았어요. 네 생각이 났습니다." },
+  { id: "board-seed-06", card: "sunset-window", from: "Claire", city: "Cardiff", cityKo: "카디프", hoursAgo: 22,
+    en: "Small thanks for an ordinary day — tea, a text from Mum, nothing on fire.",
+    ko: "평범한 하루에 대한 작은 감사 — 차 한 잔, 엄마의 문자, 아무 일도 일어나지 않은 것." }
+];
+
+function withLanguages(item, now) {
+  const source = String(item.msg || item.text || "");
+  const lang = guessLang(source);
+  const ko = item.ko || (lang === "ko" ? source : "");
+  const en = item.en || (lang === "en" ? source : "");
+  const ts = item.ts || (now ? new Date(now - (item.hoursAgo || 0) * 3600000).toISOString() : new Date().toISOString());
+  return {
+    id: item.id,
+    card: item.card,
+    ref: item.ref || "",
+    text: source,
+    ko: ko,
+    en: en,
+    lang: lang,
+    from: item.from || "",
+    to: item.to || "",
+    city: item.city || "",
+    cityKo: item.cityKo || "",
+    ts: ts,
+    seed: !!item.seed
+  };
+}
+
+function seedBoard(now) {
+  return BOARD_SEEDS.map((s) => withLanguages(Object.assign({ seed: true }, s), now));
+}
+
+async function readBoard(db) {
+  try {
+    const saved = await db.get(BOARD_KEY, "json");
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    return [];
+  }
+}
+
 export async function onRequestGet(context) {
   const db = context.env.PRAYER_DB;
-  const id = new URL(context.request.url).searchParams.get("id") || "";
+  const params = new URL(context.request.url).searchParams;
+  const now = Date.now();
 
+  // The public board of encouraging cards.
+  if (params.get("board")) {
+    if (!db) return json({ ok: true, board: seedBoard(now), error: "KV DB not bound" });
+    const saved = await readBoard(db);
+    const all = saved.map((item) => withLanguages(item)).concat(seedBoard(now))
+      .sort((a, b) => String(b.ts).localeCompare(String(a.ts)))
+      .slice(0, MAX_BOARD);
+    return json({ ok: true, board: all, total: all.length });
+  }
+
+  const id = params.get("id") || "";
   if (!validId(id)) {
     return json({ error: "bad_id" }, 400);
   }
@@ -79,16 +162,20 @@ export async function onRequestGet(context) {
     return json({ error: "not_found" }, 404);
   }
 
+  const postcard = withLanguages(Object.assign({ id: id }, record));
   return json({
     ok: true,
     postcard: {
-      id: id,
-      card: record.card,
-      ref: record.ref,
-      msg: record.msg,
-      to: record.to || "",
-      from: record.from || "",
-      ts: record.ts
+      id: postcard.id,
+      card: postcard.card,
+      ref: postcard.ref,
+      msg: postcard.text,
+      ko: postcard.ko,
+      en: postcard.en,
+      lang: postcard.lang,
+      to: postcard.to,
+      from: postcard.from,
+      ts: postcard.ts
     }
   });
 }
@@ -114,6 +201,7 @@ export async function onRequestPost(context) {
   const msg = cleanText(body.msg, MAX_MSG);
   const to = cleanText(body.to, MAX_NAME);
   const from = cleanText(body.from, MAX_NAME);
+  const share = body.share === true;
 
   if (CARDS.indexOf(card) === -1) {
     return json({ error: "card_required" }, 400);
@@ -122,10 +210,15 @@ export async function onRequestPost(context) {
     return json({ error: "msg_required" }, 400);
   }
 
+  // The card is addressed first; the translation follows and never blocks it.
+  const pair = await translatePair(context.env, msg, { context: "one line written on a verse postcard to a friend" });
+
   const record = {
     card: card,
     ref: ref,
     msg: msg,
+    ko: pair.ko || "",
+    en: pair.en || "",
     to: to,
     from: from,
     ts: new Date().toISOString()
@@ -138,7 +231,23 @@ export async function onRequestPost(context) {
     const taken = await db.get(KEY(id));
     if (taken) continue;
     await db.put(KEY(id), JSON.stringify(record));
-    return json({ ok: true, id: id, url: `https://dailybible.uk/postcards?id=${id}` });
+
+    if (share) {
+      const board = await readBoard(db);
+      board.unshift({
+        id: id,
+        card: card,
+        msg: msg,
+        ko: pair.ko || "",
+        en: pair.en || "",
+        from: from,
+        ts: record.ts
+      });
+      while (board.length > MAX_BOARD) board.pop();
+      await db.put(BOARD_KEY, JSON.stringify(board));
+    }
+
+    return json({ ok: true, id: id, url: `https://dailybible.uk/postcards?id=${id}`, shared: share });
   }
 
   return json({ error: "id_failed" }, 500);

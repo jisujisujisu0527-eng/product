@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.5">
+    <link rel="stylesheet" href="style.css?v=7.6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <script type="application/ld+json">
@@ -77,8 +77,9 @@
       // never sees half a page in English.
       try { document.documentElement.dataset.lang = localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
     </script>
-    <script src="lang.js?v=6.9"></script>
+    <script src="lang.js?v=7.0"></script>
     <script src="a11y.js?v=1.6" defer></script>
+    <script src="warmth.js?v=1.0" defer></script>
 </head>
 
 <body>
@@ -114,6 +115,7 @@
 
     <main id="main-content" role="main">
         <div class="container">
+            <div class="wm-feed" data-live-feed role="status" aria-label="Reading now"></div>
 
             <!-- ============ what the visitor was sent ============ -->
             <section id="pcViewer" class="pc-viewer" aria-labelledby="pc-viewer-title" hidden>
@@ -180,6 +182,14 @@
                                     <input type="text" id="pcFrom" maxlength="30" autocomplete="off" data-i18n-placeholder="pcFromPh" placeholder="Your first name">
                                 </label>
                             </div>
+
+                            <label class="pc-share-board">
+                                <input type="checkbox" id="pcBoardShare">
+                                <span>
+                                    <strong data-i18n="pcShareLabel">Pin this card to the public board as well</strong>
+                                    <em data-i18n="pcShareHint">Leave it here if it is an encouragement worth sharing. The name of the person it is for is never shown.</em>
+                                </span>
+                            </label>
                         </div>
 
                         <div class="pc-actions">
@@ -213,6 +223,17 @@
                     <a class="btn-outline" href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                     <a class="btn-outline" href="/verse/" data-i18n="navVerses">Verses</a>
                     <a class="btn-outline" href="/" data-i18n="navHome">Home</a>
+                </div>
+            </section>
+
+            <!-- ============ the board of cards that went out ============ -->
+            <section id="pcBoard" class="wm-section" aria-labelledby="pc-board-title">
+                <div class="wm-section-head">
+                    <h2 id="pc-board-title" class="classic-serif" data-i18n="pcBoardTitle">📮 Cards that went out</h2>
+                    <p data-i18n="pcBoardSub">One line someone posted to someone else. A few are left here so the shelf is not bare — and you can pin your own card here too.</p>
+                </div>
+                <div class="wm-board" id="pcBoardGrid">
+                    <p class="wm-empty" data-i18n="pcBoardEmpty">No cards have been pinned here yet.</p>
                 </div>
             </section>
         </div>
@@ -278,6 +299,8 @@
         var copyBtn = $('pcCopy');
         var shareBtn = $('pcShare');
         var newBtn = $('pcNew');
+        var boardShareEl = $('pcBoardShare');
+        var boardGrid = $('pcBoardGrid');
 
         function cardById(id) {
             return CARDS.filter(function (c) { return c.id === id; })[0] || CARDS[0];
@@ -299,8 +322,11 @@
         /* ---------------- the postcard itself ---------------- */
 
         // Every visitor's word is written with textContent — never innerHTML — so
-        // nothing anyone types can become markup on this page.
-        function buildCard(data) {
+        // nothing anyone types can become markup on this page. A card that arrived
+        // from someone else also offers the writer's own language, through
+        // warmth.js.
+        function buildCard(data, opts) {
+            var options = opts || {};
             var card = cardById(data.card);
             var verse = data.verse || verseByIndex(state.verse);
             var wrap = document.createElement('div');
@@ -364,7 +390,16 @@
 
             var msg = document.createElement('p');
             msg.className = 'pc-message';
-            msg.textContent = data.msg || t('pcPreviewEmpty', 'Your one line will appear here.');
+            if (options.reader && window.BDBWarm) {
+                window.BDBWarm.bilingual(msg, {
+                    ko: data.ko || (data.lang === 'ko' ? data.msg : ''),
+                    en: data.en || (data.lang === 'en' ? data.msg : ''),
+                    text: data.msg,
+                    lang: data.lang
+                }, { context: 'one line written on a verse postcard to a friend' });
+            } else {
+                msg.textContent = data.msg || t('pcPreviewEmpty', 'Your one line will appear here.');
+            }
 
             var sign = document.createElement('p');
             sign.className = 'pc-sign';
@@ -388,10 +423,10 @@
             return wrap;
         }
 
-        function paintCard(el, data) {
+        function paintCard(el, data, opts) {
             if (!el) return;
             el.textContent = '';
-            el.appendChild(buildCard(data));
+            el.appendChild(buildCard(data, opts));
         }
 
         /* ---------------- composer ---------------- */
@@ -519,14 +554,18 @@
                             ref: data.verse.ref,
                             msg: data.msg,
                             to: data.to,
-                            from: data.from
+                            from: data.from,
+                            share: !!(boardShareEl && boardShareEl.checked)
                         })
                     });
                     var out = await res.json();
                     if (!res.ok || !out.ok) throw new Error((out && out.error) || 'post_failed');
                     if (statusEl) statusEl.textContent = '';
                     showResult(out.url || ('https://dailybible.uk/postcards?id=' + out.id));
-                    toast(t('pcReadyToast', '✉️ Your postcard is addressed and ready to send.'));
+                    toast(out.shared
+                        ? t('pcSharedOk', '✉️ Your card is on the public board too.')
+                        : t('pcReadyToast', '✉️ Your postcard is addressed and ready to send.'));
+                    if (out.shared) loadBoard();
                 } catch (e) {
                     // The postal service is not always in; the card can still travel
                     // inside the link itself.
@@ -641,7 +680,7 @@
             if (!viewer) return;
             viewer.hidden = false;
             if (composer) composer.hidden = true;
-            paintCard(mailed, data);
+            paintCard(mailed, data, { reader: true });
             if (verseLink && data.verse && data.verse.slug) verseLink.href = '/verse/' + data.verse.slug;
             document.title = t('pcViewerTitle', 'Someone posted you a verse') + ' · dailybible.uk';
             if (env) {
@@ -673,8 +712,89 @@
             refreshPreview();
         }
 
+        /* ---------------- the board of cards that went out ---------------- */
+
+        var boardItems = [];
+
+        function renderBoard(list) {
+            if (!boardGrid) return;
+            boardGrid.textContent = '';
+            if (!list || !list.length) {
+                var empty = document.createElement('p');
+                empty.className = 'wm-empty';
+                empty.textContent = t('pcBoardEmpty', 'No cards have been pinned here yet.');
+                boardGrid.appendChild(empty);
+                return;
+            }
+            list.forEach(function (item) {
+                var card = cardById(item.card);
+                var art = document.createElement('article');
+                art.className = 'wm-card wm-postcard';
+
+                var img = document.createElement('img');
+                img.src = card.thumb;
+                img.alt = '';
+                img.width = 400;
+                img.height = 225;
+                img.loading = 'lazy';
+                art.appendChild(img);
+
+                var stamp = document.createElement('span');
+                stamp.className = 'wm-stamp';
+                stamp.setAttribute('aria-hidden', 'true');
+                stamp.textContent = '1ST';
+                art.appendChild(stamp);
+
+                var body = document.createElement('div');
+                body.className = 'wm-postcard-body';
+
+                var msg = document.createElement('p');
+                msg.className = 'wm-card-quote';
+                if (window.BDBWarm) {
+                    window.BDBWarm.bilingual(msg, item, { context: 'one line on a public verse postcard' });
+                } else {
+                    msg.textContent = item[lang()] || item.en || item.ko || '';
+                }
+
+                var meta = document.createElement('div');
+                meta.className = 'wm-card-meta';
+                if (item.from) {
+                    var from = document.createElement('span');
+                    from.className = 'wm-place';
+                    from.textContent = item.from;
+                    meta.appendChild(from);
+                }
+                var place = window.BDBWarm ? (lang() === 'ko' && item.cityKo ? item.cityKo : item.city) : item.city;
+                if (place) {
+                    var placeEl = document.createElement('span');
+                    placeEl.textContent = place;
+                    meta.appendChild(placeEl);
+                }
+                var when = document.createElement('span');
+                when.textContent = window.BDBWarm ? window.BDBWarm.timeAgo(item.ts) : '';
+                meta.appendChild(when);
+
+                body.appendChild(msg);
+                body.appendChild(meta);
+                art.appendChild(body);
+                boardGrid.appendChild(art);
+            });
+        }
+
+        function loadBoard() {
+            if (!boardGrid) return;
+            fetch('/api/postcards?board=1', { cache: 'no-store' })
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                    boardItems = Array.isArray(data && data.board) ? data.board : [];
+                    renderBoard(boardItems);
+                })
+                .catch(function () { renderBoard([]); });
+        }
+
         document.addEventListener('bdb:langchange', function () {
             renderAll();
+            renderBoard(boardItems);
             if (!viewer || viewer.hidden) return;
             // Keep a received card in the language the reader just chose.
             var data = viewer._data;
@@ -682,7 +802,7 @@
                 if (!data.verse) {
                     data.verse = VERSES.filter(function (v) { return v.ref === data.ref || v.refKo === data.ref; })[0] || verseByIndex(0);
                 }
-                paintCard(mailed, data);
+                paintCard(mailed, data, { reader: true });
             }
         });
 
@@ -690,6 +810,7 @@
 
         function start() {
             renderAll();
+            loadBoard();
             var qs = new URLSearchParams(window.location.search);
             var id = qs.get('id');
             var hash = window.location.hash || '';
@@ -712,6 +833,9 @@
                     var data = {
                         card: p.card,
                         msg: p.msg,
+                        ko: p.ko || '',
+                        en: p.en || '',
+                        lang: p.lang || '',
                         to: p.to,
                         from: p.from,
                         ref: p.ref,

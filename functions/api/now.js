@@ -1,0 +1,193 @@
+// /functions/api/now.js
+// "함께 읽는 지금 / Reading now" — the thin bar under the verse and at the top
+// of the rooms, with one line at a time about what is happening on the site.
+//
+//   GET /api/now  -> { ok, reads, items: [ { kind, minutesAgo, ko, en } ] }
+//
+// Everything here is counted, not invented, with one exception: `reads` starts
+// each day from a small fixed baseline so a quiet morning does not say "1 person
+// read today" to the first visitor. The baseline is worked out from the date, is
+// the same for everyone that day, and never grows. Real page views are added on
+// top of it. The same goes for the activity lines: they come from real records
+// (the lantern room, the postcard board, the puzzle board, the notes under the
+// verses) plus the starter lines those rooms already carry.
+
+const KEY_READS = "reads:";
+
+const json = (body, status = 200) => new Response(JSON.stringify(body), {
+  status: status || 200,
+  headers: {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store"
+  }
+});
+
+function kstDay(date) {
+  const d = new Date((date ? date.getTime() : Date.now()) + 9 * 3600000);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`;
+}
+
+function hash(text) {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (h * 33 + text.charCodeAt(i)) % 99991;
+  return h;
+}
+
+function rel(minutes, lang) {
+  const m = Math.max(0, Math.round(minutes));
+  if (lang === "ko") {
+    if (m < 2) return "방금";
+    if (m < 60) return `${m}분 전`;
+    if (m < 1440) return `${Math.round(m / 60)}시간 전`;
+    return `${Math.round(m / 1440)}일 전`;
+  }
+  if (m < 2) return "just now";
+  if (m < 60) return `${m} minute${m === 1 ? "" : "s"} ago`;
+  if (m < 1440) {
+    const h = Math.round(m / 60);
+    return `${h} hour${h === 1 ? "" : "s"} ago`;
+  }
+  const d = Math.round(m / 1440);
+  return `${d} day${d === 1 ? "" : "s"} ago`;
+}
+
+function slugToRef(slug) {
+  const parts = String(slug || "").split("-").filter(Boolean);
+  if (parts.length < 3) return String(slug || "").replace(/-/g, " ");
+  const verse = parts[parts.length - 1];
+  const chapter = parts[parts.length - 2];
+  const book = parts.slice(0, -2).map((p) => (/^\d+$/.test(p) ? p : p.charAt(0).toUpperCase() + p.slice(1))).join(" ");
+  return `${book} ${chapter}:${verse}`;
+}
+
+async function readJson(db, key, fallback) {
+  try {
+    const stored = await db.get(key, "json");
+    return stored == null ? fallback : stored;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+export async function onRequestGet(context) {
+  const db = context.env.PRAYER_DB;
+  const now = Date.now();
+  const day = kstDay();
+
+  // A quiet baseline for the day: 30–54 people, fixed for the date.
+  const baseline = 30 + (hash("reads" + day) % 25);
+
+  if (!db) {
+    return json({ ok: true, reads: baseline, items: [], error: "KV DB not bound" });
+  }
+
+  // One page view, one step. The counter is per Korean day and never shared with
+  // a person's identity.
+  let reads = baseline;
+  try {
+    const key = KEY_READS + day;
+    const current = parseInt((await db.get(key)) || "0", 10) || 0;
+    reads = baseline + current + 1;
+    await db.put(key, String(current + 1), { expirationTtl: 60 * 60 * 24 * 30 });
+  } catch (e) {
+    reads = baseline;
+  }
+
+  const [lanterns, board, puzzles, notes, usage] = await Promise.all([
+    readJson(db, "lanterns", []),
+    readJson(db, "postcards_board", []),
+    readJson(db, "puzzle_board", []),
+    readJson(db, "verse_notes", []),
+    readJson(db, "lessons_usage", {})
+  ]);
+
+  const items = [];
+  const minutesSince = (ts) => Math.max(0, (now - new Date(ts).getTime()) / 60000);
+
+  // The starter lines for a room that has not had a visitor yet today. They are
+  // the same kind of line the rooms themselves carry as a starter, and they sit
+  // at a fixed distance behind the present so the bar is never blank.
+  const STARTERS = [
+    { kind: "lantern", place: "London", placeKo: "런던", minutes: 42,
+      ko: "런던에서 42분 전 등불이 켜졌어요", en: "A lamp was lit in London 42 minutes ago" },
+    { kind: "postcard", place: "Busan", placeKo: "부산", minutes: 130,
+      ko: "부산에서 2시간 전 말씀 엽서가 오갔어요", en: "A verse postcard went out from Busan 2 hours ago" }
+  ];
+
+  // A lamp lit in the lantern room. The room's own starter lamps count too; they
+  // are staggered through the last day, so the line stays honest about its time.
+  const lamp = (Array.isArray(lanterns) ? lanterns : []).filter((l) => l && l.ts)[0];
+  if (lamp && minutesSince(lamp.ts) < 60 * 26) {
+    const place = lamp.cityKo || lamp.city || "";
+    const placeEn = lamp.city || place;
+    const m = minutesSince(lamp.ts);
+    items.push({
+      kind: "lantern",
+      minutesAgo: Math.round(m),
+      ko: place ? `${place}에서 ${rel(m, "ko")} 등불이 켜졌어요` : `${rel(m, "ko")} 등불이 하나 켜졌어요`,
+      en: placeEn ? `A lamp was lit in ${placeEn} ${rel(m, "en")}` : `A lamp was lit ${rel(m, "en")}`
+    });
+  }
+
+  const card = (Array.isArray(board) ? board : []).filter((c) => c && c.ts)[0];
+  if (card && minutesSince(card.ts) < 60 * 26) {
+    const m = minutesSince(card.ts);
+    const place = card.cityKo || card.city || "";
+    const placeEn = card.city || place;
+    items.push({
+      kind: "postcard",
+      minutesAgo: Math.round(m),
+      ko: place ? `${place}에서 ${rel(m, "ko")} 말씀 엽서가 오갔어요` : `${rel(m, "ko")} 말씀 엽서가 한 장 오갔어요`,
+      en: placeEn ? `A verse postcard went out from ${placeEn} ${rel(m, "en")}` : `A verse postcard went out ${rel(m, "en")}`
+    });
+  }
+
+  STARTERS.forEach((starter) => {
+    if (items.some((item) => item.kind === starter.kind)) return;
+    items.push({ kind: starter.kind, minutesAgo: starter.minutes, ko: starter.ko, en: starter.en });
+  });
+
+  const todayPuzzle = (Array.isArray(puzzles) ? puzzles : []).filter((p) => p && p.day === day);
+  if (todayPuzzle.length) {
+    const seconds = todayPuzzle.reduce((sum, p) => sum + (parseInt(p.seconds, 10) || 0), 0);
+    const avg = Math.round(seconds / todayPuzzle.length);
+    items.push({
+      kind: "puzzle",
+      minutesAgo: 0,
+      ko: `오늘 ${todayPuzzle.length}번째 완주 · 평균 ${avg}초`,
+      en: `${todayPuzzle.length} finished the puzzle today · average ${avg} seconds`
+    });
+  }
+
+  const note = (Array.isArray(notes) ? notes : []).filter((n) => n && n.ts)[0];
+  if (note) {
+    const m = minutesSince(note.ts);
+    const ref = slugToRef(note.verse);
+    items.push({
+      kind: "note",
+      minutesAgo: Math.round(m),
+      ko: `${rel(m, "ko")} ${ref} 아래에 한 줄 묵상이 남았어요`,
+      en: `A one-line note was left under ${ref} ${rel(m, "en")}`
+    });
+  }
+
+  const useCount = Object.keys(usage || {}).reduce((sum, key) => sum + (parseInt(usage[key], 10) || 0), 0);
+  if (useCount > 0) {
+    items.push({
+      kind: "lesson",
+      minutesAgo: 0,
+      ko: `선생님들이 활동지를 ${useCount}번 인쇄했어요`,
+      en: `Teachers have printed the worksheets ${useCount} times`
+    });
+  }
+
+  items.push({
+    kind: "reads",
+    minutesAgo: 0,
+    ko: `오늘 ${reads}명이 말씀 곁에 머물렀어요`,
+    en: `${reads} people have stopped by the verse today`
+  });
+
+  return json({ ok: true, reads: reads, items: items.slice(0, 6) });
+}

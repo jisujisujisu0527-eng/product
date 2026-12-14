@@ -9,6 +9,8 @@
 // POST /api/prayer {text, nickname} -> post a prayer request
 // POST /api/prayer {id}       -> add one "Pray Together" to that request
 
+import { translatePair, guessLang } from "../_lib/bilingual.js";
+
 const MAX_REQUESTS = 60;          // the wall keeps the newest 60 requests
 const MAX_TEXT = 240;             // a short prayer request, not an essay
 const MAX_NAME = 24;
@@ -20,21 +22,29 @@ const SEED_PRAYERS_KEY = "prayer_seed_prayers";
 // site is read in; the times are offsets, turned into a real stamp per request.
 const SEED_REQUESTS = [
   { id: "prayer-seed-01", nickname: "수진", hoursAgo: 2, prayers: 5,
-    text: "아이 학교 적응을 위해 기도해 주세요. 아침마다 배가 아프다고 합니다." },
+    text: "아이 학교 적응을 위해 기도해 주세요. 아침마다 배가 아프다고 합니다.",
+    textEn: "Please pray for my child settling in at school. Most mornings they say their tummy hurts." },
   { id: "prayer-seed-02", nickname: "Hannah", hoursAgo: 4, prayers: 9,
-    text: "Please pray for my dad’s scan on Friday. We are all trying very hard not to be afraid." },
+    text: "Please pray for my dad’s scan on Friday. We are all trying very hard not to be afraid.",
+    textKo: "금요일 아버지 검사 일정을 위해 기도해 주세요. 가족 모두 애써 담담한 척하고 있습니다." },
   { id: "prayer-seed-03", nickname: "", hoursAgo: 6, prayers: 12,
-    text: "직장에서 실수하고도 숨겼습니다. 이번 주 안에 바로잡을 용기를 주세요." },
+    text: "직장에서 실수하고도 숨겼습니다. 이번 주 안에 바로잡을 용기를 주세요.",
+    textEn: "I made a mistake at work and hid it. Give me the courage to put it right this week." },
   { id: "prayer-seed-04", nickname: "Ruth", hoursAgo: 9, prayers: 7,
-    text: "For everyone working nights this week — nurses, drivers, cleaners, carers. Give them rest when the shift ends." },
+    text: "For everyone working nights this week — nurses, drivers, cleaners, carers. Give them rest when the shift ends.",
+    textKo: "이번 주 야간 근무를 서는 모든 사람을 위해 — 간호사, 운전기사, 청소하는 분들, 돌보는 분들. 근무가 끝나면 쉬게 해 주세요." },
   { id: "prayer-seed-05", nickname: "초등부 선생님", hoursAgo: 12, prayers: 6,
-    text: "이번 주일 공과를 준비합니다. 성적보다 마음이 먼저 건강한 아이들로 자라게 해 주세요." },
+    text: "이번 주일 공과를 준비합니다. 성적보다 마음이 먼저 건강한 아이들로 자라게 해 주세요.",
+    textEn: "I am preparing this Sunday's lesson. Let the children grow up with healthy hearts before good marks." },
   { id: "prayer-seed-06", nickname: "Peter", hoursAgo: 16, prayers: 11,
-    text: "Our neighbour lost her husband last month and keeps the curtains closed. Help me knock on the door and just sit with her." },
+    text: "Our neighbour lost her husband last month and keeps the curtains closed. Help me knock on the door and just sit with her.",
+    textKo: "이웃이 지난달 남편을 잃고 커튼을 계속 닫아 두고 삽니다. 문을 두드려 그냥 곁에 앉아 있을 수 있게 해 주세요." },
   { id: "prayer-seed-07", nickname: "", hoursAgo: 20, prayers: 8,
-    text: "처음 교회에 나가 봅니다. 낯설지 않게, 누군가 먼저 인사해 주게 해 주세요." },
+    text: "처음 교회에 나가 봅니다. 낯설지 않게, 누군가 먼저 인사해 주게 해 주세요.",
+    textEn: "I am going to church for the first time. Let it not feel strange — let someone say hello first." },
   { id: "prayer-seed-08", nickname: "Claire", hoursAgo: 26, prayers: 4,
-    text: "Thank you for getting us through this term. Small mercies every day, and we did not miss them all." }
+    text: "Thank you for getting us through this term. Small mercies every day, and we did not miss them all.",
+    textKo: "이번 학기를 무사히 지나게 해 주셔서 감사합니다. 매일 작은 은혜가 있었고, 다 놓치지는 않았어요." }
 ];
 
 function kstStampFromMs(ms) {
@@ -43,14 +53,38 @@ function kstStampFromMs(ms) {
   return `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
 }
 
+// Both languages on every request, whichever side it was written in. A request
+// stored before translations existed still reads in its own language until the
+// page asks /api/translate for the other one.
+function withLanguages(item) {
+  const source = String(item.text || "");
+  const lang = guessLang(source);
+  const ko = item.ko || (lang === "ko" ? source : item.textKo || "");
+  const en = item.en || (lang === "en" ? source : item.textEn || "");
+  return {
+    id: item.id,
+    nickname: item.nickname || "",
+    text: source,
+    ko: ko,
+    en: en,
+    lang: lang,
+    date: item.date,
+    prayers: parseInt(item.prayers, 10) || 0,
+    seed: !!item.seed
+  };
+}
+
 function seedRequests(seedMap, now) {
   const map = seedMap && typeof seedMap === "object" ? seedMap : {};
-  return SEED_REQUESTS.map((s) => ({
+  return SEED_REQUESTS.map((s) => withLanguages({
     id: s.id,
     nickname: s.nickname,
     text: s.text,
+    textKo: s.textKo,
+    textEn: s.textEn,
     date: kstStampFromMs(now - s.hoursAgo * 3600000),
-    prayers: (parseInt(s.prayers, 10) || 0) + (parseInt(map[s.id], 10) || 0)
+    prayers: (parseInt(s.prayers, 10) || 0) + (parseInt(map[s.id], 10) || 0),
+    seed: true
   }));
 }
 
@@ -131,7 +165,7 @@ export async function onRequestGet(context) {
   const yearlyCount = await db.get(`yearly_${year}`) || 0;
   const stored = await readRequests(db);
   const seedPrayers = await readSeedPrayers(db);
-  const requests = stored.concat(seedRequests(seedPrayers, Date.now()));
+  const requests = stored.map(withLanguages).concat(seedRequests(seedPrayers, Date.now()));
 
   return json({
     daily: parseInt(dailyCount, 10) || 0,
@@ -193,11 +227,16 @@ export async function onRequestPost(context) {
   const text = cleanText(body.text, MAX_TEXT);
   if (text) {
     const nickname = cleanText(body.nickname, MAX_NAME);
+    // Saved first, translated second: the request stands even if the translator
+    // is unreachable.
+    const pair = await translatePair(context.env, text, { context: "a short prayer request on a church prayer wall" });
     const requests = await readRequests(db);
     const newRequest = {
       id: `${Date.now()}${Math.floor(Math.random() * 1000)}`,
       nickname: nickname,
       text: text,
+      ko: pair.ko || "",
+      en: pair.en || "",
       date: stamp,
       prayers: 0
     };
@@ -205,7 +244,7 @@ export async function onRequestPost(context) {
     while (requests.length > MAX_REQUESTS) requests.pop();
     await db.put(REQUEST_KEY, JSON.stringify(requests));
 
-    return json({ ok: true, request: newRequest, requests: requests });
+    return json({ ok: true, request: withLanguages(newRequest), requests: requests.map(withLanguages) });
   }
 
   // 2-c) 기존 홈 화면의 '기도 올리기' 버튼 (본문 없이 호출)

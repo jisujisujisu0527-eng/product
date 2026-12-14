@@ -54,7 +54,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7.5">
+    <link rel="stylesheet" href="/style.css?v=7.6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <script type="application/ld+json">
 {
@@ -111,8 +111,10 @@
       // the HTML, and CSS shows the one data-lang names.
       try { document.documentElement.dataset.lang = localStorage.getItem('userLang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
     </script>
-    <script src="/lang.js?v=6.9"></script>
+    <script src="/lang.js?v=7.0"></script>
     <script src="/a11y.js?v=1.6" defer></script>
+    <script src="/warmth.js?v=1.0" defer></script>
+    <script src="/verse-wall.js?v=1.0" defer></script>
 </head>
 
 <body>
@@ -154,6 +156,8 @@
                 <span><span class="i18n-en">Romans 6:2</span><span class="i18n-ko">로마서 6:2</span></span>
             </nav>
 
+            <div class="wm-feed" data-live-feed role="status" aria-label="Reading now"></div>
+
             <article class="vs-page">
                 <p class="vs-label" data-i18n="vsLabel">One verse</p>
                 <h1 class="vs-ref" id="verse-ref"><span class="i18n-en">Romans 6:2</span><span class="i18n-ko">로마서 6:2</span></h1>
@@ -186,6 +190,27 @@
                     <a class="btn-outline" href="/sunday-school" data-i18n="vsSundaySchool">Sunday school</a>
                     <button id="copyVerseBtn" class="btn-outline" type="button" data-i18n="vsCopy">Copy this verse link</button>
                 </div>
+
+                <!-- 이 말씀 앞에서: 아멘 · 힘 얻었어요 · 한 줄 묵상 -->
+                <section class="vw-wrap" id="verseWall" data-verse-wall="romans-6-2">
+                    <div class="vw-head">
+                        <h2 class="classic-serif" data-i18n="vwTitle">Standing at this verse</h2>
+                    </div>
+                    <p class="vw-sub" data-i18n="vwSub">Quiet marks and one-liners from people who have stood here. Tap one, or leave a line of your own.</p>
+                    <div class="vw-reactions">
+                        <button type="button" class="vw-react" data-reaction="amen" aria-pressed="false"><span data-i18n="vwAmen">Amen</span> <span class="vw-count" data-count="amen">–</span></button>
+                        <button type="button" class="vw-react" data-reaction="heart" aria-pressed="false"><span data-i18n="vwHeart">That helped me</span> <span class="vw-count" data-count="heart">–</span></button>
+                    </div>
+                    <div class="vw-notes" id="vwNotes"></div>
+                    <form class="wm-form" id="vwForm" onsubmit="return false;">
+                        <textarea id="vwText" rows="2" maxlength="200" data-i18n-placeholder="vwNotePh" placeholder="e.g. This one line was enough for today."></textarea>
+                        <div class="wm-form-row">
+                            <input type="text" id="vwName" maxlength="24" autocomplete="off" data-i18n-placeholder="vwNoteName" placeholder="Name (optional)">
+                            <button type="button" id="vwBtn" class="primary-btn" data-i18n="vwNoteBtn">Leave the line</button>
+                        </div>
+                        <p class="wm-status" id="vwStatus" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
 
                 <section class="vs-more" aria-labelledby="vs-more-title">
                     <h2 id="vs-more-title" data-i18n="vsRelated">Read next</h2>

@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.5">
+    <link rel="stylesheet" href="style.css?v=7.6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data -->
@@ -77,8 +77,9 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=6.9"></script>
+    <script src="lang.js?v=7.0"></script>
     <script src="a11y.js?v=1.6" defer></script>
+    <script src="warmth.js?v=1.0" defer></script>
     <script src="sunday-school-data.js?v=11"></script>
 </head>
 
@@ -117,6 +118,7 @@
     <main id="main-content" role="main">
         <div class="container">
             <!-- The declaration at the very top of the page -->
+            <div class="wm-feed" data-live-feed role="status" aria-label="Reading now"></div>
             <section class="hub-hero" aria-labelledby="hub-title">
                 <p class="hub-badge" data-i18n="ssBadge">100% FREE · NO COPYRIGHT · EVERY CHURCH</p>
                 <h1 id="hub-title" class="hub-title" data-i18n="ssTitle">No copyright or fees. Ever.<br>A Sunday school lesson hub every church uses and shares for free</h1>
@@ -353,6 +355,36 @@
                     <p class="hub-loading" data-i18n="ssLoading">Loading the lessons… ⏳</p>
                 </div>
                 <p class="ss-empty-note" id="ssEveryoneNote" hidden data-i18n="ssEveryoneNote">전 연령 활동지는 위의 그림 활동지예요. 부서별 교안은 유아부 · 초등부 · 중고등부에서 골라 주세요.</p>
+            </section>
+
+            <!-- A word from teachers, and how often each sheet is actually used -->
+            <section class="wm-section" id="teacherWords" aria-labelledby="rv-title">
+                <div class="wm-section-head">
+                    <h2 id="rv-title" class="classic-serif" data-i18n="ssRevTitle">🧑‍🏫 A word from teachers</h2>
+                    <p data-i18n="ssRevSub">Short notes from teachers who have actually used these sheets and lessons. One line from you helps the next church along.</p>
+                    <p class="wm-count" id="rvPrints"></p>
+                </div>
+                <div class="rv-grid" id="rvGrid">
+                    <p class="wm-empty" data-i18n="ssRevEmpty">No notes yet.</p>
+                </div>
+
+                <form class="wm-form" id="rvForm">
+                    <label>
+                        <span class="wm-hint" data-i18n="ssRevPick">Which resource is this about?</span>
+                        <select id="rvLesson" class="input-box"></select>
+                    </label>
+                    <label>
+                        <span class="wm-hint" data-i18n="ssRevText">One line about using it *</span>
+                        <textarea id="rvText" rows="2" maxlength="240" data-i18n-placeholder="ssRevPh" placeholder="e.g. Used it in preschool. They went quiet while colouring, which surprised me."></textarea>
+                    </label>
+                    <div class="wm-form-row">
+                        <input type="text" id="rvName" maxlength="24" autocomplete="off" data-i18n-placeholder="ssRevWho" placeholder="Your name (optional)">
+                        <input type="text" id="rvArea" maxlength="40" autocomplete="off" data-i18n-placeholder="ssRevAreaPh" placeholder="e.g. Seoul · Primary">
+                        <button type="button" id="rvBtn" class="primary-btn" data-i18n="ssRevBtn">Leave the line</button>
+                    </div>
+                    <p class="wm-hint" data-i18n="ssRevNote">No advertising, insults, party politics or attacks on a denomination.</p>
+                    <p class="wm-status" id="rvStatus" role="status" aria-live="polite"></p>
+                </form>
             </section>
 
             <!-- Share your own lesson -->

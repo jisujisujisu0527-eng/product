@@ -55,7 +55,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.5">
+    <link rel="stylesheet" href="style.css?v=7.6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data -->
@@ -73,8 +73,9 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=6.9"></script>
+    <script src="lang.js?v=7.0"></script>
     <script src="a11y.js?v=1.6" defer></script>
+    <script src="warmth.js?v=1.0" defer></script>
     <script src="verses.js?v=5.0"></script>
     <script src="puzzle.js?v=1.0" defer></script>
 </head>
@@ -112,6 +113,7 @@
 
     <main id="main-content" role="main">
         <div class="container">
+            <div class="wm-feed" data-live-feed role="status" aria-label="Reading now"></div>
             <section class="page-hero pz-hero" aria-labelledby="pz-title">
                 <p class="pz-eyebrow" data-i18n="pzEyebrow">A one-minute pause</p>
                 <h1 id="pz-title" data-i18n="pzTitle">Put today's verse in order</h1>
@@ -158,6 +160,30 @@
             </section>
 
             <p class="pz-note" data-i18n="pzNote">Same verse, same minute, every day — a small game for a coffee break, a bus ride, or the last five minutes of a youth group.</p>
+
+            <!-- 오늘의 퍼즐 탁자 — how the day is going, and the line you leave behind -->
+            <section class="wm-section" id="pzTable" aria-labelledby="pz-table-title">
+                <div class="wm-section-head">
+                    <h2 id="pz-table-title" class="classic-serif" data-i18n="pzBoardTitle">🧩 Today's puzzle table</h2>
+                    <p data-i18n="pzBoardSub">How many have finished today, how long it took on average, and one line left behind afterwards.</p>
+                </div>
+                <p class="wm-count" id="pzTableStats"></p>
+                <div class="wm-board" id="pzNotes">
+                    <p class="wm-empty" data-i18n="pzBoardEmpty">No lines yet. Yours could be the first today.</p>
+                </div>
+
+                <form class="wm-form" id="pzNoteForm" hidden>
+                    <label>
+                        <span class="wm-hint" data-i18n="pzNoteLabel">One line for the table (optional)</span>
+                        <textarea id="pzNoteInput" rows="2" maxlength="160" data-i18n-placeholder="pzNotePh" placeholder="e.g. One word kept stopping me. Once it was done, my mind was a little lighter."></textarea>
+                    </label>
+                    <div class="wm-form-row">
+                        <input type="text" id="pzNoteName" maxlength="24" autocomplete="off" data-i18n-placeholder="pzNoteName" placeholder="Name (optional)">
+                        <button type="button" id="pzNoteBtn" class="primary-btn" data-i18n="pzNoteBtn">Leave the line</button>
+                    </div>
+                    <p class="wm-status" id="pzNoteStatus" role="status" aria-live="polite"></p>
+                </form>
+            </section>
             <p class="verse-source" data-i18n="verseSource">Scripture: World English Bible, British Edition (public domain)</p>
         </div>
     </main>
