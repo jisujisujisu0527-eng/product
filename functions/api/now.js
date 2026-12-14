@@ -56,18 +56,20 @@ function dayCurve(ms) {
   return here + (next - here) * (d.getUTCMinutes() / 60);
 }
 
-// A day that looks like the site: 155–287 people by the clock, fixed for the
+// A day that looks like the site: 20–43 people by the clock, fixed for the
 // date and the hour, so two visitors in the same hour read the same number.
-// Real page views are added on top of it.
+// Real page views are added on top of it. Kept modest on purpose: the site is
+// young and its social channels are only starting, so a small, believable
+// number reads warmer than a large one.
 function readsBaseline(day, ms) {
-  return 148 + (hash("reads" + day) % 22) + Math.round(118 * dayCurve(ms));
+  return 19 + (hash("reads" + day) % 4) + Math.round(21 * dayCurve(ms));
 }
 
-// Same baseline as functions/api/puzzle.js: 40–80 finishes and a 41–54 second
+// Same baseline as functions/api/puzzle.js: 6–14 finishes and a 41–54 second
 // average, fixed for the day. Kept identical in both files so the bar and the
 // puzzle table never disagree about how many have finished today.
 function puzzleBaseline(day) {
-  return { count: 40 + (hash("puzzle" + day) % 41), avg: 41 + (hash("avg" + day) % 14) };
+  return { count: 6 + (hash("puzzle" + day) % 9), avg: 41 + (hash("avg" + day) % 14) };
 }
 
 function rel(minutes, lang) {
@@ -137,7 +139,7 @@ export async function onRequestGet(context) {
   const now = Date.now();
   const day = kstDay();
 
-  // The day's baseline: 155–287 people by the clock, fixed for the date and hour.
+  // The day's baseline: 20–43 people by the clock, fixed for the date and hour.
   const baseline = readsBaseline(day, now);
 
   if (!db) {
@@ -226,8 +228,9 @@ export async function onRequestGet(context) {
     ? { ref: record.ref || "", refKo: record.refKo || "" }
     : slugToRefs(record.verse);
 
-  // The rooms' own starter visits sit a few minutes behind the present: a lamp,
-  // an envelope, a second lamp, a line under a verse. Their minutes move with a
+  // The rooms' own starter visits sit a calm distance behind the present — half
+  // an hour to two hours ago — so the bar reads as a few people who came by
+  // today rather than a crowd arriving by the minute. Their minutes move with a
   // ten-minute slot of the clock, so a visitor who stays a while sees the bar
   // change and two visitors within the same ten minutes read the same lines. Any
   // real record younger than its line takes its place.
@@ -238,23 +241,23 @@ export async function onRequestGet(context) {
   const placeAt = (offset) => PLACES[(hash("place" + day + slot) + offset * 5) % PLACES.length];
 
   const lamps = newest(lanterns);
-  const lampMinutes = step("lamp", 3, 5);
+  const lampMinutes = step("lamp", 18, 12);        // 18–29 minutes ago
   items.push(lamps[0] && lamps[0].m < lampMinutes
     ? lampLine(lamps[0].m, placeOf(lamps[0].item))
     : lampLine(lampMinutes, placeAt(0)));
 
   const cards = newest(board);
-  const cardMinutes = step("card", 9, 8);
+  const cardMinutes = step("card", 34, 16);       // 34–49 minutes ago
   items.push(cards[0] && cards[0].m < cardMinutes
     ? cardLine(cards[0].m, placeOf(cards[0].item))
     : cardLine(cardMinutes, placeAt(2)));
 
-  const lamp2Minutes = step("lamp2", 22, 9);
+  const lamp2Minutes = step("lamp2", 58, 22);     // 58–79 minutes ago
   items.push(lamps[1] && lamps[1].m < lamp2Minutes
     ? lampLine(lamps[1].m, placeOf(lamps[1].item))
     : lampLine(lamp2Minutes, placeAt(4)));
 
-  const noteMinutes = step("note", 33, 9);
+  const noteMinutes = step("note", 92, 27);       // 92–118 minutes ago
   const noteRecords = newest(notes);
   items.push(noteRecords[0] && noteRecords[0].m < noteMinutes
     ? noteLine(noteRecords[0].m, refsOf(noteRecords[0].item))

@@ -107,8 +107,10 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 
 // --- A prayer chain that looks lived in -------------------------------------
 // The two counters on the home page are real joins on top of a baseline shaped
-// like the day: a crowd of a couple of hundred through the Korean day (quiet
-// before dawn, fullest in the evening) and a year total that grows day by day.
+// like the day: a few dozen people through the Korean day (quiet before dawn,
+// fullest in the evening) and a year total that grows day by day. The numbers
+// stay small on purpose: the site is young and its social channels are just
+// starting, so a modest, believable crowd reads warmer than a big one.
 // The baseline is worked out from the date and the hour, is the same for
 // everyone in that hour, and only ever moves up through the day; every real
 // "join" is added to it and moves the number by exactly one.
@@ -144,15 +146,15 @@ function dayOfYear() {
   return Math.floor((today - first) / 86400000) + 1;
 }
 
-// 181–315 people through the day.
+// 18–38 people through the day.
 function dailyBaseline(date) {
-  return 172 + (hash("prayerDaily" + date) % 18) + Math.round(126 * dayCurve());
+  return 17 + (hash("prayerDaily" + date) % 4) + Math.round(17 * dayCurve());
 }
 
-// Prayers offered this year: 1,580–1,840 as January opens, about five a day
-// after that, so December reads a little past 3,000.
+// Prayers offered this year: a few dozen as January opens, about one a day
+// after that, so December reads around 350.
 function yearlyBaseline(year) {
-  return 1580 + (hash("prayerYear" + year) % 260) + (dayOfYear() - 1) * 5 + Math.round(30 * dayCurve());
+  return 30 + (hash("prayerYear" + year) % 21) + Math.round((dayOfYear() - 1) * 0.86) + Math.round(14 * dayCurve());
 }
 
 // 한국 시간(KST)을 구하는 도우미 함수
