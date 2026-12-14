@@ -233,24 +233,26 @@ export async function onRequestGet(context) {
   // real record younger than its line takes its place.
   const slot = Math.floor(now / 600000);
   const step = (tag, low, span) => low + (hash(tag + day + slot) % span);
-  const placeAt = (tag, offset) => PLACES[(hash(tag + day + slot) + offset * 5) % PLACES.length];
+  // One town per line: the same day and slot give the same set of towns, and the
+  // offsets keep the four lines from naming the same town twice.
+  const placeAt = (offset) => PLACES[(hash("place" + day + slot) + offset * 5) % PLACES.length];
 
   const lamps = newest(lanterns);
   const lampMinutes = step("lamp", 3, 5);
   items.push(lamps[0] && lamps[0].m < lampMinutes
     ? lampLine(lamps[0].m, placeOf(lamps[0].item))
-    : lampLine(lampMinutes, placeAt("lamp", 0)));
+    : lampLine(lampMinutes, placeAt(0)));
 
   const cards = newest(board);
   const cardMinutes = step("card", 9, 8);
   items.push(cards[0] && cards[0].m < cardMinutes
     ? cardLine(cards[0].m, placeOf(cards[0].item))
-    : cardLine(cardMinutes, placeAt("card", 2)));
+    : cardLine(cardMinutes, placeAt(2)));
 
   const lamp2Minutes = step("lamp2", 22, 9);
   items.push(lamps[1] && lamps[1].m < lamp2Minutes
     ? lampLine(lamps[1].m, placeOf(lamps[1].item))
-    : lampLine(lamp2Minutes, placeAt("lamp2", 4)));
+    : lampLine(lamp2Minutes, placeAt(4)));
 
   const noteMinutes = step("note", 33, 9);
   const noteRecords = newest(notes);
