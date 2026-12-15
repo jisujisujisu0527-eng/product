@@ -24,6 +24,7 @@
 // its size, and a big one would not be.
 
 import { translatePair, guessLang } from "../_lib/bilingual.js";
+import { dayPick, dayStamps, kstDay } from "../_lib/daily-seed.js";
 
 const BOARD_KEY = "puzzle_board";
 const MAX_RECORDS = 400;
@@ -47,12 +48,6 @@ function cleanText(value, max) {
     .slice(0, max);
 }
 
-function kstDay(date) {
-  const d = new Date((date ? date.getTime() : Date.now()) + 9 * 3600000);
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`;
-}
-
 // The people already at the table: 6–14 finishes, averaging 41–54 seconds.
 // The same formula lives in functions/api/now.js for its one-line feed.
 function baseline(day) {
@@ -65,21 +60,67 @@ function baseline(day) {
   return { count: 6 + (c % 9), avg: 41 + (a % 14) };
 }
 
-// One-line notes already left on the board. They are about the minute itself,
-// not about today's verse, so they stay true on any day.
+// One-line notes already left on the board, drawn from a pool: each Korean day
+// puts its own five on the table at its own uneven hours, so the table is not
+// the same conversation tomorrow. They are about the minute itself, not about
+// today's verse, so they stay true on any day. See ../_lib/daily-seed.js.
+const DAILY_NOTES = 5;
+
 const SEED_NOTES = [
-  { name: "Jamie", lang: "en", minsAgo: 204,
+  { name: "Jamie", lang: "en",
     en: "Four goes at the same sentence before it made sense. Kept it anyway.",
     ko: "같은 문장을 네 번이나 다시 놓았어요. 그래도 마음에 남겨 두었습니다." },
-  { name: "수아", lang: "ko", minsAgo: 592,
+  { name: "수아", lang: "ko",
     ko: "한 단어에서 계속 막혔는데, 끝나고 나니 마음이 조금 가벼워졌어요.",
     en: "One word kept stopping me. Once it was done, my mind was a little lighter." },
-  { name: "Peter", lang: "en", minsAgo: 1269,
+  { name: "Peter", lang: "en",
     en: "Did it on the bus and missed my stop. Worth it.",
     ko: "버스에서 하다가 내릴 곳을 지나쳤어요. 그래도 아깝지 않았습니다." },
-  { name: "은정", lang: "ko", minsAgo: 1813,
+  { name: "은정", lang: "ko",
     ko: "아이랑 같이 했어요. 순서를 다 맞히고 나서 둘이 한참 웃었습니다.",
-    en: "Did it with my child. We laughed for a while once the order came right." }
+    en: "Did it with my child. We laughed for a while once the order came right." },
+  { name: "Grace", lang: "en",
+    en: "Sixty seconds is longer than I thought when nothing else is asking for it.",
+    ko: "아무것도 저를 부르지 않는 60초는 생각보다 길더라고요." },
+  { name: "민호", lang: "ko",
+    ko: "시간이 다 돼서 실패했는데, 다시 하니 되네요. 두 번째가 더 좋았습니다.",
+    en: "Ran out of time and failed, then did it again and it came right. The second go was better." },
+  { name: "Amy", lang: "en",
+    en: "I do the puzzle before opening email. It is the only part of the morning nobody else owns.",
+    ko: "메일 열기 전에 퍼즐부터 해요. 아침 중에 남이 차지하지 않은 유일한 시간입니다." },
+  { name: "지현", lang: "ko",
+    ko: "출근 전에 한 판. 다 맞히면 이상하게 하루가 얌전해집니다.",
+    en: "One go before work. If it comes out right, the day is strangely well behaved." },
+  { name: "Tom", lang: "en",
+    en: "Failed twice, got it on the third go while the kettle boiled.",
+    ko: "두 번 실패하고, 주전자 돌아가는 동안 세 번째에 맞혔습니다." },
+  { name: "유진", lang: "ko",
+    ko: "오늘은 로마서 6:11이 나왔어요. 문장이 마음에 남아서 한참 앉아 있었습니다.",
+    en: "Romans 6:11 came up today. I sat still for a while afterwards." },
+  { name: "Hannah", lang: "en",
+    en: "“Count yourselves” — I keep turning that word over. Arithmetic I can actually do.",
+    ko: "‘여길지어다’ — 그 한 단어를 계속 되새기고 있어요. 이건 제가 할 수 있는 셈입니다." },
+  { name: "서준", lang: "ko",
+    ko: "순서 맞히는 것보다 마지막에 문장이 완성되는 순간이 좋습니다.",
+    en: "I like the moment the sentence completes more than getting the order right." },
+  { name: "Daniel", lang: "en",
+    en: "Took me 58 seconds and I was pleased with myself all day. Small things.",
+    ko: "58초 걸렸는데 하루 종일 기분이 좋았습니다. 별것 아닌 일로요." },
+  { name: "미영", lang: "ko",
+    ko: "퀴즈인 줄 알았는데 기도가 되네요. 오늘은 그냥 조용히 끝냈습니다.",
+    en: "I thought it was a quiz, and it turned into a prayer. Today I just finished it quietly." },
+  { name: "Rachel", lang: "en",
+    en: "Did it with my tea going cold. Did not mind.",
+    ko: "차가 식는 동안 했어요. 아깝지 않았습니다." },
+  { name: "현우", lang: "ko",
+    ko: "야간 근무 끝나고 집에 와서 한 판. 잠들기 전에 뭔가 해냈다는 게 좋습니다.",
+    en: "Home from a night shift, one go before bed. Good to have finished something before sleeping." },
+  { name: "Noah", lang: "en",
+    en: "Wrote a line before solving it, which I did not know was allowed. Nice that it is.",
+    ko: "풀기 전에 한 줄을 먼저 남겼는데, 그게 되는 줄 몰랐어요. 되어서 좋네요." },
+  { name: "수진", lang: "ko",
+    ko: "아이들이 옆에서 같이 읽어 줬어요. 오늘은 로마서 8:38-39였습니다.",
+    en: "The children read it out beside me. Today's verse was Romans 8:38-39." }
 ];
 
 function withLanguages(item, now) {
@@ -123,8 +164,16 @@ function todayStats(records) {
 }
 
 function boardNotes(records, now) {
+  const moment = now == null ? Date.now() : now;
+  const day = kstDay(moment);
   const real = records.map((r) => withLanguages(r)).filter((r) => r.text);
-  const seeds = SEED_NOTES.map((s, i) => withLanguages(Object.assign({ id: `pz-seed-${i + 1}`, seed: true }, s), now));
+  const picked = dayPick(SEED_NOTES, DAILY_NOTES, day, "puzzle");
+  const stamps = dayStamps(day, picked.length, "puzzle", -13 * 60, 5 * 60 + 20, moment);
+  const seeds = picked.map((s, i) => withLanguages(Object.assign({
+    id: `pz-seed-${SEED_NOTES.indexOf(s) + 1}`,
+    seed: true,
+    ts: new Date(stamps[i]).toISOString()
+  }, s), moment));
   return real.concat(seeds)
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)))
     .slice(0, 8);

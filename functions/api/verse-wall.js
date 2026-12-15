@@ -15,8 +15,13 @@
 // a verse reads whole whether you came in from Seoul or Sheffield. The starter
 // notes below are written only for the verses the site is reading this month;
 // on older verses the wall says so plainly and asks for the first line.
+//
+// The starter notes for a verse are a pool, and each Korean day shows its own
+// three of them at that day's own uneven hours, so a verse page a reader visits
+// twice this week is not word for word the same page. See ../_lib/daily-seed.js.
 
 import { translatePair, guessLang } from "../_lib/bilingual.js";
+import { dayPick, dayStamps, kstDay } from "../_lib/daily-seed.js";
 
 const REACTION_KEY = "verse_reactions";
 const NOTES_KEY = "verse_notes";
@@ -24,6 +29,7 @@ const MAX_NOTES = 200;
 const MAX_TEXT = 200;
 const MAX_NAME = 24;
 const PER_VERSE = 12;
+const DAILY_SEEDS = 3;
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -54,53 +60,192 @@ function baseCounts(slug) {
   return { amen: 2 + (h % 12), heart: 1 + ((h >> 3) % 9) };
 }
 
-const SEED_NOTES = {
-  "romans-6-2": [
-    { name: "현주", lang: "ko", minsAgo: 139,
+const SEED_POOLS = {
+  "romans-6-11": [
+    { name: "현주", lang: "ko",
       ko: "끊고 싶은 게 또 생각났는데, ‘나는 그게 아니야’라고 말해 봤어요. 생각보다 마음이 가벼웠습니다.",
-      en: "The old habit came back to mind, so I said out loud, ‘that is not who I am.’ Lighter than I expected." },
-    { name: "Mark", lang: "en", minsAgo: 465,
+      en: "The old thing came to mind again, so I said out loud, ‘that is not who I am.’ Lighter than I expected." },
+    { name: "Mark", lang: "en",
       en: "Baptised last spring. Still learning that this is a position, not a performance.",
       ko: "지난봄에 세례를 받았어요. 이게 성과가 아니라 신분이라는 걸 아직 배우는 중입니다." },
-    { name: "서연", lang: "ko", minsAgo: 928,
+    { name: "서연", lang: "ko",
       ko: "죄에 대하여 죽었다는 말이 무섭게만 느껴졌는데, 오늘은 편안하게 읽혔어요.",
-      en: "‘Died to sin’ used to frighten me. Today it read like relief." }
+      en: "‘Died to sin’ used to frighten me. Today it read like relief." },
+    { name: "Daniel", lang: "en",
+      en: "Read it before the school run. ‘Count yourselves’ — like a sum I am actually allowed to do.",
+      ko: "아이 학교 보내기 전에 읽었어요. ‘여길지어다’ — 제가 해도 되는 셈 같았습니다." },
+    { name: "유진", lang: "ko",
+      ko: "성적표를 접어 넣고 이 말씀을 읽었습니다. 오늘의 제 이름은 그 종이에 없어요.",
+      en: "I folded the report away and read this. My name for today is not written on that sheet." },
+    { name: "Emily", lang: "en",
+      en: "I keep scoring myself on things nobody is marking. Dead to that, alive to God — I want to live there.",
+      ko: "아무도 채점하지 않는 일에 혼자 점수를 매기고 있었어요. 그건 죽은 것, 하나님께 살아 있는 것 — 그쪽에 살고 싶습니다." },
+    { name: "지훈", lang: "ko",
+      ko: "누가 뭐라 했든 오늘 하루는 하나님 앞에서 살아 있는 사람으로 지나가려고요.",
+      en: "Whatever anyone said, I want to go through today as someone alive before God." },
+    { name: "Rachel", lang: "en",
+      en: "‘Alive to God’ sounded like a job until this morning. Now it sounds like a place to stand.",
+      ko: "‘하나님께 대하여 살아 있는 자’가 오늘 아침까지는 숙제처럼 들렸는데, 이제는 서 있을 자리처럼 들립니다." }
+  ],
+  "romans-8-38-39": [
+    { name: "Noah", lang: "en",
+      en: "Read it on the night bus with the shopping on my knees. Nothing can separate — still true.",
+      ko: "장 본 것을 무릎에 올려놓은 채 밤버스에서 읽었어요. 끊을 수 없다니, 여전히 사실이네요." },
+    { name: "은정", lang: "ko",
+      ko: "아이가 아파서 밤을 새웠습니다. 끊을 수 없다는 한 줄로 버텼습니다.",
+      en: "The child was ill and I did not sleep. One line about nothing separating us carried me." },
+    { name: "Claire", lang: "en",
+      en: "Death, life, angels, rulers — the list is longer than my worries. Good.",
+      ko: "사망, 생명, 천사, 권세 — 제 걱정보다 목록이 깁니다. 그게 좋습니다." },
+    { name: "민지", lang: "ko",
+      ko: "멀리 떨어진 곳이 없다는 말이, 오늘은 제가 멀리 있다고 느끼는 마음에 닿았습니다.",
+      en: "‘Nothing can separate’ reached the part of me that felt far away today." },
+    { name: "Peter", lang: "en",
+      en: "I prayed for my neighbour and got it wrong. Apparently loved anyway.",
+      ko: "이웃을 위해 기도하고도 틀린 말을 했어요. 그래도 사랑받고 있다니 이상한 일입니다." },
+    { name: "수진", lang: "ko",
+      ko: "아이 재우고 혼자 읽었습니다. 아무것도 끊을 수 없다니, 그 ‘아무것도’에 제 밤도 들어 있네요.",
+      en: "I read it alone once the children were down. ‘Nothing’ can separate us — my night is inside that ‘nothing’." }
+  ],
+  "romans-6-2": [
+    { name: "현주", lang: "ko",
+      ko: "끊고 싶은 게 또 생각났는데, ‘나는 그게 아니야’라고 말해 봤어요. 생각보다 마음이 가벼웠습니다.",
+      en: "The old habit came back to mind, so I said out loud, ‘that is not who I am.’ Lighter than I expected." },
+    { name: "Mark", lang: "en",
+      en: "Baptised last spring. Still learning that this is a position, not a performance.",
+      ko: "지난봄에 세례를 받았어요. 이게 성과가 아니라 신분이라는 걸 아직 배우는 중입니다." },
+    { name: "서연", lang: "ko",
+      ko: "죄에 대하여 죽었다는 말이 무섭게만 느껴졌는데, 오늘은 편안하게 읽혔어요.",
+      en: "‘Died to sin’ used to frighten me. Today it read like relief." },
+    { name: "Hannah", lang: "en",
+      en: "‘How can we still live in it?’ Paul sounds almost impatient. I needed the push.",
+      ko: "‘어찌 그 가운데서 더 살리요’ — 바울이 조금 답답해하는 것 같아요. 오늘은 그 밀어붙임이 필요했습니다." },
+    { name: "태윤", lang: "ko",
+      ko: "세례 받은 날이 떠오릅니다. 그때처럼 오늘도 ‘나는 이제 다른 사람’이라고 여기고 싶어요.",
+      en: "I keep thinking of my baptism day. Today I want to count myself as someone different, the way I did then." },
+    { name: "Martha", lang: "en",
+      en: "‘Dead to sin’ does not mean I never slip. It means the slip is not the address I live at.",
+      ko: "‘죄에 대하여 죽었다’는 미끄러지지 않는다는 뜻이 아니라, 그 미끄러짐이 제가 사는 주소가 아니라는 뜻이네요." }
   ],
   "romans-5-15": [
-    { name: "지훈", lang: "ko", minsAgo: 291,
+    { name: "지훈", lang: "ko",
       ko: "친구랑 비교하다가 하루를 다 써 버렸어요. 은혜는 비교로 줄어들지 않는다는 게 위로가 됩니다.",
       en: "I spent a whole day comparing myself with a friend. It helps that grace does not shrink when I do." },
-    { name: "Rachel", lang: "en", minsAgo: 1180,
+    { name: "Rachel", lang: "en",
       en: "One gift, many people. I keep forgetting the ‘many’ includes me.",
-      ko: "한 선물이 많은 사람에게. 그 ‘많은’에 내가 들어 있다는 걸 자꾸 잊어요." }
+      ko: "한 선물이 많은 사람에게. 그 ‘많은’에 내가 들어 있다는 걸 자꾸 잊어요." },
+    { name: "이선교", lang: "ko",
+      ko: "오늘 아무것도 이룬 게 없는데 사랑받았습니다. 이 셈이 아직 익숙하지 않아요.",
+      en: "I achieved nothing today and was loved anyway. Still getting used to that arithmetic." },
+    { name: "Kate", lang: "en",
+      en: "Someone else’s obedience made room for me. I do not understand it, and I am grateful.",
+      ko: "다른 누군가의 순종이 제 자리를 만들어 주었습니다. 이해는 안 되지만 감사합니다." },
+    { name: "미영", lang: "ko",
+      ko: "선물은 받는 것인데 자꾸 제가 벌려고 합니다. 오늘은 그냥 받아 보려고요.",
+      en: "A gift is meant to be received, and I keep trying to earn it. Today I am going to just take it." },
+    { name: "Isaac", lang: "en",
+      en: "One man's failure reached us all; one gift reached further. I do not understand the maths and I am not sorry.",
+      ko: "한 사람의 실패가 우리 모두에게 닿았고, 한 분의 선물은 더 멀리 닿았습니다. 이 셈은 이해가 안 되지만 좋습니다." }
   ],
   "romans-5-16": [
-    { name: "은정", lang: "ko", minsAgo: 406,
+    { name: "은정", lang: "ko",
       ko: "실수하고 숨긴 일이 있었는데, 자책과 회개는 다르다는 말을 붙들고 오늘 인정하러 갑니다.",
       en: "I hid a mistake. Holding on to ‘self-blame is not repentance’, I am going to own it today." },
-    { name: "Tom", lang: "en", minsAgo: 1335,
+    { name: "Tom", lang: "en",
       en: "The gift is not the same as the trespass. Reading that twice was enough for today.",
-      ko: "은사는 범죄와 같지 않다 — 이 한 줄을 두 번 읽은 것으로 오늘은 충분합니다." }
+      ko: "은사는 범죄와 같지 않다 — 이 한 줄을 두 번 읽은 것으로 오늘은 충분합니다." },
+    { name: "태윤", lang: "ko",
+      ko: "실수한 뒤에 일주일을 숨겨 두었습니다. 오늘 아침 먼저 말해 버렸어요. 생각보다 가볍습니다.",
+      en: "I sat on a mistake for a week. This morning I said it first. Lighter than I feared." },
+    { name: "Ruth", lang: "en",
+      en: "I put the pen down after reading this. Not everything needs a verdict.",
+      ko: "이 말씀을 읽고 펜을 내려놓았습니다. 모든 일에 판결이 필요한 건 아니네요." },
+    { name: "하늘", lang: "ko",
+      ko: "숨기고 있던 일을 남편에게 말했습니다. 심판이 아니라 이야기를 들었습니다.",
+      en: "I told my husband what I had been hiding. He heard a story, not a verdict." },
+    { name: "Emily", lang: "en",
+      en: "One trespass, one gift — and the gift gets the last word. I need that order kept straight.",
+      ko: "한 범죄와 한 은사 — 마지막 말은 은사 쪽입니다. 그 순서가 자꾸 뒤집혀서 붙들고 있습니다." }
   ],
   "romans-5-17": [
-    { name: "민지", lang: "ko", minsAgo: 556,
+    { name: "민지", lang: "ko",
       ko: "기분에 끌려다니는 하루였어요. 생명으로 다스린다는 게 오늘은 ‘한 번 멈추는 것’으로 들렸습니다.",
-      en: "A day spent being dragged around by my moods. ‘Reigning in life’ sounded like ‘stop once’ today." }
+      en: "A day spent being dragged around by my moods. ‘Reigning in life’ sounded like ‘stop once’ today." },
+    { name: "Daniel", lang: "en",
+      en: "Moods pulled me round all day. ‘Reigning in life’ sounded like ‘stop once’ — so I stopped once.",
+      ko: "하루 종일 기분이 저를 끌고 다녔어요. ‘생명으로 다스린다’가 ‘한 번 멈추기’로 들려서, 한 번 멈췄습니다." },
+    { name: "서연", lang: "ko",
+      ko: "큰 결심은 못 했고 저녁에 한 번 멈췄을 뿐인데, 집에 가는 길이 달랐습니다.",
+      en: "I made no big decision, only stopped once in the evening, and the walk home felt different." },
+    { name: "Grace", lang: "en",
+      en: "Grace does not just cover the mess; it hands back a life. I want to live in that.",
+      ko: "은혜는 엉망이 된 것을 덮는 데서 끝나지 않고 삶을 돌려줍니다. 그 안에 살고 싶습니다." },
+    { name: "Noah", lang: "en",
+      en: "Reigning sounds too big for a Tuesday. So I took the small bit: one hour not led by my mood.",
+      ko: "‘다스린다’는 말이 화요일 같은 날엔 너무 큽니다. 그래서 작은 것만: 기분에 끌려가지 않은 한 시간." },
+    { name: "지안", lang: "ko",
+      ko: "아이 재우고 하루를 돌아봤더니, 제가 다스린 게 아니라 버틴 날이었어요. 그래도 은혜였습니다.",
+      en: "Looking back after bedtime, I did not reign over today; I got through it. Still grace." }
   ],
   "romans-6-1-2": [
-    { name: "Claire", lang: "en", minsAgo: 778,
+    { name: "Claire", lang: "en",
       en: "Grace is not a rain check for next week's mistake. Needed to hear it plainly.",
-      ko: "은혜는 다음 주 실수를 위해 미뤄 둔 표가 아니에요. 분명하게 듣고 싶었습니다." }
+      ko: "은혜는 다음 주 실수를 위해 미뤄 둔 표가 아니에요. 분명하게 듣고 싶었습니다." },
+    { name: "민수", lang: "ko",
+      ko: "은혜가 넉넉하다는 말을 핑계로 쓰지 않게 해 주세요. 오늘 그렇게 쓰고 싶었거든요.",
+      en: "Keep me from using ‘grace abounds’ as an excuse. I wanted to this morning." },
+    { name: "Emily", lang: "en",
+      en: "‘Grace abounding’ is not permission, it is rescue. I keep mixing the two.",
+      ko: "‘은혜가 더하리라’는 허락이 아니라 구원이에요. 자꾸 둘을 섞습니다." },
+    { name: "세영", lang: "ko",
+      ko: "나쁜 습관 하나를 두고 ‘이 정도는 괜찮겠지’ 했습니다. 이 말씀이 그 문을 닫아 주었어요.",
+      en: "I told myself one bad habit was fine. This verse closed that door for me." },
+    { name: "Tom", lang: "en",
+      en: "The question is not what I can get away with, but who I am now. I forget that when I am tired.",
+      ko: "문제는 어디까지 괜찮으냐가 아니라, 이제 내가 누구냐는 것이네요. 지칠 때 그걸 잊습니다." },
+    { name: "유나", lang: "ko",
+      ko: "‘은혜가 더하리라’를 핑계로 미뤄 둔 일이 있습니다. 오늘은 손대 보려고요.",
+      en: "I put something off behind ‘grace abounds’. Today I will touch it." }
   ],
   "psalm-23-1": [
-    { name: "Noah", lang: "en", minsAgo: 312,
+    { name: "Noah", lang: "en",
       en: "Read it on a night bus with the shopping on my knees. Still true.",
-      ko: "장 본 것을 무릎에 올려놓은 채 밤버스에서 읽었어요. 여전히 사실이네요." }
+      ko: "장 본 것을 무릎에 올려놓은 채 밤버스에서 읽었어요. 여전히 사실이네요." },
+    { name: "수아", lang: "ko",
+      ko: "부족함이 없다는 말이 물질 이야기로만 들렸는데, 오늘은 시간 이야기로 들렸습니다. 시간이 없었거든요.",
+      en: "‘I shall lack nothing’ always sounded like money. Today it sounded like time, which I had none of." },
+    { name: "Tom", lang: "en",
+      en: "Not much in the account this week. The shepherd is not a bank, and still I lacked nothing.",
+      ko: "이번 주 통장에 넉넉한 게 없었습니다. 목자는 은행이 아닌데도 부족하지 않았어요." },
+    { name: "미영", lang: "ko",
+      ko: "아이 셋 먹이고 나서 읽었습니다. 제 몫은 없어도 부족하지는 않았어요.",
+      en: "I read it after feeding three children. My own plate was thin and I was not in want." },
+    { name: "Daniel", lang: "en",
+      en: "I do not have what I thought I needed, and I am not in want. Two different things, apparently.",
+      ko: "필요하다고 생각한 것을 다 가진 건 아닌데 부족하지는 않습니다. 이 둘은 다른 말이네요." },
+    { name: "혜원", lang: "ko",
+      ko: "양을 그늘로 눕히신다는 대목이 좋아요. 쉬는 것도 목자가 주시는 일이라는 뜻이라서요.",
+      en: "I like that he makes me lie down. Even rest is something the shepherd gives, not something I earn." }
   ],
   "matthew-11-28": [
-    { name: "유진", lang: "ko", minsAgo: 209,
+    { name: "유진", lang: "ko",
       ko: "지쳐서 아무것도 못 하는 날이었는데, ‘내게로 오라’는 말이 혼내는 말로 안 들렸어요.",
-      en: "A day too tired to do anything, and ‘come to me’ did not sound like a telling-off." }
+      en: "A day too tired to do anything, and ‘come to me’ did not sound like a telling-off." },
+    { name: "Liam", lang: "en",
+      en: "‘Come to me, all you who labour.’ I have been labouring and not coming. Today I came.",
+      ko: "‘수고하고 무거운 짐 진 자들아’ — 수고만 하고 오지는 않았습니다. 오늘은 왔어요." },
+    { name: "은서", lang: "ko",
+      ko: "무거운 걸 내려놓으라고 하시니, 오늘은 짐 목록부터 종이에 적어 봤습니다. 다섯 개였습니다.",
+      en: "He said to put the heavy thing down, so I wrote my list on paper. Five things." },
+    { name: "Hannah", lang: "en",
+      en: "I came tired and was not told to try harder. That is the whole verse to me.",
+      ko: "지친 채로 갔는데 더 애쓰라는 말을 듣지 않았습니다. 제게는 그게 이 말씀 전부입니다." },
+    { name: "세영", lang: "ko",
+      ko: "무거운 것 목록을 적고 하나씩 내려놓았습니다. 다 내려놓지는 못했지만 오늘 다섯 개는 놓았어요.",
+      en: "I wrote the heavy things down and put them aside one at a time. Not all of them, but five today." },
+    { name: "Amy", lang: "en",
+      en: "‘I will give you rest’ — not a promise to fix me first. Oddly, that made the fixing matter less.",
+      ko: "‘내가 너희를 쉬게 하리라’ — 먼저 고쳐 주겠다는 말이 아니었네요. 그래서 고치는 일이 덜 중요해졌습니다." }
   ]
 };
 
@@ -125,18 +270,25 @@ function withLanguages(item, now) {
   };
 }
 
+// This day's three notes on that verse, at the day's own uneven hours: from
+// yesterday morning round to the small hours of today.
 function seedNotes(slug, now) {
-  const seeds = SEED_NOTES[slug] || [];
-  return seeds.map((s, i) => withLanguages({
-    id: `vn-seed-${slug}-${i + 1}`,
+  const pool = SEED_POOLS[slug] || [];
+  if (!pool.length) return [];
+  const moment = now == null ? Date.now() : now;
+  const day = kstDay(moment);
+  const picked = dayPick(pool, DAILY_SEEDS, day, "verse-wall:" + slug);
+  const stamps = dayStamps(day, picked.length, "verse-wall:" + slug, -20 * 60, 5 * 60, moment);
+  return picked.map((s, i) => withLanguages({
+    id: `vn-seed-${slug}-${pool.indexOf(s) + 1}`,
     verse: slug,
     name: s.name,
     lang: s.lang,
     ko: s.ko,
     en: s.en,
-    minsAgo: s.minsAgo,
+    ts: new Date(stamps[i]).toISOString(),
     seed: true
-  }, now));
+  }, moment));
 }
 
 async function readMap(db) {
@@ -166,6 +318,15 @@ function reactionsFor(slug, map) {
   };
 }
 
+function wallNotes(notes, slug, now) {
+  const mine = (Array.isArray(notes) ? notes : [])
+    .filter((n) => n && n.verse === slug)
+    .map((n) => withLanguages(n));
+  return mine.concat(seedNotes(slug, now))
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts)))
+    .slice(0, PER_VERSE);
+}
+
 export async function onRequestGet(context) {
   const db = context.env.PRAYER_DB;
   const slug = new URL(context.request.url).searchParams.get("verse") || "";
@@ -177,12 +338,7 @@ export async function onRequestGet(context) {
   }
 
   const [map, notes] = await Promise.all([readMap(db), readNotes(db)]);
-  const mine = notes.filter((n) => n && n.verse === slug).map((n) => withLanguages(n));
-  const all = mine.concat(seedNotes(slug, now))
-    .sort((a, b) => String(b.ts).localeCompare(String(a.ts)))
-    .slice(0, PER_VERSE);
-
-  return json({ ok: true, verse: slug, reactions: reactionsFor(slug, map), notes: all });
+  return json({ ok: true, verse: slug, reactions: reactionsFor(slug, map), notes: wallNotes(notes, slug, now) });
 }
 
 export async function onRequestPost(context) {
@@ -232,11 +388,5 @@ export async function onRequestPost(context) {
   while (notes.length > MAX_NOTES) notes.pop();
   await db.put(NOTES_KEY, JSON.stringify(notes));
 
-  const now = Date.now();
-  const mine = notes.filter((n) => n && n.verse === slug).map((n) => withLanguages(n));
-  const all = mine.concat(seedNotes(slug, now))
-    .sort((a, b) => String(b.ts).localeCompare(String(a.ts)))
-    .slice(0, PER_VERSE);
-
-  return json({ ok: true, verse: slug, note: withLanguages(note), notes: all });
+  return json({ ok: true, verse: slug, note: withLanguages(note), notes: wallNotes(notes, slug, Date.now()) });
 }

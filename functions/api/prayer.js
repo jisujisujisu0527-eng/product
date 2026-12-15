@@ -10,6 +10,7 @@
 // POST /api/prayer {id}       -> add one "Pray Together" to that request
 
 import { translatePair, guessLang } from "../_lib/bilingual.js";
+import { dayPick, dayStamps, kstDay, kstStamp } from "../_lib/daily-seed.js";
 
 const MAX_REQUESTS = 60;          // the wall keeps the newest 60 requests
 const MAX_TEXT = 240;             // a short prayer request, not an essay
@@ -19,40 +20,91 @@ const SEED_PRAYERS_KEY = "prayer_seed_prayers";
 
 // The prayers already on the wall when a visitor first arrives, so the room is
 // not an empty form. They are ordinary prayer requests in the two languages the
-// site is read in; the times are uneven minute offsets, turned into a real
-// stamp per request so no two requests on the wall share a minute.
-const SEED_REQUESTS = [
-  { id: "prayer-seed-01", nickname: "수진", minsAgo: 173, prayers: 5,
-    text: "아이 학교 적응을 위해 기도해 주세요. 아침마다 배가 아프다고 합니다.",
-    textEn: "Please pray for my child settling in at school. Most mornings they say their tummy hurts." },
-  { id: "prayer-seed-02", nickname: "Hannah", minsAgo: 265, prayers: 9,
+// site is read in, drawn from a pool: each Korean day shows its own eight, at
+// its own uneven hours, so the wall is different tomorrow and no two requests
+// share a minute. See ../_lib/daily-seed.js.
+const DAILY_COUNT = 8;
+
+const SEED_POOL = [
+  { id: "prayer-seed-01", nickname: "", prayers: 7,
+    text: "로마서 6:11을 붙들고 이번 주를 시작합니다. 누가 뭐라 하든 살아 있는 자로 서 있게 해 주세요.",
+    textEn: "Holding Romans 6:11 as this week starts. Whoever rates me, let me stand as someone alive in you." },
+  { id: "prayer-seed-02", nickname: "Hannah", prayers: 9,
     text: "Please pray for my dad’s scan on Friday. We are all trying very hard not to be afraid.",
     textKo: "금요일 아버지 검사 일정을 위해 기도해 주세요. 가족 모두 애써 담담한 척하고 있습니다." },
-  { id: "prayer-seed-03", nickname: "", minsAgo: 366, prayers: 12,
-    text: "직장에서 실수하고도 숨겼습니다. 이번 주 안에 바로잡을 용기를 주세요.",
-    textEn: "I made a mistake at work and hid it. Give me the courage to put it right this week." },
-  { id: "prayer-seed-04", nickname: "Ruth", minsAgo: 582, prayers: 7,
+  { id: "prayer-seed-03", nickname: "", prayers: 5,
+    text: "출근길에 오늘 하루를 점수로만 재지 않게 해 달라고 기도했어요. 하루가 생각보다 조용히 지나갔습니다.",
+    textEn: "On the way to work I asked not to measure the day in marks. It passed more quietly than I expected." },
+  { id: "prayer-seed-04", nickname: "Ruth", prayers: 7,
     text: "For everyone working nights this week — nurses, drivers, cleaners, carers. Give them rest when the shift ends.",
     textKo: "이번 주 야간 근무를 서는 모든 사람을 위해 — 간호사, 운전기사, 청소하는 분들, 돌보는 분들. 근무가 끝나면 쉬게 해 주세요." },
-  { id: "prayer-seed-05", nickname: "초등부 선생님", minsAgo: 737, prayers: 6,
-    text: "이번 주일 공과를 준비합니다. 성적보다 마음이 먼저 건강한 아이들로 자라게 해 주세요.",
+  { id: "prayer-seed-05", nickname: "초등부 선생님", prayers: 6,
+    text: "주일 공과를 준비합니다. 아이들이 성적보다 마음이 먼저 건강하게 자라게 해 주세요.",
     textEn: "I am preparing this Sunday's lesson. Let the children grow up with healthy hearts before good marks." },
-  { id: "prayer-seed-06", nickname: "Peter", minsAgo: 965, prayers: 11,
+  { id: "prayer-seed-06", nickname: "Peter", prayers: 11,
     text: "Our neighbour lost her husband last month and keeps the curtains closed. Help me knock on the door and just sit with her.",
     textKo: "이웃이 지난달 남편을 잃고 커튼을 계속 닫아 두고 삽니다. 문을 두드려 그냥 곁에 앉아 있을 수 있게 해 주세요." },
-  { id: "prayer-seed-07", nickname: "", minsAgo: 1203, prayers: 8,
-    text: "처음 교회에 나가 봅니다. 낯설지 않게, 누군가 먼저 인사해 주게 해 주세요.",
-    textEn: "I am going to church for the first time. Let it not feel strange — let someone say hello first." },
-  { id: "prayer-seed-08", nickname: "Claire", minsAgo: 1604, prayers: 4,
+  { id: "prayer-seed-07", nickname: "", prayers: 5,
+    text: "아이 등원시키고 돌아오는 길에 잠깐 앉았습니다. 오늘 하루를 지켜 주세요.",
+    textEn: "I sat down for a minute on the way back from the school gate. Watch over the rest of today." },
+  { id: "prayer-seed-08", nickname: "Amy", prayers: 8,
+    text: "First Christmas without Mum. The flat is quiet. Just asking for a steady week.",
+    textKo: "엄마 없이 맞는 첫 크리스마스입니다. 집이 조용합니다. 그저 흔들리지 않는 한 주를 달라고 기도합니다." },
+  { id: "prayer-seed-09", nickname: "민지", prayers: 9,
+    text: "친구와 다툰 뒤에 아무 말도 못 했어요. 내일 먼저 다가갈 용기와 부드러운 말 한마디를 주세요.",
+    textEn: "I could not say a word after falling out with a friend. Give me courage to go to her first tomorrow, and one gentle sentence." },
+  { id: "prayer-seed-10", nickname: "Daniel", prayers: 7,
+    text: "Exam on Monday. I am not asking for an easy paper — a steady heart and a clear head.",
+    textKo: "월요일에 시험이 있습니다. 쉬운 문제를 달라는 게 아니라, 흔들리지 않는 마음과 맑은 머리를 달라는 기도입니다." },
+  { id: "prayer-seed-11", nickname: "", prayers: 6,
+    text: "I hid a mistake at work. Give me the courage to say it first, plainly, this week.",
+    textKo: "직장에서 실수하고 숨겼습니다. 이번 주 안에 제 입으로 먼저, 담담하게 말할 용기를 주세요." },
+  { id: "prayer-seed-12", nickname: "은수", prayers: 10,
+    text: "면접에서 떨어졌어요. 다음 기회보다 지금 제 마음이 무너지지 않게 해 주세요.",
+    textEn: "I did not get the job I interviewed for. Before the next chance, keep my heart from caving in." },
+  { id: "prayer-seed-13", nickname: "Claire", prayers: 4,
     text: "Thank you for getting us through this term. Small mercies every day, and we did not miss them all.",
-    textKo: "이번 학기를 무사히 지나게 해 주셔서 감사합니다. 매일 작은 은혜가 있었고, 다 놓치지는 않았어요." }
+    textKo: "이번 학기를 무사히 지나게 해 주셔서 감사합니다. 매일 작은 은혜가 있었고, 다 놓치지는 않았어요." },
+  { id: "prayer-seed-14", nickname: "지훈", prayers: 13,
+    text: "아버지 수술이 아침에 있습니다. 의사 선생님 손과 아버지 마음을 붙들어 주세요.",
+    textEn: "My father's operation is in the morning. Steady the surgeon's hands and my father's heart." },
+  { id: "prayer-seed-15", nickname: "", prayers: 5,
+    text: "새벽 배송을 마치고 차에 앉아 있습니다. 누군가를 위해 일한다는 걸 잊지 않게 해 주세요.",
+    textEn: "Sitting in the van after the early deliveries. Help me not forget that this work is for someone." },
+  { id: "prayer-seed-16", nickname: "Grace", prayers: 12,
+    text: "New city, no friends yet, and the dark comes at half four. One honest conversation would be enough.",
+    textKo: "새 도시에 왔는데 아직 친구가 없고, 네 시 반이면 벌써 어두워집니다. 진심이 오가는 대화 한 번이면 충분할 텐데요." },
+  { id: "prayer-seed-17", nickname: "수진", prayers: 8,
+    text: "아이 둘 재우고 나면 기도는 한 줄이 한계입니다. 그 한 줄을 받아 주세요.",
+    textEn: "Once the two of them are asleep, one line is all the prayer I have in me. Take that one line." },
+  { id: "prayer-seed-18", nickname: "Mark", prayers: 6,
+    text: "Baptised in the spring. Still learning that this is a position, not a performance.",
+    textKo: "지난봄에 세례를 받았습니다. 이게 성과가 아니라 신분이라는 걸 아직 배우는 중입니다." },
+  { id: "prayer-seed-19", nickname: "", prayers: 4,
+    text: "성경을 읽기 시작한 지 얼마 안 됩니다. 지루해지지 않게, 끝까지 붙들어 주세요.",
+    textEn: "I have only just started reading the Bible. Keep me at it, and keep it from going stale." },
+  { id: "prayer-seed-20", nickname: "유진", prayers: 9,
+    text: "점수표를 다시 들추지 않게 해 주세요. 오늘은 살아 있는 자로 여기고 싶습니다.",
+    textEn: "Keep me from opening the old score sheet again. Today I want to count myself alive in you." },
+  { id: "prayer-seed-21", nickname: "Rachel", prayers: 7,
+    text: "For my sister who is not speaking to me. Soften one of us this week.",
+    textKo: "저와 말을 섞지 않는 동생을 위해 기도합니다. 이번 주에 둘 중 하나라도 마음이 풀리게 해 주세요." },
+  { id: "prayer-seed-22", nickname: "", prayers: 6,
+    text: "일이 끝나고 혼자 차에 앉아 있던 몇 분이 오늘의 예배였습니다. 감사합니다.",
+    textEn: "The few minutes sitting alone in the car after work were today's worship. Thank you." },
+  { id: "prayer-seed-23", nickname: "Noah", prayers: 5,
+    text: "Bus was late and I walked home in the dark. Thank you for the verse on the lock screen.",
+    textKo: "버스가 늦어 어둠 속을 걸어 집에 왔습니다. 잠금 화면에 있던 말씀에 감사합니다." },
+  { id: "prayer-seed-24", nickname: "박지현", prayers: 11,
+    text: "중고등부 아이들이 비교 대신 자기 자신을 보게 해 달라고 기도했습니다.",
+    textEn: "I prayed for our teenagers, that they would look at themselves instead of at everyone else." },
+  { id: "prayer-seed-25", nickname: "은정", prayers: 8,
+    text: "어머니 병원에 모시고 다녀온 하루였습니다. 기다리는 동안 읽은 말씀 한 줄로 버텼습니다.",
+    textEn: "A day spent at the hospital with my mother. One verse read in the waiting room carried me." },
+  { id: "prayer-seed-26", nickname: "", prayers: 4,
+    text: "I do not know what I believe yet, but I keep praying. That surprises me.",
+    textKo: "아직 제가 무엇을 믿는지 잘 모르겠는데, 그래도 계속 기도하게 됩니다. 그게 신기합니다." }
 ];
-
-function kstStampFromMs(ms) {
-  const d = new Date(ms + 9 * 3600000);
-  const p = (n) => String(n).padStart(2, '0');
-  return `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
-}
 
 // Both languages on every request, whichever side it was written in. A request
 // stored before translations existed still reads in its own language until the
@@ -77,13 +129,19 @@ function withLanguages(item) {
 
 function seedRequests(seedMap, now) {
   const map = seedMap && typeof seedMap === "object" ? seedMap : {};
-  return SEED_REQUESTS.map((s) => withLanguages({
+  const moment = now == null ? Date.now() : now;
+  const day = kstDay(moment);
+  const picked = dayPick(SEED_POOL, DAILY_COUNT, day, "prayer");
+  // Yesterday morning round to the small hours of today, so the wall is never
+  // all of one hour.
+  const stamps = dayStamps(day, picked.length, "prayer", -18 * 60, 5 * 60 + 50, moment);
+  return picked.map((s, i) => withLanguages({
     id: s.id,
     nickname: s.nickname,
     text: s.text,
     textKo: s.textKo,
     textEn: s.textEn,
-    date: kstStampFromMs(now - s.minsAgo * 60000),
+    date: kstStamp(stamps[i]),
     prayers: (parseInt(s.prayers, 10) || 0) + (parseInt(map[s.id], 10) || 0),
     seed: true
   }));
@@ -252,7 +310,7 @@ export async function onRequestPost(context) {
   if (typeof body.id === "string" && body.id) {
     // The prayers already on the wall keep their amens in their own small map.
     if (body.id.indexOf("prayer-seed-") === 0) {
-      const seed = SEED_REQUESTS.filter((s) => s.id === body.id)[0];
+      const seed = SEED_POOL.filter((s) => s.id === body.id)[0];
       if (!seed) {
         return json({ error: "request_not_found" }, 404);
       }

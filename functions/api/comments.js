@@ -1,38 +1,88 @@
 // /functions/api/comments.js
+// 은혜나누기 — the guestbook on /community.
+//
+// The words already on the board when a visitor arrives are drawn from a pool:
+// each Korean day takes a different six of them and stamps them with that day's
+// own uneven hours, so the same sentence does not come back tomorrow under a new
+// date. See ../_lib/daily-seed.js.
+//
+// One line of thanks, a question, a small grace from the week — written the way
+// ordinary visitors write, half in Korean and half in English, because that is
+// who reads this page.
 
-// The first warm words on the guestbook, written the way ordinary visitors write:
-// one line of thanks, a question, a small grace from the week. Times are offsets
-// in minutes, so the board never opens looking abandoned. The offsets are
-// uneven on purpose: real visitors do not post on the hour, and two seeds
-// landing on the same minute is what made the board look generated.
-const SEED_COMMENTS = [
-  { id: "cmt-seed-01", nickname: "", minsAgo: 206,
-    text: "오늘 아침 버스에서 읽은 말씀 한 줄이 하루를 버티게 해 주었습니다." },
-  { id: "cmt-seed-02", nickname: "", minsAgo: 438,
-    text: "I found this page on a night I could not sleep. The prayer I read was the one I needed. Thank you for keeping it here." },
-  { id: "cmt-seed-03", nickname: "초등부 선생님", minsAgo: 674,
-    text: "아이들과 활동지를 인쇄해 주일에 나눴어요. 준비가 조금 가벼워졌습니다. 감사합니다." },
-  { id: "cmt-seed-04", nickname: "Amy", minsAgo: 917,
-    text: "Rain all week, and the verse on my lock screen is still there every morning. Quietly helpful." },
-  { id: "cmt-seed-05", nickname: "", minsAgo: 1181,
-    text: "성경을 처음부터 읽어 보려고 합니다. 어렵지 않게 시작할 수 있게 되어 좋습니다." },
-  { id: "cmt-seed-06", nickname: "Sam", minsAgo: 1460,
-    text: "Praying for whoever lit the lamp by the window tonight. You are not sitting there alone." }
+import { dayPick, dayStamps, kstDay, kstStamp } from "../_lib/daily-seed.js";
+
+const DAILY_COUNT = 6;
+
+const SEED_POOL = [
+  { id: "cmt-seed-01", nickname: "",
+    text: "오늘 아침 로마서 6:11을 읽었어요. 세상 점수표에서 제 이름을 잠깐 내려놓고 하루를 시작합니다." },
+  { id: "cmt-seed-02", nickname: "Daniel",
+    text: "Romans 6:11 at the kitchen table before the school run. Alive to God — not to the marks I did not get." },
+  { id: "cmt-seed-03", nickname: "지훈",
+    text: "출근길 지하철에서 읽었습니다. 오늘은 평가받는 사람이 아니라 살아 있는 사람으로 지내 보려고요." },
+  { id: "cmt-seed-04", nickname: "Amy",
+    text: "Came here on a night I could not sleep. The line about being alive to God was the one I needed." },
+  { id: "cmt-seed-05", nickname: "",
+    text: "아이 등원시키고 돌아와 겨우 앉았어요. 이 한 줄 읽으려고 앉은 게 오늘 처음 쉰 시간입니다." },
+  { id: "cmt-seed-06", nickname: "Tom",
+    text: "Second winter in Leeds. Short days, long shifts, and the verse each morning is the steady part." },
+  { id: "cmt-seed-07", nickname: "초등부 선생님",
+    text: "주일 공과 준비하다 들어왔어요. 아이들에게 점수보다 마음을 먼저 말해 주려고 합니다." },
+  { id: "cmt-seed-08", nickname: "Hannah",
+    text: "Read the prayer wall before bed. Someone else was awake at the same hour. That helped more than I expected." },
+  { id: "cmt-seed-09", nickname: "",
+    text: "성경을 처음부터 읽어 보는 중인데, 하루 한 줄로 시작하니 부담이 없네요." },
+  { id: "cmt-seed-10", nickname: "Sam",
+    text: "Came for the one-minute puzzle, stayed for the verse. Small habit, but it is holding the week together." },
+  { id: "cmt-seed-11", nickname: "수진",
+    text: "아이 둘 재우고 나서야 폰을 열었습니다. 오늘은 여기까지 한 것으로 충분한 날이었어요." },
+  { id: "cmt-seed-12", nickname: "",
+    text: "A friend sent me one of your postcards. A week later I am still reading the verse every morning." },
+  { id: "cmt-seed-13", nickname: "민수",
+    text: "실수하고 숨긴 일이 있는데, 은혜는 자책을 요구하지 않는다는 말이 마음에 남습니다." },
+  { id: "cmt-seed-14", nickname: "Rachel",
+    text: "Rain since Tuesday. The verse on my lock screen fixed nothing, but it kept me company." },
+  { id: "cmt-seed-15", nickname: "",
+    text: "잠이 안 와서 들어왔는데, 기도 벽에 저와 비슷한 글이 있어서 조금 놀랐습니다." },
+  { id: "cmt-seed-16", nickname: "Peter",
+    text: "Our neighbour's curtains are still closed. Going to knock this week — writing it here so I actually do." },
+  { id: "cmt-seed-17", nickname: "유진",
+    text: "성적표를 봤어요. 오늘은 제 점수가 아니라 제가 살아 있는 쪽에 마음을 두려고 합니다." },
+  { id: "cmt-seed-18", nickname: "Grace",
+    text: "Thank you for the free worksheets. We are a small church plant and the budget for materials is nothing." },
+  { id: "cmt-seed-19", nickname: "",
+    text: "새벽 배송 마치고 집에 와서 읽었습니다. 오늘도 조용히 지나갔지만 여기 남겨 봅니다." },
+  { id: "cmt-seed-20", nickname: "Claire",
+    text: "The little one slept through for the first time. I had tea, read three verses, and nobody needed anything." },
+  { id: "cmt-seed-21", nickname: "현우",
+    text: "면접 결과를 기다리는 중인데, 무슨 일이 있어도 하루는 계속 가더라고요. 그게 위로입니다." },
+  { id: "cmt-seed-22", nickname: "",
+    text: "Not an easy week. I do not have much to say tonight. Leaving one line and going to bed." },
+  { id: "cmt-seed-23", nickname: "Noah",
+    text: "Bus was late, walked home in the dark, and the verse on the lock screen was the right one." },
+  { id: "cmt-seed-24", nickname: "은정",
+    text: "아이랑 퍼즐 같이 했어요. 순서 맞히고 웃다가 마지막엔 같이 기도했네요." },
+  { id: "cmt-seed-25", nickname: "",
+    text: "Read Romans 8:38-39 this morning. Nothing can separate us — I read it twice and went to work lighter." },
+  { id: "cmt-seed-26", nickname: "서연",
+    text: "로마서 8:38-39를 읽었어요. 주님의 사랑이 닿지 못할 만큼 멀리 떨어질 곳은 없다는 말이 오늘은 제게 필요했습니다." },
+  { id: "cmt-seed-27", nickname: "",
+    text: "오늘은 아무 일도 없었습니다. 그런 날에도 말씀을 읽을 수 있어서 다행이에요." }
 ];
 
-function kstStampFromMs(ms) {
-  const d = new Date(ms + 9 * 3600000);
-  const p = (n) => String(n).padStart(2, '0');
-  return `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
-}
-
-function seedComments() {
-  const now = Date.now();
-  return SEED_COMMENTS.map((c) => ({
+// The board covers the night: from yesterday morning round to this morning, so a
+// reader who opens it early finds people who came by before them.
+function seedComments(now) {
+  const moment = now == null ? Date.now() : now;
+  const day = kstDay(moment);
+  const picked = dayPick(SEED_POOL, DAILY_COUNT, day, "comments");
+  const stamps = dayStamps(day, picked.length, "comments", -17 * 60, 6 * 60 + 10, moment);
+  return picked.map((c, i) => ({
     id: c.id,
     nickname: c.nickname,
     text: c.text,
-    date: kstStampFromMs(now - c.minsAgo * 60000),
+    date: kstStamp(stamps[i]),
     seed: true
   }));
 }
@@ -42,10 +92,13 @@ export async function onRequestGet(context) {
   const db = context.env.PRAYER_DB;
   // DB에서 'site_comments'라는 이름의 데이터를 배열 형태로 가져옴 (없으면 빈 배열 [])
   const comments = await db.get("site_comments", "json") || [];
-  const all = (Array.isArray(comments) ? comments : []).concat(seedComments());
+  const all = (Array.isArray(comments) ? comments : []).concat(seedComments(Date.now()));
 
   return new Response(JSON.stringify(all), {
-    headers: { "Content-Type": "application/json" }
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    }
   });
 }
 
@@ -65,9 +118,7 @@ export async function onRequestPost(context) {
 
     // 한국 시간(KST) 구하기
     const now = new Date();
-    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-    const kst = new Date(utc + (9 * 3600000));
-    const dateStr = `${kst.getFullYear()}.${String(kst.getMonth() + 1).padStart(2, '0')}.${String(kst.getDate()).padStart(2, '0')} ${String(kst.getHours()).padStart(2, '0')}:${String(kst.getMinutes()).padStart(2, '0')}`;
+    const dateStr = kstStamp(now.getTime());
 
     // 새 댓글 객체 생성
     const newComment = {
