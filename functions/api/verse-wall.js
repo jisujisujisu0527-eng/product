@@ -278,7 +278,7 @@ function seedNotes(slug, now) {
   const moment = now == null ? Date.now() : now;
   const day = kstDay(moment);
   const picked = dayPick(pool, DAILY_SEEDS, day, "verse-wall:" + slug);
-  const stamps = dayStamps(day, picked.length, "verse-wall:" + slug, -20 * 60, 5 * 60, moment);
+  const stamps = dayStamps(day, picked.length, "verse-wall:" + slug, -12 * 60, 5 * 60, moment);
   return picked.map((s, i) => withLanguages({
     id: `vn-seed-${slug}-${pool.indexOf(s) + 1}`,
     verse: slug,

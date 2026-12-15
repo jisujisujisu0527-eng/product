@@ -71,13 +71,13 @@ const SEED_POOL = [
     text: "오늘은 아무 일도 없었습니다. 그런 날에도 말씀을 읽을 수 있어서 다행이에요." }
 ];
 
-// The board covers the night: from yesterday morning round to this morning, so a
+// The board covers the night: yesterday evening round to this morning, so a
 // reader who opens it early finds people who came by before them.
 function seedComments(now) {
   const moment = now == null ? Date.now() : now;
   const day = kstDay(moment);
   const picked = dayPick(SEED_POOL, DAILY_COUNT, day, "comments");
-  const stamps = dayStamps(day, picked.length, "comments", -17 * 60, 6 * 60 + 10, moment);
+  const stamps = dayStamps(day, picked.length, "comments", -7 * 60, 6 * 60 + 10, moment);
   return picked.map((c, i) => ({
     id: c.id,
     nickname: c.nickname,

@@ -178,7 +178,7 @@ function seedReviews(now) {
   const moment = now == null ? Date.now() : now;
   const day = kstDay(moment);
   const picked = dayPick(SEED_POOL, DAILY_REVIEWS, day, "lessons");
-  const stamps = dayStamps(day, picked.length, "lessons", -18 * 60, 5 * 60, moment);
+  const stamps = dayStamps(day, picked.length, "lessons", -10 * 60, 5 * 60, moment);
   return picked.map((s, i) => withLanguages(Object.assign({
     seed: true,
     ts: new Date(stamps[i]).toISOString()

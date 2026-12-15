@@ -132,9 +132,9 @@ function seedRequests(seedMap, now) {
   const moment = now == null ? Date.now() : now;
   const day = kstDay(moment);
   const picked = dayPick(SEED_POOL, DAILY_COUNT, day, "prayer");
-  // Yesterday morning round to the small hours of today, so the wall is never
+  // Yesterday evening round to the small hours of today, so the wall is never
   // all of one hour.
-  const stamps = dayStamps(day, picked.length, "prayer", -18 * 60, 5 * 60 + 50, moment);
+  const stamps = dayStamps(day, picked.length, "prayer", -7 * 60 - 30, 5 * 60 + 50, moment);
   return picked.map((s, i) => withLanguages({
     id: s.id,
     nickname: s.nickname,

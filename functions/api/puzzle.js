@@ -168,7 +168,7 @@ function boardNotes(records, now) {
   const day = kstDay(moment);
   const real = records.map((r) => withLanguages(r)).filter((r) => r.text);
   const picked = dayPick(SEED_NOTES, DAILY_NOTES, day, "puzzle");
-  const stamps = dayStamps(day, picked.length, "puzzle", -13 * 60, 5 * 60 + 20, moment);
+  const stamps = dayStamps(day, picked.length, "puzzle", -10 * 60, 5 * 60 + 20, moment);
   const seeds = picked.map((s, i) => withLanguages(Object.assign({
     id: `pz-seed-${SEED_NOTES.indexOf(s) + 1}`,
     seed: true,
