@@ -498,6 +498,13 @@
         if (why) {
             why.hidden = !(verse && !offset && !holdsInAMinute(verses()[todayIndex()]));
         }
+        /* The note says a shorter verse was used — give it somewhere to go, so the
+           reader can step from here to the whole of today's verse page. */
+        var whyLink = $('pz-why-link');
+        var todayVerse = verses()[todayIndex()];
+        if (whyLink) {
+            whyLink.setAttribute('href', todayVerse ? '/verse/' + verseSlug(todayVerse.ref) : '/');
+        }
 
         renderAll();
         if (!verse) {

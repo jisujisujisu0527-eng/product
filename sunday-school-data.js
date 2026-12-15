@@ -1880,5 +1880,161 @@ window.SUNDAY_LESSONS = [
         "body": "This lesson unpacks the Sunday message “Died to Sin” (13 December 2026, Romans 6:4) for the youth class. The two sentences — “we were buried with him” and “so we also might walk in newness of life” — are carried into the places a teenager actually meets every week: a ruined exam, self-blame after a mistake, and the fear of beginning again. What this lesson holds on to is not forgetting yesterday but knowing it is already buried, and taking one step today. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
       }
     }
+  },
+{
+    "id": "seed-romans-6-11",
+    "seed": true,
+    "age": "youth",
+    "emoji": "🫶",
+    "minutes": 35,
+    "passage": "Romans 6:11",
+    "passageKo": "로마서 6:11",
+    "source": "주일설교 「죄에 대하여 죽다」(2026-12-13, 로마서 6:11)",
+    "ko": {
+      "title": "친구의 눈이 아니라, 하나님께 살아 있는 나 — 죄에 대하여 죽고 하나님께 살아 있는 사람",
+      "subtitle": "인스타·단톡방 눈치, 성적 비교로 ‘나는 별로인 사람’ 같아질 때 로마서 6:11이 말하는 것",
+      "audience": "중고등부 14~19세 · 35분",
+      "verse": "이와 같이 너희도 너희 자신을 죄에 대하여는 죽은 자요 그리스도 예수 안에서 하나님께 대하여는 살아 있는 자로 여길지어다",
+      "verseRef": "로마서 6:11 (개역한글)",
+      "intro": {
+        "heading": "도입 · 오늘 하루, 나는 누구의 눈으로 나를 봤나요?",
+        "questions": [
+          "오늘 아침부터 지금까지, 내 모습을 가장 많이 의식한 사람은 누구였나요? (친구, 단톡방, 인스타, 부모님, 선생님…)",
+          "무언가를 올리기 전에 ‘이거 괜찮을까’ 하고 지운 적이 있나요? 무엇이 걸렸나요?",
+          "성적표나 등수, 친구의 점수를 보고 마음이 가라앉은 적이 있나요? 그때 머릿속에 무슨 말이 떠올랐나요?",
+          "‘다들 나를 어떻게 볼까’라는 생각은 나를 살아 있게 하나요, 아니면 지치게 하나요?"
+        ],
+        "activity": "휴대폰은 화면을 아래로 해서 책상 위에 엎어 둡니다(30분만이라도). 종이 한 장에 ‘오늘 나를 가장 신경 쓰게 한 사람의 시선’을 한 줄로 적습니다. 보여 주지 않고 반으로 접어 주머니나 필통에 넣습니다. 수업 마지막에 다시 펼쳐, 그 줄 옆에 ‘그리스도 예수 안에서 하나님께 살아 있는 나’라고 다른 색으로 한 줄 적습니다. 두 줄이 나란히 있는 것이 이 시간의 결론입니다."
+      },
+      "word": {
+        "heading": "오늘의 말씀",
+        "explain": [
+          "로마서 6장 11절은 두 문장입니다. “죄에 대하여는 죽은 자” 그리고 “하나님께 대하여는 살아 있는 자”. 바울은 이 둘을 감정이 아니라 계산으로 말합니다. “여길지어다”, 즉 ‘그렇게 계산하라’는 것입니다.",
+          "우리는 하루에도 수십 번 나를 계산합니다. 좋아요 수, 답장이 오는 속도, 읽음 표시, 등수, 누가 나를 어떤 이름으로 불렀는지. 그 계산은 아침과 저녁이 다르고, 하루만 지나도 완전히 뒤집힙니다.",
+          "바울이 말하는 계산은 기준이 사람이 아닙니다. “그리스도 예수 안에서” 하나님께 살아 있는 자. 이 문장의 무게는 ‘내가 잘해서’가 아니라 ‘내가 그분 안에 있기 때문에’에 있습니다. 그래서 오늘 성적이 내려가도 이 계산은 흔들리지 않습니다.",
+          "‘죄에 대하여 죽은 자’는 아무 느낌도 없다는 뜻이 아닙니다. 죄가 더 이상 내 이름을 부를 권한이 없다는 뜻입니다. 유혹은 여전히 말을 걸어 옵니다. 그러나 그것이 ‘네가 원래 이런 사람이야’라고 결론을 내릴 권리는 이제 없습니다.",
+          "그래서 11절은 매일 아침 다시 하는 계산입니다. 오늘도 나는 남의 눈에 채점받습니다. 다만 그 채점표가 내 하루의 결론은 아닙니다. 결론은 이미 그리스도 안에서 정해져 있습니다 — 나는 하나님께 살아 있는 사람입니다."
+        ]
+      },
+      "story": {
+        "heading": "핵심 이야기 · 좋아요가 사라진 다음 날",
+        "paragraphs": [
+          "사진을 한 장 올리고 나서 열 번쯤 다시 봅니다. 한 시간 뒤, 좋아요가 생각보다 적습니다. 친한 친구는 아직 안 눌렀습니다. 그 순간부터 하루의 기분이 그 숫자에 묶입니다.",
+          "단톡방에서는 더 조용합니다. 내가 한 말에 아무도 답하지 않고 다음 이야기로 넘어갑니다. ‘내가 이상하게 말했나’ 하고 방을 나갔다 들어오기를 세 번쯤 합니다. 아무 일도 없었는데 마음은 이미 지쳐 있습니다.",
+          "성적표가 나오는 날은 비교가 숫자로 옮겨집니다. 내 점수보다 친구 점수를 먼저 봅니다. 그리고 ‘나는 역시’라는 말이 자동으로 따라붙습니다. 그 말은 사실이 아니라 습관입니다.",
+          "바울은 그 자리에서 다른 계산을 꺼냅니다. 죄에 대하여는 죽은 자, 하나님께 대하여는 살아 있는 자. 기준을 사람에서 하나님으로 옮기는 것입니다. 사람의 눈은 오늘 좋았다가 내일 싫어하지만, 그분의 계산은 오늘도 같습니다.",
+          "그러니 오늘의 질문은 “얼마나 인정받았나?”가 아니라 “나는 누구 앞에 살아 있나?”입니다. 이 질문 하나가 하루의 방향을 바꿉니다. 남의 눈을 완전히 잊는 것이 아니라, 그 눈이 내 결론이 되지 않게 하는 것입니다."
+        ],
+        "echo": "“죄는 이제 내 이름을 부를 수 없어요. 나는 하나님께 살아 있어요.” — 로마서 6:11을 한 줄로"
+      },
+      "worksheet": {
+        "heading": "활동지 · 미션",
+        "items": [
+          "① 오늘 나를 가장 신경 쓰게 한 ‘시선’을 한 줄로 적어 보세요. (누구의, 어떤 말, 어떤 숫자였나요?)",
+          "② 그 시선이 내 하루의 결론이 된다면, 오늘 나는 무엇을 하지 못하게 될까요?",
+          "③ 로마서 6:11의 “그리스도 예수 안에서 하나님께 대하여는 살아 있는 자”를 내 말로 다시 써 보세요. 예: “나는 오늘 하나님 앞에 살아 있는 사람이에요.”",
+          "④ 오늘 남의 눈이 신경 쓰일 때, 대신 할 수 있는 아주 작은 행동 하나를 정해 보세요. (알림 끄기, 한 줄 기도, 물 한 잔, 창밖 보기)"
+        ],
+        "mission": "이번 주, 하루에 한 번 ‘계산’을 해 보세요. 잠들기 전 30초만 종이에 이렇게 적습니다. “오늘 나를 채점한 사람: ___ / 오늘 하나님 앞에서 나는: 살아 있는 사람.” 채점표와 결론을 나란히 적는 것만으로도 마음이 조금 가벼워집니다. 세 번만 해 보면 손에 익습니다."
+      },
+      "prayer": "하나님, 오늘 하루도 저는 사람의 눈으로 저를 계산했습니다. 좋아요와 답장과 등수와 표정을 하나하나 세면서, 그 숫자가 저를 설명한다고 믿었습니다. 오늘 말씀은 저를 죄에 대하여는 죽은 자요 그리스도 예수 안에서 하나님께 대하여는 살아 있는 자로 여기라고 말합니다. 제 계산을 내려놓고 주님의 계산을 붙들게 하소서. 남의 눈이 무서운 날에도, 그 시선이 제 결론이 되지 않게 하시고, 주님 앞에 살아 있는 사람으로 오늘을 살게 하소서. 예수님 이름으로 기도합니다. 아멘.",
+      "tips": [
+        "SNS 이야기를 꺼낼 때 훈계로 시작하면 문이 닫힙니다. “나도 올리고 나서 몇 번씩 다시 봐”처럼 교사가 먼저 말해 주세요.",
+        "‘남의 눈을 신경 쓰지 마’는 조언은 대개 힘이 없습니다. 대신 “그 눈이 네 결론은 아니야. 결론은 이미 정해졌어”로 말해 주세요.",
+        "비교가 심한 학생에게는 등수를 부정하지 말고, 등수와 신분이 다른 층이라는 것을 말해 주세요. (층이 다르면 위아래가 없습니다.)",
+        "자해·심한 자기비하·학교폭력 언급이 나오면 혼자 다루지 말고 담임 목사님이나 전문 상담(109, 1388)으로 연결해 주세요. 이 교안은 상담을 대신하지 않습니다.",
+        "도입에서 엎어 둔 휴대폰은 수업 중에 다시 뒤집지 않게 해 주세요. 이 시간만큼은 알림에서 떨어져 있는 것이 활동의 절반입니다.",
+        "성적표·모의고사 시즌에는 이 교안을 시험 후 첫 주에 쓰면 잘 붙습니다. 시험 전 주에는 ‘하나님 앞에 살아 있는 사람’을 기도로만 짧게 나눠도 좋습니다.",
+        "아래 ‘가정용 1장 요약’은 그대로 인쇄해 가정에 보내 주세요. 부모님께는 ‘SNS 사용 지적’이 아니라 ‘3분 나눔’이라고 먼저 설명해 주세요."
+      ],
+      "family": {
+        "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+        "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+        "points": [
+          "① 함께 읽기 (30초) — 로마서 6:11을 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “하나님께 대하여는 살아 있는 자”만 따라 읽습니다.",
+          "② 한 가지 묻기 (1분) — 부모: “요즘 누구 눈치를 가장 많이 봐? 그때 마음이 어때?” 자녀가 말하면 조언하지 말고 “그럴 수 있겠다”로만 받아 줍니다.",
+          "③ 함께 계산하기 (1분) — 종이에 두 줄을 나란히 적습니다. “오늘 나를 채점한 사람: ___ / 하나님 앞에서 나는: 살아 있는 사람.” 부모와 자녀가 각자 한 줄씩 적습니다.",
+          "④ 이번 주 약속 (30초) — 이번 주에 하루, 저녁 30분만 가족 모두 휴대폰을 거실 한 곳에 모아 두고 이야기해 보세요. 그 시간에 서로의 하루를 한 가지씩 물어봅니다."
+        ],
+        "note": "부모님께 — 이 나눔은 SNS 사용을 지적하는 시간이 아닙니다. 부모가 먼저 “나도 요즘 누가 나를 어떻게 볼까 신경 쓰여”라고 말해 주면 자녀가 훨씬 편하게 이야기합니다. 자녀의 비교 심리를 “왜 그런 걸 신경 쓰니”로 나무라지 말고, “그 눈이 네 결론은 아니야”라고 함께 서 주세요."
+      },
+      "root": {
+        "heading": "이 공과의 말씀 뿌리",
+        "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」(로마서 6:11)를 중고등부 눈높이로 풀었습니다. ‘죄에 대하여는 죽은 자’와 ‘하나님께 대하여는 살아 있는 자’라는 두 문장을, 청소년이 매일 만나는 인스타·단톡방 눈치와 성적 비교의 자리로 옮겼습니다. 남의 채점표를 내려놓고 그리스도 예수 안에서 하나님께 살아 있는 사람으로 오늘을 계산하는 것이 이 공과의 중심입니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+      }
+    },
+    "en": {
+      "title": "Not their eyes, but the One who keeps you alive — dead to sin, alive to God",
+      "subtitle": "The group chat, the Instagram story, the mark comparison — and what Romans 6:11 says when you feel like the lesser one",
+      "audience": "Youth, ages 14–19 · 35 minutes",
+      "verse": "Thus consider yourselves also to be dead to sin, but alive to God in Christ Jesus our Lord.",
+      "verseRef": "Romans 6:11 (World English Bible, British Edition)",
+      "intro": {
+        "heading": "Opening — whose eyes did I see myself through today?",
+        "questions": [
+          "From this morning until now, whose opinion of you have you been most aware of? (Friends, a group chat, Instagram, parents, a teacher…)",
+          "Have you ever written something, then deleted it before posting? What worried you?",
+          "Have you ever felt your stomach drop at a mark, a ranking, or a friend’s score? What did the voice in your head say?",
+          "Does “what will they think of me” make you more alive, or does it wear you out?"
+        ],
+        "activity": "Turn phones face down on the desk (even for thirty minutes). On a sheet of paper, write one line: “whose eyes have I been most aware of today”. Fold it in half without showing anyone and put it in a pocket or pencil case. At the end of the lesson, unfold it and write underneath, in a different colour: “alive to God in Christ Jesus.” The two lines side by side are the conclusion of the lesson."
+      },
+      "word": {
+        "heading": "Today’s word",
+        "explain": [
+          "Romans 6:11 is two sentences: “dead to sin”, and “alive to God”. Paul puts both as a calculation, not a feeling — “consider yourselves”, work it out and count it true.",
+          "We calculate ourselves dozens of times a day: likes, how fast someone replies, read receipts, rankings, the name somebody used for us. That calculation changes by the hour and can turn over completely by tomorrow.",
+          "Paul’s calculation has a different reference point. Not other people, but God — “in Christ Jesus”. The weight of the sentence rests not on how well you have done but on where you are: in him. So a mark going down today does not move the calculation.",
+          "“Dead to sin” does not mean feeling nothing. It means sin no longer has the right to call you by name. Temptation still speaks. But it has no authority to conclude, “this is what you really are.”",
+          "So verse 11 is a calculation to be made again every morning. People will still mark you today. Their mark is simply not the conclusion of your day. That conclusion was settled in Christ: you are alive to God."
+        ]
+      },
+      "story": {
+        "heading": "The story — the day after the likes",
+        "paragraphs": [
+          "You post a photo and then check it about ten times. An hour later the likes are fewer than you expected. Your closest friend has not reacted yet. From that moment the mood of the whole day is tied to a number.",
+          "The group chat is quieter still. Nobody answers your message and the conversation moves on. You leave the chat and come back three times, wondering whether you said something odd. Nothing happened, and you are already tired.",
+          "Results day turns comparison into numbers. You look at your friend’s mark before your own. And the sentence “of course, it’s me” arrives on its own. That sentence is not a fact; it is a habit.",
+          "Paul puts a different calculation on the table: dead to sin, alive to God. The reference point moves from people to God. People’s eyes are warm today and cold tomorrow; his calculation is the same today.",
+          "So the question is not “how much approval did I get?” but “before whom am I alive?”. That one question changes the direction of a day. Not forgetting other people’s eyes, but refusing to let them be the conclusion."
+        ],
+        "echo": "“Sin cannot call me by name any more. I am alive to God.” — Romans 6:11 in one line"
+      },
+      "worksheet": {
+        "heading": "Worksheet and mission",
+        "items": [
+          "1. Write one line: whose eyes were you most aware of today? (Whose, which words, which number?)",
+          "2. If that opinion were the conclusion of your day, what would you not be able to do today?",
+          "3. Rewrite “alive to God in Christ Jesus” from Romans 6:11 in your own words. For example: “I am someone who is alive before God today.”",
+          "4. When other people’s eyes get loud today, what is one very small thing you can do instead? (Mute notifications, one line of prayer, a glass of water, look out of the window.)"
+        ],
+        "mission": "This week, make the calculation once a day. Thirty seconds before bed, write two lines: “who marked me today: ___ / before God, I am: alive.” Writing the mark and the conclusion side by side loosens something. Three days is enough to make it a habit."
+      },
+      "prayer": "God, today I calculated myself through other people’s eyes again. I counted likes and replies and rankings and expressions, and believed the numbers explained me. Today’s verse says to count myself dead to sin and alive to God in Christ Jesus. Let me put down my calculation and take up yours. On the days when other people’s eyes frighten me, do not let their look become my conclusion; let me live today as someone alive before you. In Jesus’ name, amen.",
+      "tips": [
+        "Start with yourself, not with a warning about phones: “I check my post a few times after I put it up too.” A lecture closes the door.",
+        "“Just don’t care what people think” is useless advice. Try instead: “their look is not your conclusion — that is already settled.”",
+        "For a student who compares themselves deeply, do not deny the ranking; say instead that a mark and an identity sit on different floors, and different floors have no up or down.",
+        "If self-harm, severe self-loathing or bullying comes up, do not handle it alone — point them to the minister or a professional service. This lesson does not replace counselling.",
+        "Keep the phones face down while you teach. Being away from notifications for half an hour is half of the activity.",
+        "In exam season this lesson lands best in the week after the exams. In the week before, a short prayer about being alive before God is enough.",
+        "Print the “One-page family summary” below and send it home. Tell parents first that it is a three-minute conversation, not a phone-usage review."
+      ],
+      "family": {
+        "heading": "One-page family summary · three minutes together",
+        "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+        "points": [
+          "1) Read together (30 seconds) — take turns reading Romans 6:11 aloud. If it is hard, the parent reads and the young person repeats “alive to God in Christ Jesus”.",
+          "2) One question (1 minute) — parent: “Whose opinion have you been most aware of lately? How does it feel?” Answer with “that makes sense”, not advice.",
+          "3) Calculate together (1 minute) — write two lines side by side: “who marked me today: ___ / before God, I am: alive.” Parent and child each write one.",
+          "4) This week’s promise (30 seconds) — one evening this week, put every phone in one place for half an hour and ask each other about the day."
+        ],
+        "note": "For parents — this is not a review of phone use. If you go first with “I worry about how people see me too”, they will talk far more easily. Do not answer their comparison with “why do you care so much”; stand with them: “that look is not your conclusion.”"
+      },
+      "root": {
+        "heading": "Where this lesson comes from",
+        "body": "This lesson unpacks the Sunday message “Died to Sin” (13 December 2026, Romans 6:11) for the youth class. The two sentences — dead to sin, alive to God — are carried into the places a teenager meets every week: the group chat, the Instagram story, and the mark comparison. What the lesson holds on to is putting down other people’s marking and counting yourself alive before God in Christ Jesus. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+      }
+    }
   }
 ];

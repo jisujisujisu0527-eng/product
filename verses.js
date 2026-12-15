@@ -39,6 +39,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:11",
+    "refKo": "로마서 6:11",
+    "text": "Thus consider yourselves also to be dead to sin, but alive to God in Christ Jesus our Lord.",
+    "textKo": "이와 같이 너희도 너희 자신을 죄에 대하여는 죽은 자요 그리스도 예수 안에서 하나님께 대하여는 살아 있는 자로 여길지어다",
+    "reflection": "The world keeps a quiet score of you; today you are invited to stop reading it. In Christ you are simply alive to God — and no one else gets to pass that verdict.",
+    "reflectionKo": "세상은 나를 계속 점수로 재지만, 오늘은 그 점수표를 내려놓아도 괜찮아요. 그리스도 안에서 나는 하나님께 살아 있는 사람입니다. 그건 누구도 대신 내려 줄 수 없는 결론이에요.",
+    "prayer": "Lord, when I am swayed by how others see me, remind me that in Christ Jesus I am alive to you. Amen.",
+    "prayerKo": "주님, 남의 눈에 흔들릴 때 그리스도 예수 안에서 하나님께 살아 있는 사람임을 기억하게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Psalm 46:1",
     "refKo": "시편 46:1",
     "text": "God is our refuge and strength, a very present help in trouble.",

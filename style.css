@@ -2453,6 +2453,8 @@ body.dark-mode .pc-banner-cta { border-color: rgba(220, 190, 140, 0.45); color: 
 .pz-ref { font-family: 'EB Garamond', serif; font-size: 1.02rem; color: var(--text-muted); }
 .pz-count { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .pz-why { font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); text-align: center; margin: 10px auto 0; max-width: 560px; }
+.pz-why-link { color: var(--accent-color); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.pz-why-link:hover { color: var(--text-main); }
 .pz-prompt { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; text-align: center; margin: 16px 0 12px; }
 .pz-slots {
     display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;

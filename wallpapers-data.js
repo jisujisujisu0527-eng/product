@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "alive-to-god",
+    "file": "/assets/wallpapers/alive-to-god.jpg",
+    "thumb": "/assets/wallpapers/thumbs/alive-to-god.jpg",
+    "ref": "Romans 6:11",
+    "refKo": "로마서 6:11",
+    "verse": "Thus consider yourselves also to be dead to sin, but alive to God in Christ Jesus our Lord.",
+    "verseKo": "이와 같이 너희도 너희 자신을 죄에 대하여는 죽은 자요 그리스도 예수 안에서 하나님께 대하여는 살아 있는 자로 여길지어다",
+    "versePage": "/verse/romans-6-11",
+    "title": "Alive to God, not to their score sheet",
+    "titleKo": "세상 점수표 말고, 하나님 앞에 살아 있는 나",
+    "mood": "anxious",
+    "added": "2026-12-15"
+  },
+  {
     "id": "newness-of-life",
     "file": "/assets/wallpapers/newness-of-life.jpg",
     "thumb": "/assets/wallpapers/thumbs/newness-of-life.jpg",

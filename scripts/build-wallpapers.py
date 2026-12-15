@@ -621,6 +621,67 @@ def build_newness_of_life():
     return img
 
 
+def build_alive_to_god():
+    # The blog artwork of the day (a London street after rain at first light, the
+    # lantern on the sill, the open Bible and the cuppa) mounted as a print on
+    # cream paper, with Romans 6:11. The verse breaks on its own clauses so no word
+    # is left hanging at the end of a line.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-15-romans6-11.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 286
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 46)
+    f_en = font(SERIF, 31)
+    f_reflect = font(KO, 37)
+    f_reflect_en = font(SERIF, 27)
+
+    draw_tracked(img, 212, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 70, [("ROMANS 6:11 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 6:11", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 12,
+                   "\uc774\uc640 \uac19\uc774 \ub108\ud76c\ub3c4 \ub108\ud76c \uc790\uc2e0\uc744\n"
+                   "\uc8c4\uc5d0 \ub300\ud558\uc5ec\ub294 \uc8fd\uc740 \uc790\uc694\n"
+                   "\uadf8\ub9ac\uc2a4\ub3c4 \uc608\uc218 \uc548\uc5d0\uc11c \ud558\ub098\ub2d8\uaed8 \ub300\ud558\uc5ec\ub294\n"
+                   "\uc0b4\uc544 \uc788\ub294 \uc790\ub85c \uc5ec\uae38\uc9c0\uc5b4\ub2e4",
+                   f_ko, INK, 980, 1.5)
+    y = draw_block(img, y + 20,
+                   "Thus consider yourselves also to be dead to sin,\n"
+                   "but alive to God in Christ Jesus our Lord.",
+                   f_en, MUTED, 900, 1.42)
+
+    rule(img, int(y) + 24, 150)
+    y = draw_block(img, int(y) + 70, "\uc138\uc0c1\uc758 \uc810\uc218\ud45c\uac00 \uc544\ub2c8\ub77c, \ud558\ub098\ub2d8 \uc55e\uc5d0 \uc0b4\uc544 \uc788\ub294 \ub098.",
+                   f_reflect, (138, 116, 88), 900, 1.45)
+    draw_block(img, y + 10, "Alive to God — not to the score sheet the world keeps.",
+               f_reflect_en, (150, 128, 100), 840, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -643,6 +704,7 @@ def main():
         (build_overflowing_grace, "overflowing-grace.jpg"),
         (build_died_to_sin, "died-to-sin.jpg"),
         (build_newness_of_life, "newness-of-life.jpg"),
+        (build_alive_to_god, "alive-to-god.jpg"),
     ):
         save(build(), name)
 
