@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "verse")
 SITE = "https://dailybible.uk"
-TODAY = "2026-12-15"
+TODAY = "2026-12-16"
 
 
 # ------------------------------------------------------------------ sources
@@ -55,26 +55,45 @@ def e(text):
 # ------------------------------------------------------------------ pieces
 
 def nav(active):
-    items = [
-        ("/", "navHome", "Home"),
-        ("/bible-quiz", "navQuiz", "Quiz"),
-        ("/bible-people", "navPeople", "People"),
-        ("/soul-match", "navSoulMatch", "Soul Match"),
-        ("/disciple-test", "navDisciples", "Disciple Test"),
-        ("/puzzle", "navPuzzle", "Verse Puzzle"),
-        ("/verse/", "navVerses", "Verses"),
-        ("/wallpapers", "navWallpapers", "Wallpapers"),
-        ("/community", "navCommunity", "Community"),
-        ("/lanterns", "navLanterns", "Lantern Room"),
-        ("/postcards", "navPostcards", "Postcards"),
-        ("/sunday-school", "navSundaySchool", "Sunday School"),
-        ("/chat", "navPaulAI", "Paul AI"),
-        ("/blog", "navBlog", "Blog"),
+    # Same four menu groups as every other page (see the static HTML): Read,
+    # Try, Together, For teachers. The group holding the current page opens
+    # marked as active, and so does the page itself.
+    groups = [
+        ("navGroupRead", "Read", [
+            ("/verse/", "navVerses", "Verses"),
+            ("/wallpapers", "navWallpapers", "Wallpapers"),
+            ("/blog", "navBlog", "Blog"),
+        ]),
+        ("navGroupTry", "Try", [
+            ("/soul-match", "navSoulMatch", "Soul Match"),
+            ("/bible-quiz", "navQuiz", "Bible Quiz"),
+            ("/bible-people", "navPeople", "People"),
+            ("/disciple-test", "navDisciples", "Disciple Test"),
+            ("/puzzle", "navPuzzle", "Verse Puzzle"),
+        ]),
+        ("navGroupTogether", "Together", [
+            ("/lanterns", "navLanterns", "Lantern Room"),
+            ("/postcards", "navPostcards", "Postcards"),
+            ("/community", "navCommunity", "Community"),
+            ("/chat", "navPaulAI", "Paul AI"),
+        ]),
+        ("navGroupTeachers", "For teachers", [
+            ("/sunday-school", "navSundaySchool", "Sunday School"),
+        ]),
     ]
-    lis = []
-    for href, key, label in items:
-        cls = ' class="active"' if key == active else ""
-        lis.append('                    <li><a href="%s"%s data-i18n="%s">%s</a></li>' % (href, cls, key, label))
+    lis = ['                    <li class="nav-plain"><a href="/" data-i18n="navHome">Home</a></li>']
+    for gkey, glabel, items in groups:
+        on = any(key == active for _, key, _ in items)
+        lis.append('                    <li class="nav-group%s">' % (" is-active" if on else ""))
+        lis.append('                        <details>')
+        lis.append('                            <summary><span data-i18n="%s">%s</span></summary>' % (gkey, glabel))
+        lis.append('                            <ul class="nav-sub">')
+        for href, key, label in items:
+            cls = ' class="active"' if key == active else ""
+            lis.append('                                <li><a href="%s"%s data-i18n="%s">%s</a></li>' % (href, cls, key, label))
+        lis.append('                            </ul>')
+        lis.append('                        </details>')
+        lis.append('                    </li>')
     return """    <header role="banner">
         <div class="container">
             <nav class="navbar" aria-label="Main Navigation" data-i18n-aria-label="aMainNav">
@@ -193,11 +212,11 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=8.0">
+    <link rel="stylesheet" href="/style.css?v=8.3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 %s
 %s
-    <script src="/lang.js?v=7.4"></script>
+    <script src="/lang.js?v=7.6"></script>
     <script src="/a11y.js?v=1.6" defer></script>
     <script src="/warmth.js?v=1.1" defer></script>
     <script src="/verse-wall.js?v=1.2" defer></script>

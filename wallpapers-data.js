@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "nothing-can-separate",
+    "file": "/assets/wallpapers/nothing-can-separate.jpg",
+    "thumb": "/assets/wallpapers/thumbs/nothing-can-separate.jpg",
+    "ref": "Romans 8:38-39",
+    "refKo": "로마서 8:38~39",
+    "verse": "For I am persuaded that neither death, nor life, nor angels, nor principalities, nor things present, nor things to come, nor powers, nor height, nor depth, nor any other created thing will be able to separate us from God’s love which is in Christ Jesus our Lord.",
+    "verseKo": "내가 확신하노니 사망이나 생명이나 천사들이나 권세자들이나 현재 일이나 장래 일이나 능력이나 높음이나 깊음이나 다른 아무 피조물이라도 우리를 우리 주 그리스도 예수 안에 있는 하나님의 사랑에서 끊을 수 없으리라",
+    "versePage": "/verse/romans-8-38-39",
+    "title": "Nothing can separate you from his love",
+    "titleKo": "아무것도 나를 하나님의 사랑에서 끊을 수 없어요",
+    "mood": "anxious",
+    "added": "2026-12-16"
+  },
+  {
     "id": "alive-to-god",
     "file": "/assets/wallpapers/alive-to-god.jpg",
     "thumb": "/assets/wallpapers/thumbs/alive-to-god.jpg",

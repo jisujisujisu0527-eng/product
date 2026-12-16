@@ -137,8 +137,7 @@ function withLanguages(item, now) {
     en: en,
     lang: lang,
     name: item.name || "",
-    ts: item.ts || (now ? new Date(now - (item.minsAgo || 0) * 60000).toISOString() : new Date().toISOString()),
-    seed: !!item.seed
+    ts: item.ts || (now ? new Date(now - (item.minsAgo || 0) * 60000).toISOString() : new Date().toISOString())
   };
 }
 
@@ -171,7 +170,6 @@ function boardNotes(records, now) {
   const stamps = dayStamps(day, picked.length, "puzzle", -10 * 60, 5 * 60 + 20, moment);
   const seeds = picked.map((s, i) => withLanguages(Object.assign({
     id: `pz-seed-${SEED_NOTES.indexOf(s) + 1}`,
-    seed: true,
     ts: new Date(stamps[i]).toISOString()
   }, s), moment));
   return real.concat(seeds)

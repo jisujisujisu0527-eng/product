@@ -180,7 +180,6 @@ function seedReviews(now) {
   const picked = dayPick(SEED_POOL, DAILY_REVIEWS, day, "lessons");
   const stamps = dayStamps(day, picked.length, "lessons", -10 * 60, 5 * 60, moment);
   return picked.map((s, i) => withLanguages(Object.assign({
-    seed: true,
     ts: new Date(stamps[i]).toISOString()
   }, s), moment));
 }
@@ -207,8 +206,7 @@ function withLanguages(item, now) {
     ko: ko,
     en: en,
     lang: lang,
-    ts: ts,
-    seed: !!item.seed
+    ts: ts
   };
 }
 

@@ -265,8 +265,7 @@ function withLanguages(item, now) {
     ko: ko,
     en: en,
     lang: lang,
-    ts: ts,
-    seed: !!item.seed
+    ts: ts
   };
 }
 
@@ -286,8 +285,7 @@ function seedNotes(slug, now) {
     lang: s.lang,
     ko: s.ko,
     en: s.en,
-    ts: new Date(stamps[i]).toISOString(),
-    seed: true
+    ts: new Date(stamps[i]).toISOString()
   }, moment));
 }
 

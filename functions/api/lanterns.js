@@ -222,8 +222,7 @@ function withLanguages(item) {
     en: en,
     lang: lang,
     ts: item.ts,
-    amens: parseInt(item.amens, 10) || 0,
-    seed: !!item.seed
+    amens: parseInt(item.amens, 10) || 0
   };
 }
 
@@ -242,8 +241,7 @@ function seeds(amenMap, now) {
     textKo: s.textKo,
     textEn: s.textEn,
     ts: new Date(stamps[i]).toISOString(),
-    amens: (parseInt(s.amens, 10) || 0) + (parseInt(amenMap[s.id], 10) || 0),
-    seed: true
+    amens: (parseInt(s.amens, 10) || 0) + (parseInt(amenMap[s.id], 10) || 0)
   }));
 }
 

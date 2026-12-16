@@ -122,8 +122,7 @@ function withLanguages(item) {
     en: en,
     lang: lang,
     date: item.date,
-    prayers: parseInt(item.prayers, 10) || 0,
-    seed: !!item.seed
+    prayers: parseInt(item.prayers, 10) || 0
   };
 }
 
@@ -142,8 +141,7 @@ function seedRequests(seedMap, now) {
     textKo: s.textKo,
     textEn: s.textEn,
     date: kstStamp(stamps[i]),
-    prayers: (parseInt(s.prayers, 10) || 0) + (parseInt(map[s.id], 10) || 0),
-    seed: true
+    prayers: (parseInt(s.prayers, 10) || 0) + (parseInt(map[s.id], 10) || 0)
   }));
 }
 

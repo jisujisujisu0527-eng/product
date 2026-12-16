@@ -156,8 +156,7 @@ function withLanguages(item, now) {
     to: item.to || "",
     city: item.city || "",
     cityKo: item.cityKo || "",
-    ts: ts,
-    seed: !!item.seed
+    ts: ts
   };
 }
 
@@ -167,7 +166,6 @@ function seedBoard(now) {
   const picked = dayPick(BOARD_POOL, DAILY_BOARD, day, "postcards");
   const stamps = dayStamps(day, picked.length, "postcards", -9 * 60, 4 * 60 + 40, moment);
   return picked.map((s, i) => withLanguages(Object.assign({
-    seed: true,
     ts: new Date(stamps[i]).toISOString()
   }, s), moment));
 }

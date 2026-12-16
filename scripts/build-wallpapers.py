@@ -682,6 +682,72 @@ def build_alive_to_god():
     return img
 
 
+def build_nothing_can_separate():
+    # The blog artwork of the day (a rainy London window over the Thames, the lamp,
+    # the open Bible, a cuppa and a sleeping cat) mounted as a print on cream paper,
+    # with Romans 8:38–39. The verse is the longest in the rotation, so the Korean
+    # is broken by hand on its clauses into five lines and the English follows in
+    # five; the reflection closes the page.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-16-romans8-38-39.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 212
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 42)
+    f_en = font(SERIF, 29)
+    f_reflect = font(KO, 37)
+    f_reflect_en = font(SERIF, 27)
+
+    draw_tracked(img, 132, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 58, [("ROMANS 8:38\u201339 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 8:38~39", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 12,
+                   "\ub0b4\uac00 \ud655\uc2e0\ud558\ub178\ub2c8 \uc0ac\ub9dd\uc774\ub098 \uc0dd\uba85\uc774\ub098 \ucc9c\uc0ac\ub4e4\uc774\ub098\n"
+                   "\uad8c\uc138\uc790\ub4e4\uc774\ub098 \ud604\uc7ac \uc77c\uc774\ub098 \uc7a5\ub798 \uc77c\uc774\ub098 \ub2a5\ub825\uc774\ub098\n"
+                   "\ub192\uc74c\uc774\ub098 \uae4a\uc74c\uc774\ub098 \ub2e4\ub978 \uc544\ubb34 \ud53c\uc870\ubb3c\uc774\ub77c\ub3c4\n"
+                   "\uc6b0\ub9ac\ub97c \uc6b0\ub9ac \uc8fc \uadf8\ub9ac\uc2a4\ub3c4 \uc608\uc218 \uc548\uc5d0 \uc788\ub294\n"
+                   "\ud558\ub098\ub2d8\uc758 \uc0ac\ub791\uc5d0\uc11c \ub044\uc744 \uc218 \uc5c6\uc73c\ub9ac\ub77c",
+                   f_ko, INK, 1000, 1.42)
+    y = draw_block(img, y + 16,
+                   "For I am persuaded that neither death, nor life, nor angels,\n"
+                   "nor principalities, nor things present, nor things to come,\n"
+                   "nor powers, nor height, nor depth, nor any other created thing\n"
+                   "will be able to separate us from God\u2019s love\n"
+                   "which is in Christ Jesus our Lord.",
+                   f_en, MUTED, 980, 1.38)
+
+    rule(img, int(y) + 20, 150)
+    y = draw_block(img, int(y) + 62, "\uc8fc\ub2d8\uc758 \uc0ac\ub791\uc774 \ub2ff\uc9c0 \ubabb\ud560 \ub9cc\ud07c\n\uba40\ub9ac \ub5a8\uc5b4\uc9c8 \uacf3\uc740 \uc5c6\uc5b4\uc694.",
+                   f_reflect, (138, 116, 88), 900, 1.42)
+    draw_block(img, y + 8, "There is no distance you can fall that is farther than his love can reach.",
+               f_reflect_en, (150, 128, 100), 860, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -705,6 +771,7 @@ def main():
         (build_died_to_sin, "died-to-sin.jpg"),
         (build_newness_of_life, "newness-of-life.jpg"),
         (build_alive_to_god, "alive-to-god.jpg"),
+        (build_nothing_can_separate, "nothing-can-separate.jpg"),
     ):
         save(build(), name)
 

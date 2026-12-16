@@ -82,8 +82,7 @@ function seedComments(now) {
     id: c.id,
     nickname: c.nickname,
     text: c.text,
-    date: kstStamp(stamps[i]),
-    seed: true
+    date: kstStamp(stamps[i])
   }));
 }
 

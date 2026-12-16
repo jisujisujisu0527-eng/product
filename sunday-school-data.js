@@ -2036,5 +2036,161 @@ window.SUNDAY_LESSONS = [
         "body": "This lesson unpacks the Sunday message “Died to Sin” (13 December 2026, Romans 6:11) for the youth class. The two sentences — dead to sin, alive to God — are carried into the places a teenager meets every week: the group chat, the Instagram story, and the mark comparison. What the lesson holds on to is putting down other people’s marking and counting yourself alive before God in Christ Jesus. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
       }
     }
+  },
+{
+  "id": "seed-romans-8-38-39",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🫂",
+  "minutes": 35,
+  "passage": "Romans 8:38-39",
+  "passageKo": "로마서 8:38~39",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13)",
+  "ko": {
+    "title": "다 지쳐도 끊어지지 않는 사랑 — 아무것도 나를 하나님의 사랑에서 떼어 놓을 수 없어요",
+    "subtitle": "번아웃·무기력·성적과 SNS 비교로 ‘나 같은 사람이 뭘’ 싶어질 때 로마서 8:38~39가 말하는 것",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "내가 확신하노니 사망이나 생명이나 천사들이나 권세자들이나 현재 일이나 장래 일이나 능력이나 높음이나 깊음이나 다른 아무 피조물이라도 우리를 우리 주 그리스도 예수 안에 있는 하나님의 사랑에서 끊을 수 없으리라",
+    "verseRef": "로마서 8:38~39 (개역한글)",
+    "intro": {
+      "heading": "도입 · 요즘 나를 지치게 하는 건 무엇인가요?",
+      "questions": [
+        "이번 주에 ‘아, 나 지쳤다’ 싶었던 순간은 언제였나요? 몸이 지쳤나요, 마음이 지쳤나요?",
+        "아무것도 하기 싫은 날, ‘나 같은 사람이 뭘’ 하는 말이 머릿속에 떠오른 적이 있나요?",
+        "SNS에서 친구들이 다 잘 살아가는 것처럼 보일 때, 내 마음에 남는 한 문장은 무엇인가요?",
+        "‘이 정도면 사랑받아도 되나?’ 하고 스스로를 시험해 본 적이 있나요? 그 기준은 무엇이었나요?"
+      ],
+      "activity": "휴대폰은 화면을 아래로 해서 책상 위에 엎어 둡니다(30분만이라도). 종이 한 장에 ‘요즘 나를 가장 지치게 하는 것’을 하나만 적어 봅니다. (시험, 숙제, 단톡방, 부모님의 기대, 아무것도 못 해내는 나…) 그 옆에 둥근 테두리를 하나 그리고 안은 비워 둡니다. 수업 마지막에 그 안에 ‘아무것도 나를 하나님의 사랑에서 끊을 수 없어요’라고 적습니다. 지치는 것은 밖에 있고, 사랑은 그 안에 있다는 것을 눈으로 보여 주는 활동입니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "로마서 8장 38~39절은 바울이 ‘확신한다’고 시작하는 문장입니다. ‘확신하노니’는 기분이 그렇다는 말이 아니라, 여러 번 겪어 보고 손에 쥔 확실함을 말합니다. 바울은 그 확실함 위에 목록 하나를 길게 늘어놓습니다 — 사망, 생명, 천사들, 권세자들, 현재 일, 장래 일, 능력, 높음, 깊음, 다른 아무 피조물.",
+        "이 목록은 일부러 길고 지칠 정도로 나열되어 있습니다. ‘혹시 내가 빠뜨린 게 있나’ 하고 목록을 훑어보게 만드는 것이 아니라, 끝까지 읽고 나면 ‘아, 다 들어 있구나. 빠진 게 없구나’ 하고 안도하게 하려는 것입니다. 오늘 나를 짓누르는 실수도, 내일의 불안도, 나를 비교하게 하는 친구의 점수도 이 목록 밖에 없습니다.",
+        "바울은 ‘우리를 우리 주 그리스도 예수 안에 있는 하나님의 사랑에서 끊을 수 없으리라’고 말합니다. 사랑의 근거가 내가 잘했는지에 있지 않고, ‘그리스도 예수 안에 있는’ 사랑에 있습니다. 그래서 오늘 성적이 떨어지거나, 기분이 가라앉거나, 아무것도 못 해낸 날에도 이 사랑은 흔들리지 않습니다.",
+        "‘끊을 수 없다’는 말은 내가 사랑을 느끼느냐의 문제가 아닙니다. 느낌은 어제 좋았다가 오늘 나빠지지만, 끊어지지 않는 사랑은 사실입니다. 그래서 바울은 느낌이 아니라 목록을 댑니다. 이 목록 가운데 그 어떤 것도 우리와 이 사랑 사이를 갈라놓지 못합니다.",
+        "그래서 38~39절은 지칠 때 읽는 말씀이 아니라, 지치기 전에도 붙들어야 하는 말씀입니다. 오늘 내가 무엇을 해냈든 못 해냈든, 나를 붙드는 것은 주 그리스도 예수 안에 있는 하나님의 사랑입니다."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 아무것도 하기 싫은 아침",
+      "paragraphs": [
+        "알람이 울리는데 몸이 무겁습니다. 해야 할 일은 쌓여 있는데, 하나도 시작할 힘이 없습니다. 그런 날은 거울을 봐도 마음이 까맣게 가라앉습니다. ‘나는 왜 이렇게 의지가 약할까.’",
+        "등교길 지하철에서 SNS를 엽니다. 친구는 어제도 열심히 공부한 흔적을 올렸고, 다른 친구는 시험 점수를 자랑합니다. 보고 있으면 더 지칩니다. ‘나는 저 사람들처럼 되지 못했어.’",
+        "그런데 바울은 그 자리에서 목록을 꺼냅니다. 사망도, 생명도, 천사도, 권세도, 현재 일도, 장래 일도, 능력도, 높음도, 깊음도, 다른 아무 피조물도 나와 하나님의 사랑 사이를 끊을 수 없다고 합니다. 오늘의 내 의욕도, 시험 점수도, 기분도 그 목록 밖에 없습니다.",
+        "사랑은 내 컨디션이 좋을 때 증명되는 것이 아닙니다. 내가 바닥일 때도 그대로 있는 것이 사랑입니다. 그래서 바울은 ‘내가 확신하노니’라고 말합니다. 오늘 내가 느끼지 못해도 이 사실은 변하지 않습니다.",
+        "그러니 오늘의 질문은 ‘오늘 나는 얼마나 잘했나?’가 아니라 ‘나를 끊을 수 없는 사랑이 나를 붙들고 있나?’입니다. 그 질문 하나가 지친 아침의 방향을 바꿉니다. 쉬어 가도 괜찮습니다. 나를 붙드는 사랑은 내가 쉬는 동안에도 그대로 있습니다."
+      ],
+      "echo": "“오늘은 잘 못했지만, 나를 끊을 수 있는 것은 아무것도 없어요.” — 로마서 8:38~39를 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 요즘 나를 가장 지치게 하거나 외롭게 하는 것을 한 줄로 적어 보세요. (무엇이, 언제, 어떤 말이었나요?)",
+        "② 그 일이 나와 하나님의 사랑 사이를 끊을 수 있을까요? 로마서 8:38~39의 목록을 읽고 내 답을 적어 보세요.",
+        "③ ‘아무것도 나를 하나님의 사랑에서 끊을 수 없어요’를 내 말로 다시 써 보세요. 예: ‘오늘 아무것도 못 했지만, 나는 하나님의 사랑 안에 있어요.’",
+        "④ 하나님의 사랑을 그리고 색칠해 보세요. (하트, 두 손, 창으로 들어오는 빛, 나를 감싸는 담요 등 무엇이든 좋아요.)"
+      ],
+      "mission": "이번 주, 하루에 한 번 ‘끊을 수 없는 사랑’을 소리 내어 말해 보세요. 아무것도 하기 싫은 날일수록 1분만 멈춰서 이렇게 적습니다. “오늘은 잘 못했지만, 나를 끊을 수 있는 건 없다.” 다섯 번만 해 보면 지친 아침에도 마음이 조금 가벼워집니다."
+    },
+    "prayer": "하나님, 오늘 하루도 해야 할 일과 남의 시선과 제 부족함을 보면서 지쳤습니다. ‘나 같은 사람이 뭘’ 하는 마음이 들 때도 있습니다. 오늘 말씀은 사망이나 생명이나 현재 일이나 장래 일이나 그 어떤 피조물도 주님의 사랑에서 저를 끊을 수 없다고 말합니다. 제 기분이 아니라 이 말씀을 붙들게 하소서. 아무것도 하기 싫은 아침에도, 나를 붙드는 사랑은 그대로임을 기억하게 하시고, 쉬어 가야 할 때는 쉬게 하시고, 다시 걸어갈 때는 주님의 사랑 안에서 걷게 하소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "번아웃을 꺼낼 때 ‘의지만 있으면 돼’로 시작하면 문이 닫힙니다. ‘나도 아무것도 하기 싫은 날이 있어’처럼 교사가 먼저 말해 주세요.",
+      "‘힘내’보다 ‘오늘은 쉬어도 괜찮아. 너를 붙드는 사랑은 그대로야’가 이 말씀의 핵심입니다.",
+      "성적·SNS 비교가 심한 학생에게는 등수를 부정하지 말고, ‘오늘의 점수’와 ‘하나님의 사랑’은 서로 다른 층이라는 것을 말해 주세요.",
+      "우울감·무기력·자해 언급이 나오면 혼자 다루지 말고 담임 목사님이나 전문 상담(109, 1388)으로 연결해 주세요. 이 교안은 상담을 대신하지 않습니다.",
+      "도입에서 엎어 둔 휴대폰은 수업 중에 다시 뒤집지 않게 해 주세요. 이 시간만큼은 비교에서 떨어져 있는 것이 활동의 절반입니다.",
+      "시험 기간이나 학기 말에 지쳐 있는 학생들이 많을 때 이 교안을 쓰면 잘 붙습니다. 조별로 목록(사망, 생명, 현재 일…)을 하나씩 읽고 ‘이것도 못 끊지’라고 돌아가며 말해 보게 해도 좋습니다.",
+      "아래 ‘가정용 1장 요약’은 그대로 인쇄해 가정에 보내 주세요. 부모님께는 ‘공부 지적’이 아니라 ‘3분 나눔’이라고 먼저 설명해 주세요."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 8:38~39를 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “끊을 수 없으리라”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “요즘 네가 가장 지치거나 외롭다고 느끼는 때가 언제야?” 자녀가 말하면 조언하지 말고 “그럴 수 있겠다”로만 받아 줍니다.",
+        "③ 함께 적기 (1분) — 종이에 두 줄을 나란히 적습니다. “오늘 나를 지치게 한 것: ___ / 나를 끊을 수 없는 사랑: 하나님이 주셨어요.” 부모와 자녀가 각자 한 줄씩 적습니다.",
+        "④ 이번 주 약속 (30초) — 이번 주에 하루, 저녁 30분만 가족 모두 휴대폰을 거실 한 곳에 모아 두고 이야기해 보세요. 그 시간에 서로의 하루를 한 가지씩 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 공부나 성적을 지적하는 시간이 아닙니다. 부모가 먼저 “나도 요즘 지칠 때가 있어”라고 말해 주면 자녀가 훨씬 편하게 이야기합니다. 자녀의 무기력을 “왜 그렇게 의욕이 없니”로 나무라지 말고, “오늘은 쉬어도 괜찮아. 너를 붙드는 사랑은 그대로야”라고 함께 서 주세요."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」의 흐름을 이어받아, 로마서 8:38~39 말씀을 중고등부 눈높이로 풀었습니다. ‘그리스도 예수 안에 있는 하나님의 사랑’이 우리를 붙드는 자리라는 것, 그리고 사망·생명·현재 일·장래 일·능력·높음·깊음·다른 아무 피조물도 그 사랑에서 우리를 끊을 수 없다는 목록을 청소년이 매일 만나는 번아웃·무기력·성적 비교·SNS 속에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "Even when you are worn out, his love does not let go — nothing can separate you from the love of God",
+    "subtitle": "Burnout, low days, marks and the comparison of social media — what Romans 8:38–39 says when you feel like ‘who would want me’",
+    "audience": "Youth, ages 14–19 · 35 minutes",
+    "verse": "For I am persuaded that neither death, nor life, nor angels, nor principalities, nor things present, nor things to come, nor powers, nor height, nor depth, nor any other created thing will be able to separate us from God’s love which is in Christ Jesus our Lord.",
+    "verseRef": "Romans 8:38–39 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening — what has been wearing you out lately?",
+      "questions": [
+        "When this week did you think ‘I am worn out’? Was it your body, or your heart?",
+        "On a day when you cannot face doing anything, have you heard the voice that says ‘who would want someone like me’?",
+        "When social media makes it look as if everyone else is doing well, what sentence stays with you?",
+        "Have you ever tested yourself with ‘am I lovable enough yet’? What was the standard you measured against?"
+      ],
+      "activity": "Turn phones face down on the desk (even for thirty minutes). On a sheet of paper, write one thing that is wearing you out at the moment. (Exams, homework, a group chat, a parent’s expectations, feeling you got nothing done…) Beside it, draw an empty circle. At the end of the lesson, write inside the circle: ‘Nothing can separate me from the love of God.’ The tiredness is outside; the love is inside — this activity lets them see it."
+    },
+    "word": {
+      "heading": "Today’s word",
+      "explain": [
+        "Romans 8:38–39 begins with Paul saying ‘I am persuaded’. That is not a mood; it is a certainty he has held on to through everything. On that certainty he lays out a long list — death, life, angels, principalities, things present, things to come, powers, height, depth, and any other created thing.",
+        "The list is deliberately long, almost exhausting to read. It is not meant to make us ask ‘have I missed anything?’; it is meant to make us breathe out at the end: ‘ah, it is all in there, nothing is left out.’ The mistake that weighs on me today, tomorrow’s worries, a friend’s score that makes me compare — none of them is outside this list.",
+        "Paul says that nothing ‘will be able to separate us from God’s love which is in Christ Jesus our Lord’. The ground of the love is not how well I have done; it is the love that is ‘in Christ Jesus’. So when a mark drops today, or the mood sinks, or nothing got done, this love does not move.",
+        "‘Cannot separate’ is not about whether I feel loved today. Feelings were good yesterday and cold today; the love that cannot be cut off is a fact. That is why Paul gives a list rather than a feeling. None of the things in the list can make a gap between us and this love.",
+        "So verses 38–39 are not only for the worn-out day; they are to be held on to before the tiredness comes. Whether I got a lot done today or nothing at all, what holds me is the love of God that is in Christ Jesus our Lord."
+      ]
+    },
+    "story": {
+      "heading": "The story — a morning when you cannot face anything",
+      "paragraphs": [
+        "The alarm goes off and your body feels heavy. There is plenty to do and no strength to start any of it. On a morning like that, even the mirror feels unkind. ‘Why have I got no willpower?’",
+        "On the way to school you open social media. A friend posted last night’s revision, another shares a test score. The more you look, the more tired you feel. ‘I am not like them.’",
+        "And right there Paul takes out his list. Neither death nor life, nor angels nor principalities, nor things present nor things to come, nor powers, nor height nor depth, nor any other created thing can separate us from the love of God. Today’s motivation is not on the list either; neither is the test score, nor the mood.",
+        "Love is not proved on the days when you are at your best. Love is what is still there when you are at the bottom. That is why Paul says ‘I am persuaded’. Even when I cannot feel it today, the fact does not change.",
+        "So the question today is not ‘how well did I do?’ but ‘is the love that cannot let me go holding on to me?’ That one question turns a tired morning around. It is all right to rest. The love that holds you stays just the same while you rest."
+      ],
+      "echo": "“I got nothing done today, and nothing can cut me off from his love.” — Romans 8:38–39 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Write one line: what has been wearing you out or making you feel alone lately? (What was it, when, what words?)",
+        "2. Could that thing separate you from the love of God? Read the list in Romans 8:38–39 and write your answer.",
+        "3. Rewrite ‘nothing can separate me from the love of God’ in your own words. For example: ‘I got nothing done today, and I am still in the love of God.’",
+        "4. Draw and colour the love of God. (A heart, two hands, light through a window, a blanket wrapped around you — anything.)"
+      ],
+      "mission": "This week, say ‘nothing can separate me from his love’ out loud once a day. On the days when you least feel like doing anything, pause for one minute and write: ‘I did not do much today, and nothing can cut me off from his love.’ Five days is enough to make a tired morning a little lighter."
+    },
+    "prayer": "God, today I was worn out by everything I had to do, by other people’s eyes, and by my own shortcomings. There are days when the voice says ‘who would want someone like me’. Today’s verse says that neither death nor life nor things present nor things to come nor any other created thing can separate me from your love. Let me hold on to this word rather than my mood. On the mornings when I cannot face anything, remind me that the love that holds me is still there; let me rest when I need to rest, and walk in your love when I walk again. In Jesus’ name, amen.",
+    "tips": [
+      "When burnout comes up, starting with ‘just try harder’ closes the door. Let the teacher speak first: ‘I have mornings when I cannot face anything either.’",
+      "‘Cheer up’ helps far less than ‘you can rest today — the love that holds you has not changed’.",
+      "With a student who compares marks deeply, do not deny the ranking; say instead that ‘today’s mark’ and ‘the love of God’ sit on different floors.",
+      "If depression, deep apathy or self-harm comes up, do not handle it alone — point them to the minister or a professional service. This lesson does not replace counselling.",
+      "Keep the phones face down while you teach. Being away from comparison for half an hour is half of the activity.",
+      "This lesson lands well in exam season or the end of term when students are worn out. In groups, let each student read one item from the list (death, life, things present…) and say in turn, ‘not this one either’.",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents first that it is a three-minute conversation, not a review of study habits."
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 8:38–39 aloud. If it is hard, the parent reads and the young person repeats ‘cannot separate us’.",
+        "2) One question (1 minute) — parent: ‘When do you feel most worn out or alone lately?’ Answer with ‘that makes sense’, not advice.",
+        "3) Write together (1 minute) — write two lines side by side: ‘what has worn me out today: ___ / the love that cannot cut me off: God gave it to me.’ Parent and child each write one line.",
+        "4) This week’s promise (30 seconds) — one evening this week, put every phone in one place for half an hour and ask each other about the day."
+      ],
+      "note": "For parents — this is not a review of study habits or marks. If you go first with ‘I get worn out too sometimes’, they will talk far more easily. Do not answer their apathy with ‘why have you got no drive’; stand with them: ‘you can rest today — the love that holds you has not changed.’"
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the thread of the Sunday message ‘Died to Sin’ (13 December 2026) and unpacks Romans 8:38–39 for the youth class. What it holds on to is that ‘the love of God which is in Christ Jesus’ is the place that holds us, and that neither death, life, things present, things to come, powers, height, depth nor any other created thing can separate us from that love. The list is read again where teenagers meet it every day: burnout, apathy, mark comparison and social media. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
   }
+}
 ];
