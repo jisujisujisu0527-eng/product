@@ -7,6 +7,7 @@ const translations = {
     navHome: "홈", navCommunity: "커뮤니티", navLanterns: "등불방", navPaulAI: "바울 AI", navBlog: "블로그",
     navQuiz: "성경 퀴즈", navPeople: "인물 도감", navDisciples: "제자 테스트", navPuzzle: "말씀 퍼즐", navSoulMatch: "닮은 인물",
     navSundaySchool: "공과 나눔터",
+    navGroupRead: "읽기", navGroupTry: "해보기", navGroupTogether: "함께", navGroupTeachers: "선생님께",
     site_logo: "영국 데일리 바이블",
 
     // 2) Home — today's verse
@@ -23,6 +24,13 @@ const translations = {
     verseMoodAnxious: "불안한 마음을 위한 말씀",
     verseMoodGrateful: "감사의 마음으로 읽는 말씀",
     verseMoodJoyful: "기쁨으로 읽는 말씀",
+
+    // 2-0) 첫 화면 — 하나의 대표 버튼, 나머지는 조용히
+    heroCtaTest: "1분 테스트 해보기 →",
+    heroCtaTestNote: "다섯 가지 질문 · 여덟 인물 중 한 사람 · 간직할 카드 한 장",
+    heroCtaQuiet: "말씀만 보고 싶다면, 아래에서 카드로 저장하거나 들어 보세요.",
+    waysTitle: "들어가는 몇 가지 길",
+    waysSub: "가입 없이, 마음에 닿는 것 하나만 천천히 해보세요.",
 
     // 2-2) 오늘의 내 말씀 뽑기 (홈 카드 뒤집기)
     drawTitle: "🎴 오늘의 내 말씀 뽑기",
@@ -90,9 +98,10 @@ const translations = {
     worshipLyricsKo: "[1절]<br>어둠 속에 넘어지는 날에도<br>힘은 다하고 마음은 무거워도<br>외면하지 않으시고 내 이름 부르시네<br>내 부끄러움 한가운데 그 자비가 찾아오네<br><br>[후렴]<br>죄가 넘친 그 자리에 은혜가 더 넘치네<br>나를 더 높이 들어 올리는 그 사랑<br>넘어져도 꼭 붙드시는 주의 손<br>주의 은혜가 내 밤을 아침 빛으로 바꾸네",
 
     // 3) AI commentary
-    aiTitle: "AI 성경 해설", aiPlaceholder: "예: 요한복음 3:16", aiBtn: "해설 보기",
-    resultPlaceholder: "해설 결과가 여기에 표시됩니다.",
-    aiThinking: "Paul AI가 구절을 묵상하며 분석 중입니다... ⏳",
+    aiTitle: "오늘의 말씀 묵상", aiPlaceholder: "예: 요한복음 3:16", aiBtn: "묵상 읽기",
+    aiSub: "구절을 적으면, 평범한 하루를 위한 짧은 묵상을 읽어 드려요.",
+    resultPlaceholder: "여기에 짧은 묵상이 나타납니다.",
+    aiThinking: "이 구절과 잠시 머무는 중입니다…", 
     aiNeedVerse: "성경 구절을 입력해주세요.",
     aiError: "해설을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
 
@@ -191,6 +200,9 @@ const translations = {
     lnBannerTitle: "밤하늘 말씀 등불방",
     lnBannerSub: "오늘 밤, 한 줄 기도로 작은 등불 하나를 켜 두세요.",
     lnBannerCta: "등불방 들어가기 →",
+    prayerCounting: "오늘 함께 기도하는 사람을 세는 중이에요…",
+    prayerCountQuiet: "지금은 숫자가 잠시 쉬고 있어요. 기도는 그대로 올리실 수 있어요.",
+    prayerInvite: "오늘 첫 기도 한 줄을 남겨 보세요.",
 
     // 5-1) UK 말씀 엽서 우편국 (/postcards)
     navPostcards: "엽서 우편국",
@@ -239,7 +251,7 @@ const translations = {
     aPcLink: "엽서 링크",
     pcBannerTitle: "UK 말씀 엽서 우편국",
     pcBannerSub: "그림 엽서에 말씀 한 줄을 얹어 링크로 부쳐 보세요. 봉투가 열리며 도착합니다.",
-    pcBannerCta: "엽서 부치러 가기 →",
+    pcBannerCta: "엽서 부치기 →",
 
     // 5-2) 1분 말씀 퍼즐 (/puzzle)
     pzEyebrow: "1분의 쉼",
@@ -274,7 +286,7 @@ const translations = {
     pzShareTitle: "1분 말씀 퍼즐",
     pzBannerTitle: "1분 말씀 퍼즐",
     pzBannerSub: "오늘의 말씀을 단어 카드로 다시 이어 붙여 보세요. 1분이면 충분해요.",
-    pzBannerCta: "퍼즐 풀러 가기 →",
+    pzBannerCta: "1분 퍼즐 풀어 보기 →",
     pzRemoveAria: "이 단어 빼기",
     pzPlaceAria: "이 단어 놓기",
     aPzSlots: "지금까지 놓은 말씀",
@@ -307,7 +319,7 @@ const translations = {
     smNote: "여덟 사람, 한 번에 하나씩 정직한 질문. 고른 답은 어디로도 전송되지 않아요. 이 테스트는 브라우저 안에서 돌아가고, 카드도 이 기기에서 그려집니다.",
     smBannerTitle: "나와 닮은 성경 인물",
     smBannerSub: "다섯 가지 질문에 답하면 여덟 사람 중 한 사람과 말씀 엽서 카드가 남습니다.",
-    smBannerCta: "1분 테스트 하러 가기 →",
+    smBannerCta: "1분 테스트 해보기 →",
 
 
     // 6) Blog
@@ -322,13 +334,13 @@ const translations = {
     // 7) Guestbook
     cmtTitle: "💬 은혜 나누기 (익명 방명록)",
     cmtBtn: "등록",
-    cmtLoading: "댓글을 불러오는 중입니다... ⏳",
+    cmtLoading: "페이지를 펼치는 중이에요…",
     cmtEmpty: "첫 번째 은혜의 나눔을 적어주세요!",
     cmtNamePh: "닉네임 (선택)",
     cmtTextPh: "따뜻한 나눔을 남겨주세요.",
     cmtAnon: "익명의 성도",
     cmtNeedText: "나눌 내용을 입력해주세요!",
-    cmtErrorLoad: "댓글을 불러오지 못했습니다.",
+    cmtErrorLoad: "지금은 페이지를 펼치지 못했어요. 잠시 후 다시 시도해 주세요.",
     cmtErrorPost: "전송에 실패했습니다. 잠시 후 다시 시도해주세요.",
 
     // 8) Footer
@@ -731,8 +743,9 @@ const translations = {
   en: {
     // 1) Navigation
     navHome: "Home", navCommunity: "Community", navLanterns: "Lantern Room", navPaulAI: "Paul AI", navBlog: "Blog",
-    navQuiz: "Quiz", navPeople: "People", navDisciples: "Disciple Test", navPuzzle: "Verse Puzzle", navSoulMatch: "Soul Match",
+    navQuiz: "Bible Quiz", navPeople: "People", navDisciples: "Disciple Test", navPuzzle: "Verse Puzzle", navSoulMatch: "Soul Match",
     navSundaySchool: "Sunday School",
+    navGroupRead: "Read", navGroupTry: "Try", navGroupTogether: "Together", navGroupTeachers: "For teachers",
     site_logo: "British Daily Bible",
 
     // 2) Home — today's verse
@@ -749,6 +762,13 @@ const translations = {
     verseMoodAnxious: "A verse for an anxious heart",
     verseMoodGrateful: "A verse to read with thanks",
     verseMoodJoyful: "A verse to rejoice in",
+
+    // 2-0) First screen — one clear way in, everything else quiet
+    heroCtaTest: "Take the 1-minute test →",
+    heroCtaTestNote: "Five quiet questions · one of eight Bible characters · a card to keep",
+    heroCtaQuiet: "Just here for the verse? Save the card, or listen to it below.",
+    waysTitle: "A few ways in",
+    waysSub: "Nothing to sign up for. Choose one and take it slowly.",
 
     // 2-2) Draw today's verse (home card flip)
     drawTitle: "🎴 Draw Today's Verse",
@@ -816,9 +836,10 @@ const translations = {
     worshipLyricsKo: "[1절]<br>어둠 속에 넘어지는 날에도<br>힘은 다하고 마음은 무거워도<br>외면하지 않으시고 내 이름 부르시네<br>내 부끄러움 한가운데 그 자비가 찾아오네<br><br>[후렴]<br>죄가 넘친 그 자리에 은혜가 더 넘치네<br>나를 더 높이 들어 올리는 그 사랑<br>넘어져도 꼭 붙드시는 주의 손<br>주의 은혜가 내 밤을 아침 빛으로 바꾸네",
 
     // 3) AI commentary
-    aiTitle: "AI Bible Verse Commentary", aiPlaceholder: "e.g., John 3:16", aiBtn: "Get Insight",
-    resultPlaceholder: "Insight will appear here.",
-    aiThinking: "Paul AI is reflecting on the verse... ⏳",
+    aiTitle: "Daily Verse Reflection", aiPlaceholder: "e.g., John 3:16", aiBtn: "Read the reflection",
+    aiSub: "Type any verse and read a short reflection for ordinary days.",
+    resultPlaceholder: "A short reflection will appear here.",
+    aiThinking: "Sitting with this verse for a moment…",
     aiNeedVerse: "Please enter a Bible verse.",
     aiError: "The commentary could not be loaded. Please try again in a moment.",
 
@@ -916,7 +937,10 @@ const translations = {
     lnDialogNote: "Amen is not a ‘like’. It is you standing beside this person for a moment.",
     lnBannerTitle: "The Lantern Room",
     lnBannerSub: "It is dark by four. Leave one line of prayer and keep a small lamp lit tonight.",
-    lnBannerCta: "Go into the room →",
+    lnBannerCta: "Enter the Lantern Room →",
+    prayerCounting: "A quiet count of everyone praying today…",
+    prayerCountQuiet: "The count is resting just now. You can still add your prayer.",
+    prayerInvite: "The first line of prayer today could be yours.",
 
     // 5-1) UK Word Post Office (/postcards)
     navPostcards: "Postcards",
@@ -965,7 +989,7 @@ const translations = {
     aPcLink: "Postcard link",
     pcBannerTitle: "UK Word Postcards",
     pcBannerSub: "Put a verse and one line on a painted postcard, and post the link. It arrives with the envelope coming open.",
-    pcBannerCta: "Go to the post office →",
+    pcBannerCta: "Send a postcard →",
 
     // 5-2) the one-minute verse puzzle (/puzzle)
     pzEyebrow: "A one-minute pause",
@@ -1000,7 +1024,7 @@ const translations = {
     pzShareTitle: "The 1-Minute Verse Puzzle",
     pzBannerTitle: "The 1-Minute Verse Puzzle",
     pzBannerSub: "Put today’s verse back together from its word cards. A minute is enough.",
-    pzBannerCta: "Go and solve it →",
+    pzBannerCta: "Try the one-minute puzzle →",
     pzRemoveAria: "Take this word back",
     pzPlaceAria: "Place this word",
     aPzSlots: "Your verse so far",
@@ -1048,13 +1072,13 @@ const translations = {
     // 7) Guestbook
     cmtTitle: "💬 Fellowship (Anonymous Guestbook)",
     cmtBtn: "Post",
-    cmtLoading: "Loading comments... ⏳",
+    cmtLoading: "Opening the page…",
     cmtEmpty: "Be the first to leave a word of encouragement.",
     cmtNamePh: "Name (optional)",
     cmtTextPh: "Leave a warm message here.",
     cmtAnon: "Anonymous",
     cmtNeedText: "Please write a message.",
-    cmtErrorLoad: "Comments could not be loaded.",
+    cmtErrorLoad: "The page could not be opened just now. Please try again in a moment.",
     cmtErrorPost: "Failed to post. Please try again.",
 
     // 8) Footer

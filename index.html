@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=8.0">
+    <link rel="stylesheet" href="style.css?v=8.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -147,7 +147,7 @@
     <script src="verse-draw.js?v=1.0" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=7.4"></script>
+    <script src="lang.js?v=7.5"></script>
     <script src="a11y.js?v=1.6" defer></script>
     <script src="warmth.js?v=1.1" defer></script>
 
@@ -166,7 +166,7 @@
 <body>
     <div id="main-loader" aria-hidden="true">
         <i class="fas fa-cross fa-3x" title="Loading Cross icon"></i>
-        <p style="font-family: 'EB Garamond', serif; color: #34495E;">Loading Grace...</p>
+        <p style="font-family: 'EB Garamond', serif; color: #34495E;">A quiet moment…</p>
     </div>
 
     <div id="app-content">
@@ -175,21 +175,48 @@
                 <nav class="navbar" aria-label="Main Navigation" data-i18n-aria-label="aMainNav">
                     <div class="nav-logo"><a href="/" class="nav-brand"><img class="nav-mascot" src="/images/favicon-mascot-64.png" width="30" height="30" alt="" aria-hidden="true" decoding="async"><span data-i18n="site_logo">British Daily Bible</span></a></div>
                     <ul class="nav-links">
-                        <li><a href="/" class="active" data-i18n="navHome">Home</a></li>
-                        <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
-                        <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
-                    <li><a href="/soul-match" data-i18n="navSoulMatch">Soul Match</a></li>
-                    <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
-                    <li><a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a></li>
-                        <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
-                        <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
-                        <li><a href="/community" data-i18n="navCommunity">Community</a></li>
-
-                        <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
-                        <li><a href="/postcards" data-i18n="navPostcards">Postcards</a></li>
-                        <li><a href="/sunday-school" data-i18n="navSundaySchool">Sunday School</a></li>
-                        <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
-                        <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
+                        <li class="nav-plain"><a href="/" class="active" data-i18n="navHome">Home</a></li>
+                        <li class="nav-group">
+                            <details>
+                                <summary><span data-i18n="navGroupRead">Read</span></summary>
+                                <ul class="nav-sub">
+                                    <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
+                                    <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
+                                    <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li class="nav-group">
+                            <details>
+                                <summary><span data-i18n="navGroupTry">Try</span></summary>
+                                <ul class="nav-sub">
+                                    <li><a href="/soul-match" data-i18n="navSoulMatch">Soul Match</a></li>
+                                    <li><a href="/bible-quiz" data-i18n="navQuiz">Bible Quiz</a></li>
+                                    <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
+                                    <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
+                                    <li><a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li class="nav-group">
+                            <details>
+                                <summary><span data-i18n="navGroupTogether">Together</span></summary>
+                                <ul class="nav-sub">
+                                    <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
+                                    <li><a href="/postcards" data-i18n="navPostcards">Postcards</a></li>
+                                    <li><a href="/community" data-i18n="navCommunity">Community</a></li>
+                                    <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li class="nav-group">
+                            <details>
+                                <summary><span data-i18n="navGroupTeachers">For teachers</span></summary>
+                                <ul class="nav-sub">
+                                    <li><a href="/sunday-school" data-i18n="navSundaySchool">Sunday School</a></li>
+                                </ul>
+                            </details>
+                        </li>
                     </ul>
                     <div class="lang-switcher">
                         <button id="themeBtn" class="a11y-toggle theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-aria-label="aDarkOff"><span class="a11y-aa theme-icon" aria-hidden="true">🌙</span><span class="a11y-label" data-i18n="navDarkMode">Dark Mode</span></button>
@@ -223,8 +250,17 @@
                         <span id="verse-reflection">Whatever today asks of you, you are not walking it alone.</span>
                     </p>
 
+                    <!-- One clear way in. Everything else on the page is quieter than this. -->
+                    <div class="hero-start">
+                        <a class="hero-cta" href="/soul-match">
+                            <span class="hero-cta-label" data-i18n="heroCtaTest">Take the 1-minute test →</span>
+                            <span class="hero-cta-note" data-i18n="heroCtaTestNote">Five quiet questions · one of eight Bible characters · a card to keep</span>
+                        </a>
+                        <p class="hero-quiet" data-i18n="heroCtaQuiet">Just here for the verse? Save the card, or listen to it below.</p>
+                    </div>
+
                     <div class="verse-actions">
-                        <button id="saveCardBtn" class="primary-btn" type="button">
+                        <button id="saveCardBtn" class="btn-outline" type="button">
                             <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="verseSave">Save Card</span>
                         </button>
                         <button id="shareCardBtn" class="btn-outline" type="button">
@@ -250,45 +286,40 @@
                 <!-- 함께 읽는 지금 — one quiet line about the room right now -->
                 <div class="wm-feed" data-live-feed role="status" aria-label="Reading now · 함께 읽는 지금"></div>
 
-                <!-- Lantern Room — the room for the dark hours -->
-                <a class="lantern-banner" href="/lanterns">
-                    <span class="lantern-banner-lamp" aria-hidden="true">🕯️</span>
-                    <span class="lantern-banner-text">
-                        <span class="lantern-banner-title" data-i18n="lnBannerTitle">The Lantern Room</span>
-                        <span class="lantern-banner-sub" data-i18n="lnBannerSub">It is dark by four. Leave one line of prayer and keep a small lamp lit tonight.</span>
-                    </span>
-                    <span class="lantern-banner-cta" data-i18n="lnBannerCta">Go into the room →</span>
-                </a>
+                <!-- A few ways in — three rooms, same size and same voice, below the one main button -->
+                <section class="ways" aria-labelledby="ways-title">
+                    <h2 id="ways-title" class="ways-title" data-i18n="waysTitle">A few ways in</h2>
+                    <p class="ways-sub" data-i18n="waysSub">Nothing to sign up for. Choose one and take it slowly.</p>
 
-                <!-- UK Word Postcards — put a verse on a painted postcard -->
-                <a class="pc-banner" href="/postcards">
-                    <span class="pc-banner-stamp" aria-hidden="true">✉️</span>
-                    <span class="pc-banner-text">
-                        <span class="pc-banner-title" data-i18n="pcBannerTitle">UK Word Postcards</span>
-                        <span class="pc-banner-sub" data-i18n="pcBannerSub">Put a verse and one line on a painted postcard, and post the link. It arrives with the envelope coming open.</span>
-                    </span>
-                    <span class="pc-banner-cta" data-i18n="pcBannerCta">Go to the post office →</span>
-                </a>
+                    <div class="ways-grid">
+                        <a class="way way--night" href="/lanterns">
+                            <span class="way-mark" aria-hidden="true">🕯️</span>
+                            <span class="way-body">
+                                <span class="way-title" data-i18n="lnBannerTitle">The Lantern Room</span>
+                                <span class="way-line" data-i18n="lnBannerSub">It is dark by four. Leave one line of prayer and keep a small lamp lit tonight.</span>
+                                <span class="way-cta" data-i18n="lnBannerCta">Enter the Lantern Room →</span>
+                            </span>
+                        </a>
 
-                <!-- Which Bible character are you most like? — the 1-minute test -->
-                <a class="sm-banner" href="/soul-match">
-                    <span class="sm-banner-mark" aria-hidden="true">🕊️</span>
-                    <span class="sm-banner-text">
-                        <span class="sm-banner-title" data-i18n="smBannerTitle">Which Bible character are you most like?</span>
-                        <span class="sm-banner-sub" data-i18n="smBannerSub">Five quiet questions, one of eight Bible characters, and a postcard verse card to keep.</span>
-                    </span>
-                    <span class="sm-banner-cta" data-i18n="smBannerCta">Take the 1-minute test →</span>
-                </a>
+                        <a class="way way--paper" href="/postcards">
+                            <span class="way-mark" aria-hidden="true">✉️</span>
+                            <span class="way-body">
+                                <span class="way-title" data-i18n="pcBannerTitle">UK Word Postcards</span>
+                                <span class="way-line" data-i18n="pcBannerSub">Put a verse and one line on a painted postcard, and post the link.</span>
+                                <span class="way-cta" data-i18n="pcBannerCta">Send a postcard →</span>
+                            </span>
+                        </a>
 
-                <!-- The 1-Minute Verse Puzzle — today's verse in word cards -->
-                <a class="pz-banner" href="/puzzle">
-                    <span class="pz-banner-lamp" aria-hidden="true">🧩</span>
-                    <span class="pz-banner-text">
-                        <span class="pz-banner-title" data-i18n="pzBannerTitle">The 1-Minute Verse Puzzle</span>
-                        <span class="pz-banner-sub" data-i18n="pzBannerSub">Put today’s verse back together from its word cards. A minute is enough.</span>
-                    </span>
-                    <span class="pz-banner-cta" data-i18n="pzBannerCta">Go and solve it →</span>
-                </a>
+                        <a class="way way--green" href="/puzzle">
+                            <span class="way-mark" aria-hidden="true">🧩</span>
+                            <span class="way-body">
+                                <span class="way-title" data-i18n="pzBannerTitle">The 1-Minute Verse Puzzle</span>
+                                <span class="way-line" data-i18n="pzBannerSub">Put today’s verse back together from its word cards. A minute is enough.</span>
+                                <span class="way-cta" data-i18n="pzBannerCta">Try the one-minute puzzle →</span>
+                            </span>
+                        </a>
+                    </div>
+                </section>
 
                 <!-- Draw today's verse -->
                 <section class="draw-card" aria-labelledby="draw-title">
@@ -370,18 +401,19 @@
                 <section class="global-stats-board card" aria-labelledby="prayer-stats-title">
                     <h2 id="prayer-stats-title" data-i18n="prayerChainTitle" class="classic-serif">🙏 United Prayer Chain</h2>
 
-                    <div class="stats-row">
+                    <div class="stats-row" id="statsRow" hidden>
                         <div class="stat-item">
                             <p data-i18n="prayerToday">Praying Together Today</p>
-                            <span id="dailyCountText">0</span>
+                            <span id="dailyCountText"></span>
                             <span class="stat-unit" id="dailyCountUnit" data-i18n="prayerPeopleUnit">people</span>
                         </div>
                         <div class="stat-item stat-item-right">
                             <p data-i18n="prayerTotal">Total Prayers Offered</p>
-                            <span id="yearlyCountText">0</span>
+                            <span id="yearlyCountText"></span>
                             <span class="stat-unit" data-i18n="prayerTimesUnit">times</span>
                         </div>
                     </div>
+                    <p class="stats-note" id="statsNote" role="status" data-i18n="prayerCounting">A quiet count of everyone praying today…</p>
 
                     <button id="prayBtn" data-i18n="prayBtn" type="button" class="pray-btn" aria-label="Join Prayer Chain" data-i18n-aria-label="prayBtnAria">
                         Offer Prayer &amp; Join 🔥
@@ -392,11 +424,11 @@
                 <section class="grid-2" aria-label="Daily prayer and mission" data-i18n-aria-label="aDailyBlock">
                     <article class="card">
                         <h2 class="classic-serif" data-i18n="dailyPrayerTitle">🙏 Today's Prayer</h2>
-                        <p id="todayPrayer" class="daily-text">Loading...</p>
+                        <p id="todayPrayer" class="daily-text">Lord, hold us steady through today, and let us not walk it alone. Amen.</p>
                     </article>
                     <article class="card">
                         <h2 class="classic-serif" data-i18n="dailyMissionTitle">📢 Today's Mission</h2>
-                        <p id="todayMission" class="daily-text">Loading...</p>
+                        <p id="todayMission" class="daily-text">Say one kind thing to someone who is not expecting it.</p>
                     </article>
                 </section>
 
@@ -463,18 +495,19 @@
                     </div>
 
                     <div id="commentsList">
-                        <p id="cmtLoadingText" data-i18n="cmtLoading">Loading comments... ⏳</p>
+                        <p class="empty-note" data-i18n="cmtLoading">Opening the page…</p>
                     </div>
                 </section>
 
-                <!-- AI Bible Commentary -->
+                <!-- Daily Verse Reflection -->
                 <section class="card ai-section-card" aria-labelledby="ai-title">
-                    <h2 id="ai-title" class="classic-serif" data-i18n="aiTitle">AI Bible Verse Commentary</h2>
+                    <h2 id="ai-title" class="classic-serif" data-i18n="aiTitle">Daily Verse Reflection</h2>
+                    <p class="ai-sub" data-i18n="aiSub">Type any verse and read a short reflection for ordinary days.</p>
                     <div class="ai-controls">
                         <input type="text" id="verseInput" data-i18n-placeholder="aiPlaceholder" placeholder="e.g., John 3:16">
-                        <button id="getInsightBtn" data-i18n="aiBtn" class="primary-btn" type="button">Get Insight</button>
+                        <button id="getInsightBtn" data-i18n="aiBtn" class="primary-btn" type="button">Read the reflection</button>
                     </div>
-                    <div id="resultBox" data-i18n="resultPlaceholder" aria-live="polite">Insight will appear here.</div>
+                    <div id="resultBox" data-i18n="resultPlaceholder" aria-live="polite">A short reflection will appear here.</div>
                 </section>
             </div>
         </main>
@@ -647,7 +680,7 @@
                     return;
                 }
 
-                resultBox.innerText = t('aiThinking', 'Paul AI is reflecting on the verse... ⏳');
+                resultBox.innerText = t('aiThinking', 'Sitting with this verse for a moment…');
 
                 try {
                     const response = await fetch('/api/explain', {
@@ -677,22 +710,53 @@
             const dailyText = document.getElementById('dailyCountText');
             const dailyUnit = document.getElementById('dailyCountUnit');
             const yearlyText = document.getElementById('yearlyCountText');
+            const statsRow = document.getElementById('statsRow');
+            const statsNote = document.getElementById('statsNote');
             const t = (key, fallback) => (window.bdbT ? window.bdbT(key, fallback) : fallback);
 
-            // "1 people" reads wrong; the unit follows the number.
-            let lastDaily = null;
-            const showDaily = (value) => {
-                lastDaily = value;
-                if (dailyText) dailyText.innerText = value.toLocaleString();
+            // Nothing on the board says "0 people": the count appears when there is
+            // one, and until then the board carries a warm line instead.
+            const NOTE_FALLBACK = {
+                prayerCounting: 'A quiet count of everyone praying today…',
+                prayerCountQuiet: 'The count is resting just now. You can still add your prayer.',
+                prayerInvite: 'The first line of prayer today could be yours.'
+            };
+            let noteKey = 'prayerCounting';
+
+            function showNote(key) {
+                noteKey = key;
+                if (statsNote) {
+                    statsNote.hidden = false;
+                    statsNote.textContent = t(key, NOTE_FALLBACK[key]);
+                }
+                if (statsRow) statsRow.hidden = true;
+            }
+
+            function showStats(daily, yearly) {
+                if (typeof daily !== 'number' || daily <= 0) {
+                    showNote('prayerInvite');
+                    return;
+                }
+                if (dailyText) dailyText.innerText = daily.toLocaleString();
                 if (dailyUnit) {
-                    dailyUnit.textContent = value === 1
+                    dailyUnit.textContent = daily === 1
                         ? t('prayerPeopleUnitOne', 'person')
                         : t('prayerPeopleUnit', 'people');
                 }
-            };
-            // A language switch re-writes every data-i18n label, so the unit is set again after it.
+                if (yearlyText && typeof yearly === 'number') yearlyText.innerText = yearly.toLocaleString();
+                if (statsRow) statsRow.hidden = false;
+                if (statsNote) statsNote.hidden = true;
+                lastDaily = daily;
+                lastYearly = typeof yearly === 'number' ? yearly : lastYearly;
+            }
+
+            // "1 people" reads wrong; the unit follows the number.
+            let lastDaily = null;
+            let lastYearly = null;
+            // A language switch re-writes every data-i18n label, so the board is drawn again after it.
             document.addEventListener('bdb:langchange', () => {
-                if (lastDaily !== null) showDaily(lastDaily);
+                if (lastDaily !== null) showStats(lastDaily, lastYearly);
+                else showNote(noteKey);
             });
 
             const getTodayStr = () => {
@@ -705,10 +769,14 @@
             try {
                 const res = await fetch('/api/prayer');
                 const data = await res.json();
-                if (dailyText && typeof data.daily === 'number') showDaily(data.daily);
-                if (yearlyText && typeof data.yearly === 'number') yearlyText.innerText = data.yearly.toLocaleString();
+                if (data && typeof data.daily === 'number') {
+                    showStats(data.daily, data.yearly);
+                } else {
+                    showNote('prayerCountQuiet', 'The count is resting just now. You can still add your prayer.');
+                }
             } catch (error) {
                 console.error('Prayer data load failed:', error);
+                showNote('prayerCountQuiet', 'The count is resting just now. You can still add your prayer.');
             }
 
             if (prayBtn) {
@@ -729,8 +797,7 @@
                         const res = await fetch('/api/prayer', { method: 'POST' });
                         const data = await res.json();
 
-                        if (dailyText && typeof data.daily === 'number') showDaily(data.daily);
-                        if (yearlyText && typeof data.yearly === 'number') yearlyText.innerText = data.yearly.toLocaleString();
+                        if (typeof data.daily === 'number') showStats(data.daily, data.yearly);
 
                         localStorage.setItem('lastPrayerDate', today);
                         alert(t('prayDone', "You have joined today's prayer chain! 🙏"));

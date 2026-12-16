@@ -2829,3 +2829,178 @@ body.dark-mode .sm-banner-cta { border-color: rgba(212, 175, 55, 0.4); color: #e
 @media (prefers-reduced-motion: reduce) {
     .sm-option, .sm-banner, .sm-bar i { transition: none; }
 }
+
+/* ==================================================================
+   First screen & grouped menu (2026-12-16)
+   The audit of the home page found the menu reading as one flat row of
+   fourteen links and the first screen with no single thing to tap. These
+   rules give the bar five doors (Home + Read / Try / Together / For
+   teachers) and give the hero one button that clearly comes first.
+   Everything here loads after the earlier navbar rules on purpose, so it
+   wins without rewriting them.
+   ================================================================== */
+
+/* ---- The bar: five doors instead of fourteen links ---- */
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px; list-style: none; }
+.nav-links > li { position: relative; }
+
+.nav-links > li.nav-plain > a,
+.nav-links > li.nav-group > details > summary {
+    display: inline-block; margin: 0; padding: 9px 14px; border-radius: 999px;
+    font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-main);
+    text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+.nav-links > li.nav-group > details > summary { list-style: none; }
+.nav-links > li.nav-group > details > summary::-webkit-details-marker { display: none; }
+.nav-links > li.nav-group > details > summary::marker { content: ""; }
+.nav-links > li.nav-group > details > summary::after {
+    content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 8px;
+    border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+    transform: translateY(-2px) rotate(45deg); transition: transform 0.2s ease;
+}
+.nav-links > li.nav-group > details[open] > summary { color: var(--accent-color); background: rgba(176, 137, 104, 0.1); }
+.nav-links > li.nav-group > details[open] > summary::after { transform: translateY(0) rotate(-135deg); }
+.nav-links > li.nav-plain > a:hover,
+.nav-links > li.nav-plain > a.active,
+.nav-links > li.nav-group > details > summary:hover,
+.nav-links > li.nav-group.is-active > details > summary {
+    color: var(--accent-color); background: rgba(176, 137, 104, 0.1);
+}
+.nav-links > li.nav-plain > a:focus-visible,
+.nav-links > li.nav-group > details > summary:focus-visible {
+    outline: 2px solid var(--accent-color); outline-offset: 3px;
+}
+
+/* The open group: a small card of links under its word */
+.nav-sub {
+    position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+    z-index: 60; min-width: 210px; margin: 0; padding: 8px; list-style: none;
+    background: var(--card-bg); border: 1px solid rgba(176, 137, 104, 0.28);
+    border-radius: 14px; box-shadow: 0 18px 40px rgba(30, 24, 16, 0.16);
+}
+.nav-sub li { margin: 0; }
+.nav-sub a {
+    display: block; padding: 10px 14px; border-radius: 9px;
+    font-size: 0.93rem; font-weight: 500; color: var(--text-main); text-decoration: none;
+}
+.nav-sub a:hover, .nav-sub a.active { background: rgba(176, 137, 104, 0.13); color: var(--accent-color); }
+
+body.dark-mode .nav-sub { background: #1E1E1E; border-color: rgba(212, 175, 55, 0.3); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+body.dark-mode .nav-sub a:hover, body.dark-mode .nav-sub a.active { background: rgba(212, 175, 55, 0.14); }
+body.dark-mode .nav-links > li.nav-plain > a:hover,
+body.dark-mode .nav-links > li.nav-plain > a.active,
+body.dark-mode .nav-links > li.nav-group > details > summary:hover,
+body.dark-mode .nav-links > li.nav-group.is-active > details > summary,
+body.dark-mode .nav-links > li.nav-group > details[open] > summary { background: rgba(212, 175, 55, 0.12); }
+
+html.large-text .nav-links > li.nav-plain > a,
+html.large-text .nav-links > li.nav-group > details > summary { font-size: 1rem; padding: 10px 14px; }
+html.large-text .nav-sub a { font-size: 1rem; }
+
+/* On a phone the bar is stacked and centred: the open group opens in the
+   flow of the page instead of floating off the edge of the screen. */
+@media (max-width: 850px) {
+    .nav-links { width: 100%; gap: 2px 2px; }
+    .nav-links > li { position: static; }
+    .nav-sub {
+        position: static; transform: none; min-width: 0; width: max-content;
+        max-width: min(92vw, 340px); margin: 6px auto 8px; text-align: left;
+        box-shadow: 0 10px 24px rgba(30, 24, 16, 0.1);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-links > li.nav-group > details > summary::after { transition: none; }
+}
+
+/* ---- The hero: one button that comes first ---- */
+.hero-start { max-width: 620px; margin: 30px auto 0; }
+.hero-cta {
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 20px 28px; border-radius: 20px; text-decoration: none; text-align: center;
+    background: linear-gradient(135deg, #347A57 0%, #276041 100%);
+    color: #FFFDF7; box-shadow: 0 14px 34px rgba(47, 111, 79, 0.26);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hero-cta:hover, .hero-cta:focus-visible { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(47, 111, 79, 0.32); }
+.hero-cta:focus-visible { outline: 3px solid rgba(176, 137, 104, 0.6); outline-offset: 3px; }
+.hero-cta-label { font-family: 'EB Garamond', 'Noto Serif KR', serif; font-size: 1.38rem; font-weight: 600; line-height: 1.25; }
+.hero-cta-note { font-size: 0.86rem; line-height: 1.5; color: rgba(255, 253, 247, 0.8); }
+.hero-quiet { margin-top: 12px; font-size: 0.88rem; line-height: 1.6; color: var(--text-muted); }
+html.large-text .hero-cta-label { font-size: 1.5rem; }
+html.large-text .hero-cta-note, html.large-text .hero-quiet { font-size: 1rem; }
+@media (max-width: 640px) {
+    .hero-cta { padding: 18px 20px; }
+    .hero-cta-label { font-size: 1.22rem; }
+}
+
+/* ---- A few ways in: three rooms, one size, one voice ---- */
+.ways { margin: 34px 0 0; text-align: center; }
+.ways-title { font-family: 'EB Garamond', 'Noto Serif KR', serif; font-size: 1.5rem; color: var(--primary-color); }
+.ways-sub { max-width: 520px; margin: 7px auto 20px; color: var(--text-muted); font-size: 0.94rem; line-height: 1.6; }
+.ways-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.way {
+    display: flex; flex-direction: column; gap: 10px; height: 100%;
+    padding: 20px 20px 18px; border-radius: 18px; text-decoration: none;
+    background: #FFFDF8; border: 1px solid rgba(176, 137, 104, 0.26); color: var(--text-main);
+    box-shadow: 0 8px 22px rgba(52, 73, 94, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.way:hover, .way:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(52, 73, 94, 0.1); }
+.way:focus-visible { outline: 3px solid rgba(176, 137, 104, 0.55); outline-offset: 3px; }
+.way-mark { font-size: 1.6rem; line-height: 1; }
+.way-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.way-title { font-family: 'EB Garamond', 'Noto Serif KR', serif; font-size: 1.16rem; font-weight: 600; line-height: 1.3; color: var(--primary-color); }
+.way-line { font-size: 0.89rem; line-height: 1.6; color: var(--text-muted); }
+.way-cta { margin-top: auto; padding-top: 10px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; color: var(--accent-color); }
+
+.way--night { background: linear-gradient(140deg, #1b2942 0%, #2c4166 100%); border-color: rgba(255, 214, 160, 0.22); color: #f6ead7; }
+.way--night .way-title { color: #f6ead7; }
+.way--night .way-line { color: rgba(246, 234, 215, 0.74); }
+.way--night .way-cta { color: #ffdca6; }
+.way--paper { background: linear-gradient(140deg, #fbf1e5 0%, #f3e2cd 100%); border-color: rgba(176, 137, 104, 0.34); }
+.way--paper .way-title { color: #5a4227; }
+.way--paper .way-line { color: #7a6144; }
+.way--paper .way-cta { color: #6b4d2e; }
+.way--green { background: linear-gradient(140deg, #f2f5ea 0%, #e4ecd6 100%); border-color: rgba(94, 116, 76, 0.28); }
+.way--green .way-title { color: #4a5a38; }
+.way--green .way-line { color: #63704f; }
+.way--green .way-cta { color: #4a5a38; }
+
+body.dark-mode .way { background: #1B1B1B; border-color: #333; color: #E8E3DA; box-shadow: none; }
+body.dark-mode .way-title { color: #EDE7DA; }
+body.dark-mode .way-line { color: #B9B1A6; }
+body.dark-mode .way-cta { color: #D8B75C; }
+body.dark-mode .way--night { background: linear-gradient(140deg, #17233a 0%, #23354f 100%); border-color: rgba(255, 214, 160, 0.2); }
+body.dark-mode .way--paper { background: linear-gradient(140deg, #2a2419 0%, #332b1d 100%); border-color: rgba(220, 200, 160, 0.22); }
+body.dark-mode .way--paper .way-title { color: #e8cfa4; }
+body.dark-mode .way--paper .way-line { color: #c3b096; }
+body.dark-mode .way--paper .way-cta { color: #e0c69a; }
+body.dark-mode .way--green { background: linear-gradient(140deg, #1d2418 0%, #26301e 100%); border-color: rgba(190, 210, 170, 0.22); }
+body.dark-mode .way--green .way-title { color: #d6e2c2; }
+body.dark-mode .way--green .way-line { color: #b8c4a6; }
+body.dark-mode .way--green .way-cta { color: #cfdcbb; }
+body.dark-mode .hero-cta { background: linear-gradient(135deg, #2F6F4F 0%, #245139 100%); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+
+@media (max-width: 760px) {
+    .ways-grid { grid-template-columns: 1fr; }
+    .way { flex-direction: row; gap: 14px; align-items: flex-start; padding: 18px 18px 16px; }
+    .way-mark { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .way, .way:hover, .hero-cta, .hero-cta:hover { transform: none; transition: none; }
+}
+
+/* ---- Quiet empty states ---- */
+.stats-row[hidden] { display: none !important; }
+.stats-note { margin: 20px auto 2px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+.stats-note[hidden] { display: none; }
+.ai-sub { margin: -4px 0 14px; color: var(--text-muted); font-size: 0.94rem; line-height: 1.6; }
+body.dark-mode .stats-note, body.dark-mode .ai-sub { color: #B9B1A6; }
+
+/* The verse's own buttons are secondary now that the hero has one main
+   button; on a phone they sit two to a row instead of five full-width bars. */
+@media (max-width: 850px) {
+    .verse-actions { gap: 10px; }
+    .verse-actions .btn-outline { width: auto; flex: 1 1 44%; padding: 13px 16px; font-size: 0.94rem; }
+}

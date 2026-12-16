@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-mascot-32.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-mascot-180.png">
-    <link rel="stylesheet" href="style.css?v=8.0">
+    <link rel="stylesheet" href="style.css?v=8.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         .blog-detail-container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
@@ -52,21 +52,48 @@
             <nav class="navbar" aria-label="Main Navigation" data-i18n-aria-label="aMainNav">
                 <div class="nav-logo"><a href="/" class="nav-brand"><img class="nav-mascot" src="/images/favicon-mascot-64.png" width="30" height="30" alt="" aria-hidden="true" decoding="async"><span data-i18n="site_logo">British Daily Bible</span></a></div>
                 <ul class="nav-links">
-                    <li><a href="/" data-i18n="navHome">Home</a></li>
-                    <li><a href="/bible-quiz" data-i18n="navQuiz">Quiz</a></li>
-                    <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
-                    <li><a href="/soul-match" data-i18n="navSoulMatch">Soul Match</a></li>
-                    <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
-                    <li><a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a></li>
-                    <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
-                    <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
-                    <li><a href="/community" data-i18n="navCommunity">Community</a></li>
-
-                    <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
-                    <li><a href="/postcards" data-i18n="navPostcards">Postcards</a></li>
-                    <li><a href="/sunday-school" data-i18n="navSundaySchool">Sunday School</a></li>
-                    <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
-                    <li><a href="/blog" class="active" data-i18n="navBlog">Blog</a></li>
+                    <li class="nav-plain"><a href="/" data-i18n="navHome">Home</a></li>
+                    <li class="nav-group is-active">
+                        <details>
+                            <summary><span data-i18n="navGroupRead">Read</span></summary>
+                            <ul class="nav-sub">
+                                <li><a href="/verse/" data-i18n="navVerses">Verses</a></li>
+                                <li><a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a></li>
+                                <li><a href="/blog" class="active" data-i18n="navBlog">Blog</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li class="nav-group">
+                        <details>
+                            <summary><span data-i18n="navGroupTry">Try</span></summary>
+                            <ul class="nav-sub">
+                                <li><a href="/soul-match" data-i18n="navSoulMatch">Soul Match</a></li>
+                                <li><a href="/bible-quiz" data-i18n="navQuiz">Bible Quiz</a></li>
+                                <li><a href="/bible-people" data-i18n="navPeople">People</a></li>
+                                <li><a href="/disciple-test" data-i18n="navDisciples">Disciple Test</a></li>
+                                <li><a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li class="nav-group">
+                        <details>
+                            <summary><span data-i18n="navGroupTogether">Together</span></summary>
+                            <ul class="nav-sub">
+                                <li><a href="/lanterns" data-i18n="navLanterns">Lantern Room</a></li>
+                                <li><a href="/postcards" data-i18n="navPostcards">Postcards</a></li>
+                                <li><a href="/community" data-i18n="navCommunity">Community</a></li>
+                                <li><a href="/chat" data-i18n="navPaulAI">Paul AI</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li class="nav-group">
+                        <details>
+                            <summary><span data-i18n="navGroupTeachers">For teachers</span></summary>
+                            <ul class="nav-sub">
+                                <li><a href="/sunday-school" data-i18n="navSundaySchool">Sunday School</a></li>
+                            </ul>
+                        </details>
+                    </li>
                 </ul>
                 <div class="lang-switcher">
                     <button id="themeBtn" class="a11y-toggle theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" data-i18n-aria-label="aDarkOff"><span class="a11y-aa theme-icon" aria-hidden="true">🌙</span><span class="a11y-label" data-i18n="navDarkMode">Dark Mode</span></button>
@@ -115,7 +142,7 @@
     </footer>
 
     <script src="blog-data.js?v=6"></script>
-    <script src="lang.js?v=7.4"></script>
+    <script src="lang.js?v=7.5"></script>
     <script src="a11y.js?v=1.6" defer></script>
     <script>
         (function () {
