@@ -555,6 +555,12 @@
                     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
             }
 
+            function displayName(nickname) {
+                const name = String(nickname == null ? '' : nickname).trim();
+                if (!name || name === '익명의 성도') return t('cmtAnon', 'Anonymous');
+                return name;
+            }
+
             async function loadComments() {
                 if (!commentsList) return;
                 try {
@@ -573,7 +579,7 @@
                         div.className = 'comment-item';
                         div.innerHTML = `
                             <div class="comment-head">
-                                <strong>👤 ${escapeHtml(cmt.nickname)}</strong>
+                                <strong>👤 ${escapeHtml(displayName(cmt.nickname))}</strong>
                                 <span>${escapeHtml(cmt.date)}</span>
                             </div>
                             <p>${escapeHtml(cmt.text)}</p>
