@@ -2851,16 +2851,18 @@ body.dark-mode .sm-banner-cta { border-color: rgba(212, 175, 55, 0.4); color: #e
     text-decoration: none; white-space: nowrap; cursor: pointer;
     transition: color 0.2s ease, background 0.2s ease;
 }
-.nav-links > li.nav-group > details > summary { list-style: none; }
+.nav-links > li.nav-group > details > summary {
+    list-style: none; position: relative; padding-right: 30px;
+}
 .nav-links > li.nav-group > details > summary::-webkit-details-marker { display: none; }
 .nav-links > li.nav-group > details > summary::marker { content: ""; }
 .nav-links > li.nav-group > details > summary::after {
-    content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 8px;
+    content: ""; position: absolute; right: 14px; top: 50%; width: 5px; height: 5px;
     border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
-    transform: translateY(-2px) rotate(45deg); transition: transform 0.2s ease;
+    transform: translateY(-70%) rotate(45deg); transition: transform 0.2s ease;
 }
 .nav-links > li.nav-group > details[open] > summary { color: var(--accent-color); background: rgba(176, 137, 104, 0.1); }
-.nav-links > li.nav-group > details[open] > summary::after { transform: translateY(0) rotate(-135deg); }
+.nav-links > li.nav-group > details[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
 .nav-links > li.nav-plain > a:hover,
 .nav-links > li.nav-plain > a.active,
 .nav-links > li.nav-group > details > summary:hover,
