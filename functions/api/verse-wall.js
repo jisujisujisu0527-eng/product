@@ -246,6 +246,14 @@ const SEED_POOLS = {
     { name: "Amy", lang: "en",
       en: "‘I will give you rest’ — not a promise to fix me first. Oddly, that made the fixing matter less.",
       ko: "‘내가 너희를 쉬게 하리라’ — 먼저 고쳐 주겠다는 말이 아니었네요. 그래서 고치는 일이 덜 중요해졌습니다." }
+  ],
+  "1-corinthians-4-1-2": [
+    { name: "지훈", lang: "ko",
+      ko: "야근하고 아무도 못 본 마무리 작업을 했습니다. 오늘은 그 시간이 아깝지 않았어요.",
+      en: "I finished the tidy-up nobody would see after a late shift. Tonight that time did not feel wasted." },
+    { name: "Ruth", lang: "en",
+      en: "‘It is required of stewards that they be found faithful.’ Not successful. Faithful. I can do that today.",
+      ko: "‘맡은 자들에게 구할 것은 충성이니라.’ 성공이 아니라 충성이라니, 오늘은 그걸 할 수 있겠습니다." }
   ]
 };
 

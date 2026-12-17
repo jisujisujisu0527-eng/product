@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "faithful-steward",
+    "file": "/assets/wallpapers/faithful-steward.jpg",
+    "thumb": "/assets/wallpapers/thumbs/faithful-steward.jpg",
+    "ref": "1 Corinthians 4:1-2",
+    "refKo": "고린도전서 4:1-2",
+    "verse": "So let a man think of us as Christ’s servants and stewards of God’s mysteries. Here, moreover, it is required of stewards that they be found faithful.",
+    "verseKo": "사람이 마땅히 우리를 그리스도의 일군이요 하나님의 비밀을 맡은 자로 여길찌어다 그리고 맡은 자들에게 구할 것은 충성이니라",
+    "versePage": "/verse/1-corinthians-4-1-2",
+    "title": "Faithful in the work nobody sees",
+    "titleKo": "아무도 안 봐도, 맡은 일에 충실하게",
+    "mood": "grateful",
+    "added": "2026-12-17"
+  },
+  {
     "id": "nothing-can-separate",
     "file": "/assets/wallpapers/nothing-can-separate.jpg",
     "thumb": "/assets/wallpapers/thumbs/nothing-can-separate.jpg",

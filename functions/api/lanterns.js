@@ -185,7 +185,13 @@ const SEED_POOL = [
     textKo: "이번 주에도 너무 많은 일에 '네'라고 했습니다. 미안해하지 않고 거절하는 법을 가르쳐 주세요." },
   { id: "seed-40", name: "성민", city: "Pohang", cityKo: "포항", amens: 16,
     text: "고등학교 동창이 세상을 떠났다는 소식을 들었습니다. 남은 사람들을 붙들어 주세요.",
-    textEn: "I heard a school friend has died. Hold the people he left behind." }
+    textEn: "I heard a school friend has died. Hold the people he left behind." },
+  { id: "seed-41", name: "Luke", city: "Nottingham", cityKo: "노팅엄", amens: 9,
+    text: "Working alone in the shop tonight. Nobody will count how well I close up. Let me do it properly anyway.",
+    textKo: "오늘 밤 가게에서 혼자 일합니다. 제가 얼마나 잘 정리했는지 아무도 세지 않겠지요. 그래도 제대로 하게 해 주세요." },
+  { id: "seed-42", name: "지우", city: "Daejeon", cityKo: "대전", amens: 11,
+    text: "고린도전서 4:1~2 — 맡은 자에게 구할 것은 충성이라니, 오늘 제 몫을 조용히 다 해 보겠습니다.",
+    textEn: "1 Corinthians 4:1-2 — what is required of stewards is faithfulness. I will quietly finish my part today." }
 ];
 
 async function readLanterns(db) {

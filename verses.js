@@ -596,6 +596,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "1 Corinthians 4:1-2",
+    "refKo": "고린도전서 4:1-2",
+    "text": "So let a man think of us as Christ’s servants and stewards of God’s mysteries. Here, moreover, it is required of stewards that they be found faithful.",
+    "textKo": "사람이 마땅히 우리를 그리스도의 일군이요 하나님의 비밀을 맡은 자로 여길찌어다 그리고 맡은 자들에게 구할 것은 충성이니라",
+    "reflection": "Most of today’s work will be seen by nobody. That is exactly where faithfulness grows.",
+    "reflectionKo": "오늘 하는 일 대부분은 아무도 보지 않을 거예요. 충성은 바로 그 자리에서 자랍니다.",
+    "prayer": "Lord, make me faithful in the small things no one sees today. Amen.",
+    "prayerKo": "주님, 오늘 아무도 보지 않는 작은 일에 충실한 사람이 되게 하소서. 아멘.",
+    "moods": [
+      "grateful",
+      "anxious"
+    ]
+  },
+  {
     "ref": "Psalm 16:8",
     "refKo": "시편 16:8",
     "text": "I have set the LORD always before me. Because he is at my right hand, I shall not be moved.",

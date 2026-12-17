@@ -748,6 +748,68 @@ def build_nothing_can_separate():
     return img
 
 
+def build_faithful_steward():
+    # The blog artwork of the day (the rainy London window over the Thames at dusk,
+    # the brass lamp, the open Bible and the cuppa) mounted as a print on cream
+    # paper, with 1 Corinthians 4:1–2. The Korean is broken on its own clauses so
+    # that no word is left hanging at the end of a line.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-17-1cor4-1-2.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 236
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 46)
+    f_en = font(SERIF, 31)
+    f_reflect = font(KO, 37)
+    f_reflect_en = font(SERIF, 27)
+
+    draw_tracked(img, 152, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 62, [("1 CORINTHIANS 4:1\u20132 \u00b7 ", f_label), ("\uace0\ub9b0\ub3c4\uc804\uc11c 4:1~2", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 14,
+                   "\uc0ac\ub78c\uc774 \ub9c8\ub575\ud788 \uc6b0\ub9ac\ub97c \uadf8\ub9ac\uc2a4\ub3c4\uc758 \uc77c\uad70\uc774\uc694\n"
+                   "\ud558\ub098\ub2d8\uc758 \ube44\ubc00\uc744 \ub9e1\uc740 \uc790\ub85c \uc5ec\uae38\uc9dc\uc5b4\ub2e4\n"
+                   "\uadf8\ub9ac\uace0 \ub9e1\uc740 \uc790\ub4e4\uc5d0\uac8c \uad6c\ud560 \uac83\uc740 \ucda9\uc131\uc774\ub2c8\ub77c",
+                   f_ko, INK, 1000, 1.46)
+    y = draw_block(img, y + 18,
+                   "So let a man think of us as Christ\u2019s servants\n"
+                   "and stewards of God\u2019s mysteries.\n"
+                   "Here, moreover, it is required of stewards\n"
+                   "that they be found faithful.",
+                   f_en, MUTED, 980, 1.4)
+
+    rule(img, int(y) + 22, 150)
+    y = draw_block(img, int(y) + 66, "\uc544\ubb34\ub3c4 \ubcf4\uc9c0 \uc54a\ub294 \uc791\uc740 \uc77c\uc774\n\ucda9\uc131\uc744 \uc790\ub77c\uac8c \ud558\ub294 \uc790\ub9ac\uc608\uc694.",
+                   f_reflect, (138, 116, 88), 900, 1.42)
+    draw_block(img, y + 8, "The work nobody sees is where faithfulness grows.",
+               f_reflect_en, (150, 128, 100), 860, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)
@@ -772,6 +834,7 @@ def main():
         (build_newness_of_life, "newness-of-life.jpg"),
         (build_alive_to_god, "alive-to-god.jpg"),
         (build_nothing_can_separate, "nothing-can-separate.jpg"),
+        (build_faithful_steward, "faithful-steward.jpg"),
     ):
         save(build(), name)
 

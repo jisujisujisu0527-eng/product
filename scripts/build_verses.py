@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "verse")
 SITE = "https://dailybible.uk"
-TODAY = "2026-12-16"
+TODAY = "2026-12-17"
 
 
 # ------------------------------------------------------------------ sources
@@ -216,7 +216,7 @@ def head(title, description, canonical, extra_head="", og_image="https://dailybi
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 %s
 %s
-    <script src="/lang.js?v=7.6"></script>
+    <script src="/lang.js?v=7.7"></script>
     <script src="/a11y.js?v=1.6" defer></script>
     <script src="/warmth.js?v=1.1" defer></script>
     <script src="/verse-wall.js?v=1.2" defer></script>
