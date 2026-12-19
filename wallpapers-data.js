@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "united-with-christ",
+    "file": "/assets/wallpapers/united-with-christ.jpg",
+    "thumb": "/assets/wallpapers/thumbs/united-with-christ.jpg",
+    "ref": "Romans 6:3",
+    "refKo": "로마서 6:3",
+    "verse": "Or don’t you know that all of us who were baptised into Christ Jesus were baptised into his death?",
+    "verseKo": "무릇 그리스도 예수와 합하여 세례를 받은 우리는 그의 죽으심과 합하여 세례 받은 줄을 알지 못하느뇨",
+    "versePage": "/verse/romans-6-3",
+    "title": "United with Christ, before you feel alone",
+    "titleKo": "억지로 맞추지 않아도, 이미 그리스도와 이어져 있어요",
+    "mood": "anxious",
+    "added": "2026-12-19"
+  },
+  {
     "id": "faithful-steward",
     "file": "/assets/wallpapers/faithful-steward.jpg",
     "thumb": "/assets/wallpapers/thumbs/faithful-steward.jpg",

@@ -72,7 +72,11 @@ const SEED_POOL = [
   { id: "cmt-seed-28", nickname: "Julia",
     text: "Read 1 Corinthians 4:1-2 before work. Most of what I do today nobody will see, and that is all right." },
   { id: "cmt-seed-29", nickname: "",
-    text: "고린도전서 4:1~2를 읽었어요. 아무도 안 볼 때 대충 넘기던 일 하나를 오늘은 제대로 해 보려고 합니다." }
+    text: "고린도전서 4:1~2를 읽었어요. 아무도 안 볼 때 대충 넘기던 일 하나를 오늘은 제대로 해 보려고 합니다." },
+  { id: "cmt-seed-30", nickname: "다은",
+    text: "로마서 6:3을 읽었어요. 점심때 어디에 끼어야 할지 고민하던 마음이 조금 가벼워졌습니다." },
+  { id: "cmt-seed-31", nickname: "Sophie",
+    text: "Romans 6:3 this morning. Felt like nobody was on my side, and was reminded I am already joined to Christ Jesus." }
 ];
 
 // The board covers the night: yesterday evening round to this morning, so a

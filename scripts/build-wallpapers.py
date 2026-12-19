@@ -810,6 +810,67 @@ def build_faithful_steward():
     return img
 
 
+def build_united_with_christ():
+    # The blog artwork of the day (a rainy window over the terrace roofs at dusk,
+    # the brass lamp, the open Bible and two steaming cuppas) mounted as a print on
+    # cream paper, with Romans 6:3. The Korean is broken at its own clause so that
+    # no word is left hanging at the end of a line.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-19-romans6-3.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 236
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 46)
+    f_en = font(SERIF, 31)
+    f_reflect = font(KO, 37)
+    f_reflect_en = font(SERIF, 27)
+
+    draw_tracked(img, 152, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 62, [("ROMANS 6:3 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 6:3", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 14,
+                   "\ubb34\ub987 \uadf8\ub9ac\uc2a4\ub3c4 \uc608\uc218\uc640 \ud569\ud558\uc5ec\n"
+                   "\uc138\ub840\ub97c \ubc1b\uc740 \uc6b0\ub9ac\ub294 \uadf8\uc758 \uc8fd\uc73c\uc2ec\uacfc\n"
+                   "\ud569\ud558\uc5ec \uc138\ub840 \ubc1b\uc740 \uc904\uc744 \uc54c\uc9c0 \ubabb\ud558\ub290\ub1e8",
+                   f_ko, INK, 1000, 1.46)
+    y = draw_block(img, y + 18,
+                   "Or don\u2019t you know that all of us who were baptised\n"
+                   "into Christ Jesus were baptised into his death?",
+                   f_en, MUTED, 980, 1.4)
+
+    rule(img, int(y) + 22, 150)
+    y = draw_block(img, int(y) + 66, "억지로 무리에 끼려고 애쓰지 않아도 괜찮아요.\n"
+                                      "이미 그리스도 예수와 하나로 이어져 있어요.",
+                   f_reflect, (138, 116, 88), 900, 1.42)
+    draw_block(img, y + 8, "You do not have to work your way into a crowd.\nYou are already joined to Christ Jesus.",
+               f_reflect_en, (150, 128, 100), 860, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)

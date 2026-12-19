@@ -254,6 +254,14 @@ const SEED_POOLS = {
     { name: "Ruth", lang: "en",
       en: "‘It is required of stewards that they be found faithful.’ Not successful. Faithful. I can do that today.",
       ko: "‘맡은 자들에게 구할 것은 충성이니라.’ 성공이 아니라 충성이라니, 오늘은 그걸 할 수 있겠습니다." }
+  ],
+  "romans-6-3": [
+    { name: "민서", lang: "ko",
+      ko: "단톡방에서 한참 고민하다 보낸 말에 답이 없었어요. 그래도 오늘은 ‘나는 이미 주님과 이어져 있다’고 적어 두었습니다.",
+      en: "I agonised over a message in the group chat and got no reply. Still, today I wrote down: ‘I am already joined to the Lord.’" },
+    { name: "Thomas", lang: "en",
+      en: "New city, new church, still nobody to sit with at lunch. Romans 6:3 quietly says I was baptised into Christ Jesus — that is a place to stand.",
+      ko: "새 도시, 새 교회, 점심때 같이 앉을 사람은 아직 없습니다. 로마서 6:3이 조용히 ‘너는 그리스도 예수와 합하여 세례 받았다’고 말해 줍니다. 설 자리가 생겼습니다." }
   ]
 };
 

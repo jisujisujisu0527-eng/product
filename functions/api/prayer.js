@@ -109,7 +109,13 @@ const SEED_POOL = [
     textKo: "월요일부터 새 직장입니다. 아직 아는 사람이 없는 곳이에요. 누가 알아주기 전에, 작은 일부터 충실하게 해 주세요." },
   { id: "prayer-seed-28", nickname: "하은", prayers: 5,
     text: "고린도전서 4:1~2를 붙들고 이번 주를 지냅니다. 아무도 보지 않는 자리에서도 충실한 사람이 되게 해 주세요.",
-    textEn: "I am carrying 1 Corinthians 4:1-2 through this week. Make me faithful in the places nobody sees." }
+    textEn: "I am carrying 1 Corinthians 4:1-2 through this week. Make me faithful in the places nobody sees." },
+  { id: "prayer-seed-29", nickname: "은지", prayers: 5,
+    text: "새 반에서 아직 마음이 맞는 친구가 없습니다. 로마서 6:3처럼 제가 이미 그리스도 예수와 이어져 있음을 기억하게 해 주세요.",
+    textEn: "I still do not have a friend I click with in my new class. Remind me, as Romans 6:3 says, that I am already joined to Christ Jesus." },
+  { id: "prayer-seed-30", nickname: "Ben", prayers: 7,
+    text: "Lunch alone again today. Romans 6:3 says we were baptised into Christ Jesus — help me believe that on the days I feel invisible.",
+    textKo: "오늘도 혼자 점심을 먹었습니다. 로마서 6:3은 우리가 그리스도 예수 안에 세례 받은 사람이라는데, 내가 투명하게 느껴지는 날에도 그 말을 믿게 해 주세요." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request

@@ -719,6 +719,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:3",
+    "refKo": "로마서 6:3",
+    "text": "Or don’t you know that all of us who were baptised into Christ Jesus were baptised into his death?",
+    "textKo": "무릇 그리스도 예수와 합하여 세례를 받은 우리는 그의 죽으심과 합하여 세례 받은 줄을 알지 못하느뇨",
+    "reflection": "You do not have to work your way into a crowd. You were already joined to Christ Jesus long before you felt alone.",
+    "reflectionKo": "억지로 무리에 끼려고 애쓰지 않아도 괜찮아요. 외롭다고 느끼기 훨씬 전부터 이미 그리스도 예수와 하나로 이어져 있습니다.",
+    "prayer": "Lord, when I feel I have no one on my side, remind me that I am already joined to Christ Jesus. Amen.",
+    "prayerKo": "주님, 내 편이 하나도 없는 것 같을 때 저는 이미 그리스도 예수와 합하여 이어져 있음을 기억하게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Galatians 5:22-23",
     "refKo": "갈라디아서 5:22-23",
     "text": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control. Against such things there is no law.",

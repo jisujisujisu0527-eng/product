@@ -35,8 +35,8 @@
     // glance whether the picture worksheets belong to the class they picked.
     var HINTS = {
         all: ['ssHintAll', '모든 부서의 그림 활동지와 교안을 보여 드리고 있어요.'],
-        preschool: ['ssHintPreschool', '유아부(4~7세) — 그림 활동지 12종과 유아부 공과를 보여 드려요.'],
-        elementary: ['ssHintElementary', '초등부(8~13세) — 그림 활동지 12종과 초등부 공과, 다른 교회가 나눈 공과를 보여 드려요.'],
+        preschool: ['ssHintPreschool', '유아부(4~7세) — 그림 활동지 13종과 유아부 공과를 보여 드려요.'],
+        elementary: ['ssHintElementary', '초등부(8~13세) — 그림 활동지 13종과 초등부 공과, 다른 교회가 나눈 공과를 보여 드려요.'],
         youth: ['ssHintYouth', '중고등부(14~19세) — 청소년 고민으로 쓴 텍스트 교안만 보여 드려요. 그림 활동지는 유아부·초등부에 있어요.'],
         everyone: ['ssHintEveryone', '전 연령 — 학년에 맞게 말만 바꿔 쓰는 만능 그림 활동지예요.'],
         shared: ['ssHintShared', '우리 교회가 나눈 공과 — 다른 교회 선생님이 올린 교안이에요.']
@@ -216,10 +216,11 @@
 
     /* ---------------- how often each sheet is actually used ---------------- */
 
-    // The nine picture sheets and the two all-age sheets each have a small
+    // The eleven passage picture sheets and the two all-age sheets each have a small
     // counter. It goes up when a teacher presses print or save here; the number
     // starts from the prints the hub had already had.
     var SHEET_IDS = {
+        'worksheet-13-united-with-christ': 'ws-13-united-with-christ',
         'worksheet-12-faithful-steward': 'ws-12-faithful-steward',
         'worksheet-11-nothing-can-separate': 'ws-11-nothing-can-separate',
         'worksheet-10-alive-to-god': 'ws-10-alive-to-god',
@@ -696,13 +697,13 @@
     function shareMessage() {
         if (lang() === 'ko') {
             return '📚 주일학교 공과, 저작권·유료 걱정 없이 100% 무료로 나눕니다!\n'
-                + '🖍️ 유아부·초등부 그림 활동지 12종 — 바로 인쇄 (이번 주 고린도전서 4:1~2 활동지 포함)\n'
+                + '🖍️ 유아부·초등부 그림 활동지 13종 — 바로 인쇄 (이번 주 로마서 6:3 활동지 포함)\n'
                 + '📖 초등부·중고등부 교안 — 성적·실수·친구·SNS 고민을 나눔 질문으로\n'
                 + '🖨️ 바로 인쇄 / PDF 저장 · 📋 교안 복사 · 🌏 한국어/English\n'
                 + '👉 https://dailybible.uk/sunday-school';
         }
         return '📚 Sunday school lessons — 100% free, no copyright worries!\n'
-            + '🖍️ Twelve picture worksheets for preschool and primary, including this week’s 1 Corinthians 4:1–2 sheet — print straight away\n'
+            + '🖍️ Thirteen picture worksheets for preschool and primary, including this week’s Romans 6:3 sheet — print straight away\n'
             + '📖 Lessons for primary and youth, with discussion questions on grades, friends and social media\n'
             + '🖨️ Print or save as PDF · 📋 Copy the lesson · 🌏 English / 한국어\n'
             + '👉 https://dailybible.uk/sunday-school';

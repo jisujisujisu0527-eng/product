@@ -191,7 +191,13 @@ const SEED_POOL = [
     textKo: "오늘 밤 가게에서 혼자 일합니다. 제가 얼마나 잘 정리했는지 아무도 세지 않겠지요. 그래도 제대로 하게 해 주세요." },
   { id: "seed-42", name: "지우", city: "Daejeon", cityKo: "대전", amens: 11,
     text: "고린도전서 4:1~2 — 맡은 자에게 구할 것은 충성이라니, 오늘 제 몫을 조용히 다 해 보겠습니다.",
-    textEn: "1 Corinthians 4:1-2 — what is required of stewards is faithfulness. I will quietly finish my part today." }
+    textEn: "1 Corinthians 4:1-2 — what is required of stewards is faithfulness. I will quietly finish my part today." },
+  { id: "seed-43", name: "Grace", city: "Leeds", cityKo: "리즈", amens: 14,
+    text: "오늘 밤 버스에서 로마서 6:3을 읽었습니다. 옆에 아무도 내 이름을 모르지만, 저는 그리스도 예수와 이어져 있습니다.",
+    textEn: "Read Romans 6:3 on the bus tonight. Nobody around me knows my name, but I am joined to Christ Jesus." },
+  { id: "seed-44", name: "태윤", city: "Busan", cityKo: "부산", amens: 9,
+    text: "모임에서 혼자 겉도는 기분이었는데, 로마서 6:3은 이미 그리스도 예수와 합하여 세례 받은 우리라고 합니다. 그 말씀 붙들고 하루를 마칩니다.",
+    textEn: "I felt on the edge of the group tonight. Romans 6:3 says we were baptised into Christ Jesus — I will end the day holding on to that." }
 ];
 
 async function readLanterns(db) {

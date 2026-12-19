@@ -2350,5 +2350,163 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson follows the thread of the Sunday message ‘Servants Called to Faithfulness’ (9 December 2026) and unpacks 1 Corinthians 4:1–2 for the youth class. What it holds on to is Paul’s sense of his own place — Christ’s servant and a steward of God’s mysteries — and the single sentence that what is required of stewards is faithfulness. That sentence is read again where teenagers meet it every day: the nerves of a group chat, marks, the hunger to be noticed and the reaction to a post. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
+},
+{
+  "id": "seed-romans-6-3",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🔗",
+  "minutes": 35,
+  "passage": "Romans 6:3",
+  "passageKo": "로마서 6:3",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13) · 주보 「침례로 그리스도에게 합한 자들」(2026-12-20)",
+  "ko": {
+    "title": "내 편이 없는 것 같아도 — 나는 이미 그리스도 예수와 이어져 있어요",
+    "subtitle": "단톡방 눈치·친구 무리 속 소외감·자책 사이에서, 침례로 그리스도와 하나 되었다는 사실을 붙들다 (로마서 6:3)",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "무릇 그리스도 예수와 합하여 세례를 받은 우리는 그의 죽으심과 합하여 세례 받은 줄을 알지 못하느뇨",
+    "verseRef": "로마서 6:3 (개역한글)",
+    "intro": {
+      "heading": "도입 · 내 편이 없다고 느낀 순간",
+      "questions": [
+        "쉬는 시간에 친구들이 모여 웃고 있는데, 나는 어디에 끼어야 할지 몰랐던 적 있나요?",
+        "단톡방에서 대화가 빠르게 오갈 때, 한마디 보내려다 지우고 그냥 접은 적 있나요?",
+        "‘나만 빼고’ 친해진 것 같은 기분이 들 때, 속으로 어떤 생각이 들었나요? (서운함, 화, ‘내가 이상한가 봐’)",
+        "그런 날 집에 와서 ‘내가 뭘 잘못했나’ 하고 혼자 자책한 적 있나요?"
+      ],
+      "activity": "종이 한 장을 반으로 접습니다. 왼쪽에는 ‘내가 억지로 무리에 맞췄던 순간’, 오른쪽에는 ‘그때 속으로 들었던 말’(예: ‘나는 여기 안 어울려’, ‘괜히 말했나’)을 한 줄씩 적습니다. 다 적으면 종이를 반대쪽으로 뒤집어 놓고 오늘 말씀을 엽니다. 이 활동은 나를 탓하려는 게 아니라, 그 순간 나 혼자 감당하고 있던 마음을 알아차리려는 것입니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "로마서 6장은 ‘죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요’(6:2)라는 물음에 이어, 3절에서 세례의 의미를 다시 묻습니다. ‘무릇 그리스도 예수와 합하여 세례를 받은 우리는 그의 죽으심과 합하여 세례 받은 줄을 알지 못하느뇨.’ 바울은 세례를 ‘합하여’라는 한 단어로 풀어 줍니다. 물속에 잠기는 것은 그리스도의 죽으심에 하나로 잠기는 일이라는 것입니다.",
+        "여기서 ‘합하여’는 시끄러운 소속의 말이 아닙니다. 내가 누구 편인지, 어느 무리에 속했는지가 아니라, 내가 이미 그리스도 예수와 하나로 이어져 있다는 조용한 사실입니다. 세례는 내가 그 관계를 만들어 낸 것이 아니라, 하나님이 나를 그분께 붙여 주신 표입니다.",
+        "우리는 매일 ‘무리 속의 나’를 신경 씁니다. 단톡방에서 내 말이 어색하지 않을지, 나를 빼고 다른 애들끼리 더 친해진 건 아닌지, 점심시간에 누구 옆에 앉아야 할지. 그런데 오늘 말씀은 ‘내가 어디에 끼었나’보다 ‘내가 누구와 하나로 묶였나’를 먼저 보게 합니다.",
+        "‘그의 죽으심과 합하여’라는 무거운 표현 속에는 가장 따뜻한 위로가 있습니다. 내가 혼자 끙끙대며 맞추려고 애썼던 관계의 상처, 자책, 실패를 그리스도께서 먼저 짊어지고 끝내셨다는 뜻이기 때문입니다. 그래서 나는 ‘괜찮은 사람’임을 증명하려고 무리에 억지로 맞출 필요가 없습니다.",
+        "이 말씀은 ‘함께 어울려야 좋은 신앙인’이라는 압박과도 다릅니다. 주님이 나를 붙여 주신 자리에서, 나는 억지로 웃지 않고서도 이미 속한 사람입니다. 주님 안에 뿌리를 내릴 때 오히려 건강한 거리와 따뜻한 여유가 생깁니다.",
+        "요한복음 15:5에서 예수님은 ‘나는 포도나무요 너희는 가지니’라고 하셨습니다. 가지는 혼자 힘으로 나무에 붙은 것이 아닙니다. 나무에 붙어 있는 것만으로 이미 열매의 자리에 있습니다. 오늘의 질문은 ‘누가 나를 챙겨 주나?’가 아니라 ‘나는 누구와 이어져 있나?’입니다. 그 질문 하나면, 혼자 앉은 점심시간에도, 답이 없는 단톡방에도, 나는 이미 어딘가에 속한 사람입니다."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 세 명이 앉아 있는 점심시간",
+      "paragraphs": [
+        "수현이는 전학 온 지 세 달 된 고등학생입니다. 이날 점심, 친구 셋이 모여 앉은 자리에 끼어 보려고 말을 걸었지만 대답이 짧게 끝났습니다. 수현이는 괜히 크게 웃다가, 자기 자리로 돌아와 혼자 식판을 받았습니다.",
+        "그날 저녁 단톡방에는 다른 친구들이 찍은 사진이 올라왔습니다. ‘나만 없는 사진’이라는 생각에 손가락이 멈췄고, 수현이는 거꾸로 ‘내가 인사도 못 했나, 왜 나는 재미없지’ 하고 자기를 탓하기 시작했습니다.",
+        "그 주에 주일학교를 가서 들은 말씀이 로마서 6장 3절이었습니다. ‘그리스도 예수와 합하여 세례를 받은 우리는 그의 죽으심과 합하여 세례 받은 줄을 알지 못하느뇨.’ 선생님은 말했습니다. “네가 속할 자리를 만들어 내는 게 아니라, 이미 주님 안에 붙어 있어.” 수현이는 그 문장 앞에서 잠깐 멈췄습니다.",
+        "그날 밤 수현이는 일기를 엽니다. ‘나는 오늘 아무 무리에도 끼지 못했다. 그런데 나는 이미 그리스도 예수와 하나로 이어져 있다고 하셨다.’ 그 한 줄을 쓰고 나니, 이상하게도 내일 누구에게 먼저 인사할지는 그렇게 큰 문제가 아니었습니다.",
+        "우리는 ‘소속감’을 사람들에게서 받아야 하는 것으로 배웁니다. 그래서 친구 무리의 눈치에 하루가 흔들립니다. 오늘의 말씀은 그 흔들리는 지도 한가운데에 조용히 서서 이렇게 말합니다. “너는 이미 그리스도 예수와 합하여 이어져 있어.” 그러니 너는 이제, 무리에 끼려고 애쓰기 전에, 주님 안에 있는 자기 자리부터 기억하면 됩니다."
+      ],
+      "echo": "“나는 이미 그리스도 예수와 합하여 이어져 있어요.” — 로마서 6:3을 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 억지로 무리에 맞추느라 힘들었던 순간을 하나 적어 보세요. (점심시간, 단톡방, 조별 과제, 새 학기 등)",
+        "② 그때 속으로 들었던 말을 적어 보세요. (예: ‘나는 안 어울려’, ‘괜히 말했나’, ‘내가 이상한가 봐’)",
+        "③ 그 말 옆에 이렇게 다시 써 보세요. ‘무릇 그리스도 예수와 합하여 세례를 받은 우리는…’ 나는 이미 주님과 이어져 있어요.",
+        "④ 이번 주에 내가 억지로 맞추던 장면 하나를 떠올려 보고, 그 자리에서 하고 싶은 한 마디를(‘같이 앉아도 돼?’, ‘나 오늘 좀 피곤해서 조용히 있을게’) 적어 보세요."
+      ],
+      "mission": "이번 주에 하루, 억지로 웃으며 맞추려는 순간이 오면 조용히 심호흡을 한 번 하고 속으로 이렇게 말해 보세요. “나는 이미 그리스도 예수와 하나로 이어져 있어.” 그리고 누구에게도 맞추려 하지 않고도, 내가 있는 자리에서 한 사람에게 먼저 인사해 보세요. 억지로 무리에 들어가는 것과 주님 안에서 한 사람을 사랑하는 것은 다릅니다. 이 말을 일주일 동안 세 번만 해도, 점심시간이 조금 달라집니다."
+    },
+    "prayer": "주님, 오늘도 친구들 사이에서 내 자리가 어디인지 몰라 마음을 졸였습니다. 괜히 웃고, 괜히 말하고, 집에 와서는 ‘내가 이상한가’ 하고 나를 탓했습니다. 오늘 말씀은 그리스도 예수와 합하여 세례를 받은 우리가 그의 죽으심과 합하여 세례 받았음을 알지 못하느냐고 묻습니다. 내가 무리에 끼려고 만들어 낸 자리가 아니라, 주님이 나를 당신께 붙여 주신 자리로 돌아오게 하소서. 내 편이 없는 것 같은 날에도, 주님이 나를 하나로 묶어 두셨음을 붙들게 하시고, 억지로 맞추지 않고도 한 사람을 진심으로 사랑할 수 있는 마음을 주소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "‘너 요즘 친구들 사이에서 어떤 것 같아?’ 같은 총평은 반 전체가 조용해지게 만듭니다. 교사가 먼저 ‘나도 고등학교 때 혼자 앉은 점심시간이 제일 무서웠어’라고 말해 주면 문이 열립니다.",
+      "‘다 같이 어울려야 좋은 공동체’라는 말로 흘러가지 않게 하세요. 외향적인 학생을 이상형으로 삼게 되면, 조용한 학생이 ‘나는 하나님 앞에서도 잘못됐다’고 느낍니다. ‘조용히 있어도 이미 속한 사람’이라고 분명히 말해 주세요.",
+      "‘단톡방’ 이야기가 나오면 단톡방을 없애는 해결책이 아니라, 단톡방 바깥의 내 하루가 ‘내 소속의 전부가 아니다’라는 정도로 붙잡아 주세요. 휴대폰 사용을 다그치지 마세요.",
+      "‘그의 죽으심과 합하여’가 무섭게 들리지 않게 ‘내가 지고 있던 죄와 자책을 주님이 먼저 가져가신 것’이라고 번역해 주세요.",
+      "이 말씀으로 ‘너는 교회에 붙어 있어야 해’라고 말하면 학생들은 압박을 느낍니다. 반대로 ‘주님이 너를 붙여 두셨으니, 건강한 거리를 두는 것도 괜찮다’고 말해 주세요.",
+      "활동에서 학생이 꺼낸 ‘왕따’나 ‘나만 빼고’ 이야기는 교실 앞에서 공유하지 마세요. 점심시간이 특히 힘들다고 말하는 학생에게는 따로 ‘이번 주에 내가 한 번 같이 앉아 보자고 해 볼게’라고 말해 주세요.",
+      "아래 ‘가정용 1장 요약’을 인쇄해 가정에 보내 주세요. 부모님께는 ‘오늘은 아이의 친구 관계를 점검하는 공과가 아니라, 아이가 누구와 이어져 있는지 함께 기억하는 공과’라고 설명해 주시면 좋습니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:3을 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “그리스도 예수와 합하여 세례를 받은 우리는”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “요즘 학교에서 내 편 같은 사람이 누구야? 반대로 나 혼자 같은 순간은?” 자녀가 말하면 해결책을 주려 하지 말고 “그래서 네가 그랬구나”라고만 받아 줍니다.",
+        "③ 함께 확인하기 (1분) — 부모가 먼저 “엄마도/아빠도 학생 때 혼자 있는 점심시간이 제일 어렵더라. 그런데 나는 그때도 이미 주님과 이어져 있었어”라고 자녀의 말을 대신 판단하지 않고 자신의 이야기로 나눕니다. 자녀에게는 “너는 이미 주님과 이어져 있다”를 자기 말로 한 번 말해 보게 합니다.",
+        "④ 이번 주 약속 (30초) — 이번 주에 하루, 온 가족이 식탁에서 각자 “나를 기억해 주는 한 사람”을 한 명씩 말해 봅니다. 그리고 그 사람과 같은 건너편에 계신 주님도 함께 있습니다. 일주일 뒤에 결과대신 ‘이번 주에 조금 덜 외로웠어?’라고만 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 아이 친구 관계를 캐거나 친구를 평가하는 시간이 아닙니다. 부모가 먼저 “나도 나이 먹어서도 무리에 끼려고 애쓸 때가 있어”라고 말해 주면 아이가 방어하지 않습니다. 아이가 ‘나만 빼고’ 이야기를 꺼내도 ‘그 친구들은 왜 그래?’하고 편을 들기보다 “그래서 많이 속상했겠다”라고 마음을 먼저 받아 주세요. 그리고 아이가 이미 그리스도 안에 속한 사람이라는 사실을 반복해서 말해 주셔도 좋습니다."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」에 이어, 2026년 12월 20일 주보 「침례로 그리스도에게 합한 자들」이 짚는 흐름을 중고등부 눈높이로 풀었습니다. ‘그리스도 예수와 합하여 세례를 받은 우리는 그의 죽으심과 합하여 세례 받은 줄을 알지 못하느뇨’(로마서 6:3)라는 한 문장을, 청소년이 매일 만나는 단톡방 눈치·친구 무리 속 소외감·자책 속에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "Even when it feels like nobody is on your side — you are already joined to Christ Jesus",
+    "subtitle": "Group-chat nerves, the ache of being left out, blaming yourself — holding on to what baptism into Christ means (Romans 6:3)",
+    "audience": "Youth 14–19 · 35 minutes",
+    "verse": "Or don’t you know that all of us who were baptised into Christ Jesus were baptised into his death?",
+    "verseRef": "Romans 6:3 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening · the moment it felt like nobody was on your side",
+      "questions": [
+        "Have you ever stood at break while a group of friends laughed together, and you could not work out where to stand?",
+        "Has a group chat ever moved so fast that you typed a line, deleted it, and left it at that?",
+        "When it felt like ‘everyone except me’ had got close, what did you say to yourself? (Hurt, anger, ‘maybe there is something wrong with me.’)",
+        "Did you go home that day and blame yourself for something you could not name?"
+      ],
+      "activity": "Fold a sheet of paper in half. On the left, write one line about a time you tried hard to fit in with a group. On the right, write the sentence you heard inside your head at that moment (for example, ‘I don’t belong here’, ‘I shouldn’t have said anything’). When you are done, turn the paper over and open today’s passage. This activity is not about blaming yourself. It is about noticing what you were carrying on your own."
+    },
+    "word": {
+      "heading": "Today’s passage",
+      "explain": [
+        "Romans 6 has just asked, ‘We who died to sin, how could we live in it any longer?’ (6:2), and in verse 3 Paul goes back to what baptism means. ‘Or don’t you know that all of us who were baptised into Christ Jesus were baptised into his death?’ He explains baptism with one phrase: baptised into. To go under the water is to go under into his death, joined to Christ himself.",
+        "‘Baptised into’ is a quiet word about belonging. It is not about who you sit with or which group you are part of. It says you are already joined to Christ Jesus. Baptism is not the relationship you built; it is the sign God gave that he has joined you to him.",
+        "We spend every day reading the room: whether the chat is about to go awkward, whether the others have got closer without me, where to sit at lunch. Today’s passage gets us to look at a different question first — not ‘where did I fit in?’ but ‘who am I joined to?’",
+        "The heavy-sounding phrase ‘into his death’ is where the comfort hides. It means the guilt, the self-blame, the hurt from broken friendships that you were carrying alone — Christ took them first, and finished them. So you no longer have to prove you are a nice person by forcing yourself into a group.",
+        "This is also different from the pressure to be ‘a good Christian who gets on with everyone’. Where the Lord has placed you, you are already someone who belongs — without putting on a laugh. When you are rooted in him, you find a healthy distance and a warmer ease with other people.",
+        "In John 15:5 Jesus says, ‘I am the vine; you are the branches.’ The branch does not cling to the tree by its own strength. Just by being joined to the vine, it is already in the place where fruit grows. Today’s question is not ‘who will look out for me?’ but ‘who am I joined to?’ With that one question, a lunch sat alone or a group chat with no reply stops being proof that you belong nowhere."
+      ]
+    },
+    "story": {
+      "heading": "The heart of it · three people at the lunch table",
+      "paragraphs": [
+        "Suhyeon moved school three months ago. At lunch that day she tried to join three friends at their table, but their answers were short. She laughed too loudly, then went back to her own seat and ate alone.",
+        "That evening photos appeared in the group chat of the friends who were not there with her. The thought ‘I am the only one not in the photo’ stopped her thumb. Then she started going the other way: ‘Did I say hello wrong? Why am I so boring?’ — blaming herself.",
+        "That Sunday at church the passage was Romans 6:3. ‘Or don’t you know that all of us who were baptised into Christ Jesus were baptised into his death?’ Her teacher said, ‘You don’t make your own place to belong. You are already joined to the Lord.’ Suhyeon stopped at that sentence for a moment.",
+        "That night she opened her diary. ‘I did not get in with any group today. But he said I am already joined to Christ Jesus.’ After she wrote that one line, saying hello to somebody first tomorrow somehow mattered far less.",
+        "We are taught to get our sense of belonging from other people. That is why a group’s mood can sway a whole day. Today’s passage stands quietly in the middle of that and says, ‘You are already joined to Christ Jesus.’ So before you work hard to fit in, you can remember the place you already have in him."
+      ],
+      "echo": "“I am already joined to Christ Jesus.” — Romans 6:3 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Write one moment when you were worn out trying to fit in with a group. (Lunchtime, a group chat, a group project, starting a new term.)",
+        "2. Write what you heard inside your head at that moment. (For example, ‘I don’t belong here’, ‘I shouldn’t have said anything’, ‘maybe there is something wrong with me.’)",
+        "3. Beside it, write this again: ‘All of us who were baptised into Christ Jesus were baptised into his death…’ I am already joined to the Lord.",
+        "4. Think of one moment this week when you were forcing yourself to fit in, and write one line you would like to say in that moment. (‘Can I sit with you?’, ‘I’m tired today, I’ll just be quiet for a bit.’)"
+      ],
+      "mission": "On one day this week, when you catch yourself laughing just to fit in, take one quiet breath and say inside: ‘I am already joined to Christ Jesus.’ Then, without trying to fit in with anyone, say hello to one person from where you are. Forcing your way into a group is not the same as loving one person from the Lord’s side. Say that sentence three times this week and lunchtime will feel a little different."
+    },
+    "prayer": "Lord, today I worried about where I stand among my friends. I laughed when I did not feel like it, said things I did not mean, and came home blaming myself. Today’s passage asks whether we do not know that all of us who were baptised into Christ Jesus were baptised into his death. Bring me back not to the place I tried to make for myself among friends, but to the place you have joined me to. On days when it feels like nobody is on my side, hold me to the fact that you have joined me to yourself. Give me a heart that can love one person honestly without forcing myself to fit in. In Jesus’ name, amen.",
+    "tips": [
+      "‘How are things with your friends?’ lands as a whole-class inspection and the room goes quiet. Go first: ‘When I was at school, an empty lunch table was the scariest thing in the building.’ The room opens up.",
+      "Do not let it drift into ‘a good community hangs out together’. If the extrovert becomes the ideal, the quiet student hears ‘I am wrong even before God’. Say plainly: ‘You belong even when you are quiet.’",
+      "When group chats come up, do not go after phone use. Hold on to this: what happens outside the chat is not the whole of your life, and the chat is not the whole of your belonging.",
+      "If ‘baptised into his death’ sounds frightening, translate it as ‘the guilt and self-blame you were carrying — the Lord took them first’.",
+      "Do not use this passage to say ‘you must stay attached to church’ — that lands as pressure. Say instead, ‘the Lord has joined you to himself, so it is also all right to keep healthy distance from people who hurt you.’",
+      "Do not read out in class what a student wrote about being left out or bullied. For a student who says lunchtime is the hardest part of the week, say privately: ‘Shall I try sitting with you once this week?’",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents: ‘Today’s lesson is not a check on your child’s friendships; it is about remembering who they are joined to.’"
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:3 aloud. If it is hard, the parent reads and the young person repeats ‘all of us who were baptised into Christ Jesus’.",
+        "2) One question (1 minute) — parent: ‘Who feels like someone on your side at school these days? And when do you feel like you are the only one?’ When they answer, do not rush to fix it; just say, ‘So that is how it was for you.’",
+        "3) Notice together (1 minute) — the parent goes first: ‘At school an empty lunch table was the hardest part. And still, I was already joined to the Lord.’ Do not judge what your child has said; share your own story instead. Then let them say in their own words: ‘I am already joined to the Lord.’",
+        "4) This week’s promise (30 seconds) — one evening at the table, each person names one person who remembers them. And the Lord sits on the other side of the table too. A week later, do not ask for a result; ask only, ‘Did this week feel a little less lonely?’"
+      ],
+      "note": "For parents — this is not a time to investigate your child’s friendships or judge their friends. If you say first ‘even as an adult I still try to fit in sometimes’, they will not need to defend themselves. If they bring up being left out, do not take sides with ‘why are they like that?’; receive the feeling first — ‘that must have hurt a lot.’ And you can say again and again that they are already someone who belongs in Christ."
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:3 for the youth class. It reads the single sentence ‘all of us who were baptised into Christ Jesus were baptised into his death’ again where teenagers meet it every day: the nerves of the group chat, the ache of being left out, and blaming themselves. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
+  }
 }
 ];
