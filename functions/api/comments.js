@@ -76,7 +76,11 @@ const SEED_POOL = [
   { id: "cmt-seed-30", nickname: "다은",
     text: "로마서 6:3을 읽었어요. 점심때 어디에 끼어야 할지 고민하던 마음이 조금 가벼워졌습니다." },
   { id: "cmt-seed-31", nickname: "Sophie",
-    text: "Romans 6:3 this morning. Felt like nobody was on my side, and was reminded I am already joined to Christ Jesus." }
+    text: "Romans 6:3 this morning. Felt like nobody was on my side, and was reminded I am already joined to Christ Jesus." },
+  { id: "cmt-seed-32", nickname: "서윤",
+    text: "로마서 6:5를 읽었어요. 연말이라 자꾸 못 한 것만 세게 되는데, 부활에 연합한 자라고 하니 마음이 조금 놓입니다." },
+  { id: "cmt-seed-33", nickname: "Daniel",
+    text: "Romans 6:5 tonight. I was ready to call this year a write-off, and read that I am already part of his resurrection." }
 ];
 
 // The board covers the night: yesterday evening round to this morning, so a

@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "risen-with-christ",
+    "file": "/assets/wallpapers/risen-with-christ.jpg",
+    "thumb": "/assets/wallpapers/thumbs/risen-with-christ.jpg",
+    "ref": "Romans 6:5",
+    "refKo": "로마서 6:5",
+    "verse": "For if we have become united with him in the likeness of his death, we will also be part of his resurrection;",
+    "verseKo": "만일 우리가 그의 죽으심을 본받아 연합한 자가 되었으면 또한 그의 부활을 본받아 연합한 자가 되리라",
+    "versePage": "/verse/romans-6-5",
+    "title": "Rising again where you thought it had ended",
+    "titleKo": "끝난 줄 알았던 자리에서, 부활로 다시 일어나요",
+    "mood": "anxious",
+    "added": "2026-12-20"
+  },
+  {
     "id": "united-with-christ",
     "file": "/assets/wallpapers/united-with-christ.jpg",
     "thumb": "/assets/wallpapers/thumbs/united-with-christ.jpg",

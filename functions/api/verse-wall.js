@@ -262,6 +262,14 @@ const SEED_POOLS = {
     { name: "Thomas", lang: "en",
       en: "New city, new church, still nobody to sit with at lunch. Romans 6:3 quietly says I was baptised into Christ Jesus — that is a place to stand.",
       ko: "새 도시, 새 교회, 점심때 같이 앉을 사람은 아직 없습니다. 로마서 6:3이 조용히 ‘너는 그리스도 예수와 합하여 세례 받았다’고 말해 줍니다. 설 자리가 생겼습니다." }
+  ],
+  "romans-6-5": [
+    { name: "지수", lang: "ko",
+      ko: "연말에 지쳐서 일기장도 한참 비었어요. 오늘은 ‘나는 부활에 연합한 사람’이라고 한 줄 적고 잤습니다.",
+      en: "I have been too tired to write much in my diary this December. Tonight I wrote one line and went to bed: ‘I am joined to his resurrection.’" },
+    { name: "Megan", lang: "en",
+      en: "Term is over, my room is a mess, and so do I feel. Romans 6:5 says we will also be part of his resurrection — I will try again tomorrow.",
+      ko: "학기가 끝나고 방도 마음도 어질러져 있습니다. 로마서 6:5는 우리가 그의 부활에 연합한 자가 되리라고 합니다. 내일은 다시 해 보겠습니다." }
   ]
 };
 

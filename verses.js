@@ -825,6 +825,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:5",
+    "refKo": "로마서 6:5",
+    "text": "For if we have become united with him in the likeness of his death, we will also be part of his resurrection;",
+    "textKo": "만일 우리가 그의 죽으심을 본받아 연합한 자가 되었으면 또한 그의 부활을 본받아 연합한 자가 되리라",
+    "reflection": "When the year has worn you out, you do not have to haul yourself upright by willpower. Joined to his death, you are joined to his resurrection too.",
+    "reflectionKo": "연말에 지쳐 다시 일어설 힘조차 없을 때, 내 의지로 일어서려 애쓰지 않아도 괜찮아요. 그의 죽으심에 연합한 우리는 그의 부활에도 연합했습니다.",
+    "prayer": "Lord, when I am too tired to start again, remind me that I am united with your death and with your resurrection. Amen.",
+    "prayerKo": "주님, 연말에 지쳐 다시 시작할 힘조차 없을 때 저는 주님의 죽으심과 부활에 연합한 자임을 기억하게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Philippians 4:13",
     "refKo": "빌립보서 4:13",
     "text": "I can do all things through Christ who strengthens me.",

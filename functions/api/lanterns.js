@@ -197,7 +197,13 @@ const SEED_POOL = [
     textEn: "Read Romans 6:3 on the bus tonight. Nobody around me knows my name, but I am joined to Christ Jesus." },
   { id: "seed-44", name: "태윤", city: "Busan", cityKo: "부산", amens: 9,
     text: "모임에서 혼자 겉도는 기분이었는데, 로마서 6:3은 이미 그리스도 예수와 합하여 세례 받은 우리라고 합니다. 그 말씀 붙들고 하루를 마칩니다.",
-    textEn: "I felt on the edge of the group tonight. Romans 6:3 says we were baptised into Christ Jesus — I will end the day holding on to that." }
+    textEn: "I felt on the edge of the group tonight. Romans 6:3 says we were baptised into Christ Jesus — I will end the day holding on to that." },
+  { id: "seed-45", name: "하람", city: "Manchester", cityKo: "맨체스터", amens: 12,
+    text: "연말이라 한 해가 허무하게 느껴지는 밤입니다. 그래도 로마서 6:5는 부활에 연합한 자가 되리라고 합니다. 그 말씀 붙들고 다시 일어나겠습니다.",
+    textEn: "A year-end night when the whole year feels empty. Still, Romans 6:5 says we will be part of his resurrection. I will get up again holding on to that." },
+  { id: "seed-46", name: "Ella", city: "Bristol", cityKo: "브리스틀", amens: 10,
+    text: "겨울 지친 마음으로 로마서 6:5를 읽었습니다. 땅속 뿌리처럼, 제 안에도 부활의 생명이 살아 있음을 믿습니다.",
+    textEn: "Read Romans 6:5 with a tired winter heart. I believe that, like a root under the soil, resurrection life is alive in me too." }
 ];
 
 async function readLanterns(db) {

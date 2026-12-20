@@ -115,7 +115,13 @@ const SEED_POOL = [
     textEn: "I still do not have a friend I click with in my new class. Remind me, as Romans 6:3 says, that I am already joined to Christ Jesus." },
   { id: "prayer-seed-30", nickname: "Ben", prayers: 7,
     text: "Lunch alone again today. Romans 6:3 says we were baptised into Christ Jesus — help me believe that on the days I feel invisible.",
-    textKo: "오늘도 혼자 점심을 먹었습니다. 로마서 6:3은 우리가 그리스도 예수 안에 세례 받은 사람이라는데, 내가 투명하게 느껴지는 날에도 그 말을 믿게 해 주세요." }
+    textKo: "오늘도 혼자 점심을 먹었습니다. 로마서 6:3은 우리가 그리스도 예수 안에 세례 받은 사람이라는데, 내가 투명하게 느껴지는 날에도 그 말을 믿게 해 주세요." },
+  { id: "prayer-seed-31", nickname: "지원", prayers: 5,
+    text: "12월이 되면 한 해를 자꾸 계산하게 됩니다. 못 한 것만 세지 말고, 로마서 6:5처럼 부활에 연합한 자로 다시 일어서게 해 주세요.",
+    textEn: "December makes me keep adding up the year. Help me stop counting only what I failed at, and rise again as one united with the resurrection, as Romans 6:5 says." },
+  { id: "prayer-seed-32", nickname: "Owen", prayers: 6,
+    text: "I am worn out at the end of term and want to give up on everything. Romans 6:5 — united with his death, also part of his resurrection. Help me get up again.",
+    textKo: "학기 끝이라 지쳐서 모든 걸 포기하고 싶습니다. 로마서 6:5처럼 그의 죽으심에 연합했으면 부활에도 연합했으니, 다시 일어나게 해 주세요." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request

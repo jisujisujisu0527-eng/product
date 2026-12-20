@@ -2508,5 +2508,163 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:3 for the youth class. It reads the single sentence ‘all of us who were baptised into Christ Jesus were baptised into his death’ again where teenagers meet it every day: the nerves of the group chat, the ache of being left out, and blaming themselves. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
+},
+{
+  "id": "seed-romans-6-5",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🌿",
+  "minutes": 35,
+  "passage": "Romans 6:5",
+  "passageKo": "로마서 6:5",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13) · 주보 「침례로 그리스도에게 합한 자들」(2026-12-20)",
+  "ko": {
+    "title": "끝난 줄 알았던 자리에서 — 나는 부활에 연합한 사람이에요",
+    "subtitle": "연말 번아웃·무기력·‘나 끝났다’ 싶은 밤에, 내 의지가 아니라 그의 죽으심과 부활에 연합한 사실을 붙들다 (로마서 6:5)",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "만일 우리가 그의 죽으심을 본받아 연합한 자가 되었으면 또한 그의 부활을 본받아 연합한 자가 되리라",
+    "verseRef": "로마서 6:5 (개역한글)",
+    "intro": {
+      "heading": "도입 · ‘나 이제 끝났다’ 싶은 밤",
+      "questions": [
+        "이번 학년도 거의 끝나 가는데, ‘올해 나 뭐 한 거지’ 싶은 밤이 있나요?",
+        "시험이나 성적, 진로 이야기가 나올 때면 가슴이 조용히 조여 오나요?",
+        "SNS에서 다른 친구들의 한 해를 보다가 ‘나는 왜 이 모양이지’ 하고 나를 내려놓은 적 있나요?",
+        "아무것도 하기 싫고 침대에서 일어나기조차 힘들었던 날이 이번 달에 있었나요? 그때 머릿속에 들었던 말은 무엇이었나요?"
+      ],
+      "activity": "종이 한 장을 세로로 반 접습니다. 위 칸에는 ‘올해 나를 가장 지치게 한 것’(시험, 성적, 진로, 친구 관계, SNS 비교 등)을 한 줄로 적고, 아래 칸에는 그때 들었던 ‘나에 대한 말’(예: ‘나는 끝났어’, ‘나는 안 돼’, ‘다른 애들은 다 잘하는데’)을 적습니다. 다 적으면 종이를 뒤집어 놓고 오늘 말씀을 엽니다. 이 활동은 나를 탓하려는 게 아니라, 내가 혼자 들고 있던 말을 하나님 앞에 가져오려는 것입니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "로마서 6장은 세례의 의미를 이어서 풀어 갑니다. 3절에서 ‘그리스도 예수와 합하여 세례를 받은 우리는 그의 죽으심과 합하여 세례 받은 줄을 알지 못하느뇨’라고 묻고, 4절에서 ‘새 생명 가운데서 행하게 하려 함이니라’고 말한 뒤, 오늘의 5절에서 이렇게 마무리합니다. ‘만일 우리가 그의 죽으심을 본받아 연합한 자가 되었으면 또한 그의 부활을 본받아 연합한 자가 되리라.’",
+        "여기서 핵심은 ‘연합한 자’입니다. 이 단어는 원어로 ‘함께 심겨진’, ‘함께 자라난’이라는 뜻을 품고 있습니다. 접착제로 억지로 붙인 관계가 아니라, 같은 뿌리에서 생명을 나누어 받으며 함께 자라는 하나됨입니다. 그래서 이 연합은 내 기분이나 이번 주 성적에 따라 흔들리지 않습니다.",
+        "그의 죽으심을 본받아 연합했으면 그의 부활을 본받아 연합했다는 것은, 이미 그리스도 안에서 시작된 일입니다. 지금 나는 부활의 생명 안에 있습니다. 완성은 나중에 오겠지만, 뿌리는 이미 살아 있습니다.",
+        "연말이면 우리는 한 해를 성적표처럼 계산합니다. ‘이만큼 했으니 됐다’, 또는 ‘이만큼밖에 못 했으니 나는 끝났다.’ 그런데 오늘 말씀은 내 성적표가 아니라 그리스도와의 연합을 먼저 보게 합니다. 겨울 정원이 겉으로는 조용해 보여도 땅속에서 봄을 준비하듯, 지금 멈춘 것처럼 보이는 내 시간 속에서도 부활의 생명은 조용히 일하고 있습니다.",
+        "그러니 ‘내 의지로 다시 버텨 보자’와 ‘그의 부활에 연합한 자라는 사실을 붙든다’는 하루의 방향이 다릅니다. 의지만으로 버티려 하면 조금만 지쳐도 ‘나는 안 돼’라는 말이 다시 올라옵니다. 그러나 뿌리 되신 주님께 기대면, 무기력한 날조차 ‘나는 이미 부활에 이어져 있다’는 자리에서 숨을 고를 수 있습니다.",
+        "오늘의 질문은 ‘내가 올해 뭘 이뤘나?’가 아니라 ‘나는 누구와 함께 심겨졌나?’입니다. 끝난 줄 알았던 자리가 다시 시작되는 이유는, 내가 다시 일어서는 것이 아니라 그리스도의 부활이 내 안에 이미 시작되어 있기 때문입니다."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 12월의 성적표와 작은 새싹",
+      "paragraphs": [
+        "고등학교 2학년 지민이는 12월 기말고사 성적표를 들고 집에 왔습니다. 기대했던 것보다 두 과목이 내려갔고, 담임 선생님은 진로 상담 시간에 ‘이번 학기만큼은 좀 더 해야겠다’고 말했습니다.",
+        "그날 밤 지민이는 SNS를 열었습니다. 친구들은 하나같이 상장, 합격 소식, 반짝이는 12월을 올리고 있었습니다. 지민이는 핸드폰을 내려놓고 천장을 보며 생각했습니다. ‘나는 올해 뭐 한 게 없네. 이제 끝난 건가.’",
+        "다음 날 주일학교에서 선생님은 로마서 6장 5절을 읽어 주었습니다. ‘만일 우리가 그의 죽으심을 본받아 연합한 자가 되었으면 또한 그의 부활을 본받아 연합한 자가 되리라.’ 그리고 창가에 있던 작은 화분을 가리켰습니다. 겨울이라 잎은 적었지만, 흙 속에는 뿌리가 살아 있었다는 것입니다.",
+        "선생님은 말했습니다. “네 성적표는 너의 뿌리가 아니야. 네가 예수님과 함께 심겨졌다는 사실이 네 뿌리야. 겨울에는 겉으로 자라지 않는 것처럼 보여도, 뿌리가 살아 있으면 봄에 다시 자란단다.”",
+        "그날 밤 지민이는 일기장에 이렇게 적었습니다. ‘올해 내가 이룬 것보다, 나를 부활에 이어 두신 주님이 더 크시다. 나는 끝난 사람이 아니다. 뿌리가 살아 있다.’ 그리고 다음 날 아침, 하루치만큼 다시 책상에 앉았습니다."
+      ],
+      "echo": "“끝난 줄 알았던 자리에서도, 나는 부활에 연합한 사람이에요.” — 로마서 6:5를 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 연말에 지쳐서 멈추고 싶었던 일을 하나 적어 보세요. (공부, 운동, 친구 관계, 일기, 기도 등)",
+        "② 그때 머릿속에 들었던 ‘나에 대한 말’을 적어 보세요. (예: ‘나는 끝났어’, ‘나는 안 돼’, ‘다른 애들은 다 잘하는데’)",
+        "③ 그 말 옆에 이렇게 다시 써 보세요. ‘만일 우리가 그의 죽으심을 본받아 연합한 자가 되었으면…’ 나는 부활에 연합한 사람이에요.",
+        "④ 이번 주에 다시 일어설 수 있는 아주 작은 한 걸음을 적어 보세요. (예: 오늘 10분 먼저 책상에 앉기, 식탁에서 혼자만의 시간 없이 밥 먹기, 수학 오답 노트 한 장 보기)"
+      ],
+      "mission": "이번 주에 하루, ‘나는 끝났어’라는 생각이 올라올 때 조용히 심호흡을 한 번 하고 이렇게 말해 보세요. “나는 부활에 연합한 사람이야.” 그리고 아주 작은 한 걸음을 하나만 정해 해 보세요. 의지력을 크게 불태우려 하지 말고, 뿌리가 살아 있음을 믿으며 한 걸음만 떼는 것입니다. 이 말을 일주일 동안 세 번만 해도, 12월의 마음이 조금 달라집니다."
+    },
+    "prayer": "주님, 한 해가 끝나 가는 자리에서 나는 자꾸만 못 이룬 것들만 세며 ‘나는 끝났다’고 말합니다. 친구들의 반짝이는 한 해를 보며 내가 어디쯤인지 불안해합니다. 그러나 오늘 말씀은 우리가 주님의 죽으심을 본받아 연합한 자가 되었으면 또한 주님의 부활을 본받아 연합한 자가 되었다고 말합니다. 내 의지가 바닥난 날에도, 뿌리 되신 주님이 살아 계심을 믿게 하소서. 끝난 줄 알았던 자리에서 다시 일어설 수 있는 것은 주님의 부활이 내 안에 이미 시작되었기 때문임을 기억하게 하시고, 오늘은 큰 계획 없이 아주 작은 한 걸음만 떼게 도와주소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "‘올해 뭐 했어?’ 같은 질문은 교실을 얼어붙게 합니다. 교사가 먼저 ‘나도 12월만 되면 못 이룬 것만 세다가 마음이 가라앉곤 해’라고 말해 주면 학생들이 방어를 풉니다.",
+      "‘더 열심히 하면 돼’라는 말로 흘러가지 않게 하세요. 번아웃은 의지가 부족해서가 아니라 오래 버텼기 때문에 오는 것이라고 분명히 말해 주세요.",
+      "성적·진로 불안이 나오면 해결책(공부법, 진학 정보)을 주려 하지 말고 ‘그래서 많이 지쳤겠다’고 마음을 먼저 받아 주세요.",
+      "SNS 비교 이야기에서 휴대폰을 빼앗거나 사용을 다그치지 마세요. ‘다른 사람의 하이라이트와 내 일상의 뒷모습을 비교한 것’이라는 정도로만 짚어 주세요.",
+      "‘연합’이라는 단어는 ‘함께 심겨진, 같은 뿌리’라고 번역해 주세요. 화분에 심긴 새싹을 떠올리게 하면 이해가 쉽습니다.",
+      "‘끝났다’ 싶은 마음을 숨기고 웃고 있는 학생이 있을 수 있습니다. 활동지에 적은 내용을 앞에서 읽히지 말고, 꼭 필요한 학생에게는 따로 ‘오늘 많이 지쳐 보였어. 힘든 거 있으면 언제든 말해’라고 말해 주세요.",
+      "아래 ‘가정용 1장 요약’을 인쇄해 가정에 보내 주세요. 부모님께는 ‘오늘 공과는 성적을 점검하는 시간이 아니라, 아이가 실패나 무기력 속에서도 누구와 연결되어 있는지 함께 기억하는 공과’라고 설명해 주시면 좋습니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:5를 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “또한 그의 부활을 본받아 연합한 자가 되리라”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “요즘 가장 지치게 하는 게 뭐야? ‘나 끝났다’ 싶은 순간이 있었어?” 자녀가 말하면 조언을 하려 하지 말고 “그래서 네가 많이 지쳤겠다”라고만 받아 줍니다.",
+        "③ 함께 확인하기 (1분) — 부모가 먼저 “엄마도/아빠도 12월만 되면 못 한 것만 세다가 마음이 가라앉곤 해. 그런데 나는 그럴 때마다 내가 아니라 주님의 부활이 나를 살린다는 걸 기억해”라고 자신의 이야기로 나눕니다. 자녀에게는 “나는 부활에 연합한 사람이다”를 자기 말로 한 번 말해 보게 합니다.",
+        "④ 이번 주 약속 (30초) — 이번 주에 하루, 온 가족이 식탁에서 ‘올해 감사한 작은 것 한 가지’와 ‘내년에 아주 작게 해 볼 한 가지’를 한 명씩 말해 봅니다. 그리고 일주일 뒤에 결과 대신 ‘요 며칠 마음이 좀 가벼워졌어?’라고만 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 아이의 성적이나 계획을 점검하는 시간이 아닙니다. 부모가 먼저 “나도 한 해 끝에 가면 자꾸 못 한 것만 생각나”라고 말해 주면 아이가 자기 마음을 편하게 꺼냅니다. 아이가 ‘나 아무것도 못 했어’라고 말해도 ‘그게 무슨 소리야’ 하고 부정하거나 ‘내년엔 더 노력해’ 하고 훈계하기보다 “그래서 많이 속상했겠다” 하고 마음을 먼저 받아 주세요. 그리고 아이가 이미 그리스도와 부활에 연합한 사람이라는 사실을 반복해서 말해 주셔도 좋습니다."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」에 이어, 2026년 12월 20일 주보 「침례로 그리스도에게 합한 자들」이 짚는 흐름을 중고등부 눈높이로 풀었습니다. ‘만일 우리가 그의 죽으심을 본받아 연합한 자가 되었으면 또한 그의 부활을 본받아 연합한 자가 되리라’(로마서 6:5)라는 한 문장을, 연말 시험·성적·진로 불안과 번아웃·무기력, SNS 비교로 ‘나 끝났다’ 싶은 마음 속에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "Where you thought it had ended — you are united with his resurrection",
+    "subtitle": "Year-end burnout, apathy and the night ‘I am finished’ feels true — holding on not to willpower but to being united with his death and resurrection (Romans 6:5)",
+    "audience": "Youth 14–19 · 35 minutes",
+    "verse": "For if we have become united with him in the likeness of his death, we will also be part of his resurrection;",
+    "verseRef": "Romans 6:5 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening · the night it feels like ‘I am finished’",
+      "questions": [
+        "With the school year nearly over, have you had a night when you thought ‘what have I actually done this year?’",
+        "Does your chest tighten quietly when exams, marks or plans for the future come up?",
+        "Have you looked at everyone else’s year on social media and put yourself down — ‘why am I like this?’",
+        "Has there been a day this month when you did not want to do anything and could not even get out of bed? What sentence played in your head?"
+      ],
+      "activity": "Fold a sheet of paper in half the long way. In the top half, write one line about what tired you out most this year (exams, marks, future plans, friendships, comparing on social media). In the bottom half, write the sentence you heard about yourself at that moment (for example, ‘I am finished’, ‘I am no good’, ‘everyone else is doing fine’). When you are done, turn the paper over and open today’s passage. This activity is not about blaming yourself. It is about bringing the sentence you were carrying alone into God’s presence."
+    },
+    "word": {
+      "heading": "Today’s passage",
+      "explain": [
+        "Romans 6 goes on unpacking what baptism means. Verse 3 asks, ‘Or don’t you know that all of us who were baptised into Christ Jesus were baptised into his death?’, and verse 4 says we are raised so that we ‘might walk in newness of life’. Then verse 5 closes the thought: ‘For if we have become united with him in the likeness of his death, we will also be part of his resurrection.’",
+        "The key is the word ‘united’. It carries the sense of being planted together and growing together. It is not a bond glued on from the outside, but a living sharing of the same root. So this union does not move with your mood or this week’s marks.",
+        "If we have been united with him in his death, we are also united with him in his resurrection. That is something already begun in Christ. Right now you are in resurrection life. Its completion is still to come, but the root is already alive.",
+        "At the end of the year we tend to add ourselves up like a report card. ‘I did this much, so that is fine’ — or ‘I only did this much, so I am finished.’ Today’s passage looks first not at your report card but at your union with Christ. A winter garden looks quiet on the surface, yet under the soil it is preparing for spring. In the time that looks as if it has stopped, resurrection life is quietly at work.",
+        "So ‘I will pull myself together by willpower’ and ‘I will hold on to being united with his resurrection’ point a day in different directions. When you try to hold on by willpower alone, one small tired moment brings back ‘I am no good.’ But leaning on the Lord, who is your root, even a listless day becomes a place to breathe — from the ground ‘I am already joined to his resurrection.’",
+        "Today’s question is not ‘what did I achieve this year?’ but ‘who am I planted with?’ The reason a place you thought had ended starts again is not that you pick yourself up — it is that Christ’s resurrection has already begun in you."
+      ]
+    },
+    "story": {
+      "heading": "The heart of it · the December report and the little sprout",
+      "paragraphs": [
+        "Jimin, in Year 11, came home with his end-of-term report. Two subjects had dropped further than he expected, and at the careers chat his form tutor said, ‘You will need to push a bit harder next term.’",
+        "That night he opened social media. Every friend seemed to be posting a prize, an offer, a sparkling December. He put the phone down and looked at the ceiling. ‘What have I done this year? Is this it for me?’",
+        "The next Sunday at church his teacher read Romans 6:5. ‘For if we have become united with him in the likeness of his death, we will also be part of his resurrection.’ Then the teacher pointed to a little pot on the windowsill. It was winter, so there were few leaves — but under the soil the root was alive.",
+        "The teacher said, ‘Your report is not your root. Your root is that you have been planted with Jesus. A winter plant looks as if it is not growing, but if the root is alive, it grows again in spring.’",
+        "That night Jimin wrote in his diary: ‘The Lord who has joined me to his resurrection is bigger than what I achieved this year. I am not finished. The root is alive.’ And the next morning he sat down at his desk for just one day’s worth. Not all of it. One day’s worth."
+      ],
+      "echo": "“Even where it felt finished, I am joined to his resurrection.” — Romans 6:5 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Write one thing you feel too worn out to keep going with at the end of the year. (Study, sport, friendships, a diary, prayer.)",
+        "2. Write the sentence about yourself that played in your head at that moment. (For example, ‘I am finished’, ‘I am no good’, ‘everyone else is doing fine.’)",
+        "3. Beside it, write this again: ‘If we have become united with him in the likeness of his death…’ I am joined to his resurrection.",
+        "4. Write one very small next step that could help you get up again this week. (For example, sitting at your desk ten minutes earlier today, eating a meal without your phone, doing one page of corrections.)"
+      ],
+      "mission": "On one day this week, when the thought ‘I am finished’ comes up, take one quiet breath and say inside: ‘I am joined to his resurrection.’ Then choose just one small step and do it. Do not try to burn up your willpower — trust that the root is alive, and take one step. Say that sentence three times this week and December will feel a little different."
+    },
+    "prayer": "Lord, as the year draws to a close I keep counting what I did not do and saying ‘I am finished.’ When I see everyone else’s sparkling year I grow anxious about where I stand. But today’s passage says that if we have become united with him in the likeness of his death, we are also part of his resurrection. On the days my willpower has run out, let me believe that you, my root, are alive. Remind me that I can rise again from the place I thought had ended because your resurrection has already begun in me, and help me take just one very small step today, without grand plans. In Jesus’ name, amen.",
+    "tips": [
+      "‘What did you do this year?’ freezes a classroom. Go first: ‘December gets me counting what I failed at, and it weighs me down.’ Then they take their guard down.",
+      "Do not let it drift into ‘just work harder’. Say plainly that burnout does not come from a lack of willpower; it comes from having held on for a long time.",
+      "When exam or future anxiety comes up, do not rush to solutions (study tips, college information). Receive the feeling first: ‘So that has worn you out a lot.’",
+      "With social media comparison, do not confiscate phones or lecture about screen time. Naming it as ‘comparing someone else’s highlights with the backstage of your own day’ is enough.",
+      "Translate ‘united’ as ‘planted together, the same root’. The little sprout in a pot makes it easy to picture.",
+      "Some students may be smiling while hiding the feeling ‘I am finished.’ Do not read out what they wrote on the worksheet. For a student who needs it, say privately: ‘You looked very tired today. If something is hard, you can tell me anytime.’",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents: ‘Today’s lesson is not a check on marks; it is about remembering together who your child is joined to, even in failure or listlessness.’"
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:5 aloud. If it is hard, the parent reads and the young person repeats ‘we will also be part of his resurrection’.",
+        "2) One question (1 minute) — parent: ‘What is tiring you out most these days? Has there been a moment when you thought “I am finished”?’ When they answer, do not rush to advise; just say, ‘So you have been very worn out.’",
+        "3) Notice together (1 minute) — the parent goes first: ‘December gets me counting what I did not do and my heart sinks. But I remember that it is not me — the Lord’s resurrection is what keeps me alive.’ Do not judge what your child has said; share your own story instead. Then let them say in their own words: ‘I am joined to his resurrection.’",
+        "4) This week’s promise (30 seconds) — one evening at the table, each person names one small thing from this year they are thankful for, and one very small thing they will try next year. A week later, do not ask for a result; ask only, ‘Has your heart felt a little lighter these last few days?’"
+      ],
+      "note": "For parents — this is not a time to check your child’s marks or plans. If you say first ‘at the end of the year I keep thinking only of what I failed to do’, they will feel free to open up. If they say ‘I did nothing’, do not deny it with ‘don’t say that’ or lecture with ‘try harder next year’. Receive the feeling first — ‘that must have been very disappointing.’ And you can say again and again that they are already someone united with Christ and his resurrection."
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:5 for the youth class. It reads the single sentence ‘For if we have become united with him in the likeness of his death, we will also be part of his resurrection’ again in the middle of year-end exams and marks, anxiety about the future, burnout and apathy, and comparing yourself on social media until ‘I am finished’ feels true. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
+  }
 }
 ];
