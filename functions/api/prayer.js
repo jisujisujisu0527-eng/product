@@ -121,7 +121,13 @@ const SEED_POOL = [
     textEn: "December makes me keep adding up the year. Help me stop counting only what I failed at, and rise again as one united with the resurrection, as Romans 6:5 says." },
   { id: "prayer-seed-32", nickname: "Owen", prayers: 6,
     text: "I am worn out at the end of term and want to give up on everything. Romans 6:5 — united with his death, also part of his resurrection. Help me get up again.",
-    textKo: "학기 끝이라 지쳐서 모든 걸 포기하고 싶습니다. 로마서 6:5처럼 그의 죽으심에 연합했으면 부활에도 연합했으니, 다시 일어나게 해 주세요." }
+    textKo: "학기 끝이라 지쳐서 모든 걸 포기하고 싶습니다. 로마서 6:5처럼 그의 죽으심에 연합했으면 부활에도 연합했으니, 다시 일어나게 해 주세요." },
+  { id: "prayer-seed-33", nickname: "하린", prayers: 4,
+    text: "오늘도 같은 실수를 반복하고 자책했습니다. 로마서 6:6처럼 옛 사람이 십자가에 못 박혔으니 다시는 죄의 종이 아니게 해 주세요.",
+    textEn: "I repeated the same mistake today and blamed myself again. As Romans 6:6 says my old self was crucified, help me live no longer as a slave to sin." },
+  { id: "prayer-seed-34", nickname: "Grace", prayers: 5,
+    text: "I keep putting things off and then getting angry with myself. Romans 6:6 — help me receive the freedom you have already given and take one small step today.",
+    textKo: "자꾸 미루고 나서 스스로에게 화를 냅니다. 로마서 6:6처럼 이미 주신 자유를 받아 오늘 작은 한 걸음을 내딛게 해 주세요." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request

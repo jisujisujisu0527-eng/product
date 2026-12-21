@@ -434,6 +434,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:6",
+    "refKo": "로마서 6:6",
+    "text": "knowing this, that our old man was crucified with him, that the body of sin might be done away with, so that we would no longer be in bondage to sin.",
+    "textKo": "우리가 알거니와 우리 옛 사람이 예수와 함께 십자가에 못 박힌 것은 죄의 몸이 멸하여 다시는 우리가 죄에게 종노릇 하지 아니하려 함이니",
+    "reflection": "Self-blame ties you to an old master, but the cross has already ended his claim. Knowing that, you can walk out into freedom today.",
+    "reflectionKo": "자책은 나를 옛 주인에게 묶어 두지만, 십자가는 이미 그 권세를 끝냈어요. 그 사실을 아는 믿음으로 오늘 자유의 자리로 걸어 나옵니다.",
+    "prayer": "Lord, when old habits and self-blame pull at me today, remind me that my old self was crucified with Christ and I no longer have to serve sin. Amen.",
+    "prayerKo": "주님, 옛 습관과 자책이 오늘 저를 다시 끌어당길 때, 제 옛 사람이 예수님과 함께 십자가에 못 박혀 다시는 죄의 종이 아님을 기억하게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Psalm 103:12",
     "refKo": "시편 103:12",
     "text": "As far as the east is from the west, so far has he removed our transgressions from us.",

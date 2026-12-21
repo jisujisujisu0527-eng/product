@@ -2666,5 +2666,163 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:5 for the youth class. It reads the single sentence ‘For if we have become united with him in the likeness of his death, we will also be part of his resurrection’ again in the middle of year-end exams and marks, anxiety about the future, burnout and apathy, and comparing yourself on social media until ‘I am finished’ feels true. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
+},
+{
+  "id": "seed-romans-6-6",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🔓",
+  "minutes": 35,
+  "passage": "Romans 6:6",
+  "passageKo": "로마서 6:6",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13) · 주보 「침례로 그리스도에게 합한 자들」(2026-12-20)",
+  "ko": {
+    "title": "자꾸 옛날 나로 돌아갈 때 — 나는 더 이상 죄의 종이 아니에요",
+    "subtitle": "반복되는 실수 뒤의 자책, 단톡방·SNS 비교, 감정 기복, 미루는 습관 속에서 ‘옛 사람이 십자가에 못 박혔다’는 사실을 다시 붙들다 (로마서 6:6)",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "우리가 알거니와 우리 옛 사람이 예수와 함께 십자가에 못 박힌 것은 죄의 몸이 멸하여 다시는 우리가 죄에게 종노릇 하지 아니하려 함이니",
+    "verseRef": "로마서 6:6 (개역한글)",
+    "intro": {
+      "heading": "도입 · ‘또 옛날 나로 돌아갔네’ 싶은 밤",
+      "questions": [
+        "분명히 다시는 안 그러겠다고 했는데, 또 같은 실수를 한 적 있나요? 그때 가장 먼저 들었던 생각은 무엇인가요?",
+        "단톡방이나 SNS에서 친구들과 나를 비교하다가 마음이 가라앉은 적 있나요?",
+        "기분이 확 올라왔다가 갑자기 가라앉는 날이 있나요? 그럴 때 나는 주로 어떻게 반응하나요?",
+        "해야 할 일을 알면서도 자꾸 미루게 되는 습관이 있나요? 그 뒤에 ‘나는 역시 안 돼’라는 말이 따라오나요?"
+      ],
+      "activity": "종이 한 장을 반으로 접습니다. 왼쪽에는 ‘요즘 내가 또 반복한 실수나 습관’을 솔직하게 한 줄로 적고, 오른쪽에는 그때 나에게 던진 ‘자책의 말’(예: ‘나는 역시 안 돼’, ‘나는 원래 이런 사람이야’)을 적습니다. 그다음 종이를 뒤집어 놓고 오늘 말씀을 엽니다. 이 활동은 나를 혼내려는 것이 아니라, 내가 혼자 들고 있던 자책의 말을 십자가 앞에 내려놓으려는 것입니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "로마서 6장은 세례를 받은 사람이 그리스도와 함께 죽고 함께 사는 삶을 풀어 갑니다. 그 절정에 오늘의 6절이 있습니다. ‘우리가 알거니와 우리 옛 사람이 예수와 함께 십자가에 못 박힌 것은 죄의 몸이 멸하여 다시는 우리가 죄에게 종노릇 하지 아니하려 함이니.’",
+        "여기서 ‘옛 사람’은 예수님을 믿기 전의 내가 아니라, 죄의 지배 아래 있던 내 옛 자아입니다. 그 옛 사람은 예수님과 함께 십자가에 못 박혔습니다. 이 말은 내가 힘들 때마다 다시 십자가에 못 박혀야 하는 사람이 아니라, 이미 십자가에서 끝난 사람이라는 뜻입니다.",
+        "‘죄의 몸이 멸하여’의 ‘멸하여’는 원어로 ‘효력과 지배력을 잃어 무력해지다’라는 뜻을 품고 있습니다. 죄의 목소리가 아예 안 들리는 것은 아니지만, 이제는 그 목소리에 복종해야만 하는 주종 관계가 끝났다는 말입니다. 그래서 ‘다시는 우리가 죄에게 종노릇 하지 아니하려 함이니’라고 말합니다.",
+        "그러니 옛 습관이 다시 올라올 때, 그 순간은 ‘나는 끝났다’는 증거가 아닙니다. 오히려 ‘네가 이제는 종이 아니라는 것을 알라’고 다시 말해 주는 자리입니다. 예전 주인이 아직 문 앞에 서 있을지 몰라도, 더 이상 내 열쇠를 쥐고 있지 않다는 것입니다.",
+        "단톡방에서 나를 남과 비교하게 될 때, 기분이 롤러코스터처럼 오르내릴 때, 미루는 습관 뒤에 자책이 밀려올 때 우리는 ‘내가 아직 안 바뀌었나 봐’ 하고 좌절하기 쉽습니다. 그러나 오늘 말씀은 내가 바뀌었는지보다, 예수님이 이미 무엇을 끝내셨는지를 먼저 보게 합니다.",
+        "자책은 나를 옛 자리에 묶어 두지만, 십자가를 아는 믿음은 나를 조용히 자유의 자리로 걸어 나오게 합니다. 오늘의 질문은 ‘왜 나는 또 이 모양일까?’가 아니라 ‘나는 누구와 함께 십자가에 못 박혔는가?’입니다. 그 질문 앞에서 우리는 다시 일어설 수 있습니다."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 또 무너진 밤과 오래된 열쇠",
+      "paragraphs": [
+        "고등학교 1학년 수아는 밤 11시가 넘어서야 숙제를 마쳤습니다. 하루 종일 ‘조금만 쉬자’며 미뤄 둔 숙제였고, 결국 또 밤을 새우게 되었습니다. 수아는 책상을 보며 한숨을 쉬었습니다. ‘나는 왜 맨날 미루지. 역시 나는 안 될 애야.’",
+        "그날 단톡방에는 친구들이 시험 범위 정리 노트를 올리고 있었습니다. 어떤 친구는 ‘벌써 세 번째 정리 끝!’이라고 썼습니다. 수아는 휴대폰을 내려놓고 천장을 보았습니다. ‘다른 애들은 다 잘하는데, 나는 왜 이 모양이지.’ 자책이 꼬리에 꼬리를 물고 이어졌습니다.",
+        "주일학교에서 선생님은 로마서 6장 6절을 읽어 주었습니다. ‘우리가 알거니와 우리 옛 사람이 예수와 함께 십자가에 못 박힌 것은 죄의 몸이 멸하여 다시는 우리가 죄에게 종노릇 하지 아니하려 함이니.’ 그리고 책상 위에 있던 오래된 열쇠 한 개를 집어 들어 테이블에 조용히 내려놓았습니다.",
+        "선생님은 말했습니다. “이 열쇠는 예전에 나를 힘들게 하던 주인이 쥐고 있던 열쇠였어. 그런데 예수님이 십자가에서 그 주인의 손을 끝내 버리셨단다. 그래서 옛 습관이 문을 두드려도, 문을 열 열쇠는 이제 우리가 아니야. ‘나는 다시 옛날 나야’라고 말하는 대신 ‘나는 더 이상 죄의 종이 아니야’라고 말할 수 있는 거야.”",
+        "그날 밤 수아는 일기장에 이렇게 적었습니다. ‘오늘도 미뤘다. 그런데 나는 옛 주인의 종이 아니다. 내일은 5분 먼저 책상에 앉아 보자.’ 그리고 다음 날, 숙제를 미루지 않은 것은 아니었지만, 전날보다 30분 먼저 책상에 앉았습니다. 수아는 그 작은 달라짐이 십자가에서 이미 시작된 자유라는 것을 조금 알 것 같았습니다."
+      ],
+      "echo": "“자꾸 옛날 나로 돌아가도, 나는 더 이상 죄의 종이 아니에요.” — 로마서 6:6을 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 요즘 내가 또 반복한 실수나 습관을 하나 적어 보세요. (미루기, 휴대폰 오래 보기, 감정대로 말하기, 단톡방·SNS 비교 등)",
+        "② 그 뒤에 나에게 던졌던 ‘자책의 말’을 적어 보세요. (예: ‘나는 역시 안 돼’, ‘나는 원래 이런 사람이야’)",
+        "③ 그 말 옆에 이렇게 다시 써 보세요. ‘우리 옛 사람이 예수와 함께 십자가에 못 박혔다. 나는 더 이상 죄의 종이 아니에요.’",
+        "④ 예수님이 주신 새 자유로 오늘 해 볼 아주 작은 한 가지를 정해 보세요. (예: 숙제 5분 먼저 시작하기, 화가 날 때 한 박자 쉬기, 비교하게 되는 SNS 앱 잠깐 내려놓기)"
+      ],
+      "mission": "이번 주에 하루, ‘또 옛날 나로 돌아갔어’라는 생각이 밀려올 때 조용히 이렇게 말해 보세요. “나는 더 이상 죄의 종이 아니야.” 그리고 옛 습관을 내 힘으로 완전히 끊어 내려 하지 말고, 아주 작은 한 걸음만 정해 해 보세요. 한 번 넘어졌다고 다시 처음부터 시작하는 것이 아니라, 이미 십자가에서 끝난 자유 위에서 다시 걸어가는 것입니다."
+    },
+    "prayer": "주님, 분명히 안 그러겠다고 다짐했는데도 또 같은 실수를 하고 마는 저를 봅니다. 단톡방과 SNS에서 친구들과 나를 비교하다 마음이 가라앉고, 기분에 따라 하루가 오르내리며, 해야 할 일을 미루고 나서는 ‘나는 역시 안 돼’ 하고 자책합니다. 그러나 오늘 말씀은 우리 옛 사람이 예수님과 함께 십자가에 못 박혀 다시는 죄에게 종노릇 하지 아니하려 함이라고 말합니다. 넘어진 그 자리에서 저를 끌어올리려 하기보다, 이미 십자가에서 끝내 주신 옛 사람의 판결을 믿게 하소서. 오늘은 큰 결심 대신 아주 작은 한 걸음으로 주님이 주신 새 자유를 걸어 보게 도와주소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "‘또 실수했어?’라는 말은 십대에게 자신을 더 몰아세우게 합니다. 교사가 먼저 ‘나도 미루는 습관 때문에 늘 자책해’라고 말해 주면 학생들이 솔직하게 마음을 엽니다.",
+      "자책을 ‘회개’와 혼동하지 않게 해 주세요. 회개는 하나님을 향해 방향을 바꾸는 것이고, 자책은 나를 향해 소리 지르며 제자리에서 못 나오게 하는 것이라고 설명해 주세요.",
+      "반복되는 실수는 의지가 약해서만 생기는 것이 아닙니다. 습관과 환경의 힘도 크다는 것을 인정해 주고, 그래서 말씀은 내 의지가 아니라 십자가에서 이미 끝난 일을 먼저 붙들게 한다고 말해 주세요.",
+      "단톡방·SNS 비교 이야기가 나오면 휴대폰을 빼앗거나 사용 시간을 다그치지 마세요. ‘다른 사람의 하이라이트와 내 일상의 뒷모습을 비교한 것’이라는 정도로만 짚어 주세요.",
+      "감정 기복이 크다고 느끼는 학생이 있으면 ‘기분이 너를 정하는 게 아니야’라고 말해 주고, 한 박자 쉬고 숨을 고르는 연습을 함께 해 보세요.",
+      "‘옛 사람’을 ‘예전의 나쁜 나’가 아니라 ‘옛 주인 아래 있던 나’로 설명해 주세요. 오래된 열쇠를 내려놓은 그림을 떠올리게 하면 이해가 쉽습니다.",
+      "아래 ‘가정용 1장 요약’을 인쇄해 가정에 보내 주세요. 부모님께는 ‘오늘 공과는 아이의 실수를 점검하는 시간이 아니라, 반복되는 실수 뒤에도 아이가 이미 죄의 종이 아니라는 정체성을 함께 붙드는 공과’라고 설명해 주시면 좋습니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:6을 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “다시는 우리가 죄에게 종노릇 하지 아니하려 함이니”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “요즘 자꾸 반복하게 되는 건 뭐야? 그 뒤에 ‘나는 왜 또 이러지’ 하는 생각이 들었어?” 자녀가 말하면 훈계하려 하지 말고 “그래서 네가 속상했겠다”고만 받아 줍니다.",
+        "③ 함께 확인하기 (1분) — 부모가 먼저 “엄마도/아빠도 미루는 습관 때문에 자주 나를 탓해. 그런데 나는 그럴 때마다 내가 아니라 예수님이 십자가에서 이미 옛 사람을 끝내셨다는 걸 기억해”라고 자신의 이야기로 나눕니다. 자녀에게는 “나는 더 이상 죄의 종이 아니야”를 자기 말로 한 번 말해 보게 합니다.",
+        "④ 이번 주 약속 (30초) — 이번 주에 하루, 온 가족이 식탁에서 ‘요즘 자꾸 반복하는 실수 하나’와 ‘예수님이 주신 자유로 오늘 해 볼 아주 작은 한 가지’를 한 명씩 말해 봅니다. 그리고 일주일 뒤에 결과 대신 ‘요 며칠 내가 예전보다 조금 덜 자책한 것 같아?’라고만 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 아이의 실수를 점검하거나 훈계하는 시간이 아닙니다. 부모가 먼저 “나도 자꾸 같은 걸 미루면서 내가 싫어질 때가 있어”라고 솔직히 말해 주면 아이가 자기 마음을 편하게 꺼냅니다. 아이가 ‘나는 맨날 같은 실수만 해’라고 말해도 ‘그게 무슨 소리야’ 하고 부정하거나 ‘이번엔 꼭 고쳐라’ 하고 다그치기보다 “그래서 네가 얼마나 답답했겠어” 하고 마음을 먼저 받아 주세요. 그리고 아이가 이미 예수님과 함께 십자가에 못 박혀 죄의 종이 아닌 사람이라는 사실을 반복해서 말해 주셔도 좋습니다."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」에 이어, 2026년 12월 20일 주보 「침례로 그리스도에게 합한 자들」이 짚는 흐름을 중고등부 눈높이로 풀었습니다. ‘우리가 알거니와 우리 옛 사람이 예수와 함께 십자가에 못 박힌 것은 죄의 몸이 멸하여 다시는 우리가 죄에게 종노릇 하지 아니하려 함이니’(로마서 6:6)라는 한 문장을, 반복되는 실수 뒤의 자책, 단톡방·SNS 비교, 감정 기복, 미루는 습관 속에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "When you slip back into old habits — you are no longer bound to sin",
+    "subtitle": "Self-blame after the same mistake, comparing yourself in the group chat and on social media, mood swings and putting things off — holding again to the truth that our old self was crucified (Romans 6:6)",
+    "audience": "Youth 14–19 · 35 minutes",
+    "verse": "knowing this, that our old man was crucified with him, that the body of sin might be done away with, so that we would no longer be in bondage to sin.",
+    "verseRef": "Romans 6:6 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening · the night you feel ‘I am back to my old self’",
+      "questions": [
+        "Have you ever promised yourself you would never do it again, then made the same mistake — and the first thought that came was ‘I am hopeless’?",
+        "Has comparing yourself with friends in the group chat or on social media ever left your heart heavy?",
+        "Do you have days when your mood shoots up and then drops without warning? How do you usually react on those days?",
+        "Do you have a habit of putting off what you know you should do — and does the sentence ‘I am no good’ follow right after?"
+      ],
+      "activity": "Fold a sheet of paper in half. On the left, write honestly one line about a mistake or habit you have repeated lately. On the right, write the sentence of self-blame you threw at yourself at that moment (for example, ‘I am no good’, ‘I am just like this’). Then turn the paper over and open today’s passage. This activity is not to scold you. It is to set the sentence of self-blame you were carrying alone down in front of the cross."
+    },
+    "word": {
+      "heading": "Today’s passage",
+      "explain": [
+        "Romans 6 unpacks what baptism means for those who belong to Christ: dying with him and living with him. Verse 6 is the heart of it: ‘knowing this, that our old man was crucified with him, that the body of sin might be done away with, so that we would no longer be in bondage to sin.’",
+        "The ‘old man’ here is not simply you before you believed; it is your old self under the rule of sin. That old self was crucified with Jesus. It means you are not someone who has to be crucified all over again every time you stumble — you are someone whose old self has already been finished at the cross.",
+        "‘Done away with’ carries the sense of being stripped of power and authority, left helpless. The voice of sin is not silent, but the master–servant relationship that once demanded your obedience is over. That is why the verse says ‘so that we would no longer be in bondage to sin.’",
+        "So when an old habit rises again, that moment is not evidence that ‘I am finished.’ It is a place where you are told again, ‘You are no longer a slave.’ The old master may still stand at the door, but he no longer holds your key.",
+        "When you compare yourself in the group chat, when your mood swings like a rollercoaster, when self-blame rushes in after putting things off — it is easy to think, ‘I have not really changed.’ But today’s passage looks first not at whether you have changed, but at what Jesus has already finished.",
+        "Self-blame keeps you tied to the old place; faith that knows the cross quietly walks you out into freedom. Today’s question is not ‘why am I still like this?’ but ‘who was I crucified with?’ In front of that question, you can get up again."
+      ]
+    },
+    "story": {
+      "heading": "The heart of it · another late night and the old key",
+      "paragraphs": [
+        "Sua, in Year 10, finished her homework only after eleven at night. She had put it off all day, saying ‘just a little rest first’, and once again the night had run out. Looking at her desk, she sighed. ‘Why do I always put it off? I am hopeless.’",
+        "In the group chat that evening, friends were posting their revision notes for the exam. One wrote, ‘Third set of notes done already!’ Sua put her phone down and looked at the ceiling. ‘Everyone else is doing fine. What is wrong with me?’ One sentence of self-blame rolled into the next.",
+        "At Sunday school the teacher read Romans 6:6: ‘knowing this, that our old man was crucified with him, that the body of sin might be done away with, so that we would no longer be in bondage to sin.’ Then the teacher picked up an old key from the desk and laid it quietly on the table.",
+        "The teacher said, ‘This key used to belong to an old master who made my life heavy. But at the cross Jesus finished that master’s hold on me. So when an old habit knocks at the door, the key is no longer in my hand. Instead of saying “I am back to my old self”, you can say “I am no longer a slave to sin.”’",
+        "That night Sua wrote in her diary: ‘I put it off again today. But I am not the old master’s slave. Tomorrow I will sit at my desk five minutes earlier.’ The next day she did not suddenly stop putting things off — but she sat down thirty minutes earlier than the day before. Maybe that small difference was the freedom that had already begun at the cross."
+      ],
+      "echo": "“Even when I slip back into my old self, I am no longer bound to sin.” — Romans 6:6 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Write one mistake or habit you have repeated lately. (Putting things off, too much time on your phone, speaking out of your emotions, comparing yourself in the group chat or on social media.)",
+        "2. Write the sentence of self-blame you threw at yourself afterwards. (For example, ‘I am no good’, ‘I am just like this.’)",
+        "3. Beside it, write this again: ‘Our old man was crucified with Jesus. I am no longer a slave to sin.’",
+        "4. Choose one very small thing you will try today in the new freedom Jesus has given. (For example, start your homework five minutes earlier, pause for one beat when you feel angry, put the app that makes you compare down for a moment.)"
+      ],
+      "mission": "On one day this week, when the thought ‘I am back to my old self’ floods in, say quietly to yourself: ‘I am no longer a slave to sin.’ Do not try to break the old habit by willpower alone; choose just one very small step and take it. Falling once does not mean starting all over from the beginning. You are walking again on the freedom that was already finished at the cross."
+    },
+    "prayer": "Lord, I see myself making the same mistake again after promising I would not. Comparing myself with friends in the group chat and on social media weighs my heart down; my mood carries my day up and down; and after putting things off, I scold myself: ‘I am no good.’ But today’s passage says our old man was crucified with him so that we would no longer be in bondage to sin. Help me not to pull myself up from every fall by my own strength, but to believe the verdict already given to my old self at the cross. And help me to walk one very small step today in the new freedom you give, rather than making a great resolution. In Jesus’ name, amen.",
+    "tips": [
+      "‘Did you do it again?’ only makes a teenager push themselves harder. Go first: ‘I still get down on myself for putting things off.’ Then they open up honestly.",
+      "Do not let self-blame be confused with repentance. Repentance turns you towards God; self-blame shouts at you and keeps you standing in the same spot.",
+      "Repeated mistakes are not only a matter of weak willpower — habit and environment play a big part. Acknowledge that, and say that the passage first holds on not to your willpower but to what was already finished at the cross.",
+      "When comparing yourself in the group chat or on social media comes up, do not confiscate phones or lecture about screen time. Naming it as ‘comparing someone else’s highlights with the backstage of your own day’ is enough.",
+      "For a student who feels their moods swing a lot, say ‘your feelings do not decide who you are’, and practise pausing for one beat and taking a breath together.",
+      "Explain ‘old man’ not as ‘my old bad me’ but as ‘the me who was under the old master who held the key’. The picture of the old key being set down makes it easy to understand.",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents: ‘Today’s lesson is not a check on your child’s mistakes; it is about holding together the identity that even after repeated mistakes, your child is no longer a slave to sin.’"
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:6 aloud. If it is hard, the parent reads and the young person repeats ‘so that we would no longer be in bondage to sin’.",
+        "2) One question (1 minute) — parent: ‘What is it you keep repeating these days? And did a thought like “why am I like this again?” come right after?’ When they answer, do not rush to correct; just say, ‘So that has been frustrating for you.’",
+        "3) Notice together (1 minute) — the parent goes first: ‘I often get annoyed at myself for putting things off. But at those moments I remember that it is not me — Jesus already finished my old self at the cross.’ Do not judge what your child has said; share your own story instead. Then let them say in their own words: ‘I am no longer a slave to sin.’",
+        "4) This week’s promise (30 seconds) — one evening at the table, each person names one mistake they keep repeating and one very small thing they will try today in the freedom Jesus has given. A week later, do not ask for a result; ask only, ‘Have you felt you are blaming yourself a little less these last few days?’"
+      ],
+      "note": "For parents — this is not a time to check or lecture your child about their mistakes. If you say first ‘I still get annoyed at myself for putting the same thing off’, they will feel free to open up. If they say ‘I just keep making the same mistake’, do not deny it with ‘don’t be silly’ or push with ‘fix it this time’. Receive the feeling first — ‘that must have been so discouraging.’ And you can say again and again that your child was crucified with Jesus and is no longer a slave to sin."
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:6 for the youth class. It reads the single sentence ‘knowing this, that our old man was crucified with him, that the body of sin might be done away with, so that we would no longer be in bondage to sin’ again in the middle of self-blame after repeated mistakes, comparing yourself in the group chat and on social media, mood swings, and putting things off. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
+  }
 }
 ];

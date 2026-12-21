@@ -270,6 +270,14 @@ const SEED_POOLS = {
     { name: "Megan", lang: "en",
       en: "Term is over, my room is a mess, and so do I feel. Romans 6:5 says we will also be part of his resurrection — I will try again tomorrow.",
       ko: "학기가 끝나고 방도 마음도 어질러져 있습니다. 로마서 6:5는 우리가 그의 부활에 연합한 자가 되리라고 합니다. 내일은 다시 해 보겠습니다." }
+  ],
+  "romans-6-6": [
+    { name: "서진", lang: "ko",
+      ko: "또 같은 실수를 하고 밤새 자책했어요. 로마서 6:6을 읽고 ‘나는 더 이상 죄의 종이 아니야’라고 적어 두었습니다.",
+      en: "I made the same mistake again and blamed myself all night. Reading Romans 6:6, I wrote down: ‘I am no longer a slave to sin.’" },
+    { name: "Liam", lang: "en",
+      en: "Read Romans 6:6 on the bus home. Old habits still knock, but they no longer hold the key. That is enough for today.",
+      ko: "버스에서 로마서 6:6을 읽었습니다. 옛 습관이 아직 문을 두드리지만, 이제 열쇠를 쥔 건 그들이 아닙니다. 오늘은 그것만으로 충분합니다." }
   ]
 };
 

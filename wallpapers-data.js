@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "no-longer-bound",
+    "file": "/assets/wallpapers/no-longer-bound.jpg",
+    "thumb": "/assets/wallpapers/thumbs/no-longer-bound.jpg",
+    "ref": "Romans 6:6",
+    "refKo": "로마서 6:6",
+    "verse": "knowing this, that our old man was crucified with him, that the body of sin might be done away with, so that we would no longer be in bondage to sin.",
+    "verseKo": "우리가 알거니와 우리 옛 사람이 예수와 함께 십자가에 못 박힌 것은 죄의 몸이 멸하여 다시는 우리가 죄에게 종노릇 하지 아니하려 함이니",
+    "versePage": "/verse/romans-6-6",
+    "title": "No longer bound — free to set the old key down",
+    "titleKo": "더 이상 죄의 종이 아니에요, 오래된 열쇠를 내려놓아요",
+    "mood": "anxious",
+    "added": "2026-12-21"
+  },
+  {
     "id": "risen-with-christ",
     "file": "/assets/wallpapers/risen-with-christ.jpg",
     "thumb": "/assets/wallpapers/thumbs/risen-with-christ.jpg",
