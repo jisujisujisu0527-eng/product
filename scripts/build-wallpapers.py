@@ -973,10 +973,10 @@ def build_no_longer_bound():
     y = draw_tracked(img, art_y + art_h + 62, [("ROMANS 6:6 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 6:6", font(KO, 28))],
                      f_label, GOLD, tracking=4)
     y = draw_block(img, y + 14,
-                   "\uc6b0\ub9ac\uac00 \uc54c\uac70\ub2c8\uc640 \uc6b0\ub9ac \uc608\uc804 \uc0ac\ub78c\uc774\n"
-                   "\uc608\uc218\uc640 \ud568\uaed8 \uc2ed\uc790\uac00\uc5d0 \ubabb \ubc15\ud78c \uac83\uc740\n"
-                   "\uc8c4\uc758 \ubab8\uc774 \uba78\ud558\uc5ec \ub2e4\uc2dc\ub294 \uc6b0\ub9ac\uac00\n"
-                   "\uc8c4\uc5d0\uac8c \uc885\ub178\ub986 \ud558\uc9c0 \uc544\ub2c8\ud558\ub824 \ud568\uc774\ub2c8",
+                   "우리가 알거니와 우리 옛 사람이\n"
+                   "예수와 함께 십자가에 못 박힌 것은\n"
+                   "죄의 몸이 멸하여 다시는 우리가\n"
+                   "죄에게 종노릇 하지 아니하려 함이니",
                    f_ko, INK, 1000, 1.46)
     y = draw_block(img, y + 18,
                    "knowing this, that our old man was crucified with him,\n"
