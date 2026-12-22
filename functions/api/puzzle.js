@@ -163,10 +163,10 @@ function todayStats(records) {
 
 function boardNotes(records, now) {
   const real = records.map((r) => withLanguages(r)).filter((r) => r.text);
-  const seeds = datedPool(SEED_NOTES, now).map((s) => withLanguages(Object.assign({
+  const seeds = datedPool(SEED_NOTES, now).map((s) => withLanguages(Object.assign({}, s, {
     id: `pz-seed-${SEED_NOTES.indexOf(s) + 1}`,
     ts: new Date(Date.parse(s.ts)).toISOString()
-  }, s), now));
+  }), now));
   return real.concat(seeds)
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)))
     .slice(0, 8);
