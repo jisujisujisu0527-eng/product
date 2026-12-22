@@ -278,6 +278,14 @@ const SEED_POOLS = {
     { name: "Liam", lang: "en",
       en: "Read Romans 6:6 on the bus home. Old habits still knock, but they no longer hold the key. That is enough for today.",
       ko: "버스에서 로마서 6:6을 읽었습니다. 옛 습관이 아직 문을 두드리지만, 이제 열쇠를 쥔 건 그들이 아닙니다. 오늘은 그것만으로 충분합니다." }
+  ],
+  "romans-6-7": [
+    { name: "다은", lang: "ko",
+      ko: "지난 실수가 자꾸 떠올라 나를 다시 법정에 세우고 있었어요. 로마서 6:7을 읽고 ‘그 재판은 이미 끝났다’고 일기장에 적었습니다.",
+      en: "A past mistake kept coming back and putting me on trial. Reading Romans 6:7, I wrote in my diary: ‘That trial is already over.’" },
+    { name: "Sophie", lang: "en",
+      en: "Read Romans 6:7 over a cuppa tonight. I have been freed from sin and called righteous — so I can stop replaying the old trial in my head.",
+      ko: "오늘 밤 차 한 잔과 함께 로마서 6:7을 읽었습니다. 나는 죄에서 벗어나 의롭다 하심을 얻은 사람이니, 머릿속에서 옛 재판을 다시 틀지 않아도 되겠습니다." }
   ]
 };
 

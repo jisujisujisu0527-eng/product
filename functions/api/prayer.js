@@ -127,7 +127,13 @@ const SEED_POOL = [
     textEn: "I repeated the same mistake today and blamed myself again. As Romans 6:6 says my old self was crucified, help me live no longer as a slave to sin." },
   { id: "prayer-seed-34", nickname: "Grace", prayers: 5,
     text: "I keep putting things off and then getting angry with myself. Romans 6:6 — help me receive the freedom you have already given and take one small step today.",
-    textKo: "자꾸 미루고 나서 스스로에게 화를 냅니다. 로마서 6:6처럼 이미 주신 자유를 받아 오늘 작은 한 걸음을 내딛게 해 주세요." }
+    textKo: "자꾸 미루고 나서 스스로에게 화를 냅니다. 로마서 6:6처럼 이미 주신 자유를 받아 오늘 작은 한 걸음을 내딛게 해 주세요." },
+  { id: "prayer-seed-35", nickname: "지안", prayers: 4,
+    text: "지난 실수가 자꾸 떠올라 저를 탓하게 됩니다. 로마서 6:7처럼 이미 의롭다 하심을 얻은 사람으로 마음을 가볍게 해 주세요.",
+    textEn: "Past mistakes keep coming back and I blame myself. As Romans 6:7 says I have been called righteous — help my heart be light again." },
+  { id: "prayer-seed-36", nickname: "Hannah", prayers: 6,
+    text: "I still feel condemned over something I did months ago. Romans 6:7 says I have been freed from sin — help me believe your verdict more than my feelings.",
+    textKo: "몇 달 전 일로 아직도 정죄감이 듭니다. 로마서 6:7은 제가 죄에서 벗어났다고 합니다. 감정보다 주님의 선고를 더 믿게 해 주세요." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request

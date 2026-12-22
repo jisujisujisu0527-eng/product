@@ -997,6 +997,70 @@ def build_no_longer_bound():
     return img
 
 
+def build_justified_free():
+    # The blog artwork of the day (a rainy Tuesday evening at a London window,
+    # a brass lamp, the open Bible, a cuppa and an envelope whose seal has been
+    # opened) mounted as a print on cream paper, with Romans 6:7. The Korean is
+    # broken at its own clause so that no word is left hanging at the end of a
+    # line.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-22-romans6-7.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 236
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 46)
+    f_en = font(SERIF, 33)
+    f_reflect = font(KO, 37)
+    f_reflect_en = font(SERIF, 27)
+
+    draw_tracked(img, 152, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 62, [("ROMANS 6:7 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 6:7", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 14,
+                   "\uc774\ub294 \uc8fd\uc740 \uc790\uac00 \uc8c4\uc5d0\uc11c \ubc97\uc5b4\ub098\n"
+                   "\uc758\ub86d\ub2e4 \ud558\uc2ec\uc744 \uc5bb\uc5c8\uc74c\uc774\ub2c8\ub77c",
+                   f_ko, INK, 1000, 1.46)
+    y = draw_block(img, y + 18,
+                   "For he who has died has been freed from sin.",
+                   f_en, MUTED, 980, 1.4)
+
+    rule(img, int(y) + 22, 150)
+    y = draw_block(img, int(y) + 66,
+                   "\uadf8\ub9ac\uc2a4\ub3c4\uc640 \ud568\uaed8 \uc8fd\uc740 \uc0ac\ub78c\uc740\n"
+                   "\uc8c4\uc758 \ubd99\uc7a1\uc74c\uc5d0\uc11c \ubc97\uc5b4\ub0ac\uc744 \ubfd0 \uc544\ub2c8\ub77c,\n"
+                   "\ud558\ub098\ub2d8\uc774 \uc774\ubbf8 \uc758\ub86d\ub2e4\uace0 \ud558\uc168\uc5b4\uc694.\n"
+                   "\ub354\ub294 \uc815\uc8c4\uac10\uc758 \ubc95\uc815\uc5d0 \uc11c\uc9c0 \uc54a\uc544\ub3c4 \ub429\ub2c8\ub2e4.",
+                   f_reflect, (138, 116, 88), 940, 1.42)
+    draw_block(img, y + 8,
+               "Not only freed from sin \u2014 God has already called you righteous.\nYou no longer have to stand trial before your own condemnation.",
+               f_reflect_en, (150, 128, 100), 900, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)

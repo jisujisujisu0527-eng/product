@@ -209,7 +209,13 @@ const SEED_POOL = [
     textEn: "On a night I made the same mistake again and blamed myself, I read Romans 6:6. Our old man was crucified with him, so I am holding on to this: I am no longer a slave to sin." },
   { id: "seed-48", name: "Liam", city: "Leeds", cityKo: "리즈", amens: 8,
     text: "오늘 일을 미루고 나서 스스로에게 화가 났습니다. 그래도 로마서 6:6은 다시는 죄에게 종노릇 하지 아니하려 함이라고 합니다. 내일은 작은 한 걸음만 떼 보겠습니다.",
-    textEn: "I put things off today and got angry with myself. Still, Romans 6:6 says we would no longer be in bondage to sin. I will take just one small step tomorrow." }
+    textEn: "I put things off today and got angry with myself. Still, Romans 6:6 says we would no longer be in bondage to sin. I will take just one small step tomorrow." },
+  { id: "seed-49", name: "하윤", city: "Seoul", cityKo: "서울", amens: 10,
+    text: "밤에 지난 실수가 자꾸 떠올라 나를 탓하고 있었습니다. 로마서 6:7을 읽고, 그 재판은 이미 끝났다고 생각하니 마음이 조금 놓입니다.",
+    textEn: "At night my past mistakes kept coming back and I was blaming myself. Reading Romans 6:7, thinking that this trial is already over, my heart is a little lighter." },
+  { id: "seed-50", name: "Ethan", city: "Bristol", cityKo: "브리스틀", amens: 7,
+    text: "비 오는 저녁 길에서 오늘의 말씀을 읽었습니다. 죄에서 벗어나 의롭다 하심을 얻은 사람이라는 말씀이 계속 제 안에 머물러 있습니다.",
+    textEn: "I read today’s verse walking home on a wet evening. The words that I have been freed from sin and called righteous are staying with me." }
 ];
 
 async function readLanterns(db) {

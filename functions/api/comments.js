@@ -84,7 +84,11 @@ const SEED_POOL = [
   { id: "cmt-seed-34", nickname: "유나",
     text: "로마서 6:6을 읽었어요. 또 옛 습관에 끌려가고 나서 자책했는데, 옛 사람이 예수님과 함께 십자가에 못 박혔다는 말씀에 마음이 놓입니다." },
   { id: "cmt-seed-35", nickname: "Olivia",
-    text: "Romans 6:6 tonight. I slipped back into an old habit and started blaming myself, then read that my old self was crucified with him and I am no longer bound to sin." }
+    text: "Romans 6:6 tonight. I slipped back into an old habit and started blaming myself, then read that my old self was crucified with him and I am no longer bound to sin." },
+  { id: "cmt-seed-36", nickname: "민서",
+    text: "로마서 6:7을 읽었어요. 어제 실수한 일을 다시 떠올리며 나를 탓하던 마음을 잠깐 내려놓았습니다. 죄에서 벗어나 의롭다 하심을 얻었다는 말씀이 오늘의 저를 붙들어 줍니다." },
+  { id: "cmt-seed-37", nickname: "Sophie",
+    text: "Romans 6:7 this evening. I kept replaying a mistake from last week, then read that I have been freed from sin and called righteous. The evening feels a little lighter." }
 ];
 
 // The board covers the night: yesterday evening round to this morning, so a

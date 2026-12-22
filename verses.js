@@ -500,6 +500,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:7",
+    "refKo": "로마서 6:7",
+    "text": "For he who has died has been freed from sin.",
+    "textKo": "이는 죽은 자가 죄에서 벗어나 의롭다 하심을 얻었음이니라",
+    "reflection": "The one who has died with Christ is not only free from sin's grip — God has already declared him righteous. Stop standing trial before your own condemnation; walk out as someone already acquitted.",
+    "reflectionKo": "그리스도와 함께 죽은 사람은 죄의 붙잡음에서 벗어났을 뿐 아니라, 하나님이 이미 의롭다고 하셨어요. 더는 정죄감의 법정에 서지 말고 이미 풀려난 사람처럼 걸어 나오세요.",
+    "prayer": "Lord, thank you that in Christ I have been freed from sin and counted righteous. When old guilt tries to put me on trial again today, remind me that your verdict stands. Amen.",
+    "prayerKo": "주님, 그리스도 안에서 죄에서 벗어나 의롭다 하심을 얻은 은혜에 감사드립니다. 오늘 옛 죄책감이 다시 저를 법정에 세우려 할 때, 주님의 선고가 이미 확정되었음을 기억하게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Romans 6:4",
     "refKo": "로마서 6:4",
     "text": "We were buried therefore with him through baptism into death, that just as Christ was raised from the dead through the glory of the Father, so we also might walk in newness of life.",

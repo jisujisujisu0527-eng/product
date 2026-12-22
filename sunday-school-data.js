@@ -2824,5 +2824,163 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:6 for the youth class. It reads the single sentence ‘knowing this, that our old man was crucified with him, that the body of sin might be done away with, so that we would no longer be in bondage to sin’ again in the middle of self-blame after repeated mistakes, comparing yourself in the group chat and on social media, mood swings, and putting things off. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
+},
+{
+  "id": "seed-romans-6-7",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🕊️",
+  "minutes": 35,
+  "passage": "Romans 6:7",
+  "passageKo": "로마서 6:7",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13) · 주보 「침례로 그리스도에게 합한 자들」(2026-12-20)",
+  "ko": {
+    "title": "죄에서 벗어났는데 왜 자꾸 정죄감이 올까 — 나는 이미 의롭다 하심을 얻었어요",
+    "subtitle": "지난 실수가 자꾸 떠올라 나를 법정에 세울 때, ‘죄에서 벗어나 의롭다 하심을 얻었다’는 선고를 다시 붙들다 (로마서 6:7)",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "이는 죽은 자가 죄에서 벗어나 의롭다 하심을 얻었음이니라",
+    "verseRef": "로마서 6:7 (개역한글)",
+    "intro": {
+      "heading": "도입 · 이미 끝난 재판을 또 여는 밤",
+      "questions": [
+        "지난번에 실수한 일이 갑자기 떠올라 마음이 다시 가라앉았던 적 있나요? 그때 머릿속에 반복된 문장이 무엇이었나요?",
+        "시험이나 성적, SNS에서 본 친구의 모습 때문에 ‘나는 왜 이 모양일까’ 하고 나를 탓한 적 있나요?",
+        "용서받았다고 믿어도 ‘그래도 나는 안 돼’라는 말이 계속 따라올 때, 나는 그 말을 사실이라고 믿나요, 아니면 소음이라고 여기나요?",
+        "내가 누군지 정하는 사람은 나인가요, 친구들의 반응과 성적표인가요, 하나님인가요?"
+      ],
+      "activity": "종이 한 장을 세로로 반으로 접습니다. 왼쪽에는 ‘자꾸 떠올라 나를 붙잡는 지난 실수’를, 오른쪽에는 ‘그 실수가 떠오를 때 내 머릿속에서 재생되는 정죄감의 문장’을 적습니다. 다음 종이를 뒤집어 놓고, 오늘 말씀에서 하나님이 내려 주신 선고를 소리 내어 읽습니다. 이 활동은 옛 실수를 다시 판결하려는 것이 아니라, 이미 끝난 재판의 판결문을 확인하려는 것입니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "로마서 6장은 세례 받은 사람이 그리스도와 함께 죄에 대하여 죽고 함께 사는 삶을 차근차근 풀어 갑니다. 어제 본 6절이 ‘옛 사람이 십자가에 못 박혔다’는 사실을 말했다면, 오늘의 7절은 그 다음 문장입니다. ‘이는 죽은 자가 죄에서 벗어나 의롭다 하심을 얻었음이니라.’",
+        "이 짧은 한 문장에는 두 가지가 담겨 있습니다. 첫째는 ‘죄에서 벗어났다’이고, 둘째는 ‘의롭다 하심을 얻었다’입니다. 죽은 사람에게는 죄가 더 이상 주인 노릇을 못 하듯이, 그리스도와 함께 죽은 사람은 죄의 지배에서 풀려났습니다. 그리고 그 자리에서 하나님은 그 사람을 의롭다고 선고하셨습니다.",
+        "‘의롭다 하심’은 ‘내가 착해져서 인정받았다’는 뜻이 아닙니다. 법정 용어에 가깝습니다. 재판관이 ‘죄없음’을 선고하듯, 하나님이 예수님이 대신 지신 형벌을 보시고 ‘이 사람은 의롭다’라고 판결하셨다는 뜻입니다. 이미 끝난 판결입니다. 그래서 내가 오늘 기분이 좋지 않거나 어제 실수를 했다고 해서 그 판결이 번복되지는 않습니다.",
+        "그렇다면 왜 자꾸 정죄감이 올까요? 대부분은 내 머릿속에서 저절로 재생되는 ‘옛 재판’의 녹음입니다. ‘넌 원래 안 돼’, ‘너는 또 그럴 줄 알았어’라는 목소리는 하나님의 판결문이 아니라, 내가 오랫동안 들어 온 익숙한 소음입니다. 바울은 이렇게 이야기합니다. ‘그러므로 … 죄에 대하여 죽은 우리가 어찌 그 가운데 더 살리요’(롬 6:2) — 무의식적으로 그 재판을 다시 열고 싶은 마음이 들 때, 우리는 이미 내려진 판결문을 꺼내 보면 됩니다.",
+        "성령의 책망과 정죄감은 다릅니다. 성령의 책망은 ‘하나님께로 돌아오라’고 부드럽게 방향을 바꾸게 하지만, 정죄감은 ‘너는 이미 끝났다’고 나를 제자리에 못 서게 합니다. 오늘 말씀은 그 둘을 갈라 놓고, 우리가 따라갈 목소리를 분명히 알려 줍니다.",
+        "시험을 앞두고 마음이 조급해질 때, SNS에서 다른 사람의 하이라이트와 내 일상을 비교할 때, 지난 실수가 문득 떠올라 나를 다시 법정에 세울 때 — 그 순간에 오늘 말씀은 이렇게 말합니다. ‘그 재판은 이미 끝났어. 너는 죄에서 벗어나 의롭다 하심을 얻은 사람이야.’ 정죄감을 이기려고 더 착해지려 애쓰는 것이 아니라, 이미 받은 선고를 붙들어요."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 끝난 재판과 봉인 푼 봉투",
+      "paragraphs": [
+        "중학교 2학년 지민이는 시험을 보던 날 아침, 지난달에 친구를 아프게 했던 말이 갑자기 떠올랐습니다. ‘그때 왜 그랬을까. 친구가 아직도 나를 싫어하겠지. 나는 정말 나쁜 애야.’ 아무도 그 이야기를 꺼내지 않았는데, 지민이 머릿속에서는 그날의 장면이 몇 번이고 다시 재생되었습니다.",
+        "시험지 위에 이름을 쓰는데도 손이 떨렸습니다. SNS를 열면 친구들이 웃으며 찍은 사진이 올라와 있었고, 지민이는 ‘저 친구들은 나를 잊었겠지’ 하며 한숨을 쉬었습니다. 정죄감은 꼬리에 꼬리를 물고 ‘너는 친구를 아프게 하는 애’라는 이름표를 다시 붙이려 했습니다.",
+        "그날 저녁 주일학교 선생님은 로마서 6장 7절을 읽어 주고, 겉봉에 빨간 봉인이 찍힌 봉투를 하나 들어 보였습니다. “이 봉투는 지민이의 지난 실수에 대해 하나님이 내려 주신 판결문이야. 보통은 뜯지 못하게 봉인이 되어 있지? 그런데 예수님이 십자가에서 이 봉인을 대신 끊어 버리셨어. 그래서 안에 뭐라고 적혀 있는지 볼 수 있어.”",
+        "봉투 안의 종이에는 이렇게 적혀 있었습니다. ‘죽은 자는 죄에서 벗어나 의롭다 하심을 얻었음이니라.’ 선생님은 말했습니다. “지민아, 정죄감이 다시 와서 너를 법정에 세우려 할 때, 이 판결문을 보여 주면 돼. ‘이 재판은 이미 끝났어’라고. 성령님은 너를 더 착하게 만들려고 채찍질하지 않으셔. 이미 의롭다고 해 주신 사람답게 살라고 부드럽게 이끄실 뿐이야.”",
+        "지민이는 집에 와서 그날의 실수가 떠오를 때마다 조용히 이렇게 말해 보았습니다. “나는 죄에서 벗어났고 하나님께 의롭다 하심을 받았어.” 그 말이 실수를 없애 주지는 않았습니다. 하지만 지민이는 다음 주에 그 친구에게 먼저 다가가 “그때 내가 너를 아프게 했어. 미안해”라고 말할 수 있었습니다. 정죄감에 움츠러들지 않고, 이미 받은 용서에서 다음 걸음을 내딛었기 때문입니다."
+      ],
+      "echo": "“그 재판은 이미 끝났어요. 나는 죄에서 벗어나 의롭다 하심을 얻었어요.” — 로마서 6:7을 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 요즘 자꾸 떠올라 나를 붙잡는 지난 실수 하나를 적어 보세요. (말실수, 거짓말, 게으름, 친구와의 오해 등)",
+        "② 그 실수가 떠오를 때 머릿속에서 재생되는 정죄감의 문장을 적어 보세요. (예: ‘나는 안 돼’, ‘나는 원래 이래’, ‘걔는 나를 싫어해’)",
+        "③ 그 문장 옆에 오늘 말씀을 이렇게 다시 써 보세요. ‘죽은 자는 죄에서 벗어나 의롭다 하심을 얻었음이니라. 이 재판은 이미 끝났다.’",
+        "④ 이미 의롭다고 하심을 받은 사람으로 오늘 할 수 있는 작은 한 가지를 정해 보세요. (예: 미안하다고 말하기, 나를 탓하는 생각이 올라오면 말씀 한 줄 읽기, SNS 비교 잠깐 멈추기)"
+      ],
+      "mission": "이번 주에 하루, 정죄감이 밀려와 나를 다시 법정에 세우려 할 때 조용히 이렇게 말해 보세요. “이 재판은 이미 끝났어. 나는 죄에서 벗어나 의롭다 하심을 얻었어.” 그리고 정죄감을 없애려고 더 착해지려 애쓰지 말고, 이미 받은 용서에서 오늘 할 수 있는 작은 한 걸음만 떼어 보세요. 용서는 다음 걸음을 시작하게 하는 힘이지, 무거운 짐이 아닙니다."
+    },
+    "prayer": "하나님, 지난 실수가 자꾸 떠올라 저를 다시 법정에 세우려 할 때, 이미 내려 주신 선고를 붙들게 하소서. 저는 죽은 자처럼 죄에서 벗어났고, 예수님 때문에 의롭다 하심을 얻은 사람입니다. 정죄감의 목소리가 크게 들려도 그 소리가 하나님의 판결문이 아님을 분별하게 하시고, 성령님의 부드러운 이끄심을 따라 오늘 작은 한 걸음을 걷게 도와주소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "‘용서받았으니 아무렇게나 살아도 돼’라는 말로 들리지 않게 해 주세요. 오늘 말씀은 더 나빠지라는 말이 아니라, 이미 받은 신분에서 다시 시작하라는 말이라고 짚어 주세요.",
+      "정죄감을 없애라고 다그치지 마세요. 정죄감은 사라지지 않을 수 있지만, 그 소리를 ‘하나님의 판결문’으로 착각하지 않는 것만으로도 아이는 훨씬 자유로워집니다.",
+      "교사가 먼저 ‘나도 몇 년 전 실수가 자주 떠올라 마음이 무거울 때가 있어. 그럴 때 나는 하나님이 아니라 내가 나를 재판하고 있다는 걸 알아’처럼 솔직한 이야기를 나눠 주시면 학생들이 마음을 엽니다.",
+      "성령의 책망과 정죄감을 구분해 주세요. 책망은 ‘하나님께로’ 방향을 바꾸게 하고, 정죄감은 ‘나는 안 돼’ 하고 제자리에서 못 서게 합니다.",
+      "시험·성적·SNS 비교 이야기가 나오면 ‘너는 성적표가 아니야’라고 단정적으로 말하기보다, ‘그 표가 너를 정하는 건 아니야’라고 함께 되새겨 주세요.",
+      "아래 ‘가정용 1장 요약’을 인쇄해 가정에 보내 주세요. 부모님께는 ‘오늘 공과는 아이의 지난 실수를 다시 점검하는 시간이 아니라, 이미 끝난 용서의 선고를 함께 확인하는 시간’이라고 설명해 주시면 좋습니다.",
+      "봉투와 봉인 종이를 실제로 준비하면 시각적으로 기억에 오래 남습니다. 겉봉에 ‘이미 끝난 재판’이라고 적고, 안에 로마서 6:7을 적어 두는 활동으로 확장해도 좋습니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:7을 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “죄에서 벗어나 의롭다 하심을 얻었음이니라”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “요즘 자꾸 떠올라 마음을 무겁게 하는 지난 일이 있어? 그때 머릿속에 어떤 말이 반복돼?” 자녀가 말하면 ‘그건 네 잘못이 아니야’ 하고 바로 고쳐 주려 하지 말고, “그 말이 계속 들리면 얼마나 힘들겠어” 하고 마음을 먼저 받아 줍니다.",
+        "③ 함께 확인하기 (1분) — 부모가 먼저 “엄마도/아빠도 몇 년 전 실수가 생각날 때 내가 나를 다시 재판할 때가 있어. 그런데 로마서 6:7은 그 재판이 이미 끝났다고 해”라고 자신의 이야기로 나눕니다. 자녀에게는 “나는 죄에서 벗어나 의롭다 하심을 얻었어”를 자기 말로 한 번 말해 보게 합니다.",
+        "④ 이번 주 약속 (30초) — 이번 주에 하루, 온 가족이 식탁에서 ‘자꾸 떠오르는 지난 실수 하나’와 ‘이미 용서받은 사람으로 오늘 해 볼 작은 한 가지’를 한 명씩 말해 봅니다. 그리고 일주일 뒤에 결과 대신 ‘요 며칠 마음이 전보다 조금 가벼워?’라고만 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 아이의 지난 실수를 다시 꺼내 점검하거나 훈계하는 시간이 아닙니다. 부모가 먼저 “나도 지난 일이 떠올라 나를 탓할 때가 있어”라고 솔직히 말해 주면 아이가 자기 마음을 편하게 꺼냅니다. 아이가 ‘나는 맨날 같은 실수만 해’라고 말해도 ‘그게 무슨 소리야’ 하고 부정하거나 ‘이번엔 꼭 고쳐라’ 하고 다그치기보다 “그래서 네가 얼마나 답답했겠어” 하고 마음을 먼저 받아 주세요. 그리고 아이가 이미 죄에서 벗어나 의롭다 하심을 얻은 사람이라는 사실을 반복해서 말해 주셔도 좋습니다."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」에 이어, 2026년 12월 20일 주보 「침례로 그리스도에게 합한 자들」이 짚는 흐름을 중고등부 눈높이로 풀었습니다. ‘이는 죽은 자가 죄에서 벗어나 의롭다 하심을 얻었음이니라’(로마서 6:7)라는 한 문장을, 지난 실수가 떠올라 자책하고 SNS에서 나를 비교하며 반복되는 정죄감 속에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "Freed from sin — so why do I still feel condemned? You have already been called righteous",
+    "subtitle": "When past mistakes keep coming back to put you on trial, holding again to the verdict that you have been freed from sin and called righteous (Romans 6:7)",
+    "audience": "Youth 14–19 · 35 minutes",
+    "verse": "For he who has died has been freed from sin.",
+    "verseRef": "Romans 6:7 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening · the night you reopen a trial that has already ended",
+      "questions": [
+        "Has a mistake from a while ago suddenly come back and made your heart sink? What sentence kept repeating in your head?",
+        "Have exams, marks or a friend’s post on social media ever made you think, ‘why am I like this?’ and blame yourself?",
+        "When ‘but I am still no good’ keeps following you even after you believe you are forgiven, do you treat that sentence as a fact or as noise?",
+        "Who decides who you are — you, your friends’ reactions and your report card, or God?"
+      ],
+      "activity": "Fold a sheet of paper in half lengthways. On the left, write ‘a past mistake that keeps coming back to hold me’. On the right, write ‘the sentence of condemnation that replays in my head when it comes back’. Then turn the paper over and read aloud the verdict God has given you in today’s verse. This activity is not to put your old mistake on trial again; it is to check the verdict of a trial that has already ended."
+    },
+    "word": {
+      "heading": "Today’s passage",
+      "explain": [
+        "Romans 6 walks step by step through what baptism means: those who belong to Christ died to sin with him and now live with him. Yesterday’s verse 6 said that our old self was crucified; today’s verse 7 is the next sentence: ‘For he who has died has been freed from sin.’",
+        "This one short sentence holds two things. First, ‘freed from sin’. Second, ‘called righteous’. Just as a dead person can no longer have sin as a master, someone who has died with Christ has been released from sin’s rule. And in that very place God has declared that person righteous.",
+        "‘Called righteous’ does not mean ‘I became good enough to be accepted’. It is closer to a courtroom word. Just as a judge pronounces ‘not guilty’, God looked at the penalty Jesus bore in our place and gave the verdict: ‘This person is righteous.’ It is a verdict already given. So it is not overturned because I woke up in a low mood today or made a mistake yesterday.",
+        "Then why does condemnation keep coming back? Most of it is an ‘old trial’ recording that replays in my head by itself. The voices ‘you were never any good’, ‘I knew you would do it again’ are not God’s verdict; they are familiar noise I have heard for a long time. Paul says, ‘How shall we, who died to sin, live any longer in it?’ (Romans 6:2) — when we feel like quietly reopening that trial, we can take out the verdict that has already been given.",
+        "The conviction of the Holy Spirit and a feeling of condemnation are different. Conviction gently turns us back towards God; condemnation tells us ‘you are finished’ and keeps us from standing up where we are. Today’s passage separates the two and tells us clearly which voice to follow.",
+        "When your heart gets restless before an exam, when you compare someone else’s highlight reel on social media with your own ordinary day, when a past mistake suddenly comes back to put you on trial — at that moment today’s verse says: ‘That trial is already over. You have been freed from sin and called righteous.’ We do not fight condemnation by trying harder to be good; we hold on to the verdict we have already received."
+      ]
+    },
+    "story": {
+      "heading": "The heart of it · the finished trial and the opened envelope",
+      "paragraphs": [
+        "On the morning of a test, Jimin in Year 9 suddenly remembered a sentence he had said to a friend last month that hurt him. ‘Why did I say that? He must still hate me. I am a bad friend.’ No one had mentioned it, but in Jimin’s head the scene replayed again and again.",
+        "His hand shook as he wrote his name on the answer sheet. On social media, friends had posted photos laughing together, and Jimin sighed: ‘They have probably forgotten me.’ Condemnation went on and on, trying to stick the label ‘the one who hurts his friends’ back on to him.",
+        "That evening at Sunday school the teacher read Romans 6:7 and held up an envelope sealed with red wax. ‘This envelope is God’s verdict on Jimin’s past mistake. Normally the seal keeps it shut, doesn’t it? But Jesus broke the seal in your place at the cross. So now you can read what is written inside.’",
+        "The paper inside said: ‘For he who has died has been freed from sin.’ The teacher said, ‘Jimin, when condemnation comes back and tries to put you on trial, show it this verdict. Say, “This trial is already over.” The Holy Spirit does not whip you to make you nicer. He gently leads someone who has already been called righteous to live like it.’",
+        "At home, whenever the memory of that day came back, Jimin quietly said: ‘I have been freed from sin and called righteous by God.’ The words did not erase the mistake. But the next week Jimin could walk up to that friend first and say, ‘I hurt you that day. I am sorry.’ Condemnation no longer made him shrink back; he took the next step from the forgiveness he had already received."
+      ],
+      "echo": "“That trial is already over. I have been freed from sin and called righteous.” — Romans 6:7 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Write one past mistake that keeps coming back to hold you. (A careless word, a lie, laziness, a misunderstanding with a friend.)",
+        "2. Write the sentence of condemnation that replays in your head when it comes back. (For example, ‘I am no good’, ‘I have always been like this’, ‘They hate me.’)",
+        "3. Beside it, write today’s verse again: ‘For he who has died has been freed from sin. This trial is already over.’",
+        "4. Choose one small thing you can do today as someone already called righteous. (For example, say sorry, read one line of the verse when the self-blame comes up, pause the social media comparison for a moment.)"
+      ],
+      "mission": "On one day this week, when condemnation rushes in and tries to put you on trial again, say quietly to yourself: ‘This trial is already over. I have been freed from sin and called righteous.’ Do not try to get rid of the feeling by being harder on yourself; take just one small step today from the forgiveness you have already received. Forgiveness is the strength to start the next step — it is not a heavy load."
+    },
+    "prayer": "God, when past mistakes keep coming back and try to put me on trial again, help me hold on to the verdict you have already given. I have died to sin and, because of Jesus, I have been called righteous. Even when the voice of condemnation sounds loud, help me tell that it is not your verdict, and help me walk one small step today following the gentle leading of the Holy Spirit. In Jesus’ name, amen.",
+    "tips": [
+      "Make sure it does not sound like ‘I am forgiven, so I can do whatever I want.’ Say that today’s verse does not tell you to be worse; it tells you to start again from the identity you have already received.",
+      "Do not push students to get rid of condemnation. The feeling may not disappear, but simply not mistaking it for God’s verdict already sets them much freer.",
+      "Go first as a teacher: ‘When a mistake from years ago comes back to me, I still feel heavy sometimes. Then I realise it is not God putting me on trial — it is me.’ Honest sharing like this opens students up.",
+      "Separate the conviction of the Holy Spirit from condemnation. Conviction turns us ‘towards God’; condemnation says ‘I am no good’ and keeps us standing where we are.",
+      "When grades and social media comparison come up, rather than saying bluntly ‘you are not your report card’, repeat together, ‘that sheet does not decide who you are.’",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents: ‘Today’s lesson is not a time to check your child’s past mistakes again; it is a time to look together at the verdict of forgiveness that has already been given.’",
+      "An actual envelope and a paper seal make the image stick. You could extend it into an activity: write ‘a finished trial’ on the outside and Romans 6:7 inside."
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:7 aloud. If it is hard, the parent reads and the young person repeats ‘has been freed from sin’.",
+        "2) One question (1 minute) — parent: ‘Is there something from the past that keeps coming back and making your heart heavy? What words repeat in your head when it does?’ When they answer, do not rush to fix it with ‘that was not your fault’; receive the feeling first — ‘that must be so hard when it keeps sounding.’",
+        "3) Notice together (1 minute) — the parent goes first: ‘Sometimes a mistake from years ago comes to mind and I put myself on trial again. But Romans 6:7 says that trial is already over.’ Do not judge what your child has said; share your own story instead. Then let them say in their own words: ‘I have been freed from sin and called righteous.’",
+        "4) This week’s promise (30 seconds) — one evening at the table, each person names one past mistake that keeps coming back and one small thing they will try today as someone already forgiven. A week later, do not ask for a result; ask only, ‘Has your heart felt a little lighter these last few days?’"
+      ],
+      "note": "For parents — this is not a time to bring up your child’s past mistakes again to check or lecture them. If you say first ‘mistakes from years ago still come back and I blame myself sometimes’, they will feel free to open up. If they say ‘I just keep making the same mistake’, do not deny it with ‘don’t be silly’ or push with ‘fix it this time’. Receive the feeling first — ‘that must have been so discouraging.’ And you can say again and again that your child has been freed from sin and called righteous."
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:7 for the youth class. It reads the single sentence ‘For he who has died has been freed from sin’ again in the middle of self-blame when past mistakes return, comparison on social media, and a condemnation that keeps coming back. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
+  }
 }
 ];

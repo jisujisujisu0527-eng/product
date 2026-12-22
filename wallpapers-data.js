@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "justified-free",
+    "file": "/assets/wallpapers/justified-free.jpg",
+    "thumb": "/assets/wallpapers/thumbs/justified-free.jpg",
+    "ref": "Romans 6:7",
+    "refKo": "로마서 6:7",
+    "verse": "For he who has died has been freed from sin.",
+    "verseKo": "이는 죽은 자가 죄에서 벗어나 의롭다 하심을 얻었음이니라",
+    "versePage": "/verse/romans-6-7",
+    "title": "Freed from sin, called righteous — the seal is already opened",
+    "titleKo": "죄에서 벗어나 의롭다 하심을 얻었어요, 봉인은 이미 풀렸어요",
+    "mood": "anxious",
+    "added": "2026-12-22"
+  },
+  {
     "id": "no-longer-bound",
     "file": "/assets/wallpapers/no-longer-bound.jpg",
     "thumb": "/assets/wallpapers/thumbs/no-longer-bound.jpg",
