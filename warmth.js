@@ -30,6 +30,21 @@
         return (dict && dict[key]) || fallback || key;
     }
 
+    var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // Anything older than a day shows the day it was written — "12월 21일" /
+    // "21 Dec" — so a note from the 21st still reads as the 21st tomorrow.
+    function dayLabel(ts, which) {
+        var d = new Date(ts);
+        if (!d.getTime()) return '';
+        var ko = (which || lang()) === 'ko';
+        var sameYear = d.getFullYear() === new Date().getFullYear();
+        if (ko) {
+            return (sameYear ? '' : d.getFullYear() + '년 ') + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+        }
+        return d.getDate() + ' ' + MONTHS_EN[d.getMonth()] + (sameYear ? '' : ' ' + d.getFullYear());
+    }
+
     function timeAgo(ts, which) {
         var then = new Date(ts).getTime();
         if (!then) return '';
@@ -44,8 +59,7 @@
             var h = Math.round(diff / 60);
             return ko ? h + '시간 전' : h + (h === 1 ? ' hour ago' : ' hours ago');
         }
-        var d = Math.round(diff / 1440);
-        return ko ? d + '일 전' : d + (d === 1 ? ' day ago' : ' days ago');
+        return dayLabel(ts, which);
     }
 
     function side(item, which) {
@@ -339,6 +353,7 @@
         lang: lang,
         t: t,
         timeAgo: timeAgo,
+        dayLabel: dayLabel,
         sourceLang: sourceLang,
         side: side,
         bilingual: mountBilingual,

@@ -10,7 +10,7 @@
 // POST /api/prayer {id}       -> add one "Pray Together" to that request
 
 import { translatePair, guessLang } from "../_lib/bilingual.js";
-import { dayPick, dayStamps, kstDay, kstStamp } from "../_lib/daily-seed.js";
+import { datedPool, kstStamp } from "../_lib/daily-seed.js";
 
 const MAX_REQUESTS = 60;          // the wall keeps the newest 60 requests
 const MAX_TEXT = 240;             // a short prayer request, not an essay
@@ -20,120 +20,124 @@ const SEED_PRAYERS_KEY = "prayer_seed_prayers";
 
 // The prayers already on the wall when a visitor first arrives, so the room is
 // not an empty form. They are ordinary prayer requests in the two languages the
-// site is read in, drawn from a pool: each Korean day shows its own eight, at
-// its own uneven hours, so the wall is different tomorrow and no two requests
-// share a minute. See ../_lib/daily-seed.js.
-const DAILY_COUNT = 8;
-
+// site is read in, each kept with the fixed time it was first posted (`ts`);
+// the daily update adds one or two new requests dated that day. See
+// ../_lib/daily-seed.js.
 const SEED_POOL = [
-  { id: "prayer-seed-01", nickname: "", prayers: 7,
+  { id: "prayer-seed-01", ts: "2026-12-15T08:01:00+09:00", nickname: "", prayers: 7,
     text: "로마서 6:11을 붙들고 이번 주를 시작합니다. 누가 뭐라 하든 살아 있는 자로 서 있게 해 주세요.",
     textEn: "Holding Romans 6:11 as this week starts. Whoever rates me, let me stand as someone alive in you." },
-  { id: "prayer-seed-02", nickname: "Hannah", prayers: 9,
+  { id: "prayer-seed-02", ts: "2026-12-11T06:57:00+09:00", nickname: "Hannah", prayers: 9,
     text: "Please pray for my dad’s scan on Friday. We are all trying very hard not to be afraid.",
     textKo: "금요일 아버지 검사 일정을 위해 기도해 주세요. 가족 모두 애써 담담한 척하고 있습니다." },
-  { id: "prayer-seed-03", nickname: "", prayers: 5,
+  { id: "prayer-seed-03", ts: "2026-12-11T07:17:00+09:00", nickname: "", prayers: 5,
     text: "출근길에 오늘 하루를 점수로만 재지 않게 해 달라고 기도했어요. 하루가 생각보다 조용히 지나갔습니다.",
     textEn: "On the way to work I asked not to measure the day in marks. It passed more quietly than I expected." },
-  { id: "prayer-seed-04", nickname: "Ruth", prayers: 7,
+  { id: "prayer-seed-04", ts: "2026-12-11T16:54:00+09:00", nickname: "Ruth", prayers: 7,
     text: "For everyone working nights this week — nurses, drivers, cleaners, carers. Give them rest when the shift ends.",
     textKo: "이번 주 야간 근무를 서는 모든 사람을 위해 — 간호사, 운전기사, 청소하는 분들, 돌보는 분들. 근무가 끝나면 쉬게 해 주세요." },
-  { id: "prayer-seed-05", nickname: "초등부 선생님", prayers: 6,
+  { id: "prayer-seed-05", ts: "2026-12-11T20:43:00+09:00", nickname: "초등부 선생님", prayers: 6,
     text: "주일 공과를 준비합니다. 아이들이 성적보다 마음이 먼저 건강하게 자라게 해 주세요.",
     textEn: "I am preparing this Sunday's lesson. Let the children grow up with healthy hearts before good marks." },
-  { id: "prayer-seed-06", nickname: "Peter", prayers: 11,
+  { id: "prayer-seed-06", ts: "2026-12-12T06:43:00+09:00", nickname: "Peter", prayers: 11,
     text: "Our neighbour lost her husband last month and keeps the curtains closed. Help me knock on the door and just sit with her.",
     textKo: "이웃이 지난달 남편을 잃고 커튼을 계속 닫아 두고 삽니다. 문을 두드려 그냥 곁에 앉아 있을 수 있게 해 주세요." },
-  { id: "prayer-seed-07", nickname: "", prayers: 5,
+  { id: "prayer-seed-07", ts: "2026-12-12T13:07:00+09:00", nickname: "", prayers: 5,
     text: "아이 등원시키고 돌아오는 길에 잠깐 앉았습니다. 오늘 하루를 지켜 주세요.",
     textEn: "I sat down for a minute on the way back from the school gate. Watch over the rest of today." },
-  { id: "prayer-seed-08", nickname: "Amy", prayers: 8,
+  { id: "prayer-seed-08", ts: "2026-12-12T16:16:00+09:00", nickname: "Amy", prayers: 8,
     text: "First Christmas without Mum. The flat is quiet. Just asking for a steady week.",
     textKo: "엄마 없이 맞는 첫 크리스마스입니다. 집이 조용합니다. 그저 흔들리지 않는 한 주를 달라고 기도합니다." },
-  { id: "prayer-seed-09", nickname: "민지", prayers: 9,
+  { id: "prayer-seed-09", ts: "2026-12-12T23:15:00+09:00", nickname: "민지", prayers: 9,
     text: "친구와 다툰 뒤에 아무 말도 못 했어요. 내일 먼저 다가갈 용기와 부드러운 말 한마디를 주세요.",
     textEn: "I could not say a word after falling out with a friend. Give me courage to go to her first tomorrow, and one gentle sentence." },
-  { id: "prayer-seed-10", nickname: "Daniel", prayers: 7,
+  { id: "prayer-seed-10", ts: "2026-12-13T10:35:00+09:00", nickname: "Daniel", prayers: 7,
     text: "Exam on Monday. I am not asking for an easy paper — a steady heart and a clear head.",
     textKo: "월요일에 시험이 있습니다. 쉬운 문제를 달라는 게 아니라, 흔들리지 않는 마음과 맑은 머리를 달라는 기도입니다." },
-  { id: "prayer-seed-11", nickname: "", prayers: 6,
+  { id: "prayer-seed-11", ts: "2026-12-13T13:29:00+09:00", nickname: "", prayers: 6,
     text: "I hid a mistake at work. Give me the courage to say it first, plainly, this week.",
     textKo: "직장에서 실수하고 숨겼습니다. 이번 주 안에 제 입으로 먼저, 담담하게 말할 용기를 주세요." },
-  { id: "prayer-seed-12", nickname: "은수", prayers: 10,
+  { id: "prayer-seed-12", ts: "2026-12-13T14:17:00+09:00", nickname: "은수", prayers: 10,
     text: "면접에서 떨어졌어요. 다음 기회보다 지금 제 마음이 무너지지 않게 해 주세요.",
     textEn: "I did not get the job I interviewed for. Before the next chance, keep my heart from caving in." },
-  { id: "prayer-seed-13", nickname: "Claire", prayers: 4,
+  { id: "prayer-seed-13", ts: "2026-12-13T16:08:00+09:00", nickname: "Claire", prayers: 4,
     text: "Thank you for getting us through this term. Small mercies every day, and we did not miss them all.",
     textKo: "이번 학기를 무사히 지나게 해 주셔서 감사합니다. 매일 작은 은혜가 있었고, 다 놓치지는 않았어요." },
-  { id: "prayer-seed-14", nickname: "지훈", prayers: 13,
+  { id: "prayer-seed-14", ts: "2026-12-14T09:48:00+09:00", nickname: "지훈", prayers: 13,
     text: "아버지 수술이 아침에 있습니다. 의사 선생님 손과 아버지 마음을 붙들어 주세요.",
     textEn: "My father's operation is in the morning. Steady the surgeon's hands and my father's heart." },
-  { id: "prayer-seed-15", nickname: "", prayers: 5,
+  { id: "prayer-seed-15", ts: "2026-12-14T07:35:00+09:00", nickname: "", prayers: 5,
     text: "새벽 배송을 마치고 차에 앉아 있습니다. 누군가를 위해 일한다는 걸 잊지 않게 해 주세요.",
     textEn: "Sitting in the van after the early deliveries. Help me not forget that this work is for someone." },
-  { id: "prayer-seed-16", nickname: "Grace", prayers: 12,
+  { id: "prayer-seed-16", ts: "2026-12-14T14:36:00+09:00", nickname: "Grace", prayers: 12,
     text: "New city, no friends yet, and the dark comes at half four. One honest conversation would be enough.",
     textKo: "새 도시에 왔는데 아직 친구가 없고, 네 시 반이면 벌써 어두워집니다. 진심이 오가는 대화 한 번이면 충분할 텐데요." },
-  { id: "prayer-seed-17", nickname: "수진", prayers: 8,
+  { id: "prayer-seed-17", ts: "2026-12-14T18:33:00+09:00", nickname: "수진", prayers: 8,
     text: "아이 둘 재우고 나면 기도는 한 줄이 한계입니다. 그 한 줄을 받아 주세요.",
     textEn: "Once the two of them are asleep, one line is all the prayer I have in me. Take that one line." },
-  { id: "prayer-seed-18", nickname: "Mark", prayers: 6,
+  { id: "prayer-seed-18", ts: "2026-12-15T09:09:00+09:00", nickname: "Mark", prayers: 6,
     text: "Baptised in the spring. Still learning that this is a position, not a performance.",
     textKo: "지난봄에 세례를 받았습니다. 이게 성과가 아니라 신분이라는 걸 아직 배우는 중입니다." },
-  { id: "prayer-seed-19", nickname: "", prayers: 4,
+  { id: "prayer-seed-19", ts: "2026-12-15T13:11:00+09:00", nickname: "", prayers: 4,
     text: "성경을 읽기 시작한 지 얼마 안 됩니다. 지루해지지 않게, 끝까지 붙들어 주세요.",
     textEn: "I have only just started reading the Bible. Keep me at it, and keep it from going stale." },
-  { id: "prayer-seed-20", nickname: "유진", prayers: 9,
+  { id: "prayer-seed-20", ts: "2026-12-15T14:19:00+09:00", nickname: "유진", prayers: 9,
     text: "점수표를 다시 들추지 않게 해 주세요. 오늘은 살아 있는 자로 여기고 싶습니다.",
     textEn: "Keep me from opening the old score sheet again. Today I want to count myself alive in you." },
-  { id: "prayer-seed-21", nickname: "Rachel", prayers: 7,
+  { id: "prayer-seed-21", ts: "2026-12-15T17:31:00+09:00", nickname: "Rachel", prayers: 7,
     text: "For my sister who is not speaking to me. Soften one of us this week.",
     textKo: "저와 말을 섞지 않는 동생을 위해 기도합니다. 이번 주에 둘 중 하나라도 마음이 풀리게 해 주세요." },
-  { id: "prayer-seed-22", nickname: "", prayers: 6,
+  { id: "prayer-seed-22", ts: "2026-12-15T22:31:00+09:00", nickname: "", prayers: 6,
     text: "일이 끝나고 혼자 차에 앉아 있던 몇 분이 오늘의 예배였습니다. 감사합니다.",
     textEn: "The few minutes sitting alone in the car after work were today's worship. Thank you." },
-  { id: "prayer-seed-23", nickname: "Noah", prayers: 5,
+  { id: "prayer-seed-23", ts: "2026-12-16T14:11:00+09:00", nickname: "Noah", prayers: 5,
     text: "Bus was late and I walked home in the dark. Thank you for the verse on the lock screen.",
     textKo: "버스가 늦어 어둠 속을 걸어 집에 왔습니다. 잠금 화면에 있던 말씀에 감사합니다." },
-  { id: "prayer-seed-24", nickname: "박지현", prayers: 11,
+  { id: "prayer-seed-24", ts: "2026-12-16T15:00:00+09:00", nickname: "박지현", prayers: 11,
     text: "중고등부 아이들이 비교 대신 자기 자신을 보게 해 달라고 기도했습니다.",
     textEn: "I prayed for our teenagers, that they would look at themselves instead of at everyone else." },
-  { id: "prayer-seed-25", nickname: "은정", prayers: 8,
+  { id: "prayer-seed-25", ts: "2026-12-16T18:56:00+09:00", nickname: "은정", prayers: 8,
     text: "어머니 병원에 모시고 다녀온 하루였습니다. 기다리는 동안 읽은 말씀 한 줄로 버텼습니다.",
     textEn: "A day spent at the hospital with my mother. One verse read in the waiting room carried me." },
-  { id: "prayer-seed-26", nickname: "", prayers: 4,
+  { id: "prayer-seed-26", ts: "2026-12-16T20:29:00+09:00", nickname: "", prayers: 4,
     text: "I do not know what I believe yet, but I keep praying. That surprises me.",
     textKo: "아직 제가 무엇을 믿는지 잘 모르겠는데, 그래도 계속 기도하게 됩니다. 그게 신기합니다." },
-  { id: "prayer-seed-27", nickname: "Mark", prayers: 6,
+  { id: "prayer-seed-27", ts: "2026-12-17T14:35:00+09:00", nickname: "Mark", prayers: 6,
     text: "New job from Monday and nobody there knows me yet. Let me be faithful in the small things first, before anyone notices anything.",
     textKo: "월요일부터 새 직장입니다. 아직 아는 사람이 없는 곳이에요. 누가 알아주기 전에, 작은 일부터 충실하게 해 주세요." },
-  { id: "prayer-seed-28", nickname: "하은", prayers: 5,
+  { id: "prayer-seed-28", ts: "2026-12-17T18:54:00+09:00", nickname: "하은", prayers: 5,
     text: "고린도전서 4:1~2를 붙들고 이번 주를 지냅니다. 아무도 보지 않는 자리에서도 충실한 사람이 되게 해 주세요.",
     textEn: "I am carrying 1 Corinthians 4:1-2 through this week. Make me faithful in the places nobody sees." },
-  { id: "prayer-seed-29", nickname: "은지", prayers: 5,
+  { id: "prayer-seed-29", ts: "2026-12-19T06:22:00+09:00", nickname: "은지", prayers: 5,
     text: "새 반에서 아직 마음이 맞는 친구가 없습니다. 로마서 6:3처럼 제가 이미 그리스도 예수와 이어져 있음을 기억하게 해 주세요.",
     textEn: "I still do not have a friend I click with in my new class. Remind me, as Romans 6:3 says, that I am already joined to Christ Jesus." },
-  { id: "prayer-seed-30", nickname: "Ben", prayers: 7,
+  { id: "prayer-seed-30", ts: "2026-12-19T15:49:00+09:00", nickname: "Ben", prayers: 7,
     text: "Lunch alone again today. Romans 6:3 says we were baptised into Christ Jesus — help me believe that on the days I feel invisible.",
     textKo: "오늘도 혼자 점심을 먹었습니다. 로마서 6:3은 우리가 그리스도 예수 안에 세례 받은 사람이라는데, 내가 투명하게 느껴지는 날에도 그 말을 믿게 해 주세요." },
-  { id: "prayer-seed-31", nickname: "지원", prayers: 5,
+  { id: "prayer-seed-31", ts: "2026-12-20T09:34:00+09:00", nickname: "지원", prayers: 5,
     text: "12월이 되면 한 해를 자꾸 계산하게 됩니다. 못 한 것만 세지 말고, 로마서 6:5처럼 부활에 연합한 자로 다시 일어서게 해 주세요.",
     textEn: "December makes me keep adding up the year. Help me stop counting only what I failed at, and rise again as one united with the resurrection, as Romans 6:5 says." },
-  { id: "prayer-seed-32", nickname: "Owen", prayers: 6,
+  { id: "prayer-seed-32", ts: "2026-12-20T16:12:00+09:00", nickname: "Owen", prayers: 6,
     text: "I am worn out at the end of term and want to give up on everything. Romans 6:5 — united with his death, also part of his resurrection. Help me get up again.",
     textKo: "학기 끝이라 지쳐서 모든 걸 포기하고 싶습니다. 로마서 6:5처럼 그의 죽으심에 연합했으면 부활에도 연합했으니, 다시 일어나게 해 주세요." },
-  { id: "prayer-seed-33", nickname: "하린", prayers: 4,
+  { id: "prayer-seed-33", ts: "2026-12-21T11:38:00+09:00", nickname: "하린", prayers: 4,
     text: "오늘도 같은 실수를 반복하고 자책했습니다. 로마서 6:6처럼 옛 사람이 십자가에 못 박혔으니 다시는 죄의 종이 아니게 해 주세요.",
     textEn: "I repeated the same mistake today and blamed myself again. As Romans 6:6 says my old self was crucified, help me live no longer as a slave to sin." },
-  { id: "prayer-seed-34", nickname: "Grace", prayers: 5,
+  { id: "prayer-seed-34", ts: "2026-12-21T17:30:00+09:00", nickname: "Grace", prayers: 5,
     text: "I keep putting things off and then getting angry with myself. Romans 6:6 — help me receive the freedom you have already given and take one small step today.",
     textKo: "자꾸 미루고 나서 스스로에게 화를 냅니다. 로마서 6:6처럼 이미 주신 자유를 받아 오늘 작은 한 걸음을 내딛게 해 주세요." },
-  { id: "prayer-seed-35", nickname: "지안", prayers: 4,
+  { id: "prayer-seed-35", ts: "2026-12-22T08:49:00+09:00", nickname: "지안", prayers: 4,
     text: "지난 실수가 자꾸 떠올라 저를 탓하게 됩니다. 로마서 6:7처럼 이미 의롭다 하심을 얻은 사람으로 마음을 가볍게 해 주세요.",
     textEn: "Past mistakes keep coming back and I blame myself. As Romans 6:7 says I have been called righteous — help my heart be light again." },
-  { id: "prayer-seed-36", nickname: "Hannah", prayers: 6,
+  { id: "prayer-seed-36", ts: "2026-12-22T10:24:00+09:00", nickname: "Hannah", prayers: 6,
     text: "I still feel condemned over something I did months ago. Romans 6:7 says I have been freed from sin — help me believe your verdict more than my feelings.",
-    textKo: "몇 달 전 일로 아직도 정죄감이 듭니다. 로마서 6:7은 제가 죄에서 벗어났다고 합니다. 감정보다 주님의 선고를 더 믿게 해 주세요." }
+    textKo: "몇 달 전 일로 아직도 정죄감이 듭니다. 로마서 6:7은 제가 죄에서 벗어났다고 합니다. 감정보다 주님의 선고를 더 믿게 해 주세요." },
+  { id: "prayer-seed-37", ts: "2026-12-23T06:18:00+09:00", nickname: "수아", prayers: 4,
+    text: "크리스마스 전에 끝내야 할 일이 산처럼 쌓였습니다. 서두르는 마음 대신 오늘 제 몫 하나씩 차분히 하게 해 주세요.",
+    textEn: "So much to finish before Christmas. Instead of rushing, help me do today's part calmly, one thing at a time." },
+  { id: "prayer-seed-38", ts: "2026-12-23T07:04:00+09:00", nickname: "Owen", prayers: 5,
+    text: "Two days to Christmas and I am already tired. Help me not to measure today by what gets ticked off — only to be faithful in what is in front of me.",
+    textKo: "크리스마스가 이틀 앞인데 벌써 지칩니다. 오늘을 체크한 일의 개수로 재지 않게, 눈앞에 있는 일에만 충실하게 해 주세요." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request
@@ -158,19 +162,13 @@ function withLanguages(item) {
 
 function seedRequests(seedMap, now) {
   const map = seedMap && typeof seedMap === "object" ? seedMap : {};
-  const moment = now == null ? Date.now() : now;
-  const day = kstDay(moment);
-  const picked = dayPick(SEED_POOL, DAILY_COUNT, day, "prayer");
-  // Yesterday evening round to the small hours of today, so the wall is never
-  // all of one hour.
-  const stamps = dayStamps(day, picked.length, "prayer", -7 * 60 - 30, 5 * 60 + 50, moment);
-  return picked.map((s, i) => withLanguages({
+  return datedPool(SEED_POOL, now).map((s) => withLanguages({
     id: s.id,
     nickname: s.nickname,
     text: s.text,
     textKo: s.textKo,
     textEn: s.textEn,
-    date: kstStamp(stamps[i]),
+    date: kstStamp(Date.parse(s.ts)),
     prayers: (parseInt(s.prayers, 10) || 0) + (parseInt(map[s.id], 10) || 0)
   }));
 }

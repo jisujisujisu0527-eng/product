@@ -77,7 +77,7 @@
     </script>
     <script src="lang.js?v=8.1"></script>
     <script src="a11y.js?v=1.6" defer></script>
-    <script src="warmth.js?v=1.1" defer></script>
+    <script src="warmth.js?v=1.2" defer></script>
 </head>
 
 <body>
@@ -307,6 +307,20 @@
             return Math.max(0.26, Math.min(1, level));
         }
 
+        var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        // Anything older than a day shows the evening it was lit — "12월 21일" /
+        // "21 Dec" — so a lamp lit on the 21st still reads as the 21st.
+        function dayLabel(iso) {
+            var d = new Date(iso);
+            if (!d.getTime()) return '';
+            var sameYear = d.getFullYear() === new Date().getFullYear();
+            if (lang() === 'ko') {
+                return (sameYear ? '' : d.getFullYear() + '년 ') + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+            }
+            return d.getDate() + ' ' + MONTHS_EN[d.getMonth()] + (sameYear ? '' : ' ' + d.getFullYear());
+        }
+
         function timeAgo(iso) {
             var then = new Date(iso).getTime();
             if (!then) return '';
@@ -316,8 +330,7 @@
                 var hours = Math.max(1, Math.round(diff / 3600));
                 return String(hours === 1 ? t('lnTimeHour', '1 hour ago') : t('lnTimeHours', '{n} hours ago')).replace('{n}', hours);
             }
-            var days = Math.max(1, Math.round(diff / 86400));
-            return String(days === 1 ? t('lnTimeDay', '1 day ago') : t('lnTimeDays', '{n} days ago')).replace('{n}', days);
+            return dayLabel(iso);
         }
 
         function amenCountLabel(total) {
