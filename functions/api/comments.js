@@ -90,7 +90,11 @@ const SEED_POOL = [
   { id: "cmt-seed-38", ts: "2026-12-23T06:42:00+09:00", nickname: "지민",
     text: "크리스마스가 이틀 앞이라 마음이 바쁜 아침입니다. 로마서 6:7 한 줄 읽고 잠깐 멈췄어요. 재판은 이미 끝났으니 오늘도 나를 탓하지 않고 시작해 봅니다." },
   { id: "cmt-seed-39", ts: "2026-12-23T07:21:00+09:00", nickname: "Ella",
-    text: "Two days to Christmas and the to-do list is already winning. Read Romans 6:7 on the train — the trial is already over — and the morning felt a little lighter." }
+    text: "Two days to Christmas and the to-do list is already winning. Read Romans 6:7 on the train — the trial is already over — and the morning felt a little lighter." },
+  { id: "cmt-seed-40", ts: "2026-12-23T14:26:00+09:00", nickname: "현지",
+    text: "로마서 6:8을 읽었어요. 올해를 돌아보며 못 한 것만 세고 있었는데, ‘그리스도와 함께 죽었으면 함께 살 것’이라는 말씀이 내년을 조금 가볍게 열어 줍니다." },
+  { id: "cmt-seed-41", ts: "2026-12-23T15:18:00+09:00", nickname: "Tom",
+    text: "Romans 6:8 on a wet afternoon. I keep adding up what I did not manage this year; the verse says we will also live with him — that is enough to carry into next year." }
 ];
 
 // Every starter comment keeps its own posted time, newest first.

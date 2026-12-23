@@ -25,6 +25,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:8",
+    "refKo": "로마서 6:8",
+    "text": "But if we died with Christ, we believe that we will also live with him,",
+    "textKo": "만일 우리가 그리스도와 함께 죽었으면 또한 그와 함께 살 줄을 믿노니",
+    "reflection": "Dying with Christ was not the end of the story. The same faith that joins us to his death carries us into his life — today is a day to live with him, not just for him.",
+    "reflectionKo": "그리스도와 함께 죽은 것은 이야기의 끝이 아니에요. 그 죽으심에 붙어 있는 믿음이 이제 그 생명으로 우리를 데려갑니다. 오늘 하루는 주님을 위해 애쓰는 날이 아니라, 주님과 함께 사는 날이에요.",
+    "prayer": "Lord Jesus, I have died with you and I believe that I will also live with you. Walk with me through this day, and let your life be seen in me. Amen.",
+    "prayerKo": "주 예수님, 저는 주님과 함께 죽었고 주님과 함께 살 줄을 믿습니다. 오늘 하루도 주님과 함께 걸으며, 제 안에 주님의 생명이 드러나게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "John 3:16",
     "refKo": "요한복음 3:16",
     "text": "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.",

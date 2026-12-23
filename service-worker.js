@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v9.4';
+const CACHE_NAME = 'daily-bible-cache-v9.5';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -30,6 +30,7 @@ const ASSETS_TO_CACHE = [
   '/images/postcards/bench-light-thumb.jpg',
   '/images/postcards/sunset-window-thumb.jpg',
   '/assets/wallpapers/thumbs/no-longer-bound.jpg',
+  '/assets/wallpapers/thumbs/alive-together.jpg',
   '/assets/wallpapers/thumbs/justified-free.jpg',
   '/assets/wallpapers/thumbs/risen-with-christ.jpg',
   '/assets/wallpapers/thumbs/united-with-christ.jpg',
@@ -61,6 +62,7 @@ const ASSETS_TO_CACHE = [
   '/favicon.ico',
   '/images/favicon-mascot-64.png',
   '/images/worksheets/worksheet-15-no-longer-bound-thumb.jpg',
+  '/images/worksheets/worksheet-17-alive-together-thumb.jpg',
   '/images/worksheets/worksheet-16-justified-free-thumb.jpg',
   '/images/worksheets/worksheet-14-risen-with-christ-thumb.jpg',
   '/images/worksheets/worksheet-13-united-with-christ-thumb.jpg',

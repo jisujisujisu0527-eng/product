@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "alive-together",
+    "file": "/assets/wallpapers/alive-together.jpg",
+    "thumb": "/assets/wallpapers/thumbs/alive-together.jpg",
+    "ref": "Romans 6:8",
+    "refKo": "로마서 6:8",
+    "verse": "But if we died with Christ, we believe that we will also live with him,",
+    "verseKo": "만일 우리가 그리스도와 함께 죽었으면 또한 그와 함께 살 줄을 믿노니",
+    "versePage": "/verse/romans-6-8",
+    "title": "If we died with Christ, we will also live with him — not the end, but a promise",
+    "titleKo": "함께 죽었으면 함께 살아요, 끝이 아니라 함께 다시 사는 약속",
+    "mood": "anxious",
+    "added": "2026-12-23"
+  },
+  {
     "id": "justified-free",
     "file": "/assets/wallpapers/justified-free.jpg",
     "thumb": "/assets/wallpapers/thumbs/justified-free.jpg",

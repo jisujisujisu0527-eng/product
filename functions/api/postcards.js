@@ -141,7 +141,13 @@ const BOARD_POOL = [
     en: "You do not have to keep replaying what went wrong today. This verse is to remind you: your trial is already over." },
   { id: "board-seed-22", ts: "2026-12-23T07:34:00+09:00", card: "sunset-window", from: "Claire", lang: "en", city: "Cardiff", cityKo: "카디프",
     en: "Two sleeps till Christmas. Whatever today took out of you, it does not get to sentence you.",
-    ko: "크리스마스가 이틀 앞이에요. 오늘 당신을 지치게 한 것이 무엇이든, 그건 당신에게 판결을 내릴 수 없어요." }
+    ko: "크리스마스가 이틀 앞이에요. 오늘 당신을 지치게 한 것이 무엇이든, 그건 당신에게 판결을 내릴 수 없어요." },
+  { id: "board-seed-23", ts: "2026-12-23T15:05:00+09:00", card: "london-rain", from: "수빈", lang: "ko", city: "Seoul", cityKo: "서울",
+    ko: "올해를 뒤돌아보면 아쉬운 것만 남는데, ‘함께 죽었으면 함께 살 거’라는 말씀이 올해를 끝이 아니게 해 줍니다.",
+    en: "Looking back, only the regrets seem to remain — but ‘if we died with him, we will also live with him’ turns this year into something that does not end." },
+  { id: "board-seed-24", ts: "2026-12-23T15:52:00+09:00", card: "sunset-window", from: "Megan", lang: "en", city: "Bristol", cityKo: "브리스톨",
+    en: "The sun set before I finished my list again. Romans 6:8 on the desk: we will also live with him. Tomorrow can wait.",
+    ko: "오늘도 할 일을 다 끝내지 못한 채 해가 졌어요. 책상 위의 로마서 6:8: 우리는 또한 그와 함께 살 것입니다. 내일은 내일 기다리면 돼요." }
 ];
 
 function withLanguages(item, now) {

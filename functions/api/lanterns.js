@@ -213,7 +213,13 @@ const SEED_POOL = [
     textEn: "A busy night getting ready for Christmas. I light this lamp for a moment and take a breath. Today went by safely. Thank you." },
   { id: "seed-52", ts: "2026-12-23T06:25:00+09:00", name: "Abigail", city: "York", cityKo: "요크", amens: 8,
     text: "Two sleeps till Christmas and the house is loud and warm. Thank you for this ordinary, busy, good morning.",
-    textKo: "크리스마스가 이틀 앞이고 집 안이 시끄럽고 따뜻합니다. 평범하고 바쁘고 좋은 이 아침을 주셔서 감사합니다." }
+    textKo: "크리스마스가 이틀 앞이고 집 안이 시끄럽고 따뜻합니다. 평범하고 바쁘고 좋은 이 아침을 주셔서 감사합니다." },
+  { id: "seed-53", ts: "2026-12-23T14:12:00+09:00", name: "소윤", city: "Suwon", cityKo: "수원", amens: 5,
+    text: "올해를 정리하다 마음이 가라앉았는데, 창가에 이 등불을 켜고 로마서 6:8을 읽었습니다. 함께 죽었으면 함께 살 거라는 말씀이 내일을 기다리게 합니다.",
+    textEn: "Sorting out the year left me a little down. I lit this lamp by the window and read Romans 6:8 — if we died with him, we will also live with him. It makes me want to wait for tomorrow." },
+  { id: "seed-54", ts: "2026-12-23T15:44:00+09:00", name: "Oliver", city: "Leeds", cityKo: "리즈", amens: 6,
+    text: "A grey afternoon in Leeds, and the Christmas lights are already on. Romans 6:8 keeps me steady: we will also live with him.",
+    textKo: "리즈의 흐린 오후, 크리스마스 불빛이 벌써 켜졌어요. 로마서 6:8이 마음을 붙들어 줍니다. 우리는 또한 그와 함께 살 것입니다." }
 ];
 
 async function readLanterns(db) {

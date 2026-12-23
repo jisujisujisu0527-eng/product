@@ -2982,5 +2982,163 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:7 for the youth class. It reads the single sentence ‘For he who has died has been freed from sin’ again in the middle of self-blame when past mistakes return, comparison on social media, and a condemnation that keeps coming back. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
+},
+{
+  "id": "seed-romans-6-8",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🌅",
+  "minutes": 35,
+  "passage": "Romans 6:8",
+  "passageKo": "로마서 6:8",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13) · 주보 「침례로 그리스도에게 합한 자들」(2026-12-20)",
+  "ko": {
+    "title": "끝이 아니라 함께 다시 사는 약속 — 내년이 걱정돼도 그분과 함께 살아요",
+    "subtitle": "연말 불안과 새해 걱정 앞에서, ‘그리스도와 함께 죽었으면 함께 살 것’이라는 한 문장을 붙들다 (로마서 6:8)",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "만일 우리가 그리스도와 함께 죽었으면 또한 그와 함께 살 줄을 믿노니",
+    "verseRef": "로마서 6:8 (개역한글)",
+    "intro": {
+      "heading": "도입 · 연말, 끝을 세는 밤",
+      "questions": [
+        "이번 한 해를 돌아보면 ‘이건 별로 못 한 것 같아’ 하고 아쉬운 일이 떠오르나요? 그때 마음이 어떻게 되나요?",
+        "성적표·친구 관계·진로 때문에 내년이 갑자기 걱정될 때가 있나요? 그 걱정은 보통 하루 중 언제 가장 커지나요?",
+        "2027년을 생각하면 설레나요, 부담되나요? 지금 제일 먼저 드는 생각은 무엇인가요?",
+        "‘내년에는 잘해야지’ ‘이번에는 꼭 바뀌어야지’ 하며 스스로에게 다짐을 많이 해 보았나요? 그 다짐이 실제로 나를 바꿔 주었나요?"
+      ],
+      "activity": "종이를 세로로 반으로 접습니다. 왼쪽에는 ‘올해 내려놓고 싶은 무거운 마음’(못 한 것, 후회, 걱정)을 세 가지만 적고, 오른쪽에는 ‘예수님과 함께라면 내년에 걸어가고 싶은 길’을 한 가지 적습니다. 종이를 오른쪽이 위로 오게 접어, 오른쪽 칸만 보이게 합니다. 그리고 오늘 말씀 ‘우리가 그리스도와 함께 죽었으면 또한 그와 함께 살 줄을 믿노니’를 한 번 읽어 봅니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "어제의 7절이 ‘죽은 자는 죄에서 벗어나 의롭다 하심을 얻었음이니라’라고 선언했다면, 오늘의 8절은 그 죽음이 이야기의 끝이 아니라는 말로 이어집니다. ‘만일 우리가 그리스도와 함께 죽었으면 또한 그와 함께 살 줄을 믿노니.’",
+        "문장은 ‘만일 ~으면 …믿노니’로 되어 있습니다. 바울은 ‘죽은 사람에게는 죽음이 끝’이라고 말하고 있지 않습니다. 그리스도와 함께 죽은 사람이 이제는 그리스도와 함께 산다는 것, 그것을 믿음으로 붙드는 것이라고 말합니다. 그 ‘함께’가 두 번 나옵니다. 함께 죽었고, 함께 살아요.",
+        "여기서 ‘산다’는 것은 내년이 편안해진다는 뜻만은 아닙니다. 예수님과 한 방향으로 걷는다는 뜻입니다. 내가 혼자 세운 계획표를 들고 허둥대는 대신, 오늘 한 걸음을 예수님과 같이 떼는 것입니다. 함께 죽은 사람은 이제 혼자 살 필요가 없습니다.",
+        "그래서 ‘죽었다’는 말은 무섭거나 슬픈 말이 아닙니다. 내가 잘해 왔다는 자랑, 못 했다는 낙인 같은 ‘옛 기준표’를 내려놓는 것입니다. 옛 기준표에는 ‘올해 몇 점이었나’ ‘몇 등을 했나’만 적혀 있습니다. 그 표를 내려놓고 보면, 내년은 다시 시작하는 해가 아니라 함께 이어 걸어가는 해가 됩니다.",
+        "연말이 되면 우리는 한 해를 숫자로 정리하게 됩니다. 성적, 친구 수, 좋아요, 상 받은 것. 하지만 오늘 말씀은 우리에게 다른 계산을 알려 줍니다. ‘그리스도와 함께 죽었으면 — 함께 살 것이다.’ 이 두 문장 사이가 이제 우리가 서 있는 자리입니다.",
+        "새해 목표를 세우는 것은 좋은 일입니다. 다만 그 목표가 ‘그분과 함께’가 아니라 ‘혼자 버티기’가 되면, 하나 틀릴 때마다 마음이 무너집니다. 오늘은 내년을 다 준비하려 하지 말고, 예수님과 함께 오늘 하루를 살아 보세요. 함께 죽은 사람은 함께 사는 사람이에요."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 마지막 페이지를 넘기며",
+      "paragraphs": [
+        "고등학교 2학년 수아는 12월 마지막 주에 교실 창가에 앉아 달력을 한 장씩 뜯어보았습니다. ‘올해 뭐 한 게 있나.’ 1학기 중간고사는 성적이 안 좋았던 기억만 남았고, 여름방학에 세운 계획은 세운 날에 끝났습니다.",
+        "친구들은 ‘내년엔 진로 정해야 한다’고 말했습니다. SNS에는 ‘2027년 목표 10가지’가 올라왔습니다. 수아는 노트에 올해를 돌아보며 ‘올해는 별로 없었어’라는 한 줄을 적고, 다음 줄에 ‘이번엔 꼭 잘해야지’라고 다섯 번을 그리고 밑줄을 그었습니다. 그런데 그 줄이 이상하게 무겁게 느껴졌습니다.",
+        "그날 저녁 주일학교 선생님은 마지막 수업에서 로마서 6장 8절을 칠판에 적고, ‘올해를 세는 사람에게 하나님은 뭐라고 하실까’ 하고 물었습니다. 그리고 이렇게 설명했습니다. “하나님은 ‘올해 몇 점이었니’라고 묻지 않으셔. ‘내가 너와 함께 죽었고, 이제 너와 함께 산다’고 말하셔. 수아가 내년에 잘하든 못하든, 그 ‘함께’는 이미 시작되었어.”",
+        "수아는 노트에서 ‘이번엔 꼭 잘해야지’를 지우지 않았습니다. 대신 그 옆에 한 줄을 더 적었습니다. ‘헷갈리는 날에도 나는 예수님과 함께 살아요.’ 그러고 나서 지난 한 해를 길게 세지 않고, 내일 아침에 할 작은 일 하나—성경 한 장 읽기, 친구에게 미안하다고 말하기—만 적었습니다.",
+        "연말이 끝이 아니라, 함께 다시 사는 약속이었기 때문입니다."
+      ],
+      "echo": "“함께 죽었으면 함께 살아요.” — 로마서 6:8을 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 올해 내려놓고 싶은 무거운 마음(못 한 것, 후회, 걱정)을 세 가지 적어 보세요.",
+        "② 그 마음 중에서 ‘이건 내가 아직 다 안고 있는 거구나’ 하고 느껴지는 것 하나에 동그라미를 쳐 보세요.",
+        "③ 오늘 말씀을 이렇게 다시 써 보세요. ‘만일 우리가 그리스도와 함께 죽었으면 또한 그와 함께 살 줄을 믿노니. 나는 혼자 내년을 버티지 않는다.’",
+        "④ 예수님과 함께 새해에 걸어가고 싶은 길을 한 가지 적어 보세요. (예: 매일 아침 말씀 한 줄, 친구와 한 달에 한 번 진솔한 대화, 미루던 일 하나 끝내기)"
+      ],
+      "mission": "이번 주에 하루, 내년 걱정이 밀려올 때 조용히 이렇게 말해 보세요. “나는 그리스도와 함께 죽었고, 함께 살 거예요.” 그리고 그날 하루는 내년을 다 계획하려고 애쓰지 말고, 예수님과 함께 오늘 한 걸음만 떼어 보세요. 끝이 아니라 함께 다시 사는 시작입니다."
+    },
+    "prayer": "주 예수님, 올해를 돌아보며 마음이 무거워질 때, 제가 주님과 함께 죽은 사람임을 기억하게 하소서. 그리고 내년이 걱정스러워도 저는 주님과 함께 살 줄을 믿습니다. 오늘 한 걸음을 주님과 함께 걷게 하시고, 성적표나 계획표가 아니라 함께 서 있는 이 자리에서 기쁨을 배우게 하소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "‘함께 죽었으면 함께 살 거다’가 ‘괜찮아질 거다’라는 말이 아니라, ‘예수님과 같은 방향으로 걷게 된다’는 말이라고 짚어 주세요. 내년이 편안해지는 것이 약속의 내용이 아니라, 함께 가는 것이 약속입니다.",
+      "새해 목표를 세우지 말라고 하지 마세요. 목표는 좋은 것입니다. 다만 ‘혼자 버티는 목표’가 아니라 ‘함께 걷는 목표’가 되도록 도와주세요. ‘이번엔 꼭’보다 ‘하다가 넘어지면 주님께 다시 일어나 달라고 하자’가 더 오래 견딥니다.",
+      "연말 불안이 큰 학생은 성적이나 진로 이야기가 나올 때 표정이 굳어질 수 있습니다. 그럴 때 ‘다 잘될 거야’와 같은 위로는 힘을 잃습니다. 대신 “올해를 숫자로 세는 건 나도 무서워. 그런데 우리는 숫자 하나로 세어질 사람이 아니야”라고 함께 말해 주세요.",
+      "‘죽었다’는 표현에 겁먹는 학생이 있습니다. 그 말이 나쁜 사람이 된다는 뜻이 아니라, 나를 재는 옛 기준표를 내려놓는 것이라는 걸, 성경을 읽듯 차분히 풀어 주세요.",
+      "선생이 먼저 ‘나도 연말마다 해 놓은 게 없는 것 같아서 마음이 가라앉을 때가 있어. 그때 로마서 6:8을 읽으면 숨이 놓여’처럼 솔직히 나눠 주시면 학생들이 자기 걱정을 꺼내기 쉬워집니다.",
+      "아래 ‘가정용 1장 요약’을 인쇄해 가정에 보내 주세요. 부모님께는 ‘오늘 공과는 아이의 올해 성과를 점검하는 시간이 아니라, 함께 다시 사는 하나님의 약속을 확인하는 시간’이라고 설명해 주시면 좋습니다.",
+      "활동지 오른쪽 칸은 큰 결심이 아니라 ‘함께라면 해 보고 싶은 작은 일’ 한 가지를 적게 해 주세요. 다짐은 작을수록 오래갑니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "주일 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 하루 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:8을 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “또한 그와 함께 살 줄을 믿노니”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “올해를 돌아보면 ‘이건 아쉬워’ 하는 게 있어? 내년은 어떤 게 제일 걱정돼?” 자녀가 말하면 바로 조언하지 말고 “그래서 마음이 어땠겠어” 하고 먼저 받아 줍니다.",
+        "③ 함께 확인하기 (1분) — 부모가 먼저 “나도 연말이 되면 못 한 것만 세게 돼. 그런데 로마서 6:8은 내가 혼자 내년을 버티는 게 아니라고 해. 그리스도와 함께 죽었고 함께 산다고”라고 자신의 이야기로 나눕니다. 자녀에게는 “나는 예수님과 함께 살아요”를 자기 말로 한 번 말해 보게 합니다.",
+        "④ 이번 주 약속 (30초) — 새해 전에 하루, 온 가족이 식탁에서 ‘올해 내려놓고 싶은 것 하나’와 ‘예수님과 함께 새해에 걸어가고 싶은 것 하나’를 한 명씩 말해 봅니다. 그리고 일주일 뒤에 결과 대신 ‘요 며칠 마음이 전보다 조금 가벼워?’라고만 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 아이의 올해를 점검하거나 성적·진로를 다그치는 시간이 아닙니다. 부모가 먼저 “나도 올해 못 한 게 생각나서 마음이 그래”라고 솔직히 말해 주면 아이가 자기 걱정을 편하게 꺼냅니다. 아이가 ‘내년에 잘할 수 있을까’ 하고 물어도 ‘당연히 잘해야지’ 하고 다그치거나 ‘걱정 마’ 하고 덮기보다 “걱정될 만해. 그래도 함께 가자” 하고 곁에 있어 주세요. 그리고 아이가 예수님과 함께 살아가는 사람이라는 사실을 반복해서 말해 주셔도 좋습니다."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」에 이어, 2026년 12월 20일 주보 「침례로 그리스도에게 합한 자들」이 짚는 흐름을 중고등부 눈높이로 풀었습니다. ‘만일 우리가 그리스도와 함께 죽었으면 또한 그와 함께 살 줄을 믿노니’(로마서 6:8)라는 한 문장을, 연말 불안과 시험·진로 걱정 앞에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "Not an ending but a promise to live together — when next year worries you, you live with him",
+    "subtitle": "Standing in year-end anxiety and next year’s worries, holding the one line: if we died with Christ, we will also live with him (Romans 6:8)",
+    "audience": "Youth 14–19 · 35 minutes",
+    "verse": "But if we died with Christ, we believe that we will also live with him,",
+    "verseRef": "Romans 6:8 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening · the night we count the year’s endings",
+      "questions": [
+        "Looking back on this year, is there something that makes you think, ‘I didn’t really do much’? How does that feel?",
+        "Do marks, friendships or decisions about your future suddenly make next year feel worrying? When in the day does that worry get loudest?",
+        "When you think about 2027, do you feel excited or weighed down? What is the first thought that comes?",
+        "Have you made lots of resolutions like ‘next year I’ll do better’ or ‘this time I’ll change’? Did those resolutions really change you?"
+      ],
+      "activity": "Fold a sheet of paper lengthways. On the left, write three ‘heavy things I want to put down from this year’ (things undone, regrets, worries). On the right, write one ‘road I want to walk next year with Jesus’. Fold the paper so that only the right side shows. Then read today’s verse once: ‘If we died with Christ, we believe that we will also live with him.’"
+    },
+    "word": {
+      "heading": "Today’s passage",
+      "explain": [
+        "Yesterday’s verse 7 declared, ‘For he who has died has been freed from sin.’ Today’s verse 8 carries on by saying that the death is not the end of the story: ‘But if we died with Christ, we believe that we will also live with him.’",
+        "The sentence is shaped ‘if … then we believe’. Paul is not saying that death is the end for a dead person. He says that someone who has died with Christ now lives with Christ, and that this is what faith holds on to. ‘With’ appears twice: with him we died, and with him we will live.",
+        "Here ‘live’ does not only mean that next year will be easier. It means walking in the same direction as Jesus. Instead of hurrying about with my own plan in hand, it is taking today’s one step together with him. Someone who has died with him no longer has to live alone.",
+        "So ‘died’ is not a frightening or sad word. It is laying down the old scoreboard — the pride in what I have done well and the label for what I have not. The old scoreboard only has ‘what marks did you get this year’ and ‘what place did you come’ on it. When we put that board down, next year is not a year that starts over; it is a year that carries on walking together.",
+        "At the end of the year we tend to add the year up in numbers: marks, number of friends, likes, prizes. But today’s verse gives us a different sum. ‘If we died with Christ — we will also live with him.’ The space between those two sentences is where we now stand.",
+        "Making new year goals is a good thing. But if the goal becomes ‘holding on alone’ rather than ‘walking with him’, then every mistake knocks the heart down. Today, do not try to prepare all of next year; live today with Jesus. Someone who died with him is someone who lives with him."
+      ]
+    },
+    "story": {
+      "heading": "The heart of it · turning the last page of the calendar",
+      "paragraphs": [
+        "In the last week of December, Sua in Year 12 sat by the classroom window and tore the calendar page by page. ‘What did I actually do this year?’ The first-term exams had left only the memory of a bad mark, and the plan she made in the summer holidays had ended on the day she made it.",
+        "Friends said, ‘We have to decide our path next year.’ On social media there were posts of ‘10 goals for 2027’. Sua wrote one line in her notebook as she looked back: ‘This year was not much.’ On the next line she wrote ‘this time I will really do well’ five times and underlined it. But that line felt strangely heavy.",
+        "That evening at Sunday school the teacher wrote Romans 6:8 on the board in the last lesson and asked, ‘What does God say to someone who is adding up their year?’ Then she explained: ‘God does not ask, “How many marks did you get this year?” He says, “I died with you, and now I live with you.” Whether Sua does well next year or not, that “with” has already begun.’",
+        "Sua did not erase ‘this time I will really do well’. Instead she added one more line beside it: ‘On days when I get confused, I still live with Jesus.’ Then, instead of counting the year long, she wrote down just one small thing for tomorrow morning — read one chapter of the Bible, say sorry to a friend.",
+        "Because the end of the year was not an ending, but a promise to live together again."
+      ],
+      "echo": "“If we died with him, we will also live with him.” — Romans 6:8 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Write three heavy things from this year that you want to put down (things undone, regrets, worries).",
+        "2. Circle the one among them that makes you feel, ‘I am still carrying this.’",
+        "3. Write today’s verse again like this: ‘If we died with Christ, we believe that we will also live with him. I am not holding on to next year alone.’",
+        "4. Write one road you want to walk next year with Jesus. (For example: one line of the Bible each morning, one honest conversation with a friend each month, finishing one thing you have been putting off.)"
+      ],
+      "mission": "On one day this week, when next year’s worries rush in, say quietly to yourself: ‘I have died with Christ, and I will live with him.’ And that day, do not try to plan all of next year — just take one step today with Jesus. It is not an ending; it is the beginning of living together again."
+    },
+    "prayer": "Lord Jesus, when I look back on this year and my heart feels heavy, help me remember that I have died with you. And even when next year worries me, I believe that I will live with you. Help me walk today’s one step with you, and teach me joy in standing together with you rather than in a report card or a plan. In Jesus’ name, amen.",
+    "tips": [
+      "Make sure ‘died with him, so we will live with him’ is not heard as ‘everything will be fine’. It means walking in the same direction as Jesus. The promise is not that next year becomes comfortable; the promise is that we go together.",
+      "Do not tell students not to make new year goals. Goals are good. Just help them to be ‘goals we walk together’ rather than ‘goals I hold on to alone’. ‘If I fall, I’ll ask the Lord to lift me up again’ lasts longer than ‘this time I really will’.",
+      "A student with strong year-end anxiety may go stiff when marks or future paths come up. Comfort such as ‘it will all work out’ loses its strength then. Instead, say together: ‘Counting the year in numbers frightens me too. But we are not people who are summed up by one number.’",
+      "Some students are afraid of the word ‘died’. Unpack calmly, as you would read the Bible, that it does not mean becoming a bad person; it means putting down the old scoreboard that measures you.",
+      "Go first as a teacher: ‘Every year-end I feel down because it seems I have not done much. Then reading Romans 6:8 lets me breathe.’ Honest sharing like this makes it easier for students to bring out their own worries.",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents: ‘Today’s lesson is not a time to check your child’s results this year; it is a time to look together at God’s promise to live together again.’",
+      "For the right-hand box of the worksheet, have them write one small thing they would like to try ‘if we are together’, not a big resolution. The smaller the promise, the longer it lasts."
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "One page to finish Sunday’s lesson at home. Print it, put it on the fridge, and take three minutes a day.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:8 aloud. If it is hard, the parent reads and the young person repeats ‘we believe that we will also live with him’.",
+        "2) One question (1 minute) — parent: ‘Looking back on this year, is there something you feel “oh, I wish I had done that”? What worries you most about next year?’ When they answer, do not advise straight away; receive the feeling first — ‘that must have felt hard.’",
+        "3) Notice together (1 minute) — the parent goes first: ‘At year-end I start counting only what I did not do. But Romans 6:8 says I am not holding on to next year alone — I died with Christ and I will live with him.’ Share your own story instead of judging what your child has said. Then let them say in their own words: ‘I live with Jesus.’",
+        "4) This week’s promise (30 seconds) — one day before the new year, each person at the table names one thing they want to put down from this year and one thing they want to walk toward with Jesus next year. A week later, do not ask for a result; ask only, ‘Has your heart felt a little lighter these last few days?’"
+      ],
+      "note": "For parents — this is not a time to check your child’s year or to push them about marks and futures. If you say first ‘I also think of what I did not do this year and it makes me feel a certain way’, they will feel free to open up. If they ask ‘can I really do well next year?’, do not push with ‘of course you must do well’ or cover it with ‘don’t worry’. Stay beside them: ‘It makes sense to worry. Still, let’s go together.’ And you can say again and again that your child is someone who lives with Jesus."
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:8 for the youth class. It reads the single sentence ‘But if we died with Christ, we believe that we will also live with him’ again in the middle of year-end anxiety and worries about exams and the road ahead. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
+  }
 }
 ];

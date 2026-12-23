@@ -1061,6 +1061,69 @@ def build_justified_free():
     return img
 
 
+def build_romans_6_8():
+    # The blog artwork of the day (a rainy Christmas Eve eve at a London window,
+    # the open Bible, a mug, a brass stand and a sprig) mounted as a print on
+    # cream paper, with Romans 6:8. The Korean is broken at its own clause so
+    # that no word is left hanging at the end of a line.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-23-romans6-8.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 236
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 46)
+    f_en = font(SERIF, 33)
+    f_reflect = font(KO, 37)
+    f_reflect_en = font(SERIF, 27)
+
+    draw_tracked(img, 152, [("TODAY\u2019S WORD \u00b7 ", f_label), ("\uc624\ub298\uc758 \ub9d0\uc500", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 62, [("ROMANS 6:8 \u00b7 ", f_label), ("\ub85c\ub9c8\uc11c 6:8", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 14,
+                   "\ub9cc\uc77c \uc6b0\ub9ac\uac00 \uadf8\ub9ac\uc2a4\ub3c4\uc640 \ud568\uaed8 \uc8fd\uc5c8\uc73c\uba74\n"
+                   "\ub610\ud55c \uadf8\uc640 \ud568\uaed8 \uc0b4 \uc904\uc744 \ubbfb\ub178\ub2c8",
+                   f_ko, INK, 1000, 1.46)
+    y = draw_block(img, y + 18,
+                   "But if we died with Christ, we believe\nthat we will also live with him,",
+                   f_en, MUTED, 980, 1.4)
+
+    rule(img, int(y) + 22, 150)
+    y = draw_block(img, int(y) + 66,
+                   "\uadf8\ub9ac\uc2a4\ub3c4\uc640 \ud568\uaed8 \uc8fd\uc740 \uac83\uc740 \ub05d\uc774 \uc544\ub2c8\uc5d0\uc694.\n"
+                   "\uac19\uc740 \ubbfb\uc74c\uc774 \uc774\uc81c \uadf8 \uc0dd\uba85\uc73c\ub85c \uc6b0\ub9ac\ub97c \uc774\ub04c\uc5b4\uc694.\n"
+                   "\uc624\ub298\uc740 \uc8fc\ub2d8\uc744 \uc704\ud574 \uc560\uc4f0\ub294 \ub0a0\uc774 \uc544\ub2c8\ub77c,\n"
+                   "\uc8fc\ub2d8\uacfc \ud568\uaed8 \uc0ac\ub294 \ub0a0\uc785\ub2c8\ub2e4.",
+                   f_reflect, (138, 116, 88), 940, 1.42)
+    draw_block(img, y + 8,
+               "Dying with Christ was not the end. The same faith carries us into his life.\nToday is a day to live with him, not just for him.",
+               f_reflect_en, (150, 128, 100), 900, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)

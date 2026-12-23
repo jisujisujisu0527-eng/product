@@ -137,7 +137,13 @@ const SEED_POOL = [
     textEn: "So much to finish before Christmas. Instead of rushing, help me do today's part calmly, one thing at a time." },
   { id: "prayer-seed-38", ts: "2026-12-23T07:04:00+09:00", nickname: "Owen", prayers: 5,
     text: "Two days to Christmas and I am already tired. Help me not to measure today by what gets ticked off — only to be faithful in what is in front of me.",
-    textKo: "크리스마스가 이틀 앞인데 벌써 지칩니다. 오늘을 체크한 일의 개수로 재지 않게, 눈앞에 있는 일에만 충실하게 해 주세요." }
+    textKo: "크리스마스가 이틀 앞인데 벌써 지칩니다. 오늘을 체크한 일의 개수로 재지 않게, 눈앞에 있는 일에만 충실하게 해 주세요." },
+  { id: "prayer-seed-39", ts: "2026-12-23T14:48:00+09:00", nickname: "민지", prayers: 4,
+    text: "연말이 되면 올해 못 한 일만 자꾸 떠올라 마음이 무겁습니다. 로마서 6:8처럼 그리스도와 함께 죽었고 함께 살 사람이라는 걸 기억하게 해 주세요.",
+    textEn: "At the end of the year I keep remembering only what I did not manage, and my heart feels heavy. As Romans 6:8 says, help me remember that I have died with Christ and will also live with him." },
+  { id: "prayer-seed-40", ts: "2026-12-23T15:32:00+09:00", nickname: "Grace", prayers: 5,
+    text: "Next year is full of unknowns and I am already tired thinking about it. Romans 6:8 says I will also live with him — help me walk into the new year with him, one day at a time.",
+    textKo: "내년이 알 수 없는 일투성이라 생각만 해도 벌써 지칩니다. 로마서 6:8은 내가 그와 함께 살 것이라고 합니다. 하루씩 그분과 함께 새해로 걸어가게 해 주세요." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request

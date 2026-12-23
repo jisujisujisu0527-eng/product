@@ -291,6 +291,14 @@ const SEED_POOLS = {
     { name: "James", ts: "2026-12-23T07:28:00+09:00", lang: "en",
       en: "Two days to Christmas, and I am still carrying last week's mistake. Romans 6:7 says I have been freed from sin. I am leaving it at the door today.",
       ko: "크리스마스가 이틀 앞인데 지난주 실수를 아직도 들고 다니고 있었습니다. 로마서 6:7은 내가 죄에서 벗어났다고 합니다. 오늘은 그걸 문 앞에 내려놓습니다." }
+  ],
+  "romans-6-8": [
+    { name: "서하", ts: "2026-12-23T14:36:00+09:00", lang: "ko",
+      ko: "로마서 6:8을 읽었어요. 올해는 별로 한 게 없는 것 같아 마음이 가라앉았는데, 함께 죽은 사람은 함께 산다는 말씀이 내년을 조금 기대하게 합니다.",
+      en: "I read Romans 6:8. I felt down thinking I had not done much this year, but the words that we died with him and will live with him make me look forward to next year a little." },
+    { name: "Rachel", ts: "2026-12-23T15:26:00+09:00", lang: "en",
+      en: "Romans 6:8 on my tea break. I was counting the year's failures again. If we died with Christ, we will also live with him — that is the sum I am taking into 2027.",
+      ko: "차 마시는 시간에 로마서 6:8을 읽었어요. 또 올해의 실수만 세고 있었거든요. 그리스도와 함께 죽었으면 함께 살 것이라는 말씀, 그게 제가 2027년으로 들고 가는 셈입니다." }
   ]
 };
 
