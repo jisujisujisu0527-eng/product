@@ -6,7 +6,7 @@ const translations = {
     // 1) Navigation
     navHome: "홈", navCommunity: "커뮤니티", navLanterns: "등불방", navPaulAI: "바울 AI", navBlog: "블로그",
     navQuiz: "성경 퀴즈", navPeople: "인물 도감", navDisciples: "제자 테스트", navPuzzle: "말씀 퍼즐", navSoulMatch: "닮은 인물",
-    navSundaySchool: "공과 나눔터",
+    navSundaySchool: "공과 나눔터", navNewYear: "새해 말씀",
     navGroupRead: "읽기", navGroupTry: "해보기", navGroupTogether: "함께", navGroupTeachers: "선생님께",
     site_logo: "영국 데일리 바이블",
 
@@ -494,6 +494,9 @@ const translations = {
     aboutCta: "오늘부터 시작하기",
     aboutFooterRights: "© 2026 영국 데일리 바이블. 함께 걷는 믿음.",
 
+    aboutRootTitle: "말씀의 뿌리",
+    aboutRootP: "이곳의 말씀 묵상과 주일학교 교안은 성락교회(유튜브 @SUNGRAKCHURCH)의 주일설교·주보 말씀을 중심으로, 성경 본문(개역한글·World English Bible)으로 풀어 씁니다. 성경이 말하는 바를 넘어서지 않도록 늘 본문으로 돌아가 살피고, 어느 교회든 저작권 걱정 없이 나눠 쓸 수 있도록 퍼블릭 도메인 본문만 사용합니다.",
+
     // 11) Privacy
     privacyTitle: "개인정보 처리방침",
     privacyUpdated: "최종 수정: 2026년 2월 21일",
@@ -698,6 +701,7 @@ const translations = {
     ssWsPromiseTip: "💡 생활 질문 팁 — 유아부: 사과에 “동생에게 장난감 빌려 주기”, “엄마 아빠께 짜증 내지 않기”, “밤에 무서우면 기도하기”를 적어 주세요. 초등부: “놀린 친구에게 먼저 말 걸기”, “게임 30분만 하고 숙제하기”, “잘못은 숨기지 않고 말하기”를 적고, 해낼 때마다 색칠하게 하세요.",
     ssWsPrint: "🖨️ 인쇄하기",
     ssWsSave: "⬇️ 이미지 저장",
+    ssWsOpenPage: "📄 활동지 페이지",
     ssWsHint: "A4 한 장에 딱 맞게 인쇄되고, 흑백 프린터로도 선이 또렷하게 나와요. 모든 교회·선생님이 저작권 걱정 없이 자유롭게 인쇄·복사해 쓰실 수 있습니다.",
 
     // 9) 사람 온기 · 한영 상호 번역 (warmth.js)
@@ -766,13 +770,64 @@ const translations = {
     vwLoadError: "한 줄을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
     vwNoteNeed: "한 줄을 먼저 적어 주세요.",
     vwAmenThanks: "아멘으로 함께 섰습니다.",
-    vwHeartThanks: "마음이 조금 가벼워지셨기를 바랍니다."
+    vwHeartThanks: "마음이 조금 가벼워지셨기를 바랍니다.",
+
+    // 9-5) 새해 말씀 페이지 (/new-year)
+    nyEyebrow: "2027 새해 말씀",
+    nyTitle: "새해, 한 구절로 시작해요",
+    nyLead: "한 해를 돌아보면 아쉬움도, 새해를 앞두면 걱정도 생깁니다. 오늘 한 구절을 뽑아 두고, 그 말씀을 붙들고 2027년을 걸어가 보세요.",
+    nyDrawBtn: "말씀 뽑기",
+    nyDrawAgain: "다시 뽑기",
+    nyCardYear: "2027 새해 말씀",
+    nyCardEmpty: "아래 버튼을 눌러 새해 말씀을 한 구절 뽑아 보세요.",
+    nySaveVertical: "세로 카드 저장",
+    nySaveSquare: "정사각 카드 저장",
+    nyCopyLink: "공유 링크 복사",
+    nyOpenVerse: "이 말씀 페이지",
+    nyLinkCopied: "공유 링크를 복사했어요.",
+    nyLinkCopyFail: "복사하지 못했어요. 주소창의 링크를 복사해 주세요.",
+    nySaved: "말씀 카드를 저장했어요.",
+    nySaveFail: "카드를 만들지 못했어요. 다시 시도해 주세요.",
+    nyWorking: "준비 중…",
+    nyPrintHeading: "A4 말씀카드 24장 인쇄",
+    nyPrintLead: "말씀 24구절을 A4 한 장에 8장씩, 한 언어당 3쪽으로 인쇄합니다. 성경 본문은 개역한글(한국어)과 World English Bible(영어)입니다.",
+    nyPrintKo: "한국어 (3쪽)",
+    nyPrintEn: "English (3 pages)",
+    nyPrintBoth: "둘 다 (6쪽)",
+    nyPrintBtn: "A4 말씀카드 인쇄",
+    nyPrintNote: "인쇄 미리보기에서 용지 크기가 A4인지 확인해 주세요.",
+    nyHowHeading: "이 페이지 쓰는 법",
+    nyHowP: "버튼을 누르면 말씀 보관함의 구절 75개 중 하나가 무작위로 뽑힙니다. 뽑은 말씀은 주소에 담겨 있어 링크를 복사해 친구에게 그대로 보낼 수 있고, 세로·정사각 카드로 저장해 새해 인사에 곁들일 수도 있습니다. 마음에 닿은 구절은 말씀 페이지에서 묵상과 기도로 이어서 읽어 보세요.",
+    nyCardsHeading: "이번 새해 말씀카드 24구절",
+    nyCardsP: "A4 인쇄용 말씀카드에 담긴 24구절입니다. 눌러서 바로 뽑아 보세요.",
+
+    // 9-6) 활동지 개별 페이지 (/worksheet/{slug})
+    wsPageLabel: "100% 무료 · 저잉크 그림 활동지",
+    wsPageVerseHeading: "이 활동지의 말씀",
+    wsPageVerseLink: "이 말씀 페이지 보기",
+    wsPageVerseLibrary: "말씀 보관함 열기",
+    wsPageAnyHeading: "어느 본문에나 쓸 수 있어요",
+    wsPageBack: "← 공과 나눔터로 돌아가기",
+    wsPageAboutHeading: "활동지 소개",
+    wsPageQrTitle: "공과 나눔터",
+    wsPageQrNote: "무료 공과와 그림 활동지를 더 만나 보세요 — 모든 교회 100% 무료.",
+    ssPrintQrTitle: "더 많은 무료 주일학교 공과",
+    ssPrintQrLine: "dailybible.uk/sunday-school · 그림 활동지·교안 100% 무료",
+
+    // 9-7) 홈 — 새해 배너 · 홈 화면에 추가
+    homeNyBannerTitle: "2027 새해 말씀 뽑기",
+    homeNyBannerLine: "한 구절을 뽑아 두고, 그 말씀을 붙들고 새해를 걸어가요.",
+    homeNyBannerCta: "말씀 뽑으러 가기 →",
+    homeInstallBtn: "📲 홈 화면에 추가",
+    homeInstallNote: "자주 오는 곳이라면 홈 화면에 추가해 두고 한 번에 열어 보세요.",
+    homeInstallIos: "아이폰은 아래 <strong>공유</strong> 버튼을 누르고 <strong>‘홈 화면에 추가’</strong>를 선택해 주세요.",
+    homeInstallDone: "홈 화면에 추가했어요.",
   },
   en: {
     // 1) Navigation
     navHome: "Home", navCommunity: "Community", navLanterns: "Lantern Room", navPaulAI: "Paul AI", navBlog: "Blog",
     navQuiz: "Bible Quiz", navPeople: "People", navDisciples: "Disciple Test", navPuzzle: "Verse Puzzle", navSoulMatch: "Soul Match",
-    navSundaySchool: "Sunday School",
+    navSundaySchool: "Sunday School", navNewYear: "New Year",
     navGroupRead: "Read", navGroupTry: "Try", navGroupTogether: "Together", navGroupTeachers: "For teachers",
     site_logo: "British Daily Bible",
 
@@ -1260,6 +1315,9 @@ const translations = {
     aboutCta: "Start your journey today",
     aboutFooterRights: "© 2026 British Daily Bible. Walking in faith, together.",
 
+    aboutRootTitle: "Where our words come from",
+    aboutRootP: "The daily reflections and Sunday school lessons here grow mainly out of the Sunday sermons and weekly bulletin of Sungrak Church (YouTube: @SUNGRAKCHURCH), opened up from the Bible text itself (개역한글 and the World English Bible). We return to Scripture to check that we go no further than it says, and we use only public-domain texts so that any church may share and print them freely.",
+
     // 11) Privacy
     privacyTitle: "Privacy Policy",
     privacyUpdated: "Last updated: 7 December 2026",
@@ -1464,6 +1522,7 @@ const translations = {
     ssWsPromiseTip: "💡 Question tip — Preschool: on the apples write “lend my toy to my little brother”, “do not snap at Mum and Dad”, “pray when I am frightened at night”. Primary: “speak first to the friend I teased”, “do homework first, then thirty minutes of game”, “tell the truth instead of hiding it” — and colour one when they manage it.",
     ssWsPrint: "🖨️ Print",
     ssWsSave: "⬇️ Save image",
+    ssWsOpenPage: "📄 Worksheet page",
     ssWsHint: "Each sheet prints on one A4 page. The lines stay crisp on a black-and-white printer, and every church and teacher may print and copy them freely — no copyright, no fee. The headings printed on the sheets are in Korean, so they suit Korean-speaking and bilingual classes.",
 
     // 9) Warmth · reading each other across the language line (warmth.js)
@@ -1532,7 +1591,58 @@ const translations = {
     vwLoadError: "The wall could not be loaded just now. Please try again in a moment.",
     vwNoteNeed: "Write one line first.",
     vwAmenThanks: "You have stood with them. Amen.",
-    vwHeartThanks: "May your heart be a little lighter."
+    vwHeartThanks: "May your heart be a little lighter.",
+
+    // 9-5) New Year verse page (/new-year)
+    nyEyebrow: "2027 New Year Verse",
+    nyTitle: "Begin the new year with one verse",
+    nyLead: "Looking back, the year can feel heavy; looking ahead, the new year can feel uncertain. Draw one verse today, keep it close, and walk into 2027 with it.",
+    nyDrawBtn: "Draw a verse",
+    nyDrawAgain: "Draw another",
+    nyCardYear: "2027 New Year Verse",
+    nyCardEmpty: "Press the button below to draw your verse for the new year.",
+    nySaveVertical: "Save vertical card",
+    nySaveSquare: "Save square card",
+    nyCopyLink: "Copy share link",
+    nyOpenVerse: "Verse page",
+    nyLinkCopied: "Share link copied.",
+    nyLinkCopyFail: "Couldn't copy — please copy the link from the address bar.",
+    nySaved: "Verse card saved.",
+    nySaveFail: "Couldn't make the card. Please try again.",
+    nyWorking: "Preparing…",
+    nyPrintHeading: "Print 24 A4 verse cards",
+    nyPrintLead: "Print 24 verses as A4 cards — eight to a page, three pages per language. The scripture text is 개역한글 (Korean) and the World English Bible (English).",
+    nyPrintKo: "한국어 (3 pages)",
+    nyPrintEn: "English (3 pages)",
+    nyPrintBoth: "Both (6 pages)",
+    nyPrintBtn: "Print the A4 cards",
+    nyPrintNote: "Check that the paper size is A4 in your print dialog.",
+    nyHowHeading: "How to use this page",
+    nyHowP: "Press the button and one of the 75 verses in the verse library is drawn at random. The verse you drew stays in the address, so you can copy the link and send it as it is, or save it as a vertical or square card to share with a new year greeting. When a verse stays with you, open its verse page for a reflection and a prayer.",
+    nyCardsHeading: "The 24 verses in the A4 verse cards",
+    nyCardsP: "These are the 24 verses printed on the A4 cards. Tap one to draw it straight away.",
+
+    // 9-6) One worksheet page (/worksheet/{slug})
+    wsPageLabel: "Free low-ink picture worksheet",
+    wsPageVerseHeading: "The verse for this worksheet",
+    wsPageVerseLink: "Read this verse page",
+    wsPageVerseLibrary: "Open the verse library",
+    wsPageAnyHeading: "Fits any passage",
+    wsPageBack: "← Back to Sunday school",
+    wsPageAboutHeading: "About this worksheet",
+    wsPageQrTitle: "The Sunday school lesson hub",
+    wsPageQrNote: "Scan for more free lessons and picture worksheets — every church, 100% free.",
+    ssPrintQrTitle: "More free Sunday school lessons",
+    ssPrintQrLine: "dailybible.uk/sunday-school · 100% free lessons and worksheets",
+
+    // 9-7) Home — New Year banner · add to home screen
+    homeNyBannerTitle: "Draw your 2027 New Year verse",
+    homeNyBannerLine: "Draw one verse and carry it into the new year.",
+    homeNyBannerCta: "Draw a verse →",
+    homeInstallBtn: "📲 Add to Home Screen",
+    homeInstallNote: "If you come back often, add it to your home screen and open it in one tap.",
+    homeInstallIos: "On iPhone, tap <strong>Share</strong> and choose <strong>‘Add to Home Screen’</strong>.",
+    homeInstallDone: "Added to your home screen.",
   }
 };
 
@@ -1617,7 +1727,13 @@ window.bdbT = function (key, fallback) {
 // --- [3. 초기화] : 영어가 기본, 한국어는 방문자가 고를 때만 ---
 document.addEventListener('DOMContentLoaded', () => {
   let savedLang = 'en';
-  try { savedLang = localStorage.getItem('userLang') || 'en'; } catch (e) {}
+  try {
+    // `?lang=ko` / `?lang=en` on a shared link wins over the remembered choice.
+    const queryLang = new URLSearchParams(window.location.search).get('lang');
+    savedLang = (queryLang === 'ko' || queryLang === 'en')
+      ? queryLang
+      : (localStorage.getItem('userLang') || 'en');
+  } catch (e) {}
   if (!translations[savedLang]) savedLang = 'en';
 
   applyLanguage(savedLang);

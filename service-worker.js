@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v9.5';
+const CACHE_NAME = 'daily-bible-cache-v9.6';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -47,6 +47,26 @@ const ASSETS_TO_CACHE = [
   '/assets/wallpapers/thumbs/walk-together.jpg',
   '/assets/wallpapers/thumbs/lantern-waiting.jpg',
   '/assets/wallpapers/thumbs/new-strength.jpg',
+  '/new-year',
+  '/new-year.js',
+  '/assets/qr/sunday-school.png',
+  '/worksheet/alive-together',
+  '/worksheet/justified-free',
+  '/worksheet/no-longer-bound',
+  '/worksheet/risen-with-christ',
+  '/worksheet/united-with-christ',
+  '/worksheet/faithful-steward',
+  '/worksheet/nothing-can-separate',
+  '/worksheet/alive-to-god',
+  '/worksheet/newness-of-life',
+  '/worksheet/died-to-sin',
+  '/worksheet/overflowing-grace',
+  '/worksheet/grace-gift',
+  '/worksheet/reign-in-life',
+  '/worksheet/grace-step',
+  '/worksheet/new-life',
+  '/worksheet/todays-word',
+  '/worksheet/fruit-tree',
   '/bible-quiz',
   '/bible-people',
   '/disciple-test',

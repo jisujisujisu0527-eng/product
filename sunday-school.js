@@ -186,12 +186,21 @@
 
     /* ---------------- numbers ---------------- */
 
+    // Two numbers only speak once they are worth showing: under 10 churches
+    // the "used this" and "sharing" counters stay hidden, measure and label alike.
+    function paintStat(id, value) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var n = parseInt(value, 10) || 0;
+        el.textContent = String(n);
+        var block = el.closest ? el.closest('.hub-stat') : null;
+        if (block) block.hidden = n < 10;
+    }
+
     function paintStats(stats) {
         if (!stats) return;
-        var used = document.getElementById('statUsed');
-        var churches = document.getElementById('statChurches');
-        if (used) used.textContent = String(parseInt(stats.used, 10) || 0);
-        if (churches) churches.textContent = String(parseInt(stats.churches, 10) || 0);
+        paintStat('statUsed', stats.used);
+        paintStat('statChurches', stats.churches);
     }
 
     async function load() {
@@ -261,7 +270,9 @@
                 actions.appendChild(span);
             }
             span.textContent = '';
-            var strong = el('strong', null, String(useCount(id)));
+            var n = useCount(id);
+            span.hidden = n < 1;
+            var strong = el('strong', null, String(n));
             span.appendChild(strong);
             span.appendChild(document.createTextNode(' ' + t('ssUseCount', 'prints')));
         });
@@ -347,8 +358,8 @@
 
         var prints = document.getElementById('rvPrints');
         if (prints) {
-            prints.textContent = t('ssUseCount', 'prints');
             var total = Object.keys(usage).reduce(function (sum, key) { return sum + (parseInt(usage[key], 10) || 0); }, 0);
+            prints.hidden = total < 1;
             prints.textContent = '';
             var strong = el('strong', null, String(total));
             prints.appendChild(strong);
@@ -408,7 +419,7 @@
             var label = btn.querySelector('.lesson-like-label');
             if (label) label.textContent = t('ssUsedDone', '✅ 우리 교회도 썼어요');
             var stats = document.getElementById('statUsed');
-            if (stats) stats.textContent = String((parseInt(stats.textContent, 10) || 0) + 1);
+            if (stats) paintStat('statUsed', (parseInt(stats.textContent, 10) || 0) + 1);
         } catch (e) {
             btn.disabled = false;
         }
@@ -816,6 +827,8 @@
     /* ---------------- picture worksheets ---------------- */
     // Each card prints its own sheet full-page: the image alone, nothing else.
 
+    var QR_SRC = '/assets/qr/sunday-school.png';
+
     function printWorksheet(src) {
         if (!printSheet || !src) return;
         bumpUse(sheetIdFrom(src));
@@ -827,15 +840,29 @@
         img.className = 'print-worksheet-img';
         img.alt = '';
         wrap.appendChild(img);
+
+        // Under the sheet, on paper only: a QR code to the Sunday school hub.
+        var qr = el('div', 'print-worksheet-qr');
+        var qrImg = document.createElement('img');
+        qrImg.alt = '';
+        qrImg.src = QR_SRC;
+        var qrText = el('div', 'print-worksheet-qr-text');
+        qrText.appendChild(el('strong', null, t('ssPrintQrTitle', 'More free Sunday school lessons')));
+        qrText.appendChild(document.createTextNode(t('ssPrintQrLine', 'dailybible.uk/sunday-school · 100% free lessons and worksheets')));
+        qr.appendChild(qrImg);
+        qr.appendChild(qrText);
+        wrap.appendChild(qr);
         printSheet.appendChild(wrap);
 
         var ran = false;
+        var sheetReady = false;
+        var qrReady = false;
         var done = function () {
             clearPrintClasses();
             window.removeEventListener('afterprint', done);
         };
         var run = function () {
-            if (ran) return;
+            if (ran || !sheetReady || !qrReady) return;
             ran = true;
             document.body.classList.add('printing-worksheet');
             window.addEventListener('afterprint', done);
@@ -844,13 +871,18 @@
             // job itself renders after this call — keep the sheet a while.
             setTimeout(done, 60000);
         };
-        img.onload = run;
+        var qrDone = function () { qrReady = true; run(); };
+        qrImg.onload = qrDone;
+        qrImg.onerror = qrDone;
+        img.onload = function () { sheetReady = true; run(); };
         img.onerror = function () {
             printSheet.textContent = '';
             window.open(src, '_blank', 'noopener');
         };
         img.src = src;
-        if (img.complete && img.naturalWidth) run();
+        if (img.complete && img.naturalWidth) sheetReady = true;
+        if (qrImg.complete) qrReady = true;
+        run();
     }
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-worksheet-print]'), function (btn) {
@@ -883,5 +915,6 @@
     });
 
     render();
-    load();
+    if (grid) load();
+    else paintUsage();
 })();
