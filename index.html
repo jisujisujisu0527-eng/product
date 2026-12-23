@@ -70,7 +70,7 @@
 
     <!-- Styles & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=8.3">
+    <link rel="stylesheet" href="style.css?v=8.4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Structured Data (JSON-LD) - Enhanced for AI/GEO -->
@@ -100,13 +100,16 @@
       "knowsAbout": ["Bible Theology", "Christian Prayer", "Spiritual Wellbeing"],
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+44-000-000-0000",
+        "email": "support@dailybible.uk",
         "contactType": "customer service",
         "availableLanguage": ["en", "ko"]
       },
       "sameAs": [
-        "https://www.facebook.com/britishdailybible",
-        "https://twitter.com/britishdailybible"
+        "https://www.youtube.com/@DailyBibleUK",
+        "https://www.instagram.com/daily_bibleuk",
+        "https://www.threads.com/@daily_bibleuk",
+        "https://www.pinterest.com/dailybibleuk",
+        "https://blog.dailybible.uk"
       ]
     }
     </script>
@@ -147,7 +150,7 @@
     <script src="verse-draw.js?v=1.0" defer></script>
     <script src="main.js?v=3.3" type="module" defer></script>
     <script src="app-features.js?v=2.4" type="module" defer></script>
-    <script src="lang.js?v=8.2"></script>
+    <script src="lang.js?v=8.3"></script>
     <script src="a11y.js?v=1.6" defer></script>
     <script src="warmth.js?v=1.2" defer></script>
 
@@ -231,6 +234,16 @@
 
         <main id="main-content" role="main">
             <div class="container">
+                <!-- 2027 New Year verse banner — hidden from 1 February 2027 (KST) -->
+                <a class="ny-banner" id="nyBanner" href="/new-year" hidden>
+                    <span class="ny-banner-mark" aria-hidden="true">🌅</span>
+                    <span class="ny-banner-body">
+                        <span class="ny-banner-title" data-i18n="homeNyBannerTitle">Draw your 2027 New Year verse</span>
+                        <span class="ny-banner-line" data-i18n="homeNyBannerLine">Draw one verse and carry it into the new year.</span>
+                    </span>
+                    <span class="ny-banner-cta" data-i18n="homeNyBannerCta">Draw a verse →</span>
+                </a>
+
                 <!-- Today's Verse -->
                 <section class="verse-hero" aria-labelledby="verse-title">
                     <div id="streak-container" class="streak-badge">
@@ -281,6 +294,13 @@
                     </p>
 
                     <p class="verse-source" data-i18n="verseSourceDaily">Scripture: World English Bible, British Edition (public domain)</p>
+                </section>
+
+                <!-- Add to home screen: Android install prompt, iPhone how-to -->
+                <section class="install-box" id="installBox" hidden aria-label="Add to home screen">
+                    <p class="install-android" id="installAndroidNote" data-i18n="homeInstallNote" hidden>If you come back often, add it to your home screen and open it in one tap.</p>
+                    <button type="button" class="primary-btn install-btn" id="installBtn" data-i18n="homeInstallBtn" hidden>📲 Add to Home Screen</button>
+                    <p class="install-ios" id="installIos" data-i18n="homeInstallIos" hidden>On iPhone, tap <strong>Share</strong> and choose <strong>‘Add to Home Screen’</strong>.</p>
                 </section>
 
                 <!-- 함께 읽는 지금 — one quiet line about the room right now -->
@@ -521,6 +541,7 @@
                     <a href="/lanterns" data-i18n="navLanterns">Lantern Room</a>
                 <a href="/wallpapers" data-i18n="navWallpapers">Wallpapers</a>
                     <a href="/verse/" data-i18n="navVerses">Verses</a>
+                    <a href="/new-year" data-i18n="navNewYear">New Year</a>
                     <a href="/puzzle" data-i18n="navPuzzle">Verse Puzzle</a>
                     <a href="/about" data-i18n="footerAbout">About Us</a>
                     <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
@@ -817,6 +838,63 @@
                 });
             }
         });
+    </script>
+
+    <script>
+    (function () {
+        // 1) New Year banner — shown until 1 February 2027 00:00 KST, then gone.
+        var banner = document.getElementById('nyBanner');
+        if (banner) {
+            var cutoff = Date.parse('2027-02-01T00:00:00+09:00');
+            if (Date.now() < cutoff) {
+                banner.hidden = false;
+            } else if (banner.parentNode) {
+                banner.parentNode.removeChild(banner);
+            }
+        }
+
+        // 2) Add to home screen — Android install prompt, iPhone Share → Add to Home Screen.
+        var box = document.getElementById('installBox');
+        var installBtn = document.getElementById('installBtn');
+        var androidNote = document.getElementById('installAndroidNote');
+        var iosNote = document.getElementById('installIos');
+        function isStandalone() {
+            try {
+                return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            } catch (e) { return false; }
+        }
+        function isIOS() {
+            var ua = navigator.userAgent || '';
+            return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        }
+        if (box && !isStandalone() && isIOS()) {
+            if (iosNote) iosNote.hidden = false;
+            box.hidden = false;
+        }
+        var deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (event) {
+            event.preventDefault();
+            deferredPrompt = event;
+            if (!box || isStandalone()) return;
+            if (iosNote) iosNote.hidden = true;
+            if (androidNote) androidNote.hidden = false;
+            if (installBtn) installBtn.hidden = false;
+            box.hidden = false;
+        });
+        if (installBtn) {
+            installBtn.addEventListener('click', function () {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function (choice) {
+                    if (choice && choice.outcome === 'accepted' && box) box.hidden = true;
+                    deferredPrompt = null;
+                });
+            });
+        }
+        window.addEventListener('appinstalled', function () {
+            if (box) box.hidden = true;
+        });
+    })();
     </script>
 </body>
 </html>
