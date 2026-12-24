@@ -18,6 +18,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog Post | British Daily Bible</title>
+    <link rel="canonical" id="canonicalLink" href="https://dailybible.uk/blog-post">
     <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-mascot-64.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-mascot-32.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -191,6 +192,8 @@
 
                 container.innerHTML = `<div class="post-header"><span class="post-date">${escapeHtml(formatDate(post.date))}</span><h1 class="post-title">${escapeHtml(data.title)}</h1></div>${mediaHtml}<div class="post-content">${data.content || ''}</div>`;
                 document.title = `${data.title} | British Daily Bible`;
+                const canonicalLink = document.getElementById('canonicalLink');
+                if (canonicalLink) canonicalLink.href = `https://dailybible.uk/blog-post?id=${post.id}`;
             }
 
             document.addEventListener('DOMContentLoaded', loadPost);
