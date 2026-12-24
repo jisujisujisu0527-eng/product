@@ -299,6 +299,14 @@ const SEED_POOLS = {
     { name: "Rachel", ts: "2026-12-23T15:26:00+09:00", lang: "en",
       en: "Romans 6:8 on my tea break. I was counting the year's failures again. If we died with Christ, we will also live with him — that is the sum I am taking into 2027.",
       ko: "차 마시는 시간에 로마서 6:8을 읽었어요. 또 올해의 실수만 세고 있었거든요. 그리스도와 함께 죽었으면 함께 살 것이라는 말씀, 그게 제가 2027년으로 들고 가는 셈입니다." }
+  ],
+  "romans-6-9": [
+    { name: "예린", ts: "2026-12-24T09:36:00+09:00", lang: "ko",
+      ko: "로마서 6:9를 읽었어요. ‘다시 죽지 아니하시고’라는 말씀이 오늘 아침 오래 남습니다. 또 무너질까 봐 걱정했는데, 다시 일어나게 하시는 분은 예수님이시라는 생각이 들었어요.",
+      en: "I read Romans 6:9. ‘Dies no more’ stayed with me all morning. I had been worried about falling back again, and it struck me that the one who raises me up is Jesus." },
+    { name: "Ella", ts: "2026-12-24T13:58:00+09:00", lang: "en",
+      en: "Romans 6:9 on Christmas Eve. Death no longer has dominion over him — so an old habit or a bad week does not get the last word over me either.",
+      ko: "성탄 이브에 읽은 로마서 6:9. 사망이 다시 그를 주장하지 못합니다. 그렇다면 옛 습관이나 힘든 한 주도 제 결말을 정하지 못하겠지요." }
   ]
 };
 

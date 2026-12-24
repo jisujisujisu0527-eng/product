@@ -1,8 +1,37 @@
-// worksheets-data.js — the 17 picture worksheets on /sunday-school, one entry each.
+// worksheets-data.js — the 18 picture worksheets on /sunday-school, one entry each.
 // scripts/build_share_pages.py reads this array to build /worksheet/{slug} pages.
 // Add a worksheet here (and to sunday-school.html and lang.js), then run:
 //   python3 scripts/build_share_pages.py
 window.WORKSHEETS = [
+  {
+    "slug": "death-no-dominion",
+    "num": 18,
+    "image": "/images/worksheets/worksheet-18-death-no-dominion.png",
+    "thumb": "/images/worksheets/worksheet-18-death-no-dominion-thumb.jpg",
+    "download": "dailybible-worksheet-death-no-dominion.png",
+    "versePage": "/verse/romans-6-9",
+    "verseSlug": "romans-6-9",
+    "age": {
+      "ko": "유아부 · 초등부",
+      "en": "Preschool · Primary"
+    },
+    "passage": {
+      "ko": "로마서 6:9",
+      "en": "Romans 6:9"
+    },
+    "title": {
+      "ko": "다시 죽지 않으시고 영원히 함께하세요! (로마서 6:9)",
+      "en": "He dies no more — he is with you for ever! (Romans 6:9)"
+    },
+    "desc": {
+      "ko": "로마서 6:9 · 크리스마스 이브에 또 무너질까 봐 걱정되는 마음을 다루는 활동지 — 별이 빛나는 창문과 호랑가시나무가 놓인 창가를 지나, 산타 모자를 쓴 아이가 촛불을 들고 눈 덮인 길을 걸어가요. 제목 양옆에는 호랑가시 잎과 열매가 장식되어 있어요. 아래 두 칸에 또 무너질까 봐 걱정됐던 일과, 영원히 이기신 예수님과 함께 할 일을 적어요.",
+      "en": "Romans 6:9 · A Christmas Eve sheet about the fear of falling back again — a child in a Santa hat walks a snowy path holding a lit candle, passing a window with a shining star and holly on the sill, with holly sprigs around the title. In the two boxes below, write the thing you worry you might fall back into, and something you will do with the Lord who lives for ever."
+    },
+    "tip": {
+      "ko": "💡 나눔 질문 — ① ‘또 무너질까 봐’ 걱정됐던 일이 있나요? ② ‘다시 죽지 아니하시고 사망이 다시 그를 주장하지 못한다’는 말씀이 오늘 어떤 힘이 되나요? ③ 영원히 이기신 예수님과 함께 오늘 무엇을 해 볼까요? 교사 팁: “이는 그리스도께서 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라”라고 로마서 6:9를 아이들 말로 읽어 주세요. 촛불을 들고 눈길을 걷는 아이는 ‘잠깐 반짝했다 꺼지는 불이 아니라, 다시 죽지 않으시는 예수님의 생명을 들고 걷는 사람’이라고 설명해 주세요. 왼쪽 칸에는 또 무너질까 봐 걱정됐던 일을 하나 적게 하고, 오른쪽 칸에는 영원히 이기신 예수님과 함께 해 볼 일(촛불처럼 오늘 한 사람에게 따뜻하게 말하기, 무서울 때 주님 이름 부르기, 크리스마스 이브에 감사한 것 한 가지 적기 등)을 그림이나 글로 적게 해 주세요. 마무리로 “예수님은 다시 죽지 않으세요!”를 다 같이 말해 보게 해도 좋아요.",
+      "en": "💡 Discussion — ① Is there something you worry you might fall back into? ② How does “dies no more — death no longer has dominion over him” help you today? ③ What is one thing you will do today with Jesus, who has conquered death for ever? Teacher’s tip: read Romans 6:9 in the children’s own words — “knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!” Explain the child walking through the snow with a candle as “someone carrying the life of Jesus — a light that does not flicker out and die again”. In the left box let them write one thing they worry they might fall back into; in the right box, something they will do with the Lord who lives for ever (say one warm word to someone today like a little candle, call on Jesus’ name when afraid, write one thing to thank God for on Christmas Eve) in a drawing or a sentence. Finish by saying together: “Jesus dies no more!”"
+    }
+  },
   {
     "slug": "alive-together",
     "num": 17,

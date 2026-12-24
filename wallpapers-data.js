@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "death-no-dominion",
+    "file": "/assets/wallpapers/death-no-dominion.jpg",
+    "thumb": "/assets/wallpapers/thumbs/death-no-dominion.jpg",
+    "ref": "Romans 6:9",
+    "refKo": "로마서 6:9",
+    "verse": "knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!",
+    "verseKo": "이는 그리스도께서 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라",
+    "versePage": "/verse/romans-6-9",
+    "title": "He dies no more — death no longer has dominion over him",
+    "titleKo": "다시 죽지 아니하시고 사망이 다시 주장하지 못해요",
+    "mood": "anxious",
+    "added": "2026-12-24"
+  },
+  {
     "id": "alive-together",
     "file": "/assets/wallpapers/alive-together.jpg",
     "thumb": "/assets/wallpapers/thumbs/alive-together.jpg",

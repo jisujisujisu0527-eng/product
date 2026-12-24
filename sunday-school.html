@@ -77,10 +77,10 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=8.3"></script>
+    <script src="lang.js?v=8.4"></script>
     <script src="a11y.js?v=1.6" defer></script>
     <script src="warmth.js?v=1.2" defer></script>
-    <script src="sunday-school-data.js?v=20"></script>
+    <script src="sunday-school-data.js?v=21"></script>
 </head>
 
 <body>
@@ -170,7 +170,7 @@
             <!-- Live numbers; filled from /api/lessons -->
             <section class="hub-stats" aria-label="Sharing numbers" data-i18n-aria-label="aSharingNumbers">
                 <div class="hub-stat">
-                    <span class="hub-stat-number" id="statLessons">23</span>
+                    <span class="hub-stat-number" id="statLessons">24</span>
                     <span class="hub-stat-label" data-i18n="ssStatLessons">Lessons shared</span>
                 </div>
                 <div class="hub-stat" hidden>
@@ -186,7 +186,7 @@
             <!-- What this place is (and is not) -->
             <section class="card hub-note" aria-labelledby="hub-note-title">
                 <h2 id="hub-note-title" data-i18n="ssNoteTitle">What is this place?</h2>
-                <p data-i18n="ssNoteBody">개신교 성경 말씀을 중심으로 한 건전한 주일학교 교안을 나누는 공간입니다. 성경 본문은 퍼블릭 도메인(개역한글 · World English Bible)이라 저작권 걱정 없이 인쇄하고 나눌 수 있습니다. 기본 교안 18편은 중고등부에 있고, 최근 주일예배 말씀을 청소년 눈높이로 풀었습니다. 유아부·초등부에는 아이들이 실제로 겪는 생활 문제를 나눔 질문으로 넣은 그림 활동지와 짧은 공과를 두었습니다. 이단·사이비 자료, 특정 교단을 공격하는 글, 정치·논쟁을 부추기는 글은 올리지 않습니다.</p>
+                <p data-i18n="ssNoteBody">개신교 성경 말씀을 중심으로 한 건전한 주일학교 교안을 나누는 공간입니다. 성경 본문은 퍼블릭 도메인(개역한글 · World English Bible)이라 저작권 걱정 없이 인쇄하고 나눌 수 있습니다. 기본 교안 19편은 중고등부에 있고, 최근 주일예배 말씀을 청소년 눈높이로 풀었습니다. 유아부·초등부에는 아이들이 실제로 겪는 생활 문제를 나눔 질문으로 넣은 그림 활동지와 짧은 공과를 두었습니다. 이단·사이비 자료, 특정 교단을 공격하는 글, 정치·논쟁을 부추기는 글은 올리지 않습니다.</p>
             </section>
 
             <!-- Lessons by department + picture worksheets for the youngest -->
@@ -211,10 +211,31 @@
                 <section id="worksheet-list" class="ws-shelf" aria-labelledby="ws-list-title">
                     <div class="ws-shelf-head">
                         <h3 id="ws-list-title" class="classic-serif ws-shelf-title" data-i18n="ssWsTitle">🖍️ 바로 인쇄하는 그림 활동지 (저잉크 · 무료)</h3>
-                        <p data-i18n="ssWsSub">유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 6:8)에 맞춰 만든 ‘끝이 아니라 함께 다시 사는 약속!’ 활동지입니다.</p>
+                        <p data-i18n="ssWsSub">유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 6:9)에 맞춰 만든 ‘다시 죽지 않으시고 영원히 함께하세요!’ 활동지입니다.</p>
                     </div>
 
                     <div class="ws-grid">
+                        <article class="ws-card">
+                            <a class="ws-thumb" href="/worksheet/death-no-dominion" aria-label="활동지 페이지 열기 / Open the worksheet page">
+                                <img src="/images/worksheets/worksheet-18-death-no-dominion-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="다시 죽지 않으시고 영원히 함께하세요 로마서 6장 9절 활동지 미리보기 / He dies no more, he is with you for ever worksheet preview">
+                            </a>
+                            <div class="ws-body">
+                                <div class="lesson-badges">
+                                    <span class="lesson-badge badge-seed" data-i18n="ssWsBadgeAge">유아부 · 초등부</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeInk">저잉크</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeDeathNoDominion">로마서 6:9</span>
+                                </div>
+                                <h4 class="ws-card-title" data-i18n="ssWsDeathNoDominionTitle">다시 죽지 않으시고 영원히 함께하세요! (로마서 6:9)</h4>
+                                <p class="ws-card-desc" data-i18n="ssWsDeathNoDominionDesc">로마서 6:9 · 크리스마스 이브에 또 무너질까 봐 걱정되는 마음을 다루는 활동지 — 별이 빛나는 창문과 호랑가시나무가 놓인 창가를 지나, 산타 모자를 쓴 아이가 촛불을 들고 눈 덮인 길을 걸어가요. 제목 양옆에는 호랑가시 잎과 열매가 장식되어 있어요. 아래 두 칸에 또 무너질까 봐 걱정됐던 일과, 영원히 이기신 예수님과 함께 할 일을 적어요.</p>
+                                <p class="ws-tip" data-i18n="ssWsDeathNoDominionTip">💡 나눔 질문 — ① ‘또 무너질까 봐’ 걱정됐던 일이 있나요? ② ‘다시 죽지 아니하시고 사망이 다시 그를 주장하지 못한다’는 말씀이 오늘 어떤 힘이 되나요? ③ 영원히 이기신 예수님과 함께 오늘 무엇을 해 볼까요? 교사 팁: “이는 그리스도께서 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라”라고 로마서 6:9를 아이들 말로 읽어 주세요. 촛불을 들고 눈길을 걷는 아이는 ‘잠깐 반짝했다 꺼지는 불이 아니라, 다시 죽지 않으시는 예수님의 생명을 들고 걷는 사람’이라고 설명해 주세요. 왼쪽 칸에는 또 무너질까 봐 걱정됐던 일을 하나 적게 하고, 오른쪽 칸에는 영원히 이기신 예수님과 함께 해 볼 일(촛불처럼 오늘 한 사람에게 따뜻하게 말하기, 무서울 때 주님 이름 부르기, 크리스마스 이브에 감사한 것 한 가지 적기 등)을 그림이나 글로 적게 해 주세요. 마무리로 “예수님은 다시 죽지 않으세요!”를 다 같이 말해 보게 해도 좋아요.</p>
+                                <div class="ws-actions">
+                                    <button type="button" class="primary-btn ws-print" data-worksheet-print="/images/worksheets/worksheet-18-death-no-dominion.png" data-i18n="ssWsPrint">🖨️ 인쇄하기</button>
+                                    <a class="btn-outline ws-save" href="/images/worksheets/worksheet-18-death-no-dominion.png" download="dailybible-worksheet-death-no-dominion.png" data-i18n="ssWsSave">⬇️ 이미지 저장</a>
+                                    <a class="btn-outline ws-open" href="/worksheet/death-no-dominion" data-i18n="ssWsOpenPage">📄 활동지 페이지</a>
+                                </div>
+                            </div>
+                        </article>
+
                         <article class="ws-card">
                             <a class="ws-thumb" href="/worksheet/alive-together" aria-label="활동지 페이지 열기 / Open the worksheet page">
                                 <img src="/images/worksheets/worksheet-17-alive-together-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="끝이 아니라 함께 다시 사는 약속 로마서 6장 8절 활동지 미리보기 / Not the end, a promise to live together again worksheet preview">
@@ -707,6 +728,6 @@
         </div>
     </footer>
 
-    <script src="sunday-school.js?v=25"></script>
+    <script src="sunday-school.js?v=26"></script>
 </body>
 </html>

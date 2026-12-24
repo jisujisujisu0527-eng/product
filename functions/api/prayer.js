@@ -143,7 +143,13 @@ const SEED_POOL = [
     textEn: "At the end of the year I keep remembering only what I did not manage, and my heart feels heavy. As Romans 6:8 says, help me remember that I have died with Christ and will also live with him." },
   { id: "prayer-seed-40", ts: "2026-12-23T15:32:00+09:00", nickname: "Grace", prayers: 5,
     text: "Next year is full of unknowns and I am already tired thinking about it. Romans 6:8 says I will also live with him — help me walk into the new year with him, one day at a time.",
-    textKo: "내년이 알 수 없는 일투성이라 생각만 해도 벌써 지칩니다. 로마서 6:8은 내가 그와 함께 살 것이라고 합니다. 하루씩 그분과 함께 새해로 걸어가게 해 주세요." }
+    textKo: "내년이 알 수 없는 일투성이라 생각만 해도 벌써 지칩니다. 로마서 6:8은 내가 그와 함께 살 것이라고 합니다. 하루씩 그분과 함께 새해로 걸어가게 해 주세요." },
+  { id: "prayer-seed-41", ts: "2026-12-24T09:42:00+09:00", nickname: "하은", prayers: 4,
+    text: "크리스마스 이브입니다. 올해 또 무너졌던 자리를 떠올리면 내년이 겁이 납니다. 다시 죽지 아니하시는 예수님의 생명이 저를 붙들고 있다는 걸 기억하게 해 주세요.",
+    textEn: "It is Christmas Eve. When I remember where I fell this year, next year frightens me. Help me remember that the life of Jesus, who dies no more, is holding me." },
+  { id: "prayer-seed-42", ts: "2026-12-24T14:28:00+09:00", nickname: "Daniel", prayers: 5,
+    text: "Lord, I am afraid of falling back into the same thing next year. Romans 6:9 says death no longer has dominion over you — help me rest in your undying life tonight and take just one small step.",
+    textKo: "주님, 내년에 또 같은 자리에서 무너질까 봐 두렵습니다. 로마서 6:9는 사망이 다시 주님을 주장하지 못한다고 합니다. 오늘 밤 다시 죽지 않으시는 주님의 생명 안에서 쉬게 하시고, 작은 한 걸음만 떼게 해 주세요." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request

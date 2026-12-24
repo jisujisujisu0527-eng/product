@@ -147,7 +147,13 @@ const BOARD_POOL = [
     en: "Looking back, only the regrets seem to remain — but ‘if we died with him, we will also live with him’ turns this year into something that does not end." },
   { id: "board-seed-24", ts: "2026-12-23T15:52:00+09:00", card: "sunset-window", from: "Megan", lang: "en", city: "Bristol", cityKo: "브리스톨",
     en: "The sun set before I finished my list again. Romans 6:8 on the desk: we will also live with him. Tomorrow can wait.",
-    ko: "오늘도 할 일을 다 끝내지 못한 채 해가 졌어요. 책상 위의 로마서 6:8: 우리는 또한 그와 함께 살 것입니다. 내일은 내일 기다리면 돼요." }
+    ko: "오늘도 할 일을 다 끝내지 못한 채 해가 졌어요. 책상 위의 로마서 6:8: 우리는 또한 그와 함께 살 것입니다. 내일은 내일 기다리면 돼요." },
+  { id: "board-seed-25", ts: "2026-12-24T11:20:00+09:00", card: "sunset-window", from: "은채", lang: "ko", city: "Seoul", cityKo: "서울",
+    ko: "성탄 이브에 ‘또 무너질까 봐’ 걱정되는 마음이 있어요. 그래도 다시 죽지 아니하시는 예수님이 계셔서, 오늘 밤은 이 엽서를 띄워요.",
+    en: "On Christmas Eve I am a little afraid of falling back again. Still, the one who dies no more is here — that is why I am sending this postcard tonight." },
+  { id: "board-seed-26", ts: "2026-12-24T15:16:00+09:00", card: "thames-lanterns", from: "Hannah", lang: "en", city: "York", cityKo: "요크",
+    en: "Wrapped the last presents by the window. Romans 6:9 tonight: death no longer has dominion over him. Merry Christmas Eve from a quiet house.",
+    ko: "창가에서 마지막 선물을 포장했어요. 오늘 밤의 로마서 6:9: 사망이 다시 그를 주장하지 못합니다. 조용한 집에서 성탄 이브 인사 드려요." }
 ];
 
 function withLanguages(item, now) {

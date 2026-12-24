@@ -3140,5 +3140,163 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson follows the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin thread ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:8 for the youth class. It reads the single sentence ‘But if we died with Christ, we believe that we will also live with him’ again in the middle of year-end anxiety and worries about exams and the road ahead. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
+},
+{
+  "id": "seed-romans-6-9",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🕯️",
+  "minutes": 35,
+  "passage": "Romans 6:9",
+  "passageKo": "로마서 6:9",
+  "source": "주보 「침례로 그리스도에게 합한 자들」(2026-12-20)",
+  "ko": {
+    "title": "다시 죽지 않으시는 분 — 또 무너질까 봐 걱정되는 밤에도",
+    "subtitle": "크리스마스 이브, ‘또 같은 자리에서 넘어지면 어쩌지’ 하는 두려움 앞에서 ‘다시 죽지 아니하시고 사망이 다시 그를 주장하지 못한다’는 한 문장을 붙들다 (로마서 6:9)",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "이는 그리스도께서 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라",
+    "verseRef": "로마서 6:9 (개역한글)",
+    "intro": {
+      "heading": "도입 · 크리스마스 이브, 다시 무너질까 봐",
+      "questions": [
+        "올해 ‘이번엔 달라지겠지’ 하고 마음을 먹었는데 또 같은 자리에서 넘어졌던 때가 있나요? 그때 제일 먼저 드는 생각은 무엇이었나요?",
+        "‘나는 원래 이래’ ‘평생 이럴 것 같아’ 하는 체념이 밀려올 때가 있나요? 그런 생각은 보통 어떤 순간에 커지나요?",
+        "크리스마스 이브에는 왜인지 다른 사람들은 다 즐거워 보이고 나만 비어 보일 때가 있나요? 오늘 밤 당신의 마음은 어떤가요?",
+        "새해가 사흘 앞으로 다가왔는데, 내년에도 또 무너지면 어쩌지 하는 걱정이 드나요? 그 걱정을 솔직히 말해 본다면 무엇인가요?"
+      ],
+      "activity": "작은 촛불 모양 종이를 하나 나눠 줍니다. 촛불의 불꽃 안에는 ‘또 무너질까 봐 걱정되는 것’을 한 가지 적고, 촛대 부분에는 ‘다시 죽지 않으시는 예수님’이라는 한 줄을 적습니다. 종이를 접지 말고 세워서 책상 위에 둡니다. 작은 촛불 하나도 어둠을 밝히듯, 오늘 말씀 ‘다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라’를 천천히 한 번 읽어 봅니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "어제의 8절은 ‘그리스도와 함께 죽었으면 또한 그와 함께 살 줄을 믿노니’라고 말했습니다. 오늘의 9절은 그 ‘함께 사는 생명’이 어떤 생명인지 알려 줍니다. ‘이는 그리스도께서 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라.’",
+        "문장에 ‘다시’가 두 번 나옵니다. ‘다시 죽지 아니하시고’, ‘사망이 다시 그를 주장하지 못할 줄’. 예수님은 한 번 죽으셨다가 다시 살아나셨고, 이제는 다시 죽지 않으십니다. 죽음이 예수님을 다시 붙잡을 권리가 없습니다.",
+        "이것이 ‘잠깐 버티는 힘’과 ‘다시 죽지 않는 생명’의 차이입니다. 기분이 좋아서, 잠을 푹 자서, 분위기가 따뜻해서 버티는 힘은 기분과 체력이 떨어지면 사라집니다. 하지만 부활하신 예수님의 생명은 감정의 날씨를 따라 오르내리지 않습니다.",
+        "우리가 정말 지치는 이유는 한 번 넘어진 사건 자체가 아닙니다. ‘이 싸움은 끝이 없나 봐’라는 체념입니다. 오늘 말씀은 그 체념의 근거를 무너뜨립니다. 내 의지가 아니라, 다시 죽지 않으시는 그리스도의 생명이 붙들고 있다는 것 — 그것이 우리가 다시 일어서는 이유입니다.",
+        "그러니 ‘또 무너질까 봐’ 떠는 마음은 죄가 아닙니다. 성탄 이브의 우리는 다 그런 마음을 안고 삽니다. 다만 그 마음이 마지막 말을 하도록 두지 말고, 오늘 말씀을 더 오래 보게 하세요. 나를 판결하는 것은 내 감정의 말이 아니라, ‘사망이 다시 그를 주장하지 못한다’는 말씀입니다.",
+        "오늘 하루는 넘어지지 않으려고 이를 악무는 날이 아니라, 다시 일어나게 하시는 주님의 생명에 기대는 날입니다. 내가 강해져서가 아니라, 그분이 다시 죽지 않으셔서 오늘도 우리는 희망을 가집니다."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 작은 촛불 하나가 꺼지지 않는다면",
+      "paragraphs": [
+        "고등학교 1학년 도윤은 12월 24일 저녁, 성탄 예배를 마치고 버스를 타고 집에 가고 있었습니다. 차창에 번지는 빗방울 너머로 가로등 불빛이 흔들렸고, 차 안에는 선물 봉투를 든 사람들이 조용히 앉아 있었습니다. 도윤의 가방에는 이번 학기 중간고사 성적표가 접힌 채 들어 있었습니다.",
+        "도윤은 2학기 초에 ‘이번엔 아침 기도도 해 보고, 수업에도 집중해 보자’고 진짜로 마음을 먹었었습니다. 그런데 10월이 지나면서 또 늦잠을 자고, 또 핸드폰을 붙들고, 또 시험을 망쳤습니다. ‘역시 나는 안 돼.’ 그 문장이 12월 내내 머릿속에 울렸습니다. 내년이 시작되면 또 같은 자리에서 넘어질 것 같아서, 새해가 오는 것조차 겁이 났습니다.",
+        "그날 밤 주일학교 선생님이 보낸 짧은 문자에 로마서 6장 9절이 있었습니다. ‘이는 그리스도께서 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라.’ 도윤은 그 문장을 소리 내어 읽었습니다. ‘다시 죽지 아니하시고… 사망이 다시 그를 주장하지 못할 줄을…’ ‘다시’가 두 번 나온다는 생각에 이상하게 눈물이 났습니다. 예수님은 잠깐 살아나셨다가 다시 꺼지는 불이 아니라는 생각이 들었습니다.",
+        "도윤은 책상 위에 어머니가 놓아 둔 작은 초에 불을 붙여 보았습니다. 초는 금세 녹아 내리는데, 불꽃은 흔들려도 꺼지지 않았습니다. ‘내 마음은 이 초처럼 자꾸 녹아 내리지만, 나를 붙드시는 생명은 이 불꽃처럼 다시 죽지 않으시는구나.’ 도윤은 성적표를 찢지 않고 책상 위에 두었습니다. 대신 그 옆에 한 줄을 적었습니다. ‘2027년에도 내가 넘어질 수 있어. 그러나 다시 일으켜 세우시는 분은 다시 죽지 않으신다.’",
+        "그날 밤 도윤은 새 학기 계획표를 다시 세우지 않았습니다. 대신 내일 아침에 할 한 가지만 적었습니다. ‘눈을 뜨면, 주님 오늘 한 걸음만 같이 가요 하고 말하기.’ 다시 무너지지 않는 나를 만드는 것이 아니라, 다시 살아나게 하시는 주님께 오늘을 맡기는 시작이었습니다."
+      ],
+      "echo": "“다시 죽지 않으시는 예수님, 그분의 생명이 나를 붙들고 있어요.” — 로마서 6:9를 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① ‘또 무너질까 봐’ 걱정됐던 일을 떠올려 보고 한 가지 적어 보세요. (예: 시험을 또 망칠까 봐, 친구와 또 싸울까 봐, 핸드폰 약속을 또 어길까 봐)",
+        "② 그 걱정 앞에서 ‘역시 나는 이래’ 하고 체념했던 순간이 있나요? 그 문장 대신 ‘사망이 다시 그를 주장하지 못한다’는 말씀을 옆에 적어 봅니다.",
+        "③ 오늘 말씀을 이렇게 다시 써 보세요. ‘그리스도는 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고, 사망이 다시 그를 주장하지 못한다. 나는 다시 일어나게 하시는 그 생명 안에 있다.’",
+        "④ 영원히 이기신 예수님과 함께 오늘 해 볼 한 가지를 적어 보세요. (예: 오늘 밤 촛불 앞에서 감사한 것 세 가지 적기, 무서울 때 주님 이름 부르기, 크리스마스 이브에 가족에게 따뜻하게 말 한마디 건네기)"
+      ],
+      "mission": "성탄 이브와 새해 첫주 사이에 한 번, ‘또 무너질까 봐’ 걱정이 몰려올 때 조용히 이렇게 말해 보세요. “나는 다시 일어나게 하시는 분 안에 있어요. 사망이 그분을 주장하지 못하듯, 내 결말도 그분이 쥐고 계십니다.” 그리고 가장 작은 한 가지(초 한 번 켜기, 짧은 기도 한 줄, 한 사람에게 따뜻하게 말하기)를 해 보세요."
+    },
+    "prayer": "주 예수님, 올해 넘어졌던 자리들을 기억하며 ‘또 무너지면 어쩌지’ 하는 걱정이 몰려올 때, 다시 죽지 아니하시고 사망이 다시 주장하지 못하는 주님의 생명을 바라보게 하소서. 내 감정과 의지가 흔들려도, 다시 일으켜 세우시는 주님의 손을 믿습니다. 오늘 밤 이 작은 촛불처럼, 저도 주님의 꺼지지 않는 생명을 들고 새해로 한 걸음씩 걸어가게 하소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "‘다시 죽지 않으신다’는 말씀이 ‘내가 다시는 실수하지 않게 된다’는 뜻이 아니라고 짚어 주세요. 실수는 다시 생길 수 있습니다. 약속의 내용은 ‘사망과 실패가 내 결말을 정하지 못한다’는 것입니다.",
+      "‘또 무너질까 봐 두려운 마음’을 죄처럼 다루지 마세요. 성가시게 여기지 말고, 두려움이 있다는 사실 자체를 함께 나눠 주세요. ‘휴대폰·시험·친구 관계’처럼 구체적인 걱정을 이름 붙여 보게 하면 말하기 쉬워집니다.",
+      "체념(‘역시 나는 이래’)은 반복될수록 굳어집니다. 그 문장이 들릴 때 “그건 내 마음이 하는 말이지, 하나님이 하신 말씀이 아니야” 하고 함께 소리 내어 말해 보게 하세요.",
+      "‘잠깐 버티는 힘’과 ‘다시 죽지 않는 생명’을 나란히 판서해 주세요. 기분·체력·의지는 날마다 달라지지만, 주님의 생명은 달라지지 않습니다. 작은 촛불 예화는 이 차이를 설명하기에 좋습니다.",
+      "크리스마스 이브에 유독 외롭거나 가족 문제로 마음이 무거운 학생이 있을 수 있습니다. 그런 학생에게는 ‘오늘 밤 꼭 즐거워해야 한다’는 압박을 주지 말고, “조용한 밤일수록 주님은 가까이 계셔”라고 함께 말해 주세요.",
+      "선생이 먼저 ‘나도 올해 이 계획 저 계획 세웠다가 또 무너졌어. 그런데 새해를 세는 것보다, 다시 일으켜 세우시는 주님을 세는 게 낫더라’처럼 솔직히 나눠 주시면 학생들이 자기 넘어짐을 편하게 꺼냅니다.",
+      "아래 ‘가정용 1장 요약’을 인쇄해 가정에 보내 주세요. 부모님께는 ‘오늘 공과는 아이의 올해 실적을 점검하는 시간이 아니라, 다시 넘어져도 일으켜 세우시는 예수님의 생명을 함께 확인하는 시간’이라고 설명해 주시면 좋습니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "성탄 이브, 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 오늘 밤 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:9를 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “다시 죽지 아니하시고”와 “사망이 다시 그를 주장하지 못할 줄을 앎이로라”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “올해 ‘또 무너질까 봐’ 걱정됐던 게 있어? 내년은 어떤 게 제일 걱정돼?” 자녀가 말하면 바로 조언하지 말고 “그래서 마음이 어땠겠어” 하고 먼저 받아 줍니다.",
+        "③ 함께 확인하기 (1분) — 부모가 먼저 “나도 올해 ‘이번엔 다르게 해 보자’ 했는데 또 무너질 때가 있었어. 그런데 로마서 6:9는 예수님이 다시 죽지 않으시고 사망이 다시 주장하지 못한다고 해. 내가 다시 일어설 힘은 내 의지가 아니라 그 생명이야”라고 자신의 이야기로 나눕니다. 자녀에게는 “다시 죽지 않으시는 예수님이 나를 붙들고 계세요”를 자기 말로 한 번 말해 보게 합니다.",
+        "④ 이번 주 약속 (30초) — 성탄 이브나 새해 첫날 저녁, 온 가족이 작은 촛불 하나를 켜고 ‘올해 또 무너졌던 일’과 ‘다시 일으켜 주신 일’을 한 명씩 말해 봅니다. 일주일 뒤에 결과 대신 ‘요 며칠 마음이 전보다 조금 가벼워?’라고만 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 아이의 올해를 점검하거나 성적·태도를 다그치는 시간이 아닙니다. 부모가 먼저 “나도 올해 또 무너진 것 같아서 마음이 그래”라고 솔직히 말해 주면 아이가 자기 걱정을 편하게 꺼냅니다. 아이가 ‘내년에도 또 이러면 어쩌지’ 하고 물어도 ‘이번엔 잘해야지’ 하고 다그치거나 ‘걱정 마’ 하고 덮기보다 “그런 마음이 드는 게 당연해. 그래도 다시 일으켜 세우시는 분이 계셔” 하고 곁에 있어 주세요. 그리고 아이가 다시 죽지 않으시는 예수님 안에 붙들린 사람이라는 사실을 반복해서 말해 주셔도 좋습니다."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 20일 주보 「침례로 그리스도에게 합한 자들」이 짚는 흐름을 이어, 12월 24일 크리스마스 이브에 중고등부 눈높이로 로마서 6:9를 풀었습니다. ‘그리스도께서 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라’(로마서 6:9)라는 한 문장을, ‘또 무너질까 봐’ 걱정되는 연말과 새해 앞에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "He dies no more — even on the night you fear falling back",
+    "subtitle": "On Christmas Eve, standing in the fear of falling back in the same place, holding the one line: Christ dies no more, and death no longer has dominion over him (Romans 6:9)",
+    "audience": "Youth 14–19 · 35 minutes",
+    "verse": "knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!",
+    "verseRef": "Romans 6:9 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening · Christmas Eve, afraid of falling back",
+      "questions": [
+        "Was there a time this year when you resolved ‘this time it will be different’ and then fell in the same place again? What was the first thought that came?",
+        "Does a resignation like ‘I am just like this’ or ‘it will always be this way’ ever wash over you? At what moments does that thought get loudest?",
+        "On Christmas Eve, does it ever feel as though everyone else is cheerful and only you feel empty? How is your heart tonight?",
+        "The new year is three days away — do you worry that you will fall again next year too? What would it be if you said that worry out loud?"
+      ],
+      "activity": "Give each person a small paper candle shape. In the flame, write one thing you are afraid of falling back into; on the candlestick, write the line ‘Jesus dies no more’. Stand it on the desk without folding it. Just as one small candle lights up the dark, read today’s verse slowly once: ‘knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!’"
+    },
+    "word": {
+      "heading": "Today’s passage",
+      "explain": [
+        "Yesterday’s verse 8 said, ‘If we died with Christ, we believe that we will also live with him.’ Today’s verse 9 tells us what kind of life that shared life is: ‘knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!’",
+        "The word ‘no more’ sounds twice: dies no more, and death no longer has dominion. Jesus died once and was raised, and now he does not die again. Death has no right left to grab hold of him again.",
+        "This is the difference between ‘a strength that braces for a while’ and ‘a life that dies no more’. Strength that comes from a good mood, a full night’s sleep or a warm atmosphere fades when mood and energy drop. But the life of the risen Christ does not rise and fall with the weather of our feelings.",
+        "What really wears us out is not the single fall itself. It is the resignation that says, ‘this fight will never end.’ Today’s verse pulls that resignation down at the root. It is not my will that holds me up, but the life of Christ who dies no more — that is the reason we can get up again.",
+        "So a heart that trembles, afraid of falling back, is not a sin. Every one of us carries something like that on Christmas Eve. But do not let that fear have the last word; let today’s verse be looked at longer. What reads out a verdict over me is not the voice of my feelings, but the word that ‘death no longer has dominion over him’.",
+        "Today is not a day to clench our teeth and try never to fall again. It is a day to lean on the Lord’s life that raises us up again. Not because I become strong, but because he dies no more, we still have hope today."
+      ]
+    },
+    "story": {
+      "heading": "The heart of it · if one small candle will not go out",
+      "paragraphs": [
+        "On the evening of 24 December, Doyun in Year 10 was on the bus home after the Christmas service. Streetlight blurred behind the raindrops on the window, and people with gift bags sat quietly. In his bag was a folded report card from the mid-term exams.",
+        "At the start of the second term Doyun had really meant it: ‘This time I will pray in the morning and focus in class.’ But as October passed he slept late again, held his phone again, and failed the exams again. ‘I am hopeless after all.’ That sentence echoed all through December. The thought that he would fall in the same place again when the new year began made the new year itself frightening.",
+        "That night a short message from his Sunday school teacher held Romans 6:9: ‘knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!’ Doyun read it aloud. ‘Dies no more… death no longer has dominion over him…’ He noticed that ‘no more’ came twice, and strangely his eyes filled with tears. It struck him that Jesus was not a flame that came back for a moment and then went out again.",
+        "Doyun lit a small candle his mother had left on his desk. The wax melted down quickly, but the flame, though it swayed, did not go out. ‘My heart melts down like this candle, but the life that holds me is like this flame — it dies no more.’ He did not tear up the report card; he left it on the desk and wrote one line beside it: ‘In 2027 I may fall again. But the one who raises me up dies no more.’",
+        "That night Doyun did not draw up a new plan for the term. He wrote just one thing for the next morning: ‘When I open my eyes, say, Lord, walk just one step with me today.’ It was not the start of making a me who never falls again, but of handing today to the Lord who raises the fallen."
+      ],
+      "echo": "“Jesus dies no more — and his life is holding me.” — Romans 6:9 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Think of something you were afraid of falling back into and write one of them down. (For example: failing the exams again, falling out with a friend again, breaking my phone promise again.)",
+        "2. Was there a moment when you resigned yourself, ‘that’s just me’? Beside it, write the verse instead: ‘death no longer has dominion over him.’",
+        "3. Write today’s verse again like this: ‘Christ, being raised from the dead, dies no more. Death no longer has dominion over him. I am in the life that raises me up again.’",
+        "4. Write one thing you will do today with Jesus, who has conquered death for ever. (For example: write three things to thank God for by candlelight tonight, call on Jesus’ name when afraid, say one warm word to your family on Christmas Eve.)"
+      ],
+      "mission": "Once between Christmas Eve and the first week of the new year, when the worry of falling back rushes in, say quietly: ‘I am in the one who raises me up again. As death could not hold him, my ending is in his hands.’ Then do the smallest thing — light a candle once, pray one short line, say one warm word to someone."
+    },
+    "prayer": "Lord Jesus, when I remember the places I fell this year and the worry ‘what if I fall again’ rushes in, help me look at your life — raised, dying no more, with death no longer having dominion over you. Even when my feelings and my will shake, I trust the hand that raises me up again. Like this small candle tonight, let me carry your unending life and walk one step at a time into the new year. In Jesus’ name, amen.",
+    "tips": [
+      "Make it clear that ‘he dies no more’ does not mean ‘I will never make a mistake again’. Mistakes can still come. The promise is that failure and death do not get to decide your ending.",
+      "Do not treat the fear of falling back as a sin. Do not be impatient with it; let the fact that it is there be shared. Naming specific worries — phone, exams, friendships — makes it easier to speak.",
+      "Resignation (‘that’s just me’) hardens as it repeats. When the sentence is heard, have them say it aloud together: ‘That is what my heart says, not what God has said.’",
+      "Put ‘strength that braces for a while’ and ‘a life that dies no more’ side by side on the board. Mood, energy and will change from day to day; the Lord’s life does not. The small candle is a good way to show the difference.",
+      "Some students may feel especially lonely on Christmas Eve, or heavy because of things at home. To them, do not add the pressure that tonight must be cheerful; say together, ‘The quieter the night, the closer the Lord is.’",
+      "Go first as a teacher: ‘I made plans again this year and fell again. But counting the new year matters less than counting on the Lord who raises me up.’ Honest sharing like this makes it easier for students to bring out their own falls.",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents: ‘Today’s lesson is not a time to check your child’s results this year; it is a time to look together at the life of Jesus who raises us up even when we fall again.’"
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "A Christmas Eve corner to finish Sunday’s lesson at home on one page. Print it, put it on the fridge, and take three minutes tonight.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:9 aloud. If it is hard, the parent reads and the young person repeats only ‘dies no more’ and ‘death no longer has dominion over him’.",
+        "2) One question (1 minute) — parent: ‘Is there something this year you were afraid of falling back into? What worries you most about next year?’ When they answer, do not advise straight away; receive the feeling first — ‘that must have felt hard.’",
+        "3) Notice together (1 minute) — the parent goes first: ‘I also meant “this time it will be different” and fell again. But Romans 6:9 says Jesus dies no more and death no longer has dominion over him. The strength to get up again is not my will but his life.’ Share your own story. Then let your child say in their own words: ‘Jesus, who dies no more, is holding me.’",
+        "4) This week’s promise (30 seconds) — on Christmas Eve or New Year’s Day evening, light one small candle together and let each person name one place they fell this year and one way they were raised up again. A week later, do not ask for a result; ask only, ‘Has your heart felt a little lighter these last few days?’"
+      ],
+      "note": "For parents — this is not a time to check your child’s year or push them about marks and behaviour. If you say first ‘I feel as if I fell again this year too’, they will feel free to open up. If they ask ‘what if I am like this again next year?’, do not push with ‘you must do better this time’ or cover it with ‘don’t worry’. Stay beside them: ‘It makes sense to feel that. Still, there is one who raises you up again.’ And you can say again and again that your child is held in the life of Jesus who dies no more."
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the thread of the bulletin ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:9 for the youth class on Christmas Eve, 24 December 2026. It reads the single sentence ‘knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!’ again in the middle of the worry of falling back again at year-end and before the new year. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
+  }
 }
 ];

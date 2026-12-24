@@ -1124,6 +1124,71 @@ def build_romans_6_8():
     return img
 
 
+def build_romans_6_9():
+    # The blog artwork of the day (a rainy Christmas Eve at a London window, the
+    # open Bible, a steaming cuppa, a brass lamp, a candle in a brass holder
+    # and sprigs of holly) mounted as a print on cream paper, with Romans 6:9.
+    # The Korean is broken at its own clause so that no word is left hanging
+    # at the end of a line.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-24-romans6-9.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 236
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 42)
+    f_en = font(SERIF, 31)
+    f_reflect = font(KO, 35)
+    f_reflect_en = font(SERIF, 26)
+
+    draw_tracked(img, 152, [("TODAY\u2019S WORD \u00b7 ", f_label), ("오늘의 말씀", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 62, [("ROMANS 6:9 \u00b7 ", f_label), ("로마서 6:9", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 14,
+                   "이는 그리스도께서 죽은 자 가운데서 사셨으매\n"
+                   "다시 죽지 아니하시고 사망이 다시 그를\n"
+                   "주장하지 못할 줄을 앎이로라",
+                   f_ko, INK, 1000, 1.5)
+    y = draw_block(img, y + 18,
+                   "knowing that Christ, being raised from the dead, dies no more.\n"
+                   "Death no longer has dominion over him!",
+                   f_en, MUTED, 980, 1.4)
+
+    rule(img, int(y) + 26, 150)
+    y = draw_block(img, int(y) + 70,
+                   "그리스도는 잠깐 살아나신 것이 아니에요.\n"
+                   "다시 죽지 아니하시니 사망이 그분을 다시 주장하지 못해요.\n"
+                   "그 생명 안에 있는 우리도 다시 일어나요.",
+                   f_reflect, (138, 116, 88), 940, 1.46)
+    draw_block(img, y + 10,
+               "Christ did not rise for a season. He dies no more, and death has no claim left on him.\nThe life he shares with you will not run out either.",
+               f_reflect_en, (150, 128, 100), 920, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)

@@ -219,7 +219,13 @@ const SEED_POOL = [
     textEn: "Sorting out the year left me a little down. I lit this lamp by the window and read Romans 6:8 — if we died with him, we will also live with him. It makes me want to wait for tomorrow." },
   { id: "seed-54", ts: "2026-12-23T15:44:00+09:00", name: "Oliver", city: "Leeds", cityKo: "리즈", amens: 6,
     text: "A grey afternoon in Leeds, and the Christmas lights are already on. Romans 6:8 keeps me steady: we will also live with him.",
-    textKo: "리즈의 흐린 오후, 크리스마스 불빛이 벌써 켜졌어요. 로마서 6:8이 마음을 붙들어 줍니다. 우리는 또한 그와 함께 살 것입니다." }
+    textKo: "리즈의 흐린 오후, 크리스마스 불빛이 벌써 켜졌어요. 로마서 6:8이 마음을 붙들어 줍니다. 우리는 또한 그와 함께 살 것입니다." },
+  { id: "seed-55", ts: "2026-12-24T10:06:00+09:00", name: "지안", city: "Incheon", cityKo: "인천", amens: 5,
+    text: "성탄 이브 오전, 창가에 등불을 켜고 로마서 6:9를 읽습니다. 다시 죽지 아니하시는 주님을 생각하니 올해의 넘어짐이 결말처럼 느껴지지 않습니다.",
+    textEn: "Christmas Eve morning. I lit this lamp by the window and read Romans 6:9. Thinking of the Lord who dies no more, this year’s falls no longer feel like the ending." },
+  { id: "seed-56", ts: "2026-12-24T14:52:00+09:00", name: "Sophie", city: "Oxford", cityKo: "옥스퍼드", amens: 6,
+    text: "Christmas Eve in Oxford, mince pies in the oven and rain on the glass. Romans 6:9: death no longer has dominion over him. A quiet, steady hope for tonight.",
+    textKo: "옥스퍼드의 성탄 이브, 오븐에는 민스 파이, 창에는 비가 내립니다. 로마서 6:9: 사망이 다시 그를 주장하지 못합니다. 오늘 밤 조용하고 단단한 소망입니다." }
 ];
 
 async function readLanterns(db) {

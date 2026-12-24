@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v9.6';
+const CACHE_NAME = 'daily-bible-cache-v9.7';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -29,6 +29,7 @@ const ASSETS_TO_CACHE = [
   '/images/postcards/thames-lanterns-thumb.jpg',
   '/images/postcards/bench-light-thumb.jpg',
   '/images/postcards/sunset-window-thumb.jpg',
+  '/assets/wallpapers/thumbs/death-no-dominion.jpg',
   '/assets/wallpapers/thumbs/no-longer-bound.jpg',
   '/assets/wallpapers/thumbs/alive-together.jpg',
   '/assets/wallpapers/thumbs/justified-free.jpg',
@@ -50,6 +51,7 @@ const ASSETS_TO_CACHE = [
   '/new-year',
   '/new-year.js',
   '/assets/qr/sunday-school.png',
+  '/worksheet/death-no-dominion',
   '/worksheet/alive-together',
   '/worksheet/justified-free',
   '/worksheet/no-longer-bound',
@@ -81,6 +83,7 @@ const ASSETS_TO_CACHE = [
   '/favicon.svg',
   '/favicon.ico',
   '/images/favicon-mascot-64.png',
+  '/images/worksheets/worksheet-18-death-no-dominion-thumb.jpg',
   '/images/worksheets/worksheet-15-no-longer-bound-thumb.jpg',
   '/images/worksheets/worksheet-17-alive-together-thumb.jpg',
   '/images/worksheets/worksheet-16-justified-free-thumb.jpg',

@@ -988,6 +988,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:9",
+    "refKo": "로마서 6:9",
+    "text": "knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!",
+    "textKo": "이는 그리스도께서 죽은 자 가운데서 사셨으매 다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라",
+    "reflection": "Christ did not rise for a season and then slip back. He dies no more, and death has no claim left on him — so the life he shares with you will not run out either.",
+    "reflectionKo": "그리스도는 잠깐 살아나셨다가 사라지는 분이 아니에요. 다시 죽지 아니하시고 사망이 더는 그분을 주장하지 못합니다. 그 생명 안에 있는 우리도 다시 무너질까 봐 떨지 않아도 괜찮아요.",
+    "prayer": "Lord Jesus, you died once and now live for ever. When I am afraid of falling back, steady me in your undying life. Amen.",
+    "prayerKo": "주 예수님, 주님은 한 번 죽으시고 이제 영원히 살아 계십니다. 또 무너질까 봐 두려운 밤에도 다시 죽지 않으시는 주님의 생명 안에 저를 붙들어 주소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Matthew 6:33",
     "refKo": "마태복음 6:33",
     "text": "But seek first God’s Kingdom and his righteousness; and all these things will be given to you as well.",
