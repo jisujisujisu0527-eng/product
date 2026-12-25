@@ -225,7 +225,13 @@ const SEED_POOL = [
     textEn: "Christmas Eve morning. I lit this lamp by the window and read Romans 6:9. Thinking of the Lord who dies no more, this year’s falls no longer feel like the ending." },
   { id: "seed-56", ts: "2026-12-24T14:52:00+09:00", name: "Sophie", city: "Oxford", cityKo: "옥스퍼드", amens: 6,
     text: "Christmas Eve in Oxford, mince pies in the oven and rain on the glass. Romans 6:9: death no longer has dominion over him. A quiet, steady hope for tonight.",
-    textKo: "옥스퍼드의 성탄 이브, 오븐에는 민스 파이, 창에는 비가 내립니다. 로마서 6:9: 사망이 다시 그를 주장하지 못합니다. 오늘 밤 조용하고 단단한 소망입니다." }
+    textKo: "옥스퍼드의 성탄 이브, 오븐에는 민스 파이, 창에는 비가 내립니다. 로마서 6:9: 사망이 다시 그를 주장하지 못합니다. 오늘 밤 조용하고 단단한 소망입니다." },
+  { id: "seed-57", ts: "2026-12-25T14:14:00+09:00", name: "민지", city: "Seoul", cityKo: "서울", amens: 5,
+    text: "크리스마스 오후, 창밖에 눈이 그치고 집이 조용해졌어요. 올해 지난 실수가 자꾸 떠올랐는데, 로마서 6:10 ‘죄에 대하여 단번에 죽으심’이 마음을 가만히 눌러 주었습니다.",
+    textEn: "Christmas afternoon, the snow has stopped and the house has gone quiet. Old mistakes from this year kept coming back, and ‘he died to sin one time’ from Romans 6:10 settled my heart." },
+  { id: "seed-58", ts: "2026-12-25T15:46:00+09:00", name: "Oliver", city: "Bristol", cityKo: "브리스톨", amens: 4,
+    text: "Christmas Day in Bristol. The roast is done and the washing-up can wait. Romans 6:10: he died to sin once, and lives to God. A quiet, finished peace tonight.",
+    textKo: "브리스톨의 크리스마스 날. 로스트 요리는 끝났고 설거지는 기다려도 되겠지요. 로마서 6:10: 죄에 대하여 단번에 죽으시고 하나님께 대하여 사시는 주님. 오늘 밤 조용히, 이미 끝난 평화입니다." }
 ];
 
 async function readLanterns(db) {

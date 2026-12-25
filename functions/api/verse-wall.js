@@ -307,6 +307,14 @@ const SEED_POOLS = {
     { name: "Ella", ts: "2026-12-24T13:58:00+09:00", lang: "en",
       en: "Romans 6:9 on Christmas Eve. Death no longer has dominion over him — so an old habit or a bad week does not get the last word over me either.",
       ko: "성탄 이브에 읽은 로마서 6:9. 사망이 다시 그를 주장하지 못합니다. 그렇다면 옛 습관이나 힘든 한 주도 제 결말을 정하지 못하겠지요." }
+  ],
+  "romans-6-10": [
+    { name: "세아", ts: "2026-12-25T14:36:00+09:00", lang: "ko",
+      ko: "로마서 6:10을 읽었어요. ‘죄에 대하여 단번에 죽으심이요’라는 말씀이 오늘 아침 오래 남습니다. 자꾸 지난 실수를 다시 꺼내던 마음을 잠시 내려놓았어요.",
+      en: "I read Romans 6:10 today. ‘He died to sin one time’ stayed with me all morning. I put down the habit of pulling up old mistakes again." },
+    { name: "Ella", ts: "2026-12-25T15:26:00+09:00", lang: "en",
+      en: "Romans 6:10 on Christmas Day. He died to sin once, and lives to God — so the old regret does not get to reopen what he has finished. Today feels like a new page.",
+      ko: "크리스마스 날 읽은 로마서 6:10. 죄에 대하여 단번에 죽으시고 하나님께 대하여 살아 계십니다. 그러니 옛 미련이 주님이 끝내신 일을 다시 열 수는 없겠지요. 오늘은 새 쪽을 넘기는 기분입니다." }
   ]
 };
 

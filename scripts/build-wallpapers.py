@@ -1189,6 +1189,68 @@ def build_romans_6_9():
     return img
 
 
+def build_once_for_all():
+    # The blog artwork of the day (Christmas morning snow on the rooftops beyond a
+    # sash window, the open Bible, a steaming mug, a brass lamp and a sprig of
+    # holly) mounted as a print on cream paper, with Romans 6:10.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-25-romans6-10.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 236
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 44)
+    f_en = font(SERIF, 31)
+    f_reflect = font(KO, 36)
+    f_reflect_en = font(SERIF, 26)
+
+    draw_tracked(img, 152, [("TODAY\u2019S WORD \u00b7 ", f_label), ("오늘의 말씀", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 62, [("ROMANS 6:10 \u00b7 ", f_label), ("로마서 6:10", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 14,
+                   "그의 죽으심은 죄에 대하여 단번에 죽으심이요\n"
+                   "그의 살으심은 하나님께 대하여 살으심이니",
+                   f_ko, INK, 1000, 1.5)
+    y = draw_block(img, y + 18,
+                   "For the death that he died, he died to sin one time;\n"
+                   "but the life that he lives, he lives to God.",
+                   f_en, MUTED, 980, 1.4)
+
+    rule(img, int(y) + 26, 150)
+    y = draw_block(img, int(y) + 70,
+                   "죄에 대하여 죽으신 것은 단번에 끝났어요.\n"
+                   "이제 하나님께 대하여 사시는 그 생명은 끝이 없어요.\n"
+                   "주님은 그 생명을 우리와 나누어 주십니다.",
+                   f_reflect, (138, 116, 88), 940, 1.46)
+    draw_block(img, y + 10,
+               "He died to sin once, and that work is finished.\nThe life he lives to God never ends — and he shares it with you.",
+               f_reflect_en, (150, 128, 100), 920, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)

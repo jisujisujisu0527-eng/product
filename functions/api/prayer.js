@@ -149,7 +149,13 @@ const SEED_POOL = [
     textEn: "It is Christmas Eve. When I remember where I fell this year, next year frightens me. Help me remember that the life of Jesus, who dies no more, is holding me." },
   { id: "prayer-seed-42", ts: "2026-12-24T14:28:00+09:00", nickname: "Daniel", prayers: 5,
     text: "Lord, I am afraid of falling back into the same thing next year. Romans 6:9 says death no longer has dominion over you — help me rest in your undying life tonight and take just one small step.",
-    textKo: "주님, 내년에 또 같은 자리에서 무너질까 봐 두렵습니다. 로마서 6:9는 사망이 다시 주님을 주장하지 못한다고 합니다. 오늘 밤 다시 죽지 않으시는 주님의 생명 안에서 쉬게 하시고, 작은 한 걸음만 떼게 해 주세요." }
+    textKo: "주님, 내년에 또 같은 자리에서 무너질까 봐 두렵습니다. 로마서 6:9는 사망이 다시 주님을 주장하지 못한다고 합니다. 오늘 밤 다시 죽지 않으시는 주님의 생명 안에서 쉬게 하시고, 작은 한 걸음만 떼게 해 주세요." },
+  { id: "prayer-seed-43", ts: "2026-12-25T14:42:00+09:00", nickname: "서윤", prayers: 4,
+    text: "크리스마스인데 지난 실수가 자꾸 떠올라 마음이 무겁습니다. 죄에 대하여 단번에 끝내신 주님을 바라보게 하시고, 오늘 하나님께 대하여 새로 살게 해 주세요.",
+    textEn: "It is Christmas, but old mistakes keep coming back and my heart is heavy. Help me look at the Lord who finished sin once for all, and live fresh towards God today." },
+  { id: "prayer-seed-44", ts: "2026-12-25T15:34:00+09:00", nickname: "Daniel", prayers: 5,
+    text: "Lord, at the end of the year I keep reopening a trial you already closed. Romans 6:10 says your death for sin was once for all and you live to God. Quiet my heart and let me take one small step towards you today.",
+    textKo: "주님, 연말이 되니 이미 닫아 주신 재판을 자꾸 다시 엽니다. 로마서 6:10은 주님의 죽으심이 죄에 대하여 단번에 끝났고 주님이 하나님께 대하여 살아 계시다고 합니다. 마음을 고요히 하시고 오늘 주님을 향해 작은 한 걸음 떼게 해 주세요." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request

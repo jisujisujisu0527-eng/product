@@ -1,8 +1,37 @@
-// worksheets-data.js — the 18 picture worksheets on /sunday-school, one entry each.
+// worksheets-data.js — the 19 picture worksheets on /sunday-school, one entry each.
 // scripts/build_share_pages.py reads this array to build /worksheet/{slug} pages.
 // Add a worksheet here (and to sunday-school.html and lang.js), then run:
 //   python3 scripts/build_share_pages.py
 window.WORKSHEETS = [
+  {
+    "slug": "once-for-all",
+    "num": 19,
+    "image": "/images/worksheets/worksheet-19-once-for-all.png",
+    "thumb": "/images/worksheets/worksheet-19-once-for-all-thumb.jpg",
+    "download": "dailybible-worksheet-once-for-all.png",
+    "versePage": "/verse/romans-6-10",
+    "verseSlug": "romans-6-10",
+    "age": {
+      "ko": "유아부 · 초등부",
+      "en": "Preschool · Primary"
+    },
+    "passage": {
+      "ko": "로마서 6:10",
+      "en": "Romans 6:10"
+    },
+    "title": {
+      "ko": "예수님이 단번에 끝내셨어요! (로마서 6:10)",
+      "en": "Jesus finished it once for all! (Romans 6:10)"
+    },
+    "desc": {
+      "ko": "로마서 6:10 · 크리스마스 날, 지난 실수와 미련을 내려놓고 새로 시작하는 마음을 다루는 활동지 — 문을 열고 밖으로 발을 내딛는 아이, 별이 새겨진 선물 상자, 십자가와 겨우살이 장식이 있는 아치 창이 그려져 있어요. 아래 두 칸에 내려놓고 싶은 지난 실수나 미련과, 오늘 하나님과 새로 시작할 한 가지를 적어요.",
+      "en": "Romans 6:10 · A Christmas Day sheet about laying down old mistakes and starting fresh — a child stepping out through an open door, a gift box with a star, and an arched window with a cross and holly on the sill. In the two boxes below, write something from the past you want to lay down, and one thing you will start afresh with God today."
+    },
+    "tip": {
+      "ko": "💡 나눔 질문 — ① 내려놓고 싶은 지난 실수나 미련이 있나요? ② ‘죄에 대하여 단번에 죽으심이요’라는 말씀이 오늘 어떻게 힘이 되나요? ③ 오늘 하나님과 새로 시작할 한 가지는 무엇인가요? 교사 팁: “그의 죽으심은 죄에 대하여 단번에 죽으심이요 그의 살으심은 하나님께 대하여 살으심이니”라고 로마서 6:10을 아이들 말로 읽어 주세요. 문을 열고 밖으로 나오는 아이는 ‘예수님이 단번에 끝내신 일을 믿고 오늘을 새로 시작하는 사람’이라고 설명해 주세요. 왼쪽 칸에는 내려놓고 싶은 지난 실수나 미련을 하나 적게 하고, 오른쪽 칸에는 오늘 하나님과 새로 시작할 한 가지(미안하다고 말하기, 다시 도전해 보기, 오늘 감사한 것 한 가지 적기 등)를 그림이나 글로 적게 해 주세요. 마무리로 “예수님이 단번에 끝내셨어요!”를 다 같이 말해 보게 해도 좋아요.",
+      "en": "💡 Discussion — ① Is there a past mistake or regret you want to lay down? ② How does “he died to sin one time” help you today? ③ What is one thing you will start afresh with God today? Teacher’s tip: read Romans 6:10 in the children’s own words — “For the death that he died, he died to sin one time; but the life that he lives, he lives to God.” Explain the child walking out through the open door as “someone who trusts that Jesus finished it once for all and starts today fresh”. In the left box let them write one mistake or regret they want to lay down; in the right box, one thing they will start afresh with God today (say sorry, try again, write one thing to thank God for) in a drawing or a sentence. Finish by saying together: “Jesus finished it once for all!”"
+    }
+  },
   {
     "slug": "death-no-dominion",
     "num": 18,

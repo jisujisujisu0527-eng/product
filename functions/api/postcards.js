@@ -153,7 +153,13 @@ const BOARD_POOL = [
     en: "On Christmas Eve I am a little afraid of falling back again. Still, the one who dies no more is here — that is why I am sending this postcard tonight." },
   { id: "board-seed-26", ts: "2026-12-24T15:16:00+09:00", card: "thames-lanterns", from: "Hannah", lang: "en", city: "York", cityKo: "요크",
     en: "Wrapped the last presents by the window. Romans 6:9 tonight: death no longer has dominion over him. Merry Christmas Eve from a quiet house.",
-    ko: "창가에서 마지막 선물을 포장했어요. 오늘 밤의 로마서 6:9: 사망이 다시 그를 주장하지 못합니다. 조용한 집에서 성탄 이브 인사 드려요." }
+    ko: "창가에서 마지막 선물을 포장했어요. 오늘 밤의 로마서 6:9: 사망이 다시 그를 주장하지 못합니다. 조용한 집에서 성탄 이브 인사 드려요." },
+  { id: "board-seed-27", ts: "2026-12-25T15:02:00+09:00", card: "bench-light", from: "하준", lang: "ko", city: "Seoul", cityKo: "서울",
+    ko: "크리스마스 잘 보내고 있어? 올해 지난 실수가 자꾸 생각나도, 예수님이 단번에 끝내 주셨어. 오늘은 새로 시작하는 날이야.",
+    en: "Are you having a good Christmas? Even if old mistakes from this year keep coming back, Jesus finished it once for all. Today is a day to start fresh." },
+  { id: "board-seed-28", ts: "2026-12-25T15:52:00+09:00", card: "thames-lanterns", from: "Hannah", lang: "en", city: "London", cityKo: "런던",
+    en: "Christmas evening by the Thames. Romans 6:10: he died to sin one time, and lives to God. Leave the old regret closed, and start today fresh.",
+    ko: "템스강가의 크리스마스 저녁. 로마서 6:10: 죄에 대하여 단번에 죽으시고 하나님께 대하여 살아 계십니다. 지난 미련은 닫아 두고 오늘을 새로 시작해요." }
 ];
 
 function withLanguages(item, now) {

@@ -3298,5 +3298,163 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson follows the thread of the bulletin ‘Those Baptized into Christ’ (20 December 2026) and unpacks Romans 6:9 for the youth class on Christmas Eve, 24 December 2026. It reads the single sentence ‘knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!’ again in the middle of the worry of falling back again at year-end and before the new year. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
+},
+{
+  "id": "seed-romans-6-10",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🎁",
+  "minutes": 35,
+  "passage": "Romans 6:10",
+  "passageKo": "로마서 6:10",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13) · 주보 「침례로 그리스도에게 합한 자들」(2026-12-20)",
+  "ko": {
+    "title": "단번에 끝난 일 — 자꾸 돌아오는 지난 미련 앞에서",
+    "subtitle": "연말, 지난 실수가 자꾸 떠오르는 밤에 ‘죄에 대하여 단번에 죽으심이요 하나님께 대하여 살으심이니’라는 한 문장을 붙들다 (로마서 6:10)",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "그의 죽으심은 죄에 대하여 단번에 죽으심이요 그의 살으심은 하나님께 대하여 살으심이니",
+    "verseRef": "로마서 6:10 (개역한글)",
+    "intro": {
+      "heading": "도입 · 크리스마스, 지난 실수가 다시 문을 두드릴 때",
+      "questions": [
+        "연말이 되면 올해 했던 실수나 후회가 자꾸 떠오를 때가 있나요? 올해 가장 자주 떠오르는 장면은 무엇인가요?",
+        "이미 지나간 일인데도 ‘그때 내가 왜 그랬을까’ 하고 그 자리에서 시험을 다시 보는 것처럼 마음이 무거워질 때가 있나요?",
+        "친구의 SNS나 성적표를 보며 ‘나는 한 해 동안 뭐 한 게 없네’ 하고 비교하게 되는 순간은 언제인가요?",
+        "새해가 며칠 남지 않았는데, ‘또 같은 실수를 하면 어쩌지’ 하는 두려움이 있나요? 솔직히 말해 본다면 무엇인가요?"
+      ],
+      "activity": "작은 종이 한 장을 반으로 접습니다. 한쪽에는 ‘자꾸 돌아오는 지난 미련’을 한 가지 적고, 다른 쪽에는 ‘예수님이 단번에 끝내신 일’을 한 줄 적습니다. 접은 선을 따라 반으로 찢어 봅니다. 찢어진 ‘미련’ 쪽은 쓰레기통에 버리고, ‘예수님이 끝내신 일’ 쪽은 오늘 하루 주머니나 필통에 넣어 둡니다. 그리고 오늘 말씀 ‘그의 죽으심은 죄에 대하여 단번에 죽으심이요 그의 살으심은 하나님께 대하여 살으심이니’를 천천히 한 번 읽어 봅니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "어제 9절은 ‘다시 죽지 아니하시고 사망이 다시 그를 주장하지 못할 줄을 앎이로라’라고 말했습니다. 오늘의 10절은 그 죽으심과 살으심이 각각 어떤 것이었는지 한 줄로 정리해 줍니다. ‘그의 죽으심은 죄에 대하여 단번에 죽으심이요 그의 살으심은 하나님께 대하여 살으심이니.’",
+        "문장이 두 갈래로 나뉩니다. 앞은 ‘죄에 대하여 — 단번에 죽으심’, 뒤는 ‘하나님께 대하여 — 살으심’입니다. 예수님이 십자가에서 죄의 문제를 끝내신 것은 한 번으로 충분했습니다. 반복할 필요도, 우리가 무언가를 더 보태어 완성할 필요도 없습니다. ‘단번에’라는 말이 그 문을 닫아 놓습니다.",
+        "그런데 우리는 자주 그 문을 다시 열어 봅니다. 연말만 되면 지난 실수가 필름처럼 돌아오고, ‘그때 내가 왜 그랬을까’, ‘올해도 별로 나아진 게 없네’ 하는 자책이 따라옵니다. 친구의 SNS를 보면 나만 제자리에 있는 것 같고, 새해가 가까워지면 ‘또 같은 자리에서 넘어지면 어쩌지’ 하는 두려움이 올라옵니다.",
+        "10절은 그 미련 앞에서 방향을 바꾸게 합니다. ‘죄에 대하여’는 이미 단번에 끝났으니, 이제 우리의 시선은 ‘하나님께 대하여 살으심’으로 옮겨 가야 합니다. 예수님의 생명이 하나님을 향해 살아 있듯, 세례 받아 그분과 합한 우리도 하나님을 향해 살아 있는 사람이 되었습니다(로마서 6:11).",
+        "자책은 회개가 아닙니다. 회개는 죄를 하나님께 가져가 ‘단번에 끝내 주셔서 감사합니다’ 하고 방향을 돌리는 것이고, 자책은 이미 끝난 재판을 혼자 다시 여는 일입니다. 오늘 말씀은 우리가 다시 재판을 열지 않고, 이미 주어진 ‘죄에 대하여 죽었음’ 위에 서게 합니다.",
+        "오늘 하루는 올해를 다시 채점하는 날이 아니라, 단번에 끝난 은혜 위에서 하나님께 대하여 새로 사는 날입니다. 내일의 나를 걱정하기보다, 오늘 이 순간 하나님을 향해 한 걸음을 내딛게 하세요."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 지우지 못한 문자 한 통",
+      "paragraphs": [
+        "크리스마스 아침, 고등학교 2학년 하린은 거실 소파에 앉아 휴대폰을 뒤적이고 있었습니다. 가족들은 아침 성탄 예배를 다녀와 따뜻한 음료를 나누고 있었지만, 하린의 눈에는 지난 11월 단톡방에서 친구에게 상처 주는 말을 보냈던 화면이 자꾸 떠올랐습니다. 결국 얼굴 붉히고 사과했지만, 그 뒤로 친구가 조금 멀어진 것 같아 마음이 계속 무거웠습니다.",
+        "‘내가 그때 왜 그랬을까. 올해 한 해 동안 나는 뭐 한 게 없어. 친구들은 스토리에 골프장도, 여행도 올리는데 나는….’ 하린은 손가락으로 지난 대화를 캡처한 사진을 다시 열어 보았습니다. 이미 끝난 일인데도, 마음속 법정은 그날 밤마다 다시 열렸습니다.",
+        "그때 거실 식탁 위, 어머니가 펼쳐 둔 성경책에 표시된 구절이 눈에 들어왔습니다. ‘그의 죽으심은 죄에 대하여 단번에 죽으심이요 그의 살으심은 하나님께 대하여 살으심이니’(로마서 6:10). ‘단번에’라는 단어에서 하린의 손이 멈췄습니다. ‘한 번으로 끝났다는 건가? 그런데 왜 나는 계속 그 문을 열고 있는 거지?’",
+        "하린은 노트를 꺼내 두 칸을 그렸습니다. 왼쪽에 ‘자꾸 돌아오는 미련’을 적고, 오른쪽에 ‘예수님이 단번에 끝내신 일’을 적었습니다. 왼쪽 칸에 그것을 적는 것만으로도 마음이 무거웠지만, 오른쪽에 ‘죄에 대하여 단번에 죽으심’이라고 쓰는 순간 이상하게 숨이 조금 쉬어졌습니다. ‘내가 더 뭐라도 해야 끝나는 게 아니라, 이미 끝내 주셨구나.’",
+        "그날 하린은 친구에게 짧은 메시지를 보냈습니다. ‘요즘 잘 지내? 크리스마스 잘 보내!’ 다시 친했던 때로 돌아가지 않더라도, 하린은 오늘 하나님 앞에서 새로 시작하기로 했습니다. 미련은 문 밖에서 노크했지만, 하린은 열어 주지 않았습니다. 문 안에는 이미 단번에 끝난 평화가 있었습니다."
+      ],
+      "echo": "“죄에 대하여는 단번에 끝, 하나님께 대하여는 오늘 다시” — 로마서 6:10을 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 연말이 되면 자꾸 돌아오는 지난 실수나 미련을 하나 적어 보세요. (예: 단톡방에서 상처 준 말, 시험 망친 일, 부모님께 짜증 낸 일)",
+        "② 그 일 앞에서 ‘그때 내가 왜 그랬을까’ 하고 자신을 탓했던 문장을 적어 보고, 그 옆에 ‘죄에 대하여 단번에 죽으심이요’를 적어 봅니다.",
+        "③ 오늘 말씀을 이렇게 다시 써 보세요. ‘예수님의 죽으심은 죄에 대하여 단번에 끝났고, 그의 살으심은 하나님께 대하여 살으심이다. 나는 더 이상 그 재판을 다시 열지 않는다.’",
+        "④ 오늘 하나님과 새로 시작할 한 가지를 적어 보세요. (예: 마음에 걸린 친구에게 짧게 안부 보내기, 오늘 감사한 일 세 가지 적기, 올해 실수한 일은 접어 두고 내일 한 가지 작은 계획 세우기)"
+      ],
+      "mission": "연말에 지난 실수가 떠오를 때, 그 화면을 한 번 더 열어 보지 말고 이렇게 말해 보세요. “그건 단번에 끝났어요. 나는 오늘 하나님을 향해 살아요.” 그리고 오늘 한 가지, 하나님께 대하여 사는 작은 선택(감사 한 줄 적기, 한 사람에게 따뜻하게 말하기, 성경 한 절 읽기)을 해 보세요."
+    },
+    "prayer": "주 예수님, 연말이 되면 지난 실수와 미련이 자꾸 돌아와 마음이 무거워집니다. 그러나 주님의 죽으심은 죄에 대하여 단번에 끝난 일이고, 주님은 하나님께 대하여 다시 살아 계십니다. 이미 끝난 재판을 다시 열지 않게 하시고, 오늘 하나님을 향해 한 걸음 내딛는 새 사람으로 살게 하소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "‘단번에’라는 말을 꼭 붙잡아 주세요. 예수님의 죽으심은 ‘여러 번’이 아니라 ‘한 번’으로 충분했습니다. 학생들이 ‘죄송합니다, 다시는 안 그러겠습니다’로 은혜를 다시 얻으려 하지 않도록, 이미 끝난 일 위에서 새로 시작하는 것임을 분명히 말해 주세요.",
+      "자책과 회개를 구별해 주세요. 자책은 ‘나는 안 돼’ 하고 끝나지만, 회개는 ‘죄에 대하여 죽으신 예수님께’ 방향을 돌립니다.",
+      "연말·성탄 시즌에는 SNS 속 친구들의 ‘잘 보이는’ 한 해와 자신을 비교하며 마음이 작아지기 쉽습니다. 비교의 마음을 나무라지 말고 ‘나도 그런 마음이 든다’고 함께 나눠 주세요.",
+      "지난 실수를 공개적으로 고백하도록 압박하지 마세요. 비밀스러운 실수는 하나님 앞에서만 내려놓게 하고, 필요하면 개인적으로 기도해 주세요.",
+      "‘미련 쪽 찢기’는 상징 활동입니다. 찢는 것에 부담이 있는 학생은 접어서 상자에 넣기로 대신하게 하세요.",
+      "선생이 먼저 ‘나도 올해 이런 실수를 자꾸 다시 떠올리며 나를 탔었다’는 솔직한 이야기를 나눠 주시면 학생들이 자기 이야기를 편하게 꺼냅니다.",
+      "아래 ‘가정용 1장 요약’을 인쇄해 가정에 보내 주세요. 부모님께는 ‘오늘 공과는 아이가 올해 실수를 반성하는 시간이 아니라, 단번에 끝난 은혜 안에서 새로 시작하는 시간’이라고 설명해 주시면 좋습니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "크리스마스, 공과를 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 오늘 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:10을 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “단번에 죽으심이요”와 “하나님께 대하여 살으심이니”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “올해 자꾸 떠오르는 실수나 미련이 있어? 새해가 가까워서 드는 걱정도 괜찮아.” 자녀가 말하면 조언하지 말고 “그랬구나, 마음이 어땠겠어” 하고 먼저 받아 줍니다.",
+        "③ 함께 확인하기 (1분) — 부모가 먼저 “나도 올해 실수가 자꾸 떠올라 나를 탔는데, 로마서 6:10은 예수님의 죽으심이 죄에 대하여 단번에 끝났다고 해. 그런데 나는 지난 일을 계속 다시 꺼내서 혼자 재판을 열었더라”라고 자기 이야기로 나눕니다. 자녀에게는 “죄에 대하여는 단번에 끝, 하나님께 대하여는 오늘 다시”를 자기 말로 한 번 말해 보게 합니다.",
+        "④ 이번 주 약속 (30초) — 크리스마스 저녁이나 연말 마지막 날, 온 가족이 ‘올해의 미련’ 한 가지를 종이에 적어 접어 두고, ‘예수님이 단번에 끝내신 일’을 함께 소리 내어 읽습니다. 일주일 뒤에는 채점하듯 묻지 말고 “요 며칠 마음이 좀 가벼워?”라고만 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 아이의 올해 실수를 반성하게 하거나 성적·행동을 다그치는 시간이 아닙니다. 부모가 먼저 “나도 올해 지난 일이 자꾸 떠올라서 마음이 그래”라고 솔직히 말해 주면 아이가 자기 미련을 편하게 꺼냅니다. 아이가 ‘내년에 또 실수하면 어쩌지’ 하고 물어도 ‘이번엔 잘해야지’ 하고 다그치거나 ‘걱정 마’ 하고 덮기보다 “그런 마음이 드는 게 당연해. 그래도 예수님은 죄에 대하여 단번에 끝내 주셨어” 하고 곁에 있어 주세요. 그리고 아이가 이미 새로 시작한 사람이라는 사실을 반복해서 말해 주셔도 좋습니다."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」와 12월 20일 주보 「침례로 그리스도에게 합한 자들」이 짚는 흐름을 이어, 12월 25일 크리스마스에 중고등부 눈높이로 로마서 6:10을 풀었습니다. ‘그의 죽으심은 죄에 대하여 단번에 죽으심이요 그의 살으심은 하나님께 대하여 살으심이니’(로마서 6:10)라는 한 문장을, 연말의 후회와 새해의 두려움 앞에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "Finished once for all — when old regrets keep knocking",
+    "subtitle": "At the end of the year, when old mistakes keep coming back at night, holding the line: he died to sin once, and lives to God (Romans 6:10)",
+    "audience": "Youth 14–19 · 35 minutes",
+    "verse": "For the death that he died, he died to sin one time; but the life that he lives, he lives to God.",
+    "verseRef": "Romans 6:10 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening · Christmas Day, when old mistakes knock again",
+      "questions": [
+        "At the end of the year, do old mistakes and regrets often come back to you? What is the scene from this year that keeps returning?",
+        "Do you ever feel heavy re-running a moment you cannot change — ‘why did I do that?’ — as if you were sitting the exam again?",
+        "When do you find yourself comparing with a friend’s social media or report card and thinking, ‘I have not done anything this year’?",
+        "The new year is only days away — do you worry you will make the same mistake again? What would that worry be, said out loud?"
+      ],
+      "activity": "Fold a small sheet of paper in half. On one side write ‘the old regret that keeps coming back’; on the other write ‘what Jesus finished once for all’. Tear the sheet along the fold. Put the ‘regret’ half in the bin and keep the ‘finished’ half in a pocket or pencil case for the day. Then read today’s verse slowly once: ‘For the death that he died, he died to sin one time; but the life that he lives, he lives to God.’"
+    },
+    "word": {
+      "heading": "Today’s passage",
+      "explain": [
+        "Yesterday’s verse 9 said, ‘knowing that Christ, being raised from the dead, dies no more. Death no longer has dominion over him!’ Today’s verse 10 sums up in one line what his death and his life each were: ‘For the death that he died, he died to sin one time; but the life that he lives, he lives to God.’",
+        "The sentence has two halves. The first is ‘to sin — once for all’; the second is ‘to God — lives’. When Jesus dealt with sin on the cross, once was enough. It does not need repeating, and we do not add anything to finish it. The word ‘one time’ closes that door.",
+        "Yet we keep opening the door again. At year-end old mistakes replay like a film, and self-blame follows: ‘why did I do that?’, ‘I have not grown at all this year.’ Watching friends’ social media makes it feel as though only I am standing still, and as the new year comes close the fear rises: ‘what if I fall in the same place again?’",
+        "Verse 10 turns us around in front of that regret. ‘To sin’ is already finished, once for all; now our eyes move to ‘the life he lives to God’. As his life is alive towards God, so we who are joined to him in baptism have become people alive towards God (Romans 6:11).",
+        "Self-blame is not repentance. Repentance brings the sin to God, says ‘thank you that you finished it once for all’, and turns around. Self-blame reopens by ourselves a trial that is already over. Today’s verse lets us stand on the verdict already given — dead to sin — instead of opening the court again.",
+        "Today is not a day to mark this year again. It is a day to live fresh towards God on the grace finished once for all. Rather than worrying about tomorrow’s me, take one small step towards God today."
+      ]
+    },
+    "story": {
+      "heading": "The heart of it · the message she could not delete",
+      "paragraphs": [
+        "On Christmas morning, Harin in Year 11 was sitting on the sofa scrolling her phone. The family had come back from the Christmas service and were sharing hot drinks, but her eyes kept going back to a screen from November: the group chat where she had sent a message that hurt a friend. She had said sorry, and they had made up, but the friend seemed a little further away since then, and her heart stayed heavy.",
+        "‘Why did I do that then? I have not managed anything this year. My friends post golf and holidays on their stories, and I…’ She opened the screenshot of the old chat again. It was already over, yet the courtroom in her heart sat again every night.",
+        "Then her eyes fell on a verse marked in the Bible her mother had left open on the dining table: ‘For the death that he died, he died to sin one time; but the life that he lives, he lives to God’ (Romans 6:10). Her hand stopped at the words ‘one time’. ‘Does that mean it is finished once? Then why do I keep opening that door?’",
+        "Harin took out a notebook and drew two boxes. On the left she wrote ‘the regret that keeps coming back’; on the right, ‘what Jesus finished once for all’. Writing the left box made her heart heavy, but as she wrote ‘he died to sin one time’ on the right, strangely she could breathe a little. ‘It does not end when I do something more. He has already finished it.’",
+        "That day Harin sent her friend a short message: ‘How are you doing these days? Merry Christmas!’ It might not return to how things were, but today she chose to start fresh before God. Regret knocked at the door, but she did not open it. Inside the door was a peace that had already been finished once for all."
+      ],
+      "echo": "“Once for all to sin, today and every day to God” — Romans 6:10 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Write one old mistake or regret that keeps coming back at the end of the year, (for example: a word that hurt someone in a group chat, an exam I failed, snapping at my parents).",
+        "2. Write the sentence you said to yourself in blame — ‘why did I do that?’ — and beside it write ‘he died to sin one time’.",
+        "3. Write today’s verse again like this: ‘His death for sin was finished once for all, and his life is lived to God. I do not open that trial again.’",
+        "4. Write one thing you will start afresh with God today, (for example: send a friend a short hello, write three things to thank God for today, fold away a mistake from this year and make one small plan for tomorrow)."
+      ],
+      "mission": "When old mistakes come back this year-end, do not open the screen again; say quietly: ‘That was finished once for all. Today I live towards God.’ Then make one small choice towards God today — write one line of thanks, say one warm word to someone, read one verse."
+    },
+    "prayer": "Lord Jesus, at the end of the year old mistakes and regrets keep returning and my heart is heavy. But your death for sin was finished once for all, and you are alive to God. Keep me from opening a trial that is over, and let me live today as a new person taking one step towards God. In Jesus’ name, amen.",
+    "tips": [
+      "Hold on to the words ‘one time’. The death of Jesus was enough once, not many times. Make it clear that they do not earn grace again by saying ‘sorry, I will never do it again’; they start afresh on what is already finished.",
+      "Tell self-blame apart from repentance. Self-blame ends in ‘I am no good’; repentance turns towards the Jesus who died to sin.",
+      "At Christmas and year-end, comparing with friends’ ‘good-looking’ year on social media makes the heart small. Do not scold the comparison; share that you feel it too.",
+      "Do not press anyone to confess a private mistake aloud. Secret things are laid down before God alone; pray with them privately if needed.",
+      "Tearing the ‘regret’ half is a symbolic act. A student who is not comfortable tearing can fold it and put it in a box instead.",
+      "Go first as a teacher: ‘I too kept replaying a mistake this year and blaming myself.’ Sharing that honestly makes it easier for students to bring out their own story.",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents: ‘Today’s lesson is not a time for your child to be sorry about this year’s mistakes, but a time to start fresh inside grace finished once for all.’"
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "A Christmas corner to finish Sunday’s lesson at home on one page. Print it, put it on the fridge, and take three minutes today.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:10 aloud. If it is hard, the parent reads and the young person repeats only ‘died to sin one time’ and ‘lives to God’.",
+        "2) One question (1 minute) — parent: ‘Is there a mistake or regret that keeps coming back this year? Any worry now the new year is close is fine too.’ When they answer, do not advise; receive the feeling first — ‘that must have been hard.’",
+        "3) Notice together (1 minute) — the parent goes first: ‘I kept replaying a mistake this year and blaming myself, but Romans 6:10 says his death for sin was finished once for all. I had been opening a trial all by myself.’ Share your own story. Then let your child say in their own words: ‘Once for all to sin, today to God.’",
+        "4) This week’s promise (30 seconds) — on Christmas evening or the last day of the year, each person writes one regret from the year on a slip of paper and folds it away, and the family reads together what Jesus finished once for all. A week later, do not ask for a result; ask only, ‘Has your heart felt a little lighter these last few days?’"
+      ],
+      "note": "For parents — this is not a time to make your child feel sorry about this year or push them about marks and behaviour. If you say first ‘I feel as if a mistake from this year keeps coming back too’, they will feel free to open up. If they ask ‘what if I make the same mistake again next year?’, do not push with ‘you must do better this time’ or cover it with ‘don’t worry’. Stay beside them: ‘It makes sense to feel that. Still, Jesus finished it once for all for sin.’ And you can say again and again that your child has already started fresh."
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the thread of the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin ‘Those Baptized into Christ’ (20 December 2026), and unpacks Romans 6:10 for the youth class on Christmas Day, 25 December 2026. It reads the single sentence ‘For the death that he died, he died to sin one time; but the life that he lives, he lives to God’ (Romans 6:10) again in front of year-end regret and the fear of a new year. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
+  }
 }
 ];

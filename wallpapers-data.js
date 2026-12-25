@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "once-for-all",
+    "file": "/assets/wallpapers/once-for-all.jpg",
+    "thumb": "/assets/wallpapers/thumbs/once-for-all.jpg",
+    "ref": "Romans 6:10",
+    "refKo": "로마서 6:10",
+    "verse": "For the death that he died, he died to sin one time; but the life that he lives, he lives to God.",
+    "verseKo": "그의 죽으심은 죄에 대하여 단번에 죽으심이요 그의 살으심은 하나님께 대하여 살으심이니",
+    "versePage": "/verse/romans-6-10",
+    "title": "Finished once for all — the death he died, and the life he lives to God",
+    "titleKo": "단번에 끝난 죽으심, 하나님께 대하여 사시는 생명",
+    "mood": "anxious",
+    "added": "2026-12-25"
+  },
+  {
     "id": "death-no-dominion",
     "file": "/assets/wallpapers/death-no-dominion.jpg",
     "thumb": "/assets/wallpapers/thumbs/death-no-dominion.jpg",

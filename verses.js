@@ -343,6 +343,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:10",
+    "refKo": "로마서 6:10",
+    "text": "For the death that he died, he died to sin one time; but the life that he lives, he lives to God.",
+    "textKo": "그의 죽으심은 죄에 대하여 단번에 죽으심이요 그의 살으심은 하나님께 대하여 살으심이니",
+    "reflection": "He died to sin once — that work is finished for ever. The life he now lives to God never ends, and it is the life he shares with you.",
+    "reflectionKo": "죄에 대하여 죽으신 것은 단번에 끝났어요. 이제 하나님께 대하여 사시는 그 생명은 끝이 없고, 주님은 그 생명을 우리와 나누어 주십니다.",
+    "prayer": "Lord Jesus, your work for sin is finished once for all. Let me live today in the new life you share with me. Amen.",
+    "prayerKo": "주 예수님, 죄를 위한 주님의 일은 단번에 끝났습니다. 오늘 하루도 주님이 나누어 주신 새 생명 안에서 살게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Deuteronomy 31:6",
     "refKo": "신명기 31:6",
     "text": "Be strong and courageous. Don’t be afraid or scared of them, for the LORD your God himself is who goes with you. He will not fail you nor forsake you.",
