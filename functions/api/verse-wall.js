@@ -315,6 +315,14 @@ const SEED_POOLS = {
     { name: "Ella", ts: "2026-12-25T15:26:00+09:00", lang: "en",
       en: "Romans 6:10 on Christmas Day. He died to sin once, and lives to God — so the old regret does not get to reopen what he has finished. Today feels like a new page.",
       ko: "크리스마스 날 읽은 로마서 6:10. 죄에 대하여 단번에 죽으시고 하나님께 대하여 살아 계십니다. 그러니 옛 미련이 주님이 끝내신 일을 다시 열 수는 없겠지요. 오늘은 새 쪽을 넘기는 기분입니다." }
+  ],
+  "romans-6-12": [
+    { name: "다온", ts: "2026-12-26T14:32:00+09:00", lang: "ko",
+      ko: "로마서 6:12를 읽었어요. ‘죄로 너희 죽을 몸에 왕노릇하지 못하게 하여’ — 주말 아침에 이불 속에서 손이 먼저 휴대폰으로 가던 제 모습이 떠올랐습니다. 오늘은 작은 좋은 일 하나로 몸을 주님께 드려 보려고요.",
+      en: "I read Romans 6:12. ‘Don’t let sin reign in your mortal body’ — I saw myself on a Saturday morning, hand reaching for my phone before anything else. Today I want to give my body to the Lord with one small good thing." },
+    { name: "Grace", ts: "2026-12-26T15:30:00+09:00", lang: "en",
+      en: "Romans 6:12 on a quiet Saturday. Sin would love to reign in my mortal body by way of the duvet and the phone. Today I handed the wheel to Jesus and made a cuppa instead — the day feels lighter already.",
+      ko: "조용한 토요일에 읽은 로마서 6:12. 죄는 이불과 휴대폰을 통해 제 몸에 왕노릇하려 합니다. 오늘 그 운전대를 예수님께 드리고 대신 차를 한 잔 우려 마셨습니다. 벌써 하루가 조금 가볍네요." }
   ]
 };
 

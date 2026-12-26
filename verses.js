@@ -106,6 +106,20 @@ window.DAILY_VERSES = [
     ]
   },
   {
+    "ref": "Romans 6:12",
+    "refKo": "로마서 6:12",
+    "text": "Therefore don’t let sin reign in your mortal body, that you should obey it in its lusts.",
+    "textKo": "그러므로 너희는 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고",
+    "reflection": "Sin keeps reaching for the wheel of your body — the morning scroll, the second glance, the small compromise. Today you can hand the wheel to Jesus, one small choice at a time.",
+    "reflectionKo": "죄는 오늘도 내 몸의 운전대를 잡으려 합니다. 아침에 손이 가는 화면, 한 번 더 보는 시선, 작은 타협. 오늘 그 운전대를 예수님께 드려 보세요. 작은 선택 하나씩으로요.",
+    "prayer": "Lord, I do not want sin to reign in my body today. Take the wheel, and let me obey you in the small things. Amen.",
+    "prayerKo": "주님, 오늘 제 몸에 죄가 왕노릇하지 않게 하소서. 운전대를 주님께 드리고 작은 일에도 주님을 순종하게 하소서. 아멘.",
+    "moods": [
+      "anxious",
+      "grateful"
+    ]
+  },
+  {
     "ref": "Psalm 119:105",
     "refKo": "시편 119:105",
     "text": "Your word is a lamp to my feet, and a light for my path.",

@@ -155,7 +155,13 @@ const SEED_POOL = [
     textEn: "It is Christmas, but old mistakes keep coming back and my heart is heavy. Help me look at the Lord who finished sin once for all, and live fresh towards God today." },
   { id: "prayer-seed-44", ts: "2026-12-25T15:34:00+09:00", nickname: "Daniel", prayers: 5,
     text: "Lord, at the end of the year I keep reopening a trial you already closed. Romans 6:10 says your death for sin was once for all and you live to God. Quiet my heart and let me take one small step towards you today.",
-    textKo: "주님, 연말이 되니 이미 닫아 주신 재판을 자꾸 다시 엽니다. 로마서 6:10은 주님의 죽으심이 죄에 대하여 단번에 끝났고 주님이 하나님께 대하여 살아 계시다고 합니다. 마음을 고요히 하시고 오늘 주님을 향해 작은 한 걸음 떼게 해 주세요." }
+    textKo: "주님, 연말이 되니 이미 닫아 주신 재판을 자꾸 다시 엽니다. 로마서 6:10은 주님의 죽으심이 죄에 대하여 단번에 끝났고 주님이 하나님께 대하여 살아 계시다고 합니다. 마음을 고요히 하시고 오늘 주님을 향해 작은 한 걸음 떼게 해 주세요." },
+  { id: "prayer-seed-45", ts: "2026-12-26T14:14:00+09:00", nickname: "은호", prayers: 4,
+    text: "주님, 주말만 되면 이불과 휴대폰에 제 몸이 끌려갑니다. 오늘은 죄가 제 몸에 왕노릇하지 못하게 하시고, 물 한 잔 마시고 세수하는 작은 순종부터 해 보게 하소서.",
+    textEn: "Lord, on weekends my body is dragged along by the duvet and my phone. Don’t let sin reign in my mortal body today. Help me begin with one small obedience — a glass of water, a wash — and hand you the wheel again." },
+  { id: "prayer-seed-46", ts: "2026-12-26T15:38:00+09:00", nickname: "Daniel", prayers: 5,
+    text: "Lord, on a Saturday I let the day slip by on my phone and then blame myself for it. Romans 6:12 says not to let sin reign in my mortal body. Quiet that voice, help me make one small good choice today, and hand the wheel back to you.",
+    textKo: "주님, 토요일이면 휴대폰에 하루를 다 흘려보내 놓고 스스로를 탓하곤 합니다. 로마서 6:12는 죄가 제 몸에 왕노릇하지 못하게 하라고 합니다. 그 목소리를 잠잠히 하시고, 오늘 작은 좋은 선택 하나를 하게 하시고, 운전대를 다시 주님께 드리게 하소서." }
 ];
 
 // Both languages on every request, whichever side it was written in. A request

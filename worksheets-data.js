@@ -1,8 +1,37 @@
-// worksheets-data.js — the 19 picture worksheets on /sunday-school, one entry each.
+// worksheets-data.js — the 20 picture worksheets on /sunday-school, one entry each.
 // scripts/build_share_pages.py reads this array to build /worksheet/{slug} pages.
 // Add a worksheet here (and to sunday-school.html and lang.js), then run:
 //   python3 scripts/build_share_pages.py
 window.WORKSHEETS = [
+  {
+    "slug": "not-reign",
+    "num": 20,
+    "image": "/images/worksheets/worksheet-20-not-reign.png",
+    "thumb": "/images/worksheets/worksheet-20-not-reign-thumb.jpg",
+    "download": "dailybible-worksheet-not-reign.png",
+    "versePage": "/verse/romans-6-12",
+    "verseSlug": "romans-6-12",
+    "age": {
+      "ko": "유아부 · 초등부",
+      "en": "Preschool · Primary"
+    },
+    "passage": {
+      "ko": "로마서 6:12",
+      "en": "Romans 6:12"
+    },
+    "title": {
+      "ko": "내 마음의 운전대를 예수님께 드려요! (로마서 6:12)",
+      "en": "Give the Steering Wheel to Jesus! (Romans 6:12)"
+    },
+    "desc": {
+      "ko": "로마서 6:12 · 아침에 손이 가는 휴대폰을 내려놓고 하트 열쇠를 들어 올리는 아이, 햇살 드는 창가와 새싹 화분이 그려져 있어요. 아래 두 칸에 나를 흔들었던 유혹이나 귀찮음과, 오늘 내 몸으로 해 볼 작은 좋은 일을 적어요.",
+      "en": "Romans 6:12 · A sheet about not letting sin take the steering wheel of my body — a child setting down a phone and lifting a heart-shaped key, with a sunlit window and a little potted plant beside. In the two boxes below, write a temptation or a lazy moment that shook you, and one small good thing you will do with your body today."
+    },
+    "tip": {
+      "ko": "💡 나눔 질문 — ① 나를 흔들었던 유혹이나 귀찮음이 있나요? ② ‘죄로 너희 죽을 몸에 왕노릇하지 못하게 하여’라는 말씀이 오늘 어떻게 힘이 되나요? ③ 오늘 내 몸으로 해 볼 작은 좋은 일은 무엇인가요? 교사 팁: “그러므로 너희는 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고”라고 로마서 6:12를 아이들 말로 읽어 주세요. 휴대폰을 내려놓고 하트 열쇠를 들어 올리는 아이는 ‘내 마음의 운전대를 예수님께 드리는 사람’이라고 설명해 주세요. 왼쪽 칸에는 나를 흔들었던 유혹이나 귀찮음(자꾸 손이 가는 화면, 숙제 미루기, 아침 늦잠 등)을 하나 적게 하고, 오른쪽 칸에는 오늘 내 몸으로 해 볼 작은 좋은 일(물 한 잔 마시기, 책상 정리하기, 친구에게 먼저 인사하기 등)을 그림이나 글로 적게 해 주세요. 마무리로 “내 마음의 운전대를 예수님께 드려요!”를 다 같이 말해 보게 해도 좋아요.",
+      "en": "💡 Discussion — ① Is there a temptation or a lazy moment that shook you? ② How does “let not sin reign in your mortal body” help you today? ③ What is one small good thing you will do with your body today? Teacher’s tip: read Romans 6:12 in the children’s own words — “Therefore don’t let sin reign in your mortal body, that you should obey it in its lusts.” Explain the child setting down the phone and lifting the heart-shaped key as “someone handing the steering wheel of their heart to Jesus”. In the left box let them write one temptation or lazy moment (a screen that keeps pulling them, homework put off, a lie-in in the morning); in the right box, one small good thing they will do with their body today (drink a glass of water, tidy the desk, say hello first to a friend) in a drawing or a sentence. Finish by saying together: “I give the steering wheel of my heart to Jesus!”"
+    }
+  },
   {
     "slug": "once-for-all",
     "num": 19,

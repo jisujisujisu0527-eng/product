@@ -17,6 +17,20 @@
 
 window.WALLPAPERS = [
   {
+    "id": "not-reign",
+    "file": "/assets/wallpapers/not-reign.jpg",
+    "thumb": "/assets/wallpapers/thumbs/not-reign.jpg",
+    "ref": "Romans 6:12",
+    "refKo": "로마서 6:12",
+    "verse": "Therefore don’t let sin reign in your mortal body, that you should obey it in its lusts.",
+    "verseKo": "그러므로 너희는 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고",
+    "versePage": "/verse/romans-6-12",
+    "title": "Don’t let sin reign — hand the wheel of your body to Jesus",
+    "titleKo": "죄가 내 몸에 왕노릇하지 못하게 — 오늘 운전대를 주님께",
+    "mood": "anxious",
+    "added": "2026-12-26"
+  },
+  {
     "id": "once-for-all",
     "file": "/assets/wallpapers/once-for-all.jpg",
     "thumb": "/assets/wallpapers/thumbs/once-for-all.jpg",

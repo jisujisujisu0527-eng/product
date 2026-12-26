@@ -1251,6 +1251,69 @@ def build_once_for_all():
     return img
 
 
+def build_not_reign():
+    # The blog artwork of the day (a snowy sash window over grey rooftops, a bed
+    # with the duvet thrown back, an open Bible, a phone left on the cover and a
+    # steaming mug on the bedside table) mounted as a print on cream paper, with
+    # Romans 6:12.
+    src = Image.open(os.path.join(WORK, "blog-posts", "blog-2026-12-26-romans6-12.jpg")).convert("RGB")
+    sw, sh = src.size
+    art_w = 1020
+    art_h = int(art_w * sh / sw)
+    art = src.resize((art_w, art_h), Image.LANCZOS)
+    art = art.filter(ImageFilter.UnsharpMask(radius=2, percent=45, threshold=2))
+
+    img = paper_background((255, 251, 243), (246, 232, 208))
+    img = add_grain(img, 4)
+
+    art_x, art_y = (W - art_w) // 2, 236
+
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle(
+        (art_x + 6, art_y + 14, art_x + art_w + 6, art_y + art_h + 14), fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (W, H), (206, 186, 156)), img, shadow)
+
+    img.paste(art, (art_x, art_y))
+    d = ImageDraw.Draw(img)
+    d.rectangle((art_x, art_y, art_x + art_w, art_y + art_h), outline=(206, 180, 143), width=3)
+
+    f_label = font(SERIF, 26, 600)
+    f_ko = font(KO, 42)
+    f_en = font(SERIF, 31)
+    f_reflect = font(KO, 35)
+    f_reflect_en = font(SERIF, 26)
+
+    draw_tracked(img, 152, [("TODAY\u2019S WORD \u00b7 ", f_label), ("오늘의 말씀", font(KO, 28))],
+                 f_label, GOLD, tracking=5)
+
+    y = draw_tracked(img, art_y + art_h + 62, [("ROMANS 6:12 \u00b7 ", f_label), ("로마서 6:12", font(KO, 28))],
+                     f_label, GOLD, tracking=4)
+    y = draw_block(img, y + 14,
+                   "그러므로 너희는 죄로 너희 죽을 몸에\n"
+                   "왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고",
+                   f_ko, INK, 1000, 1.5)
+    y = draw_block(img, y + 18,
+                   "Therefore don’t let sin reign in your mortal body,\n"
+                   "that you should obey it in its lusts.",
+                   f_en, MUTED, 980, 1.4)
+
+    rule(img, int(y) + 26, 150)
+    y = draw_block(img, int(y) + 70,
+                   "죄는 내 몸의 운전대를 잡으려 합니다.\n"
+                   "아침에 손이 가는 화면, 한 번 더 보는 시선, 작은 타협.\n"
+                   "그 운전대를 오늘 예수님께 드려 보세요.",
+                   f_reflect, (138, 116, 88), 940, 1.46)
+    draw_block(img, y + 10,
+               "Sin keeps reaching for the wheel of your body.\nHand it to Jesus today — one small choice at a time.",
+               f_reflect_en, (150, 128, 100), 920, 1.42)
+
+    d.rectangle((40, 40, W - 40, H - 40), outline=(214, 190, 154), width=2)
+    brand_footer(img)
+    corner_mark(img)
+    return img
+
+
 def save(img, name):
     path = os.path.join(OUT, name)
     img.save(path, "JPEG", quality=84, optimize=True, progressive=True)

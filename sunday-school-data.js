@@ -3456,5 +3456,163 @@ window.SUNDAY_LESSONS = [
       "body": "This lesson follows the thread of the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin ‘Those Baptized into Christ’ (20 December 2026), and unpacks Romans 6:10 for the youth class on Christmas Day, 25 December 2026. It reads the single sentence ‘For the death that he died, he died to sin one time; but the life that he lives, he lives to God’ (Romans 6:10) again in front of year-end regret and the fear of a new year. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
     }
   }
+},
+{
+  "id": "seed-romans-6-12",
+  "seed": true,
+  "age": "youth",
+  "emoji": "🚗",
+  "minutes": 35,
+  "passage": "Romans 6:12",
+  "passageKo": "로마서 6:12",
+  "source": "주일설교 「죄에 대하여 죽다」(2026-12-13) · 주보 「침례로 그리스도에게 합한 자들」(2026-12-20)",
+  "ko": {
+    "title": "주말마다 무너지는 나 — 죄에게 내 몸의 운전대를 넘기지 않아요",
+    "subtitle": "주말 아침, 침대와 휴대폰에 끌려가는 내 몸 — ‘죄로 너희 죽을 몸에 왕노릇하지 못하게 하여’라는 한 문장을 붙들다 (로마서 6:12)",
+    "audience": "중고등부 14~19세 · 35분",
+    "verse": "그러므로 너희는 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고",
+    "verseRef": "로마서 6:12 (개역한글)",
+    "intro": {
+      "heading": "도입 · 주말 아침, 내 몸이 먼저 움직일 때",
+      "questions": [
+        "주말 아침에 눈을 뜨자마자 손이 먼저 가는 것은 무엇인가요? 휴대폰, 이불 속, 다시 눕기… 솔직히 말해 보면요?",
+        "평일에는 잘하다가 주말이면 무너지는 나만의 패턴이 있나요? (늦잠, 할 일 미루기, 밤새 게임·숏폼)",
+        "‘나중에 하지 뭐’ 하면서 미루다가 밤이 되어 버린 경험이 있나요? 그때 마음은 어땠어요?",
+        "그렇게 하루를 보내고 나면 ‘나는 왜 이럴까’ 하고 나를 탓하게 되는데, 그 자책은 도움이 되나요?"
+      ],
+      "activity": "작은 종이를 가운데서 접어 운전대 모양으로 오려 봅니다. 왼쪽에는 ‘오늘 내 몸을 끌고 가려는 것’(예: 이불, 휴대폰, 숏폼, 미루기)을 한 가지 적고, 오른쪽에는 ‘예수님께 드릴 운전대’라고 씁니다. 그리고 오늘 말씀 ‘그러므로 너희는 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고’를 천천히 한 번 읽어 봅니다. 오늘 하루 그 종이를 책상 위에 올려 둡니다."
+    },
+    "word": {
+      "heading": "오늘의 말씀",
+      "explain": [
+        "로마서 6장은 ‘죄에 대하여 죽고 하나님께 대하여 사는 삶’을 이어서 말합니다. 어제의 10절과 11절은 예수님이 죄에 대하여 단번에 죽으시고 하나님께 대하여 살아 계시듯, 우리도 죄에 대하여는 죽은 자요 하나님께 대하여는 살아 있는 자로 여기라고 했습니다. 그리고 오늘의 12절은 그 사실을 오늘의 몸으로 이어 줍니다. ‘그러므로 너희는 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고.’",
+        "‘왕노릇’이라는 말이 핵심입니다. 여기서 죄는 내 안에 없앨 수 없는 부분이 아니라, 왕 자리에 앉으려 하는 세력이에요. 왕이 되면 내 몸이 그 말을 듣습니다. 손이 먼저 휴대폰으로 가고, 눈이 다시 화면을 붙잡고, ‘이따 하지’ 하는 목소리에 다리가 침대를 떠나지 않지요. 순종은 거창한 것만이 아니라, 몸이 그 목소리를 따라 움직이는 것입니다.",
+        "그런데 바울은 ‘너희가 죄를 없애라’가 아니라 ‘죄로 왕노릇하지 못하게 하여’라고 합니다. 이 말은 죄가 자주 문을 두드린다고 해서, 그 문을 열어 왕좌에 앉히면 안 된다는 뜻이에요. 주말 아침에 이불 속에만 있으라는 생각이 밀려오는 건 이상한 일이 아닙니다. 그러나 그 생각이 내 하루의 왕이 되게 할지는 내가 정할 수 있습니다.",
+        "주말에 무너지기 쉬운 것은 우리 몸이 가장 약한 자리이기 때문입니다. 피곤이 밀려오고, 시간표가 사라지고, 아무도 보는 사람이 없어요. 그때 죄는 ‘쉬어도 돼, 조금만 더’라는 다정한 목소리로 다가옵니다. 우리는 그 목소리를 ‘그냥 쉬는 것’과 ‘몸의 사욕에 끌려가는 것’으로 구별해야 합니다. 쉼은 하나님도 주신 것이지만, 그 쉼이 나를 먹고 하루를 통째로 삼키면 그것은 더 이상 쉼이 아니지요.",
+        "그러면 어떻게 ‘왕노릇하지 못하게’ 할 수 있을까요? 12절은 ‘몸의 사욕을 순종치 말고’라고 말합니다. 정답은 작고 구체적인 몸의 선택입니다. 침대에서 먼저 발을 내려놓기, 휴대폰을 손 닿지 않는 곳에 두기, 물 한 잔 마시고 씻기, 할 일 하나만 5분 시작하기. 이런 작은 순종이 죄의 왕좌를 조금씩 흔듭니다.",
+        "그리고 실패한 날에도 다시 재판을 열지 마세요. 어제 로마서 6:10이 ‘죄에 대하여 단번에 죽으심’이라고 했듯, 우리가 주님께 가면 다시 일어설 문은 이미 열려 있습니다. 주말이 무너져도 월요일 아침에 다시 주님께 운전대를 드리면 됩니다. 자책은 운전대를 죄에게 다시 넘기는 일이지만, 회개는 운전대를 주님께 돌려드리는 일입니다."
+      ]
+    },
+    "story": {
+      "heading": "핵심 이야기 · 주말 아침의 운전대",
+      "paragraphs": [
+        "토요일 아침 11시. 중학교 2학년 도윤이는 눈을 떴지만 이불에서 나오지 않았습니다. 스마트폰을 집어 들고 숏폼을 하나 넘겼습니다. 하나만 보려고 했는데, 다음 것, 다음 것, 창밖은 어느새 점심 볕이었습니다. ‘오늘은 숙제도 있고, 방도 정리해야 하는데…’ 알면서도 손이 멈추지 않았습니다.",
+        "‘월요일부터 하면 되지 뭐.’ 도윤이는 그렇게 말하며 간식을 집어 들었습니다. 그러다 문득 지난주 수요일 예배 때 들은 말씀이 떠올랐습니다. ‘죄로 너희 죽을 몸에 왕노릇하지 못하게 하여.’ ‘왕노릇? 내 몸에 왕이 있어? 그럼 지금 내 휴대폰이 왕인가?’",
+        "도윤이는 책상을 내려다보았습니다. 이불 위의 휴대폰이 꼭 작은 왕관처럼 보였습니다. ‘내가 이걸 내려놓는 게 쉬운 일이 아니구나.’ 도윤이는 알람 시계를 꺼내 휴대폰을 대신 거실 식탁에 내려놓았습니다. 그리고 침대에서 발을 내려놓았습니다. ‘하나님, 오늘 이 몸, 제가 제 손으로 안 끌고 갈게요. 주님이 운전대 잡아 주세요.’",
+        "도윤이는 세수하고 물 한 잔을 마셨습니다. 그리고 숙제 중 가장 싫은 것 하나만 5분 타이머를 맞추고 시작했습니다. 5분이 지나자 손이 조금 풀렸습니다. 그날 도윤이는 숙제를 다 끝내지는 못했지만, 점심 전에 책상을 정리하고 오후에는 가족과 산책을 했습니다. 하루가 완전히 달라지지는 않았지만, 운전대는 도윤이 손에 있었습니다.",
+        "저녁에 도윤이는 일기를 한 줄 적었습니다. ‘오늘 내 몸이 죄에게 왕 자리를 내주지 않게 해 주셔서 감사합니다. 주말에도 하나님이 운전대를 잡고 계십니다.’ 주말마다 무너지는 나였지만, 이번 주말 도윤이는 예수님께 운전대를 드렸습니다."
+      ],
+      "echo": "“왕 자리는 하나뿐 — 오늘 그 자리에 누구를 앉히는가” — 로마서 6:12를 한 줄로"
+    },
+    "worksheet": {
+      "heading": "활동지 · 미션",
+      "items": [
+        "① 주말 아침에 내 몸을 먼저 끌고 가는 것이 무엇인지 하나 적어 보세요. (예: 이불 속 늦잠, 손이 가는 휴대폰, 미루기, 밤새 숏폼·게임)",
+        "② 그 유혹이 나에게 속삭이는 말을 적어 보고, 그 옆에 ‘죄로 너희 죽을 몸에 왕노릇하지 못하게 하여’를 적어 봅니다.",
+        "③ 오늘 말씀을 이렇게 다시 써 보세요. ‘내 몸의 운전대는 예수님께 있다. 나는 몸의 사욕에 순종하지 않고, 오늘 작은 좋은 일 하나로 주님께 순종한다.’",
+        "④ 오늘 내 몸으로 해 볼 작은 좋은 일을 하나 적어 보세요. (예: 아침에 물 한 잔 마시기, 휴대폰 거실에 두기, 숙제 5분 시작하기, 가족에게 먼저 인사하기)"
+      ],
+      "mission": "주말 아침, 손이 먼저 휴대폰으로 가려 할 때 잠깐 멈춰 이렇게 말해 보세요. “오늘 내 몸의 운전대는 예수님께 있어요.” 그리고 물 한 잔을 마시거나 세수하기, 이불 정리하기처럼 몸으로 할 수 있는 작은 순종 하나를 먼저 해 보세요. 무너진 날에는 스스로를 탓하지 말고, “주님, 다시 운전대 잡아 주세요” 하고 그 자리에서 다시 시작하세요."
+    },
+    "prayer": "주 예수님, 주말만 되면 무너지는 제 몸을 아시는 주님 앞에 섭니다. 이불과 휴대폰, 미루는 마음이 제 몸의 왕 자리에 앉으려 할 때, 죄로 왕노릇하지 못하게 하소서. 오늘 제 몸으로 작은 순종 하나를 해 보게 하시고, 넘어져도 다시 운전대를 주님께 드리는 제가 되게 하소서. 예수님 이름으로 기도합니다. 아멘.",
+    "tips": [
+      "‘왕노릇’이라는 단어를 학생들의 언어로 풀어 주세요. ‘왕이 되면 내 몸이 그 말을 듣는다. 그런데 그 왕 자리는 하나뿐이다’라고 말해 주시면 이해가 쉬워요.",
+      "‘쉼’과 ‘사욕에 끌려감’을 구별해 주세요. 쉬는 것 자체를 죄라고 말하지 마시고, 그 쉼이 나를 삼켜 하루를 다 가져갈 때 이야기해 주세요. ‘너는 왜 이불에서 안 나오니’가 아니라 ‘오늘 이불이 네 몸의 왕이 되게 할래?’라고 물어 주시면 좋습니다.",
+      "작은 순종을 강조해 주세요. 거창한 결심(주말 계획표, 새벽 기도)보다 ‘물 한 잔, 세수, 5분 시작’처럼 몸으로 할 수 있는 것이 먼저입니다. 학생들에게 오늘 꼭 한 가지 작은 순종을 정하게 해 주세요.",
+      "자책과 회개를 구별해 주세요. 주말을 망치고 ‘나는 왜 이럴까’ 하며 자책하는 학생에게 ‘그 말은 운전대를 다시 죄에게 넘기는 말이야. 지금 주님께 다시 드려 보자’라고 다정하게 이끌어 주세요.",
+      "휴대폰·숏폼·게임 이야기는 부끄러움이 아니라 공감으로 다뤄 주세요. 선생님도 ‘나도 주말에 숏폼을 30분씩 보다가 놀란 적이 있어’ 하고 솔직하게 나누면 학생들이 마음을 열어요.",
+      "휴대폰을 내려놓는 게 학업이나 가족 기대 압박으로 느껴지지 않게 해 주세요. ‘공부 잘하려고’가 아니라 ‘내 몸의 운전대를 주님께 드리려고’라는 동기로 말해 주세요.",
+      "아래 ‘가정용 1장 요약’을 인쇄해 가정에 보내 주세요. 부모님께는 ‘오늘 공과는 아이를 주말에 게으르다고 다그치는 시간이 아니라, 내 몸의 운전대를 예수님께 드리는 작은 선택을 연습하는 시간’이라고 설명해 주시면 좋습니다."
+    ],
+    "family": {
+      "heading": "가정용 1장 요약 · 부모와 자녀가 함께하는 3분 나눔",
+      "lead": "주말을 집에서 한 장으로 마무리하는 코너예요. 인쇄해서 냉장고에 붙여 두고, 오늘 3분만 함께 나눠 보세요.",
+      "points": [
+        "① 함께 읽기 (30초) — 로마서 6:12를 한 사람씩 소리 내어 읽습니다. 어려우면 부모가 읽고, 자녀는 “죄로 너희 죽을 몸에 왕노릇하지 못하게 하여”만 따라 읽습니다.",
+        "② 한 가지 묻기 (1분) — 부모: “주말 아침에 네 몸을 먼저 끌고 가는 게 뭐야? 이불, 휴대폰, 아니면 미루기?” 자녀가 말하면 훈계하지 말고 “그래, 그건 나도 그래” 하고 먼저 받아 줍니다.",
+        "③ 함께 확인하기 (1분) — 부모가 먼저 “나도 주말에 휴대폰하다가 하루를 다 보낸 적이 있어. 그런데 로마서 6:12는 내 몸에 죄가 왕노릇하지 못하게 하라고 하더라. 왕 자리는 하나니까, 오늘 내가 그 자리에 누구를 앉힐지 정하는 거야”라고 자기 이야기로 나눕니다. 자녀에게는 “왕 자리는 하나뿐 — 오늘 그 자리에 누구를 앉힐래?”라고 물어 보게 합니다.",
+        "④ 이번 주 약속 (30초) — 온 가족이 이번 주 작은 좋은 일 하나를 정해 종이에 적어 냉장고에 붙입니다. (예: 아침에 물 한 잔 마시기, 식사 전에 감사 한 줄 말하기, 주말에 휴대폰 거실에 두기) 잘했는지 채점하지 말고, 일주일 뒤 “이번 주에 그거 해 봤어? 어땠어?”라고만 물어봅니다."
+      ],
+      "note": "부모님께 — 이 나눔은 아이를 주말에 게을렀다고 탓하거나 계획표를 더 촘촘하게 짜게 하려는 시간이 아닙니다. 부모가 먼저 “나도 주말에 이불 속에서 휴대폰 보다가 하루를 보낸 적이 있어”라고 솔직히 말해 주면 아이가 자기 이야기를 편하게 꺼냅니다. 아이가 ‘월요일부터 하면 되지’라고 말해도 ‘이번엔 꼭 지켜야지’ 하고 다그치기보다 “그런 마음이 드는 게 당연해. 그런데 오늘 이 몸의 운전대를 누구에게 줄래?” 하고 곁에 있어 주세요. 아이가 작은 좋은 일 하나를 해 냈을 때는 결과보다 “그걸 해냈구나, 기특하다” 하고 그 순종을 알아봐 주시면 좋습니다."
+    },
+    "root": {
+      "heading": "이 공과의 말씀 뿌리",
+      "body": "2026년 12월 13일 주일설교 「죄에 대하여 죽다」와 12월 20일 주보 「침례로 그리스도에게 합한 자들」이 짚는 흐름을 이어, 12월 26일 중고등부 눈높이로 로마서 6:12를 풀었습니다. ‘그러므로 너희는 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고’(로마서 6:12)라는 한 문장을, 주말마다 무너지는 청소년의 현실 앞에서 다시 읽고자 했습니다. 본문은 개역한글(1961, 퍼블릭 도메인)과 World English Bible(British Edition)이라 저작권 걱정 없이 인쇄·수정할 수 있습니다."
+    }
+  },
+  "en": {
+    "title": "When weekends undo your routine — don’t hand sin the steering wheel",
+    "subtitle": "Saturday morning, when bed and phone pull your body along — holding the line ‘don’t let sin reign in your mortal body’ (Romans 6:12)",
+    "audience": "Youth 14–19 · 35 minutes",
+    "verse": "Therefore don’t let sin reign in your mortal body, that you should obey it in its lusts.",
+    "verseRef": "Romans 6:12 (World English Bible, British Edition)",
+    "intro": {
+      "heading": "Opening · Saturday morning, when your body moves first",
+      "questions": [
+        "On a Saturday morning, when you open your eyes, what does your hand reach for first? Your phone, more duvet, lying back down — honestly?",
+        "Is there a pattern in how you fall apart at the weekend when weekdays go well? (a lie-in, putting things off, gaming or short videos till late)",
+        "Have you ever said ‘I’ll do it later’ and found the day has gone by nightfall? How did that feel?",
+        "After a day like that, do you start blaming yourself — ‘why am I like this’? Does the blame actually help?"
+      ],
+      "activity": "Fold a small sheet of paper and cut out a steering-wheel shape. On the left write one thing pulling your body today (e.g. the duvet, the phone, short videos, putting things off); on the right write ‘the wheel I hand to Jesus’. Then read today’s verse slowly once: ‘Therefore don’t let sin reign in your mortal body, that you should obey it in its lusts.’ Prop the paper on your desk for the rest of the day."
+    },
+    "word": {
+      "heading": "Today’s passage",
+      "explain": [
+        "Romans 6 goes on speaking about a life dead to sin and alive to God. Yesterday’s verses 10 and 11 said that as Christ died to sin once for all and lives to God, so we are to count ourselves dead to sin and alive to God. Today’s verse 12 brings that truth down to today’s body: ‘Therefore don’t let sin reign in your mortal body, that you should obey it in its lusts.’",
+        "The key word is ‘reign’. Sin here is not a piece of you to be cut out; it is a power trying to take the throne. When it reigns, your body listens to it. Your hand reaches for the phone first, your eyes latch on to the screen again, and at the voice that says ‘later’ your legs will not leave the bed. Obedience is often not some huge act; it is the body moving when that voice calls.",
+        "Yet Paul does not say ‘get rid of sin’; he says ‘don’t let sin reign’. Sin may knock at the door many times — that is not strange. What matters is that you do not open the door and seat it on the throne. On a Saturday morning the thought ‘stay under the duvet’ may wash over you; whether that thought becomes the king of your day is something you can decide.",
+        "Weekends are fragile because the body is at its weakest point. Tiredness catches up, the timetable disappears, and nobody is watching. Then sin comes with a kind voice: ‘You deserve a rest — a little longer.’ We have to tell ‘just resting’ apart from ‘being dragged by the lusts of the body’. Rest is a gift of God too, but when rest eats you and swallows the whole day, it is no longer rest.",
+        "So how do we stop sin reigning? Verse 12 says, ‘don’t obey it in its lusts.’ The answer is small, concrete choices of the body: put your feet on the floor first, leave the phone out of reach, drink a glass of water and wash, start the one task for five minutes. Such small obedience loosens the throne little by little.",
+        "And on the day you fall, do not open the trial again. As yesterday’s Romans 6:10 said, ‘he died to sin one time’ — the door to stand up again is already open when you come to the Lord. If the weekend falls apart, hand the wheel back to Jesus on Monday morning. Self-blame hands the wheel to sin again; repentance gives the wheel back to the Lord."
+      ]
+    },
+    "story": {
+      "heading": "The heart of it · the wheel on a Saturday morning",
+      "paragraphs": [
+        "Saturday, 11 a.m. Doyun in Year 9 had woken up but had not left the duvet. He picked up his phone and swiped one short video. He had meant to watch just one, then the next, then the next — daylight through the window said lunch already. ‘I have homework and I should tidy my room…’ He knew, yet his hand did not stop.",
+        "‘I’ll start on Monday.’ Doyun said it and picked up a snack. Then a line from last Wednesday’s service came back to him: ‘Don’t let sin reign in your mortal body.’ ‘Reign? Is there a king over my body? Then is my phone the king right now?’",
+        "Doyun looked down at the desk. The phone on the duvet looked like a small crown. ‘This is not an easy thing to put down.’ He took out his alarm clock, put the phone away on the living-room table instead, and put his feet down off the bed. ‘God, I won’t drag this body along by my own hand today. Please take the wheel.’",
+        "Doyun washed his face and drank a glass of water. Then he set a five-minute timer and started the one piece of homework he liked least. After five minutes his hand had loosened up a little. That day he did not finish all the homework, but he tidied his desk before lunch and took a walk with his family in the afternoon. The day had not changed completely — but the wheel was in Doyun’s hands.",
+        "In the evening Doyun wrote one line in his journal: ‘Thank you for not letting my body give the king’s seat to sin today. Even on a weekend you are holding the wheel.’ He was someone who fell apart every weekend, but this weekend Doyun handed the wheel to Jesus."
+      ],
+      "echo": "“There is only one throne — who sits in it today?” — Romans 6:12 in one line"
+    },
+    "worksheet": {
+      "heading": "Worksheet and mission",
+      "items": [
+        "1. Write one thing that pulls your body along first on a Saturday morning, (for example: a lie-in under the duvet, the phone your hand keeps reaching for, putting things off, short videos or games late at night).",
+        "2. Write what that temptation whispers to you, and beside it write ‘don’t let sin reign in your mortal body’.",
+        "3. Write today’s verse again like this: ‘The wheel of my body belongs to Jesus. I will not obey the lusts of my body; today I obey the Lord with one small good thing.’",
+        "4. Write one small good thing you will do with your body today, (for example: drink a glass of water in the morning, leave your phone on the living-room table, start homework for five minutes, say hello to your family first)."
+      ],
+      "mission": "On a Saturday morning, when your hand heads for the phone, pause and say quietly: ‘The wheel of my body belongs to Jesus today.’ Then do one small obedience your body can do — drink a glass of water, wash your face, tidy the duvet. On a day you fall apart, do not blame yourself; say ‘Lord, take the wheel again’ and begin from there."
+    },
+    "prayer": "Lord Jesus, you know this body that falls apart at the weekend. When the duvet and the phone and the habit of putting things off try to take the king’s seat of my body, don’t let sin reign over me. Let me do one small obedience with my body today, and when I fall, let me hand the wheel back to you again. In Jesus’ name, amen.",
+    "tips": [
+      "Unpack ‘reign’ in the students’ own language: ‘When something is king, your body listens to it. And there is only one throne.’ That lands more easily.",
+      "Distinguish rest from being dragged by the lusts. Do not call resting in itself sin; talk about the time your rest begins to swallow the day. Rather than ‘why won’t you get out of bed’, ask ‘will you let the duvet be the king of your body today?’",
+      "Stress small obedience. A small thing the body can do — a glass of water, washing your face, starting for five minutes — comes before a grand resolution (a weekend timetable, dawn prayer). Let every student choose one small obedience today.",
+      "Tell self-blame apart from repentance. To a student who has wrecked a weekend and says ‘why am I like this’, say gently: ‘That sentence hands the wheel back to sin. Let’s hand it to the Lord again now.’",
+      "Talk about phones, short videos and games with sympathy, not shame. Sharing honestly — ‘I too have lost half an hour to short videos on a weekend’ — opens students up.",
+      "Make sure putting the phone down does not feel like exam pressure or family expectation. Frame the motive as ‘I hand the wheel of my body to the Lord’, not ‘I want better marks’.",
+      "Print the ‘One-page family summary’ below and send it home. Tell parents: ‘Today’s lesson is not a time to scold your child for being lazy at the weekend, but to practise a small choice that hands the wheel of the body to Jesus.’"
+    ],
+    "family": {
+      "heading": "One-page family summary · three minutes together",
+      "lead": "A corner to finish the weekend at home on one page. Print it, put it on the fridge, and take three minutes together today.",
+      "points": [
+        "1) Read together (30 seconds) — take turns reading Romans 6:12 aloud. If it is hard, the parent reads and the young person repeats only ‘don’t let sin reign in your mortal body’.",
+        "2) One question (1 minute) — parent: ‘On a Saturday morning, what pulls your body along first — the duvet, your phone, or putting things off?’ When they answer, do not lecture; receive it first — ‘me too.’",
+        "3) Notice together (1 minute) — the parent goes first: ‘I lost a whole day to my phone on a weekend once. But Romans 6:12 says not to let sin reign in my body. There is only one throne — today I get to choose who sits in it.’ Share your own story. Then let your child answer: ‘There is only one throne — who will you put in it today?’",
+        "4) This week’s promise (30 seconds) — as a family, choose one small good thing for this week and write it on a slip for the fridge (for example: drink a glass of water in the morning, say one line of thanks before a meal, leave phones on the living-room table at the weekend). Do not mark it; a week later ask only, ‘Did you give that a go this week? How was it?’"
+      ],
+      "note": "For parents — this is not a time to scold your child for being lazy at the weekend or to make their timetable tighter. If you say first ‘I lost a day in bed with my phone once too’, they will feel free to open up. If they say ‘I’ll start on Monday’, do not push with ‘you’d better keep it this time’; stay beside them: ‘It makes sense to feel that. But whose hands will you put the wheel of your body into today?’ When they manage one small good thing, notice the obedience — ‘you did that, well done’ — rather than the result."
+    },
+    "root": {
+      "heading": "Where this lesson comes from",
+      "body": "This lesson follows the thread of the Sunday message ‘Died to Sin’ (13 December 2026) and the bulletin ‘Those Baptized into Christ’ (20 December 2026), and unpacks Romans 6:12 for the youth class on Saturday, 26 December 2026. It reads the single sentence ‘Therefore don’t let sin reign in your mortal body, that you should obey it in its lusts’ (Romans 6:12) again in front of the reality of young people who fall apart every weekend. The text is 개역한글 (Korean, 1961, public domain) and the World English Bible, British Edition, so any church may print and adapt it freely."
+    }
+  }
 }
 ];

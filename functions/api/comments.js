@@ -102,7 +102,11 @@ const SEED_POOL = [
   { id: "cmt-seed-44", ts: "2026-12-25T14:26:00+09:00", nickname: "지우",
     text: "크리스마스 오후, 선물 뜯고 남은 포장지를 치우다 앉았어요. 로마서 6:10을 읽었습니다. ‘죄에 대하여 단번에 죽으심’이라는 말에, 올해 실수를 다시 꺼내지 않아도 된다는 마음이 들었어요." },
   { id: "cmt-seed-45", ts: "2026-12-25T15:18:00+09:00", nickname: "Amelia",
-    text: "Christmas afternoon with the leftovers cleared away. Read Romans 6:10 — he died to sin one time. I keep replaying an old mistake; this says it is finished once, not every time I remember it." }
+    text: "Christmas afternoon with the leftovers cleared away. Read Romans 6:10 — he died to sin one time. I keep replaying an old mistake; this says it is finished once, not every time I remember it." },
+  { id: "cmt-seed-46", ts: "2026-12-26T13:42:00+09:00", nickname: "가온",
+    text: "토요일 오후, 침대에서 겨우 몸을 일으켰어요. 로마서 6:12를 읽었습니다. ‘죄로 너희 죽을 몸에 왕노릇하지 못하게 하여’ — 오늘 내 몸의 운전대를 누구에게 드리고 있는지 돌아보게 되었어요. 우선 휴대폰을 거실 탁자에 놓고 왔습니다." },
+  { id: "cmt-seed-47", ts: "2026-12-26T15:26:00+09:00", nickname: "Claire",
+    text: "Saturday afternoon, I finally got out of bed after scrolling. Read Romans 6:12 — don’t let sin reign in your mortal body. I left my phone on the kitchen table, put the kettle on, and made a cuppa. One small choice at a time." }
 ];
 
 // Every starter comment keeps its own posted time, newest first.

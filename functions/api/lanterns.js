@@ -231,7 +231,13 @@ const SEED_POOL = [
     textEn: "Christmas afternoon, the snow has stopped and the house has gone quiet. Old mistakes from this year kept coming back, and ‘he died to sin one time’ from Romans 6:10 settled my heart." },
   { id: "seed-58", ts: "2026-12-25T15:46:00+09:00", name: "Oliver", city: "Bristol", cityKo: "브리스톨", amens: 4,
     text: "Christmas Day in Bristol. The roast is done and the washing-up can wait. Romans 6:10: he died to sin once, and lives to God. A quiet, finished peace tonight.",
-    textKo: "브리스톨의 크리스마스 날. 로스트 요리는 끝났고 설거지는 기다려도 되겠지요. 로마서 6:10: 죄에 대하여 단번에 죽으시고 하나님께 대하여 사시는 주님. 오늘 밤 조용히, 이미 끝난 평화입니다." }
+    textKo: "브리스톨의 크리스마스 날. 로스트 요리는 끝났고 설거지는 기다려도 되겠지요. 로마서 6:10: 죄에 대하여 단번에 죽으시고 하나님께 대하여 사시는 주님. 오늘 밤 조용히, 이미 끝난 평화입니다." },
+  { id: "seed-59", ts: "2026-12-26T13:50:00+09:00", name: "하늘", city: "Seoul", cityKo: "서울", amens: 5,
+    text: "토요일 오후, 창가에 등불을 켜고 로마서 6:12를 읽습니다. ‘죄로 너희 죽을 몸에 왕노릇하지 못하게 하여.’ 오늘 하루 내 몸의 운전대를 예수님께 드려 봅니다. 작은 좋은 일 하나부터요.",
+    textEn: "Saturday afternoon, I lit this lamp by the window and read Romans 6:12 — don’t let sin reign in your mortal body. Today I am handing the wheel of my body to Jesus, starting with one small good thing." },
+  { id: "seed-60", ts: "2026-12-26T15:44:00+09:00", name: "Sophie", city: "Oxford", cityKo: "옥스퍼드", amens: 4,
+    text: "A cold grey Saturday in Oxford. The phone is on the far table and the kettle is on. Romans 6:12: don’t let sin reign in your mortal body. A cuppa and one small good choice — that is enough for today.",
+    textKo: "옥스퍼드의 춥고 흐린 토요일. 휴대폰은 먼 테이블에 두고 주전자를 올렸어요. 로마서 6:12: 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여. 따뜻한 차 한 잔과 작은 좋은 선택 하나면 오늘은 충분합니다." }
 ];
 
 async function readLanterns(db) {

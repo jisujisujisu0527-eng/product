@@ -1,5 +1,5 @@
 // service-worker.js — offline shell for dailybible.uk
-const CACHE_NAME = 'daily-bible-cache-v9.8';
+const CACHE_NAME = 'daily-bible-cache-v9.9';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -29,6 +29,7 @@ const ASSETS_TO_CACHE = [
   '/images/postcards/thames-lanterns-thumb.jpg',
   '/images/postcards/bench-light-thumb.jpg',
   '/images/postcards/sunset-window-thumb.jpg',
+  '/assets/wallpapers/thumbs/not-reign.jpg',
   '/assets/wallpapers/thumbs/once-for-all.jpg',
   '/assets/wallpapers/thumbs/death-no-dominion.jpg',
   '/assets/wallpapers/thumbs/no-longer-bound.jpg',
@@ -52,6 +53,7 @@ const ASSETS_TO_CACHE = [
   '/new-year',
   '/new-year.js',
   '/assets/qr/sunday-school.png',
+  '/worksheet/not-reign',
   '/worksheet/once-for-all',
   '/worksheet/death-no-dominion',
   '/worksheet/alive-together',
@@ -85,6 +87,7 @@ const ASSETS_TO_CACHE = [
   '/favicon.svg',
   '/favicon.ico',
   '/images/favicon-mascot-64.png',
+  '/images/worksheets/worksheet-20-not-reign-thumb.jpg',
   '/images/worksheets/worksheet-19-once-for-all-thumb.jpg',
   '/images/worksheets/worksheet-18-death-no-dominion-thumb.jpg',
   '/images/worksheets/worksheet-15-no-longer-bound-thumb.jpg',

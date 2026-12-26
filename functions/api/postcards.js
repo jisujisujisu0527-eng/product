@@ -159,7 +159,13 @@ const BOARD_POOL = [
     en: "Are you having a good Christmas? Even if old mistakes from this year keep coming back, Jesus finished it once for all. Today is a day to start fresh." },
   { id: "board-seed-28", ts: "2026-12-25T15:52:00+09:00", card: "thames-lanterns", from: "Hannah", lang: "en", city: "London", cityKo: "런던",
     en: "Christmas evening by the Thames. Romans 6:10: he died to sin one time, and lives to God. Leave the old regret closed, and start today fresh.",
-    ko: "템스강가의 크리스마스 저녁. 로마서 6:10: 죄에 대하여 단번에 죽으시고 하나님께 대하여 살아 계십니다. 지난 미련은 닫아 두고 오늘을 새로 시작해요." }
+    ko: "템스강가의 크리스마스 저녁. 로마서 6:10: 죄에 대하여 단번에 죽으시고 하나님께 대하여 살아 계십니다. 지난 미련은 닫아 두고 오늘을 새로 시작해요." },
+  { id: "board-seed-29", ts: "2026-12-26T14:50:00+09:00", card: "bench-light", from: "도윤", lang: "ko", city: "Seoul", cityKo: "서울",
+    ko: "토요일인데 이불 속에서 휴대폰만 보다가 오후가 됐어. 그래도 이제 일어나서 물 한 잔 마시고 창문 활짝 열었어. 오늘 내 몸의 운전대는 내가 잡는 게 아니라 예수님께 드리는 거래.",
+    en: "Saturday, and I spent the afternoon under the duvet on my phone. Still — I got up, drank a glass of water and opened the window wide. Today the wheel of my body is not mine to grip; I am handing it to Jesus." },
+  { id: "board-seed-30", ts: "2026-12-26T15:56:00+09:00", card: "london-rain", from: "Grace", lang: "en", city: "Glasgow", cityKo: "글래스고",
+    en: "A wet grey Saturday in Glasgow. Romans 6:12 today: don’t let sin reign in your mortal body. One small good thing before the day slips away — the kettle first, then the list.",
+    ko: "글래스고의 비 내리는 회색 토요일. 오늘의 로마서 6:12: 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여. 날이 다 가기 전에 작은 좋은 일 하나 — 주전자부터 올리고 할 일 목록을 봅니다." }
 ];
 
 function withLanguages(item, now) {

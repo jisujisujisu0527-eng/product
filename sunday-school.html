@@ -77,10 +77,10 @@
     </script>
 
     <!-- Logic Scripts -->
-    <script src="lang.js?v=8.5"></script>
+    <script src="lang.js?v=8.6"></script>
     <script src="a11y.js?v=1.6" defer></script>
     <script src="warmth.js?v=1.2" defer></script>
-    <script src="sunday-school-data.js?v=22"></script>
+    <script src="sunday-school-data.js?v=23"></script>
 </head>
 
 <body>
@@ -170,7 +170,7 @@
             <!-- Live numbers; filled from /api/lessons -->
             <section class="hub-stats" aria-label="Sharing numbers" data-i18n-aria-label="aSharingNumbers">
                 <div class="hub-stat">
-                    <span class="hub-stat-number" id="statLessons">25</span>
+                    <span class="hub-stat-number" id="statLessons">26</span>
                     <span class="hub-stat-label" data-i18n="ssStatLessons">Lessons shared</span>
                 </div>
                 <div class="hub-stat" hidden>
@@ -186,7 +186,7 @@
             <!-- What this place is (and is not) -->
             <section class="card hub-note" aria-labelledby="hub-note-title">
                 <h2 id="hub-note-title" data-i18n="ssNoteTitle">What is this place?</h2>
-                <p data-i18n="ssNoteBody">개신교 성경 말씀을 중심으로 한 건전한 주일학교 교안을 나누는 공간입니다. 성경 본문은 퍼블릭 도메인(개역한글 · World English Bible)이라 저작권 걱정 없이 인쇄하고 나눌 수 있습니다. 기본 교안 20편은 중고등부에 있고, 최근 주일예배 말씀을 청소년 눈높이로 풀었습니다. 유아부·초등부에는 아이들이 실제로 겪는 생활 문제를 나눔 질문으로 넣은 그림 활동지와 짧은 공과를 두었습니다. 이단·사이비 자료, 특정 교단을 공격하는 글, 정치·논쟁을 부추기는 글은 올리지 않습니다.</p>
+                <p data-i18n="ssNoteBody">개신교 성경 말씀을 중심으로 한 건전한 주일학교 교안을 나누는 공간입니다. 성경 본문은 퍼블릭 도메인(개역한글 · World English Bible)이라 저작권 걱정 없이 인쇄하고 나눌 수 있습니다. 기본 교안 21편은 중고등부에 있고, 최근 주일예배 말씀을 청소년 눈높이로 풀었습니다. 유아부·초등부에는 아이들이 실제로 겪는 생활 문제를 나눔 질문으로 넣은 그림 활동지와 짧은 공과를 두었습니다. 이단·사이비 자료, 특정 교단을 공격하는 글, 정치·논쟁을 부추기는 글은 올리지 않습니다.</p>
             </section>
 
             <!-- Lessons by department + picture worksheets for the youngest -->
@@ -211,10 +211,31 @@
                 <section id="worksheet-list" class="ws-shelf" aria-labelledby="ws-list-title">
                     <div class="ws-shelf-head">
                         <h3 id="ws-list-title" class="classic-serif ws-shelf-title" data-i18n="ssWsTitle">🖍️ 바로 인쇄하는 그림 활동지 (저잉크 · 무료)</h3>
-                        <p data-i18n="ssWsSub">유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 6:10)에 맞춰 만든 ‘예수님이 단번에 끝내셨어요!’ 활동지입니다.</p>
+                        <p data-i18n="ssWsSub">유아부·초등부 아이들이 쓰고 그리고 색칠하는 활동지예요. 흰 바탕에 선만 있어 잉크가 적게 들고, 만능 활동지 2종은 어느 설교·어느 본문에도 그대로 쓸 수 있어요. 맨 앞의 활동지는 이번 주 말씀(로마서 6:12)에 맞춰 만든 ‘내 마음의 운전대를 예수님께 드려요!’ 활동지입니다.</p>
                     </div>
 
                     <div class="ws-grid">
+                        <article class="ws-card">
+                            <a class="ws-thumb" href="/worksheet/not-reign" aria-label="활동지 페이지 열기 / Open the worksheet page">
+                                <img src="/images/worksheets/worksheet-20-not-reign-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="내 마음의 운전대를 예수님께 드려요 로마서 6장 12절 활동지 미리보기 / Give the steering wheel to Jesus worksheet preview">
+                            </a>
+                            <div class="ws-body">
+                                <div class="lesson-badges">
+                                    <span class="lesson-badge badge-seed" data-i18n="ssWsBadgeAge">유아부 · 초등부</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeInk">저잉크</span>
+                                    <span class="lesson-badge" data-i18n="ssWsBadgeNotReign">로마서 6:12</span>
+                                </div>
+                                <h4 class="ws-card-title" data-i18n="ssWsNotReignTitle">내 마음의 운전대를 예수님께 드려요! (로마서 6:12)</h4>
+                                <p class="ws-card-desc" data-i18n="ssWsNotReignDesc">로마서 6:12 · 아침에 손이 가는 휴대폰을 내려놓고 하트 열쇠를 들어 올리는 아이, 햇살 드는 창가와 새싹 화분이 그려져 있어요. 아래 두 칸에 나를 흔들었던 유혹이나 귀찮음과, 오늘 내 몸으로 해 볼 작은 좋은 일을 적어요.</p>
+                                <p class="ws-tip" data-i18n="ssWsNotReignTip">💡 나눔 질문 — ① 나를 흔들었던 유혹이나 귀찮음이 있나요? ② ‘죄로 너희 죽을 몸에 왕노릇하지 못하게 하여’라는 말씀이 오늘 어떻게 힘이 되나요? ③ 오늘 내 몸으로 해 볼 작은 좋은 일은 무엇인가요? 교사 팁: “그러므로 너희는 죄로 너희 죽을 몸에 왕노릇하지 못하게 하여 몸의 사욕을 순종치 말고”라고 로마서 6:12를 아이들 말로 읽어 주세요. 휴대폰을 내려놓고 하트 열쇠를 들어 올리는 아이는 ‘내 마음의 운전대를 예수님께 드리는 사람’이라고 설명해 주세요. 왼쪽 칸에는 나를 흔들었던 유혹이나 귀찮음(자꾸 손이 가는 화면, 숙제 미루기, 아침 늦잠 등)을 하나 적게 하고, 오른쪽 칸에는 오늘 내 몸으로 해 볼 작은 좋은 일(물 한 잔 마시기, 책상 정리하기, 친구에게 먼저 인사하기 등)을 그림이나 글로 적게 해 주세요. 마무리로 “내 마음의 운전대를 예수님께 드려요!”를 다 같이 말해 보게 해도 좋아요.</p>
+                                <div class="ws-actions">
+                                    <button type="button" class="primary-btn ws-print" data-worksheet-print="/images/worksheets/worksheet-20-not-reign.png" data-i18n="ssWsPrint">🖨️ 인쇄하기</button>
+                                    <a class="btn-outline ws-save" href="/images/worksheets/worksheet-20-not-reign.png" download="dailybible-worksheet-not-reign.png" data-i18n="ssWsSave">⬇️ 이미지 저장</a>
+                                    <a class="btn-outline ws-open" href="/worksheet/not-reign" data-i18n="ssWsOpenPage">📄 활동지 페이지</a>
+                                </div>
+                            </div>
+                        </article>
+
                         <article class="ws-card">
                             <a class="ws-thumb" href="/worksheet/once-for-all" aria-label="활동지 페이지 열기 / Open the worksheet page">
                                 <img src="/images/worksheets/worksheet-19-once-for-all-thumb.jpg" width="520" height="780" loading="lazy" decoding="async" alt="예수님이 단번에 끝내셨어요 로마서 6장 10절 활동지 미리보기 / Jesus finished it once for all worksheet preview">
@@ -749,6 +770,6 @@
         </div>
     </footer>
 
-    <script src="sunday-school.js?v=27"></script>
+    <script src="sunday-school.js?v=28"></script>
 </body>
 </html>
